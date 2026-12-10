@@ -28,9 +28,9 @@ Replay the companion in a separate FLT checkout. The command applies the compati
 
 ```bash
 # Run from automorphisms_XDelta/lean.
-git clone https://github.com/anthropics/fermats-last-theorem.git ../flt-paper60
-git -C ../flt-paper60 checkout --detach 6e837e75355538c7f80bab5b956861e86c4eacc2
-bash companions/ogg-port/replay.sh ../flt-paper60
+git clone https://github.com/anthropics/fermats-last-theorem.git ../../flt-paper60
+git -C ../../flt-paper60 checkout --detach 6e837e75355538c7f80bab5b956861e86c4eacc2
+bash companions/ogg-port/replay.sh ../../flt-paper60
 ```
 
 Set `PAPER60_FLT_JOBS` to choose parallelism for the FLT dependency replay. See the [companion README](companions/ogg-port/README.md#replay) for build output locations and the boundary of the verified claims.
