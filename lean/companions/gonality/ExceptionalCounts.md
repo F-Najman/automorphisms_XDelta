@@ -1,0 +1,30 @@
+# Exact point counts for the large-level exceptions in §7
+
+The table gives the classical trace predictions. Its Lean certificate evaluates the trace-formula arithmetic. The geometric parts independently formalized are identified below.
+
+The least good prime is 11 at levels 630, 1050 and 1260. The gonality threshold is 24, so an agreement locus over a field with 121 elements must have more than 2928 points for the strict conclusion. The three index-two subgroups of $(\mathbf Z/630\mathbf Z)^\times$ containing $-1$ are the kernels of the even quadratic characters of conductors 5, 21 and 105. The local characters at 3 and 7 are odd Legendre symbols. At 5 the symbol is even.
+
+| Curve | Identity agreement | Nontrivial diamond agreement | Supersingular, identity | Cusps, identity | Ordinary, identity |
+|---|---:|---:|---:|---:|---:|
+| $X_0(630)$ | 1472 | | 1440 | 32 | 0 |
+| $X_{\ker\chi_5}(630)$ | 2944 | 0 | 2880 | 64 | 0 |
+| $X_{\ker\chi_{21}}(630)$ | 64 | 2880 | 0 | 64 | 0 |
+| $X_{\ker\chi_{105}}(630)$ | 64 | 2880 | 0 | 64 | 0 |
+| $X_0(1050)$ | 2560 | | 2400 | 48 | 112 |
+| $X_0(1260)$ | 2928 | | 2880 | 48 | 0 |
+
+## Computation and geometric inputs
+
+For a good prime $p$, write $V_D=S_2(\Gamma_0(N),\chi_D)$, with $D=1$ for the trivial character. Eichler–Shimura gives the Frobenius trace on the corresponding piece of first cohomology. At $p$ it is $\operatorname{tr}(T_p\mid V_D)$. At $p^2$ it is $\operatorname{tr}(T_{p^2}\mid V_D)-p\chi_D(p)\dim V_D$. The second formula uses $a_{p^2}=a_p^2-p\chi_D(p)$ and the sum of squares of the two Frobenius roots. For the quadratic cover, use the trivial and quadratic pieces together. The nontrivial diamond involution acts by $+1$ on the trivial piece and by $-1$ on the quadratic piece. The Lefschetz formula for the curve or its twist subtracts the resulting cohomology trace from $p^r+1$. The counts include the cusps of the smooth compactification. [Eichler–Shimura background](https://math.mcgill.ca/darmon/pub/Articles/Research/36.NSF-CBMS/chapter.pdf) · [Popa's trace formula, Theorem 3 and Remark 3.8](https://arxiv.org/abs/1706.02691)
+
+At 11 the supersingular $j$-values are 0 and 1728. Each has a model over $\mathbf F_{121}$ with scalar Frobenius $\pm 11$. The automorphisms modulo $\{\pm1\}$ act freely on the cyclic subgroups of each level in the table. At $j=0$ the order-three automorphism has an irreducible polynomial on $E[2]$, and at $j=1728$ the order-four automorphism has an irreducible polynomial on $E[3]$. Thus the number of geometric supersingular points on $X_0(N)$ is $(1/3+1/2)\psi(N)$, all rational over $\mathbf F_{121}$. The cover has two lifts at each such point. Scalar Frobenius acts on their pair through $\chi_D(11)$.
+
+The $X_0(N)$ cusps with denominator $c\mid N$ contribute $\varphi(\gcd(c,N/c))$, with field of definition contained in the cyclotomic field of order $\gcd(c,N/c)$. The orders at these levels lie in $\{1,2,3,5\}$, and 121 is 1 modulo each. On the index-two cover at 630 the two lifts at each cusp are distinct. To check splitting and rationality, use primitive cusp columns $(a,c)$ modulo 630 with the upper-triangular level action. The cusp stabilizer has diagonal entry congruent to 1 modulo each prime of 630, up to simultaneous sign. In the cyclotomic action the matrix with diagonal $(121,1)$ fixes the cusp class since an upper-triangular matrix with diagonal $(d^{-1},d)$ can implement that action on the column. Locally at $\ell^e\parallel630$, the congruences are $d\equiv1\bmod\ell^{e-v}$ and $d\equiv121^{-1}\bmod\ell^v$, where $v=\min(e,v_\ell(c))$. The only intermediate case is $e=2,v=1,\ell=3$, where the conditions agree. Each residue $d\bmod\ell$ is a square, so the resulting diagonal lies in every signed index-two subgroup. The ordinary column follows by subtraction.
+
+[ExceptionalCounts.lean](ExceptionalCounts.lean) independently evaluates the arithmetic side of Popa's trace formula at 1 and 121. It computes the elliptic sums by enumerating reduced quadratic forms and counting weighted local roots. It computes the scalar and cuspidal terms directly. Lean 4.37.0-rc1 checks these equalities in the kernel. The identifications of these arithmetic expressions with the Hecke and Frobenius traces still use classical inputs. For the conductor-five cover, a separate Lean proof constructs 2,880 Frobenius-square-fixed supersingular sections on the actual reduction. It also verifies the 64 cusp labels and their Frobenius stability in the residue-column model, and counts 64 cusps on the complex curve. Their realization as fixed cusp sections on the reduction remains open. [Supersingular proof](ExceptionalSupersingular.lean) · [Residue columns](ExceptionalCusps.lean) · [Analytic cusps](ExceptionalAnalyticCusps.lean)
+
+## Scope of the bound
+
+The Frobenius-agreement inequality in Paper 63, Lemma 3.1 applies to the geometric gonality of the reduction. Together with good-reduction geometric specialization it gives the characteristic-zero bound $\operatorname{gon}_{\mathbf C}(X_{\ker\chi_5}(630))\ge25$. At level 1260 the count gives $\operatorname{gon}_{\mathbf C}(X_0(1260))\ge24$. The analytic comparison to the exact compactified quotient and the arithmetic-to-geometric interfaces for these full agreement counts are outside the Lean certificate. [Paper 63](https://hexagonmath.org/2611.01082v1)
+
+The genera of all the curves in the table and their twists are at most 265. For $q\ge529$, Weil gives $q+1+530\sqrt q\le24(q+1)$, since $23(q+1)-530\sqrt q=(\sqrt q-23)(23\sqrt q-1)\ge0$. The only remaining prime powers are good primes through 529 and their squares with $p\le23$. The exact PARI scan in [ExceptionalScan.gp](ExceptionalScan.gp) covers these, including 529. For the identity on the covers of conductors 21 and 105, the maximum ratios are $2336/145$ at $17^2$ and $352/17$ at $13^2$, respectively. For both covers the nontrivial diamond reaches $1440/61$ at $11^2$. The maxima for $X_0(1050)$ and $X_0(1260)$ are $1280/61$ and $24$ at $11^2$. The identity at conductor 5 is the only scanned agreement ratio greater than 24. This scan uses the identity and the nontrivial diamond where present.

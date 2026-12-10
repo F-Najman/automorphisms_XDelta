@@ -1,0 +1,38 @@
+# Lean formalization of automorphisms of the modular curves X_Δ(N)
+
+This is the Lean development for Filip Najman's *Automorphisms of the modular curves X_Δ(N)*. It includes the checked Paper 60 source package and the FLT comparison developed on the same Mathlib pin. The working manuscript revision is `395e542`, which adds Remark 7.3 to the public preprint. [Preprint](https://hexagonmath.org/2611.00443v1)
+
+- [Theorem status and open work](STATUS.md)
+- [Assignments and collaboration](AGENTS.md)
+- [FLT replay and mathematical interfaces](companions/ogg-port/README.md)
+- [Certificate inputs for level 63](certificates/level63/README.md)
+- [Paper computations](../README.md)
+
+## Build and audit
+
+From the cloned repository run the following with Git, Elan, Bash, and Python 3 installed. The project pins Lean `4.37.0-rc1`, Mathlib `31ce06eaadf4`, and Tau Ceti `0f7badd622bd`. Dependency caches are optional. The full numerical certificates and explicit-model checks make the first build memory-intensive. For a focused assignment, start with `lake build Paper60.<module>` and run the relevant axiom checks.
+
+```bash
+cd lean
+lake exe cache get  # optional Mathlib cache
+bash verify.sh
+```
+
+`Paper60.lean` is the main import. `Audit.lean` checks exported theorems, including the standalone exceptional and small-level proofs. The audit accepts `propext`, `Classical.choice`, and `Quot.sound`.
+
+`vendor/normalizer-lean` contains the pinned Table 1 and Table 2 dependency closure. The upstream proof library also has its own toolchain and Comparator challenges. [Port provenance](vendor/normalizer-lean/UPSTREAM.md) · [Upstream](https://github.com/F-Najman/normalizer-lean)
+
+## FLT companion
+
+Replay the companion in a separate FLT checkout. The command applies the compatibility patches in this repository, uses the packages on Paper 60's pin, and writes build outputs in the FLT checkout. It runs under Bash on Linux.
+
+```bash
+# Run from automorphisms_XDelta/lean.
+git clone https://github.com/anthropics/fermats-last-theorem.git ../flt-paper60
+git -C ../flt-paper60 checkout --detach 6e837e75355538c7f80bab5b956861e86c4eacc2
+bash companions/ogg-port/replay.sh ../flt-paper60
+```
+
+Set `PAPER60_FLT_JOBS` to choose parallelism for the FLT dependency replay. See the [companion README](companions/ogg-port/README.md#replay) for build output locations and the boundary of the verified claims.
+
+The full numerical gonality companion in `companions/gonality/` draws on separate Paper 63 work. The portable FLT replay builds the Hecke and divisor-rigidity slice with public pinned dependencies. [Gonality source and scope](companions/gonality/README.md#reusing-the-proofs)

@@ -1,0 +1,110 @@
+# Ogg dependencies for Paper 60
+
+
+This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2). The build uses Paper 60’s Lean 4.37.0-rc1 and Mathlib `31ce06eaadf4`. The FLT release uses Lean 4.33.1. The compatibility patches apply to a separate FLT checkout and preserve the statements of the exported theorems below. They also update FLT’s scoped-attribute utility for Lean 4.37’s environment logging API.
+
+## Verified on the Paper 60 pin
+
+| Check | Result |
+|---|---|
+| [CheckPullPush.lean](CheckPullPush.lean) | The native theorem `ModularCurve.JH.exists_pullback_pushforward_jOne_galois_and_comp_eq_nsmul_and_sum_diamondOneBar_eq` and its specialization to the canonical inclusion. The specialization constructs the diamond representatives and all inputs for every positive level and subgroup. It gives Galois-equivariant pullback and pushforward, their scalar composition, and the diamond averaging formula. |
+| [CheckLevelGroup.lean](CheckLevelGroup.lean) | Identifies `CohCarrier.GammaH` with `Paper60.gammaDelta` and checks the inverse matrix-entry convention for diamond labels. |
+| [CheckFoundations.lean](CheckFoundations.lean), [CheckPicardNorm.lean](CheckPicardNorm.lean), [CheckCoverWitnesses.lean](CheckCoverWitnesses.lean) | Checks `JH`, the Tate-module Galois action, norm equivariance, the deck fixed field, the canonical cover witnesses, and the comparison of q-expansion reduction with constant reduction. The construction hypotheses appear in each audit. |
+| [CheckHeckeDiamondInputs.lean](CheckHeckeDiamondInputs.lean), [CheckHeckeNorm.lean](CheckHeckeNorm.lean) | Constructs the Hecke and diamond inputs on the intermediate Jacobian at every positive level and checks the q-expansion formula for the norm along the second map in the Hecke correspondence. |
+| [CheckFrobenius.lean](CheckFrobenius.lean) | Proves the arithmetic Frobenius quadratic on the native Tate module of `JH` at a good prime distinct from the Tate prime. The specialization constructs the Hecke and diamond inputs. |
+| [CheckGoodReduction.lean](CheckGoodReduction.lean) | Checks genus equality and the existence of the q-expansion reduction inputs at every prime away from the level. It proves injectivity on the full prime-to-residue-characteristic torsion subset of `JH`. |
+| [CheckFrobeniusReduction.lean](CheckFrobeniusReduction.lean), [CheckFrobeniusPieces.lean](CheckFrobeniusPieces.lean) | Given the q-expansion reduction inputs, reducing arithmetic Galois Frobenius agrees with Frobenius pushforward. Frobenius pullback after pushforward acts by the residue characteristic given a finite transcendental generator. The native Hecke and diamond generators commute with the Galois action. |
+| [CheckHeckeSpecialization.lean](CheckHeckeSpecialization.lean) | Checks the native specialization of the good-prime Hecke operator as Frobenius pushforward composed with diamond, plus Frobenius pullback, given the reduction inputs. |
+| [CheckFrobeniusConditional.lean](CheckFrobeniusConditional.lean) | Proves the quadratic on the native Tate module at a prime away from the level, given genus equality between the generic and special Fourier function fields. The proof derives the reduction data and Hecke specialization. |
+| [CheckReductionPrerequisites.lean](CheckReductionPrerequisites.lean), [CheckReductionInjectivity.lean](CheckReductionInjectivity.lean) | Checks the prime-to-residue-characteristic kernel theorem for constant reduction, and the criterion constructing the q-expansion reduction inputs from the degree bound and genus equality. Away from the level, genus equality supplies the reduction inputs and implies injectivity on the prime-to-ℓ m-torsion of `JH`. |
+
+The audits report only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Analytic Hecke and Frobenius
+
+The compact curve used in Paper 60 has the same complex function field as the FLT Fourier model. The equivalence is the Laurent expansion at infinity. At every good prime, for a subgroup containing $-1$, the two comparisons on degree-zero Picard groups identify the analytic Hecke action with the FLT transpose. The arithmetic comparison extends each place with ramification index one under the extension of constants and compares the ramification of both degeneracy maps. [Function fields](CheckAnalyticFieldComparison.lean) · [Analytic Picard action](CheckAnalyticPicard.lean) · [Arithmetic Picard conorm](CheckPicardCoefficientExtension.lean)
+
+Write $D_\ell$ for the action of the diamond whose matrix has lower-right entry $\ell$ modulo the level. With the order of the degeneracy maps in the gonality companion, the arithmetic correspondence is $D_\ell^{-1}T_\ell^{\mathrm{FLT}}$. The complex diamond and its inverse are identified under the same comparison. [Arithmetic transpose](CheckHeckeTranspose.lean) · [Compact diamonds](CheckAnalyticDiamond.lean)
+
+The Picard conorm is bijective on all positive-order torsion, so the comparison induces a $\mathbf Z_p$-linear equivalence on the entire analytic Tate module. For every good prime $\ell\ne p$, the actual analytic operator satisfies
+$$
+T_\ell^{\mathrm{an}} = F_\ell + \ell D_\ell^{-1} F_\ell^{-1}.
+$$
+Here $F_\ell$ is arithmetic Frobenius transported by that equivalence. The level-37 check uses $\ell=5$, $p=7$ and the matrix $\left(\begin{smallmatrix}15 & 2 \\ 37 & 5\end{smallmatrix}\right)$. The unit $5$ is outside the subgroup $\Delta_{37}$. [Torsion descent](CheckPicardTorsionExtension.lean) · [General theorem](CheckAnalyticFrobenius.lean) · [Level-37 specialization](CheckLevel37AnalyticFrobenius.lean)
+
+## The twisted Hecke identity
+
+The coefficient Galois action intertwines the actual analytic Tate actions of biholomorphisms whose pullbacks descend to conjugate arithmetic Fourier-field automorphisms. Both Galois directions are checked. The identity on curve points for the inverse diamond induces the corresponding identity on Tate. [Galois and diamond covariance](CheckAnalyticGaloisConjugation.lean)
+
+The two composites in Proposition 3.5 are realized as finite correspondences on the same pair of complex Fourier fields, by precomposing one of the two function-field maps with an automorphism. Under the Abel–Jacobi comparison their Picard actions are induced by linear maps on a common period quotient. The full period lattice makes equality on Tate detect equality of these geometric Picard actions. [Composing correspondences](CheckPicardCorrespondenceComposition.lean) · [Faithfulness](CheckTateFaithfulness.lean)
+
+`analyticHeckePicard_twisted_of_geometricConjugation` gives the Picard identity under the arithmetic descent of the original and both conjugate pullbacks and the corresponding inverse-diamond identity on the curve. `analyticHeckePointDivisor_twisted_of_tate` connects it to the existing gonality conclusion for the weighted Hecke point divisors. [Propositions 3.5 and 4.1(c)](CheckTwistedHecke.lean)
+
+## Corollary 3.4 and the marked normalization
+
+The cyclotomic character gives the restriction of good-prime arithmetic Frobenius to $K=\mathbf Q(\zeta_N)$. Every geometric Fourier-field automorphism has a finite Galois field of definition. Invariance under the cyclotomic kernel gives an actual $K$-automorphism with the prescribed pullback after scalar extension, and the conjugate depends only on the cyclotomic restriction. [Cyclotomic descent](CheckCyclotomicDescent.lean) · [Finite field of definition](CheckFiniteFourierDefinition.lean) · [Lift independence](CheckCyclotomicDiamondTwist.lean)
+
+On the coefficient-extended arithmetic Jacobian Tate module a nonidentity automorphism fixes a subspace of rank at most $g+1$. The proof computes the fixed rank on the complex period lattice, applies the quotient-genus bound to regular differentials and transports it back through the Picard conorm. With $g-g_{\mathrm{CM}}$ two-dimensional summands, condition (CM) gives a detecting subspace. The assembly proves effective descent and positive diamond conjugation under the `NonCMJacobianRealization` input. It applies the restricted representation argument to an actual finite Galois field of definition enlarged until the CM quotient splits into characters. [Fixed-rank bound](CheckArithmeticNonCMFaithfulness.lean) · [Genus comparison](CheckFourierGenus.lean) · [Newform input](CheckCorollary34.lean) · [Corollary 3.4 assembly](CheckSectionThreeCM.lean)
+
+The positive geometric diamond has the inverse label on pullbacks. On the marked complex torus it multiplies the marking by the lower-right entry. Postcomposing an interior Hecke arrow with the positive diamond at $\ell$ gives the marked cyclic-isogeny arrow. Fricke conjugates coefficient Galois globally to the action $D_{\chi_N(s)}G_s$ on the Fourier field, where $D$ on the field is `arithmeticDiamond`. The two statements keep the curve pushforward and field pullback orders explicit. [Toric arrows](CheckPaper60DiamondNormalization.lean) · [Diamond pullbacks](CheckDiamondDescent.lean) · [Fricke comparison](CheckFrickeCyclotomicDescent.lean) · [Fricke marking](CheckFrickeToricMarking.lean)
+
+For the resulting defined normalization on the compact curve, write $\widetilde T_\ell=D_\ell T_\ell^{\mathrm{an}}$ and $\widetilde F_\ell=D_\ell F_\ell$, where $D_\ell$ is the geometric diamond on Tate. Lean proves $\widetilde T_\ell=\widetilde F_\ell+\ell D_\ell\widetilde F_\ell^{-1}$. The square-lift formula then gives the twisted Picard identity with the conjugate under the corresponding cyclotomic twist, using actual analytifications of the arithmetic pullbacks and Tate faithfulness. [Marked Tate operators](CheckMarkedAnalyticFrobenius.lean) · [Twisted Galois action on Tate](CheckCyclotomicAnalyticTate.lean) · [Analytic realizations](CheckAnalyticAutRealization.lean) · [Marked Picard identity](CheckCorollary34Hecke.lean) · [Proposition 3.5 assembly](CheckSectionThreeCM.lean)
+
+## FLT newform interfaces
+
+The [newform import audit](CheckFLTNewformImports.lean) checks the three main upstream interfaces and their newform and rank-two basis prerequisites at their original statements.
+
+| FLT declaration | What it supplies |
+|---|---|
+| `CohCarrier.exists_eichlerShimura_H1_gammaH` | Identifies the parabolic subspace of weight-two cohomology with two copies of the cusp space, compatibly with good-prime Hecke, bad-prime Hecke, and diamond operators. |
+| `ModularCurve.exists_heckeEquivariant_linearEquiv_tateModule_jH_padicInt_tensor_periodLatticeOf` | Identifies the actual intermediate Jacobian Tate module with the scalar extension of the period lattice. Its intertwining law uses period functionals for parabolic classes and the good-prime Hecke and diamond inputs already constructed in this companion. |
+| `ModularCurve.exists_galoisRepAdic_charpoly_frobenius_of_heckeDiamondChar_tateModule_quotient` | Gives a rank-two Galois-equivariant quotient of the actual Tate module of $J_1(M)$ from a rational Hecke-algebra character and a coefficient DVR. It gives the Frobenius characteristic polynomial under the stated Hecke and inverse-diamond eigenvalue conditions. |
+
+The initial replay of these three interfaces finished with zero failures across 3,155 FLT modules. The follow-on [newform patch](flt-newform-lean-4.37.patch) preserves all three public theorem types. Upgrading a clean copy of the previous port reproduced every source file in the combined closure.
+
+The same import closure supplies an explicit complex cusp-space basis indexed by primitive forms and divisors of the level ratio, a rank-two basis over the complex parabolic Hecke algebra, and a rank-two basis of the rational intermediate Tate module over its Hecke algebra. These comparisons supply the classical multiplicities and the arithmetic Hecke-module freeness. The arithmetic comparison below identifies the occurring eigenvalue systems with primitive forms and preserves the native Galois action on each simultaneous eigenspace.
+
+Constructing `NonCMJacobianRealization` still requires identifying the rank-two summands and proving the oldform multiplicities, strong irreducibility upon restriction, and the CM quotient.
+
+## Arithmetic Hecke and diamond comparison
+
+The good-prime Hecke and diamond operators on the rational Tate module and on the complex cusp space satisfy the same polynomial relations over $\mathbb Z$. The proof compares both actions with the same integral parabolic matrices, using a transpose on the Tate side. The resulting comparison identifies any character of the actual rational Tate Hecke algebra, on the included good primes and diamond units, with the eigenvalues of a normalized primitive form of level dividing $M$ whose nebentypus is trivial on $H$. It gives a homomorphism from the ring of the selected complex eigenvalues to the target field. [Hecke character comparison](CheckFLTNewformHeckeCharacters.lean)
+
+Each native Hecke or diamond generator has a common integral monic annihilator. The primitive degeneracy basis gives complex semisimplicity, and the integral relations transfer semisimplicity to the arithmetic operator. The commuting arithmetic operators therefore split simultaneously over algebraically closed characteristic-zero coefficients. The resulting finite direct sum is equivariant for the native Galois action. Every occurring eigenvalue system is realized by a primitive form, through a ring map defined on the selected eigenvalues. [Arithmetic eigenspace decomposition and primitive-form identification](CheckIntermediateTateEigenforms.lean) · [Classical semisimplicity](CheckClassicalHeckeSemisimplicity.lean) · [Transfer through integral relations](CheckHeckePolynomialSemisimple.lean)
+
+The canonical field inclusion for $X_1(M)\to X_H(M)$ is finite and has the fundamental identity and norm formula. Its pullback on degree-zero divisor classes intertwines the good-prime Hecke and diamond operators. At any positive level and over a characteristic-zero coefficient field over $\mathbb Z_p$, canonical pullback identifies the intermediate Jacobian Tate module with the $H$-diamond invariants of the $X_1(M)$ Jacobian Tate module, equivariantly for Galois, good-prime Hecke, and diamonds. [Field inclusion and operators](CheckIntermediateJacobianHeckePullback.lean) · [Tate equivalence](CheckIntermediateTateInvariants.lean)
+
+Given a simultaneous decomposition at level $X_1(M)$, the Tate equivalence keeps exactly the summands whose diamond character is trivial on $H$. It carries their Galois action, good-prime Hecke eigenvalues and the inverse diamond label appearing in `NonCMJacobianRealization`. The general simultaneous-eigenspace assembly deduces a Galois-equivariant direct sum when the specified systems of eigenvalues span. A basis of simultaneous eigenvectors supplies the spanning assertion, including when several basis vectors have the same eigenvalue system. [Selection of summands](CheckIntermediateTateSummands.lean) · [Eigenspace assembly](CheckHeckeEigenspaceAssembly.lean)
+
+## Replay
+
+Run `bash companions/ogg-port/replay.sh PATH_TO_FLT` from the Lean project. `PATH_TO_FLT`
+should be a dedicated checkout pinned to FLT `6e837e75355538c7f80bab5b956861e86c4eacc2`.
+See the [checkout and command](../../README.md#flt-companion). The runner builds Paper 60 and the
+required Tau Ceti differential module, applies the three local FLT patches, and checks the
+companion modules in dependency order. A checked copy of the Paper 63 divisor rigidity lemma
+supplies the Hecke companion input.
+
+The compatibility patches adapt source from the pinned FLT repository. [FLT Apache 2.0 license](FLT-LICENSE)
+
+The dependency replay uses a larger Lean thread stack. Its module logs are under
+`PATH_TO_FLT/.lake/ogg-port-logs`. The companion audit writes objects and logs in
+`PATH_TO_FLT/.lake/paper60-companion-audit`. For focused work use that directory and the
+FLT build path `PATH_TO_FLT/.lake/paper60-flt/lib/lean`, followed by the pinned packages on
+`LEAN_PATH`, and run the check through `companions/gonality/verify.sh -- lean` as in `replay.sh`.
+
+A previous replay on the same pins checked 3,175 FLT modules and 261 axiom reports across
+65 companion modules. A fresh preparation reproduced the source of every module in that FLT closure.
+
+## Remaining native endpoints
+
+| Endpoint | Upstream module |
+|---|---|
+| Arithmetic Tate-module rank | `Theorems.Thm_ModularCurve_JH_finite_and_free_and_finrank_tateModule_eq_two_mul_genusFF` |
+| Good-reduction abelian scheme | `Theorems.Thm_ModularCurve_exists_abelianSchemePropertyBundle_model_jH` |
+
+The remaining arithmetic input is a construction of `NonCMJacobianRealization` for the actual newforms of $X_\Delta(N)$. It needs the full Tate decomposition with oldform multiplicities and a split CM quotient after finite extension, strong irreducibility of the non-CM summands under restriction, and the twist conductor compatibility. FLT supplies rank-two quotients of the $X_1(N)$ Tate module from given rational Hecke characters. Tau Ceti supplies the classical oldform decomposition. Paper 60’s local conductor theorem gives the divisibility from compatible local Weil–Deligne realizations. For the CM quotient, a checked rank-two lemma realizes both characters on the kernel of a nontrivial quadratic self-twist. Applying it to the modular Jacobian still needs the Galois self-twist attached to each CM form. [Quadratic self-twists](CheckCMSelfTwist.lean)
+
+The ported [FLT newform interfaces](#flt-newform-interfaces) supply the period comparison, the classical primitive-form basis and the rational Tate Hecke-module basis. The simultaneous eigenspaces now account for the full Tate representation and their eigenvalues come from primitive forms. The remaining comparison must show which primitive-form embeddings occur, compute the dimension of each newform block, and identify its rank-two Galois summands. The character comparison uses FLT’s native diamond label $d$. Corollary 3.4 uses the native Tate endomorphism at $d^{-1}$ for its positive geometric diamond. The determinant comparison must follow that label convention.
+
+A global equivariant comparison of the Fricke-twisted Fourier curve with the marked moduli model, and a global identification of the marked weighted Hecke correspondence, also remain open. Extension to a suitable integral model remains open for reduction arguments.

@@ -1,0 +1,15 @@
+name = "Paper60"
+defaultTargets = ["Paper60"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "0f7badd622bda95ada899548faae284fd15f0cde"
+
+[[require]]
+name = "NormalizerLean"
+path = "vendor/normalizer-lean"
+
+[[lean_lib]]
+name = "Paper60"
+allowNonModules = true

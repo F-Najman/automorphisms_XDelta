@@ -1,0 +1,4 @@
+import Theorems.Thm_ModularCurve_reductionQExpModL_gammaH_heckeOperatorHAlong
+
+#check ModularCurve.reductionQExpModL_gammaH_heckeOperatorHAlong
+#print axioms ModularCurve.reductionQExpModL_gammaH_heckeOperatorHAlong

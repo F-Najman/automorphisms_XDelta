@@ -1,0 +1,20 @@
+name = "NormalizerLean"
+version = "0.1.0"
+defaultTargets = ["NormalizerLean", "NormalizerDelta"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "NormalizerLean"
+globs = ["NormalizerLean.+"]
+
+[[lean_lib]]
+name = "NormalizerDelta"
+globs = ["NormalizerDelta.+"]

@@ -1,0 +1,590 @@
+import Paper60
+
+open Paper60
+
+-- Inspect the content of the targets as well as the axiom dependence of the proofs.
+#print Paper60.AnalyticClassification
+#print Paper60.Level63Conclusion
+#print axioms Analytic.modularAutEquiv
+#print axioms Analytic.card_modularAut_eq_real_normalizer_relIndex
+#print axioms Paper60.gammaDeltaReal_quotientPerm_injective
+#print axioms Paper60.exceptionalCharacter63_unique
+#print axioms Paper60.TableOne.delta63_eq_table1
+#print axioms Paper60.restrict_equiv_iff_quotientScalarTwist
+#print axioms Paper60.twist_block_operator_relations
+#print axioms Paper60.Levels.lemma7_2a
+#print axioms Paper60.Levels.lemma7_2b
+#print axioms Paper60.Levels.lemma7_2c
+#print axioms Paper60.Levels.exceptionalLevels_count
+#print axioms Paper60.Levels.scanX0Levels_count
+#print axioms Paper60.Levels.reducedScan_count
+#print axioms Paper60.gammaDelta63_genus
+#print axioms Paper60.gamma0_63_genus
+#print axioms Paper60.level63Forgetful_degree
+#print axioms Paper60.level63Forgetful_unramified
+#print axioms Paper60.level63Forgetful_card_fiber
+#print axioms Paper60.DoubleCover.exists_lift_iff_isSquare
+#print axioms Paper60.DoubleCover.card_lifts_of_isSquare
+#print axioms Paper60.DoubleCover.lift_commutes_deck
+#print axioms NormalizerLean.Table2.indices
+#print axioms Paper60.Analytic.card_modularAut_formula
+#print axioms Paper60.Analytic.card_aut_formula_of_analyticClassification
+#print axioms Paper60.table1_modularAutomorphisms
+#print axioms Paper60.level63_modularAut_count
+#print axioms Paper60.level63Conclusion_iff
+#print axioms Paper60.DoubleCover.geometric_quadratic_extension_lifting
+#print axioms Paper60.Level63.finrank_coverField
+#print axioms Paper60.Level63.functionField_lifting
+#print axioms Paper60.Level63.even_order_of_kummer_presentation
+
+-- Check the statements of the concrete level-63 results independently of the proofs.
+example : Analytic.genus (gammaDelta 63 delta63) = 9 := gammaDelta63_genus
+example : Nat.card {u : Analytic.Aut (gammaDelta 63 delta63) // Analytic.IsModular u} = 48 :=
+  level63_modularAut_count
+example : Level63Conclusion ↔ Nat.card (Analytic.Aut (gammaDelta 63 delta63)) = 96 :=
+  level63Conclusion_iff
+
+-- Proposition 9.1 on the actual analytic curves.
+#print axioms Level63.biholomorphic_lifting
+#print axioms Level63.card_deck
+#print axioms Level63.deck_fixedPointFree
+#print axioms Level63.diamond_eq_deck
+#print axioms Level63.quotientDeckEquiv
+#print axioms Level63.cover_class_lifting
+#print axioms Level63.exists_class_fixed_by_elkies
+#print axioms Level63.binaryCover_degree
+#print axioms Level63.binaryCoverActionEquivSL
+#print axioms Level63.elkiesBaseActionEquivPSL
+#print axioms Level63.elkiesBaseAction_le_liftable
+#print axioms Level63.central_and_order_of_distinct_descending
+#print axioms Level63.all_lift_of_distinct_descending
+
+-- Exact characteristic-zero arithmetic and the explicit projective models.
+#print axioms Level63.CanonicalField.rootEquation_z
+#print axioms Level63.CanonicalField.reduce_z
+#print axioms Level63.CanonicalField.toComplex_injective
+#print axioms Level63.CanonicalOrbit.projectiveWords_injective
+#print axioms Level63.CanonicalOrbit.diamondMatrix_commutes_word
+#print axioms Level63.CanonicalOrbit.wordUnit_stabilizes
+#print axioms Level63.CanonicalOrbit.ConePoints.twoPoints_separate
+#print axioms Level63.CanonicalOrbit.ConePoints.distinctModelPermutations
+#print axioms Level63.CanonicalFaithful.stabilizer_toPerm_injective
+#print axioms Level63.UpperNet.archivalNet_projectiveStabilizer_card
+#print axioms Level63.UpperNet.quadricForms_zero
+#print axioms Level63Frobenius.rootOfUnity_ratio_sq_eq_one
+#print axioms Level63Frobenius.square_fixes_of_charpoly
+
+-- Section 3, including the assumptions in the local newform realization.
+#print axioms twist_character_sq_conductor_dvd
+#print axioms twist_character_conductor_dvd_of_odd_order
+#print axioms localDirichletGaloisCharacter_artinConductor_eq_factorization
+#print axioms dirichlet_conductor_dvd_iff_local_artinConductor_le
+#print axioms artinConductorExponent_comp_restrictNormalHom
+#print axioms WeilInertiaModel.artinConductorExponent_character_le_of_twist
+#print axioms existsWeilInertiaModel
+#print axioms twist_character_conductor_dvd_of_local_weilDeligne
+#print axioms faithful_on_degreeZeroClassGroup
+#print axioms twice_genus_automorphismQuotient_le
+
+noncomputable example : Fin 96 ↪ Equiv.Perm Level63.CanonicalOrbit.ConePoints.ProjectiveModel :=
+  Level63.CanonicalOrbit.ConePoints.distinctModelPermutations
+
+#print axioms Level63.CanonicalQExpansion.relations_zero
+#print axioms Level63.etaCuspForm
+#print axioms Level63.etaCuspForm_qExpansion_order
+#print axioms Level63.CanonicalQExpansion.independent
+#print axioms Level63.CanonicalQExpansion.values_onCone
+
+-- The actual curve, its normalized coordinates, and the scope of the remaining bound.
+#print Paper60.Level63.CoverAut
+#print Paper60.Level63.curveAutomorphism_lower_bounds
+#print Paper60.Level63.level63Conclusion_iff_upper_bound
+#print axioms Paper60.Level63.CanonicalQExpansion.coordinate_coeff
+#print axioms Paper60.Level63.QuadricRank.evaluate_zero_iff
+#print axioms Paper60.Level63.canonicalCoordinateBasis
+#print axioms Paper60.Level63.CanonicalQExpansion.projectiveField_eq_top
+#print axioms Paper60.Level63.CanonicalQExpansion.growth_lower
+#print axioms Paper60.Level63.exists_distinctCurveAutomorphisms
+#print axioms Paper60.Level63.curveAutomorphism_lower_bounds
+#print axioms Paper60.Level63.exists_nonmodular_curveAutomorphism
+#print axioms Paper60.Level63.level63Conclusion_iff_upper_bound
+#print axioms Paper60.Level63.card_coverAut_le_672
+#print axioms Paper60.Level63.forty_eight_dvd_card_coverAut
+#print Paper60.Level63.card_coverAut_eq_96_iff_lt_144
+#print axioms Paper60.Level63.level63Conclusion_iff_card_lt_144
+
+-- Proposition 9.1 on the actual compact modular curve, with no external hypotheses.
+#print Paper60.Level63.card_coverAut_eq_96
+#print Paper60.Level63.card_nonmodularAut_eq_48
+#print Paper60.Level63.analytic_level63Conclusion
+#print axioms Paper60.Level63.QuotientPencil.Tower.packedRemainderBounds
+#print axioms Paper60.Level63.SexticChart.parameter_branch_squares
+#print axioms Paper60.Level63.BranchObstruction.septicResultant_mod_127
+#print axioms Paper60.Level63.BranchObstruction.branchJ_residues_mod127
+#print axioms Paper60.Level63.card_coverAut_eq_96
+#print axioms Paper60.Level63.card_nonmodularAut_eq_48
+#print axioms Paper60.Level63.analytic_level63Conclusion
+
+-- Proposition 9.1: the diamond is central; Elkies's non-modular automorphisms of X₀(63).
+#print axioms Paper60.Level63.deck_central
+#print axioms Paper60.gamma0_63_modularAut_count
+#print axioms Paper60.Level63.card_descentHom_range
+#print axioms Paper60.exists_nonmodular_gamma0_63
+example : ∀ u : Level63.CoverAut, Commute u Level63.deck := Level63.deck_central
+example : Nat.card {u : Analytic.Aut (gammaDelta 63 ⊤) // Analytic.IsModular u} = 24 :=
+  gamma0_63_modularAut_count
+example : ∃ u : Analytic.Aut (gammaDelta 63 ⊤), ¬ Analytic.IsModular u := exists_nonmodular_gamma0_63
+
+-- Proposition 9.1: X₀(63) has exactly 48 automorphisms, all of which lift, and Aut(X)/⟨δ⟩ ≅ Aut(X₀(63)).
+#print axioms Paper60.Level63.card_baseAut_eq_48
+#print axioms Paper60.Level63.all_baseAut_lift
+#print axioms Paper60.Level63.quotientDeckEquivBaseAut
+example : Nat.card (Analytic.Aut (CongruenceSubgroup.Gamma0 63)) = 48 := Level63.card_baseAut_eq_48
+
+-- Proposition 9.1: Aut(X₀(63)) ≅ S₄ × C₂.
+#print axioms Paper60.Level63.baseAut_mulEquiv
+example : Nonempty (Level63.BaseAut ≃* (Equiv.Perm (Fin 4) × Multiplicative (ZMod 2))) :=
+  Level63.baseAut_mulEquiv
+
+-- Proposition 9.1, literal form (statement review of 2026-12-03, S1 and S2).
+#print axioms Paper60.Level63.quotientZpowersDeckEquivBaseAut
+#print axioms Paper60.Level63.quotientZpowersDeck_mulEquiv
+#print axioms Paper60.gamma0_63_modularAut_count'
+#print axioms Paper60.card_nonmodular_baseAut
+#print axioms Paper60.isExceptionalLevel_63_iff
+example : Nonempty ((Level63.CoverAut ⧸ Subgroup.zpowers Level63.deck) ≃* Level63.BaseAut) :=
+  ⟨Level63.quotientZpowersDeckEquivBaseAut⟩
+example : Nat.card {u : Level63.BaseAut // Analytic.IsModular u} = 24 := gamma0_63_modularAut_count'
+example : Nat.card {u : Level63.BaseAut // ¬ Analytic.IsModular u} = 24 := card_nonmodular_baseAut
+
+-- Theorem 1.1 at X₀(37). The hyperelliptic and Fricke involutions have different fixed loci.
+#print axioms Paper60.gammaDelta37_genus
+#print axioms Paper60.exists_involution_fixing_six_points
+#print axioms Paper60.gamma0_37_modularAut_count
+#print axioms Paper60.fricke37_fixed_card_le
+#print axioms Paper60.exists_nonmodular_gamma0_37
+example : ∃ u : Analytic.Aut (gammaDelta 37 ⊤), ¬ Analytic.IsModular u :=
+  exists_nonmodular_gamma0_37
+
+-- Table 1 cases and the modular lifting criterion.
+#print axioms Paper60.table1_row13_genus_full_aut
+#print axioms Paper60.table1_row24_genus_full_aut
+#print axioms Paper60.table1_row25_genus_full_aut
+#print axioms Paper60.table1_row26_genus_full_aut
+#print axioms Paper60.table1_row31_genus_full_aut
+#print axioms Paper60.table1_row35_genus_full_aut
+#print axioms Paper60.modular_of_preserves_cusps_of_free
+#print axioms Paper60.modular_of_preserves_cusps_and_orders
+
+-- Class-number bounds and the three square-free levels.
+#print axioms Paper60.SectionSixClassNumbers.lemma65
+#print axioms Paper60.SectionSixClassNumbers.integerTail
+#print axioms Paper60.SectionSixClassNumbers.squarefreeSlice
+
+-- Modularity criterion, class-number checker, and local CM estimates.
+#print axioms Paper60.CMScanWork.MarkedIff.result
+#print axioms Paper60.CMScanWork.ReducedLoop.result
+#print axioms Paper60.CMScanWork.Primitive.result
+#print axioms Paper60.CMScanWork.ExactClass.result
+#print axioms Paper60.CMScanWork.WholeClass.result
+#print axioms Paper60.CMScanWork.LocalMonotone.result
+#print axioms Paper60.CMScanWork.OddOne.result
+#print axioms Paper60.CMScanWork.OddTwo.result
+#print axioms Paper60.CMScanWork.DyadicValues.result
+#print axioms Paper60.CMScanWork.SplitDominates.result
+#print axioms Paper60.CMScanWork.OddKappa.result
+#print axioms Paper60.CMScanWork.DyadicKappa.result
+#print axioms Paper60.CMScanWork.FirstTheta.result
+#print axioms Paper60.CMScanWork.RatioEstimate.result
+#print axioms Paper60.CMScanWork.RatioTail.result
+#print axioms Paper60.CMScanWork.FiniteTheta.result
+#print axioms Paper60.CMScanWork.Lemma67.result
+
+#print axioms Paper60.IndependentWork.FirstFailure65.result
+#print axioms Paper60.IndependentWork.GammaOneFree.result
+#print axioms Paper60.IndependentWork.GenusEnumeration.result
+#print axioms Paper60.IndependentWork.HeckeInclusion.result
+#print axioms Paper60.IndependentWork.MixedLevelConjugacy.result
+#print axioms Paper60.IndependentWork.NonCMKernels.result
+#print axioms Paper60.IndependentWork.Normalizer65.result
+#print axioms Paper60.IndependentWork.SmallGenus.result
+#print axioms Paper60.IndependentWork.Trace105.trace_cuspT11_sq
+#print axioms Paper60.IndependentWork.Trace105.lt_re_trace_T_sq_of_subspace
+#print axioms Paper60.IndependentWork.HeckeInclusion.S11_gt_of_trace
+
+example : Paper60.FullScanSpec.Goal.Full68 := Paper60.FullScanWork.Full68.result
+#print axioms Paper60.FullScanWork.Full68.result
+example : Paper60.FullScanSpec.Goal.Full69Scan := Paper60.FullScanWork.Full69Scan.result
+#print axioms Paper60.FullScanWork.Full69Scan.result
+example : Paper60.FullScanSpec.Goal.Product := Paper60.FullScanWork.Product.result
+#print axioms Paper60.FullScanWork.Product.result
+example : Paper60.FullScanSpec.Goal.SmallFactors := Paper60.FullScanWork.SmallFactors.result
+#print axioms Paper60.FullScanWork.SmallFactors.result
+example : Paper60.FullScanSpec.Goal.Tails := Paper60.FullScanWork.Tails.result
+#print axioms Paper60.FullScanWork.Tails.result
+example : Paper60.FullScanSpec.Goal.Finite := Paper60.FullScanWork.Finite.result
+#print axioms Paper60.FullScanWork.Finite.result
+example : Paper60.FullScanSpec.Goal.PrimePrune := Paper60.FullScanWork.PrimePrune.result
+#print axioms Paper60.FullScanWork.PrimePrune.result
+example : Paper60.FullScanSpec.Goal.PowerPrune := Paper60.FullScanWork.PowerPrune.result
+#print axioms Paper60.FullScanWork.PowerPrune.result
+example : Paper60.FullScanSpec.Goal.MaximumWitness := Paper60.FullScanWork.MaximumWitness.result
+#print axioms Paper60.FullScanWork.MaximumWitness.result
+example : Paper60.FullScanSpec.Goal.DiscCoverage := Paper60.FullScanWork.DiscCoverage.result
+#print axioms Paper60.FullScanWork.DiscCoverage.result
+example : Paper60.FullScanSpec.Goal.ClassFast := Paper60.FullScanWork.ClassFast.result
+#print axioms Paper60.FullScanWork.ClassFast.result
+example : Paper60.FullScanSpec.Goal.LocalPositive := Paper60.FullScanWork.LocalPositive.result
+#print axioms Paper60.FullScanWork.LocalPositive.result
+example : Paper60.FullScanSpec.Goal.UnitParity := Paper60.FullScanWork.UnitParity.result
+#print axioms Paper60.FullScanWork.UnitParity.result
+example : Paper60.FullScanSpec.Goal.ScoreSound := Paper60.FullScanWork.ScoreSound.result
+#print axioms Paper60.FullScanWork.ScoreSound.result
+example : Paper60.FullScanSpec.Goal.Prefix69 := Paper60.FullScanWork.Prefix69.result
+#print axioms Paper60.FullScanWork.Prefix69.result
+example : Paper60.FullScanSpec.Goal.All134 := Paper60.FullScanWork.All134.result
+#print axioms Paper60.FullScanWork.All134.result
+example : Paper60.FullScanSpec.Goal.Global69Bound := Paper60.FullScanWork.Global69Bound.result
+#print axioms Paper60.FullScanWork.Global69Bound.result
+#print axioms Paper60.IndependentWork.Eta105Closure.result
+#print axioms Paper60.IndependentWork.Eta105Series.result
+#print axioms Paper60.IndependentWork.Eta105Assembly.result
+#print axioms Paper60.IndependentWork.EllipticKernelCount.result
+#print axioms Paper60.IndependentWork.MixedLevelCurves.result
+#print axioms Paper60.IndependentWork.SmallX1Models.genus_Gamma1_13
+#print axioms Paper60.IndependentWork.SmallX1Models.genus_gammaDelta_13_delta5
+#print axioms Paper60.IndependentWork.SmallX1Models.f13Poly_separable_complex
+
+#print axioms Paper60.IndependentWork.X13Hyperelliptic.yCoord_sq_eq_f13
+#print axioms Paper60.IndependentWork.X13BranchStabilizer.result
+#print axioms Paper60.X13ModelWork.CompactDescent.result
+#print axioms Paper60.X13ModelWork.CuspDivisor.result
+#print axioms Paper60.X13ModelWork.SexticExtension.result
+#print axioms Paper60.X13ModelWork.DegreeAndGeneration.result
+#print axioms Paper60.X13ModelWork.AutomorphismBound.result
+#print axioms Paper60.X13ModelWork.ModularAutomorphisms.result
+example : Nat.card (Paper60.Analytic.Aut (CongruenceSubgroup.Gamma1 13)) = 12 :=
+  Paper60.X13ModelWork.ModularAutomorphisms.card_aut_Gamma1_13
+example : ∀ u : Paper60.Analytic.Aut (CongruenceSubgroup.Gamma1 13), Paper60.Analytic.IsModular u :=
+  Paper60.X13ModelWork.ModularAutomorphisms.result.2.2.2.2.1
+
+example : Nat.card {u : Paper60.Analytic.Aut (CongruenceSubgroup.Gamma1 16) // Paper60.Analytic.IsModular u} = 8 := Paper60.OpenAILevel16Work.ModularCount.result
+#print axioms Paper60.OpenAILevel16Work.ModularCount.result
+
+example : ((Polynomial.X * (Polynomial.X ^ 2 + 1) * (Polynomial.X ^ 2 + 2 * Polynomial.X - 1) : Polynomial ℂ).Separable) ∧ ¬ IsSquare (Paper60.IndependentWork.X16Hyperelliptic.f16 (RatFunc.X : RatFunc ℂ)) := Paper60.OpenAILevel16Work.Quintic.result
+#print axioms Paper60.OpenAILevel16Work.Quintic.result
+
+example : Paper60.CMBridgeWork.EvenCharacterTypes.ConductorLocal := Paper60.CharacterHeckeWork.ConductorLocal.result
+#print axioms Paper60.CharacterHeckeWork.ConductorLocal.result
+
+example : Paper60.CMBridgeWork.EvenCharacterTypes.EpsLocalId := Paper60.CharacterHeckeWork.EpsLocalId.result
+#print axioms Paper60.CharacterHeckeWork.EpsLocalId.result
+
+example : 64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 510 7) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke510.result
+#print axioms Paper60.CharacterHeckeWork.Hecke510.result
+
+example : 144 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 630 11) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke630.result
+#print axioms Paper60.CharacterHeckeWork.Hecke630.result
+
+example : 144 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 840 11) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke840.result
+#print axioms Paper60.CharacterHeckeWork.Hecke840.result
+
+example : 64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 720 7) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke720.result
+#print axioms Paper60.CharacterHeckeWork.Hecke720.result
+
+example : 64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 1080 7) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke1080.result
+#print axioms Paper60.CharacterHeckeWork.Hecke1080.result
+
+example : 64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 1440 7) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke1440.result
+#print axioms Paper60.CharacterHeckeWork.Hecke1440.result
+
+example : 64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 6912 7) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke6912.result
+#print axioms Paper60.CharacterHeckeWork.Hecke6912.result
+
+example : 16 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 640 3) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke640.result
+#print axioms Paper60.CharacterHeckeWork.Hecke640.result
+
+example : 16 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 800 3) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke800.result
+#print axioms Paper60.CharacterHeckeWork.Hecke800.result
+
+example : 16 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 784 3) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke784.result
+#print axioms Paper60.CharacterHeckeWork.Hecke784.result
+
+example : 64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 540 7) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke540.result
+#print axioms Paper60.CharacterHeckeWork.Hecke540.result
+
+example : 64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 600 7) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke600.result
+#print axioms Paper60.CharacterHeckeWork.Hecke600.result
+
+example : 64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 900 7) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke900.result
+#print axioms Paper60.CharacterHeckeWork.Hecke900.result
+
+example : 196 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 504 13) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke504.result
+#print axioms Paper60.CharacterHeckeWork.Hecke504.result
+
+example : 196 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 756 13) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke756.result
+#print axioms Paper60.CharacterHeckeWork.Hecke756.result
+
+example : 36 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 3072 5) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke3072.result
+#print axioms Paper60.CharacterHeckeWork.Hecke3072.result
+
+example : 196 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 972 13) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke972.result
+#print axioms Paper60.CharacterHeckeWork.Hecke972.result
+
+example : 9 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 567 2) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke567.result
+#print axioms Paper60.CharacterHeckeWork.Hecke567.result
+
+example : 64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 570 7) ^ 2)).re := Paper60.CharacterHeckeWork.Hecke570.result
+#print axioms Paper60.CharacterHeckeWork.Hecke570.result
+
+example : (Paper60.Levels.scanX0Levels.filter (fun n => decide (¬Paper60.Levels.combinedGonalityBound n ∨ n ∈ Paper60.Levels.exactLevels))) = [504, 510, 540, 570, 600, 630, 720, 840, 567, 640, 756, 784, 800, 900, 972, 1080, 1440, 3072, 6912] := Paper60.CharacterHeckeWork.ResidualLevelCoverage.result
+#print axioms Paper60.CharacterHeckeWork.ResidualLevelCoverage.result
+
+example : (64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 510 7) ^ 2)).re) ∧
+    (144 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 630 11) ^ 2)).re) ∧
+    (144 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 840 11) ^ 2)).re) ∧
+    (64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 720 7) ^ 2)).re) ∧
+    (64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 1080 7) ^ 2)).re) ∧
+    (64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 1440 7) ^ 2)).re) ∧
+    (64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 6912 7) ^ 2)).re) ∧
+    (16 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 640 3) ^ 2)).re) ∧
+    (16 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 800 3) ^ 2)).re) ∧
+    (16 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 784 3) ^ 2)).re) ∧
+    (64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 540 7) ^ 2)).re) ∧
+    (64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 600 7) ^ 2)).re) ∧
+    (64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 900 7) ^ 2)).re) ∧
+    (196 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 504 13) ^ 2)).re) ∧
+    (196 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 756 13) ^ 2)).re) ∧
+    (36 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 3072 5) ^ 2)).re) ∧
+    (196 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 972 13) ^ 2)).re) ∧
+    (9 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 567 2) ^ 2)).re) ∧
+    (64 < (LinearMap.trace ℂ _ ((Paper60.IndependentWork.HeckeInclusion.heckeGamma0 570 7) ^ 2)).re) := Paper60.CharacterHeckeWork.ResidualTraceAssembly.result
+#print axioms Paper60.CharacterHeckeWork.ResidualTraceAssembly.result
+
+#print axioms Paper60.CharacterHeckeWork.CM504.endpoint_of_finrank_le
+#print axioms Paper60.CharacterHeckeWork.CM504.endpoint_of_ribet
+#print axioms Paper60.CharacterHeckeWork.CM504.endpoint_of_ramifiedSquare_blocks
+#print axioms Paper60.CharacterHeckeWork.CM504.cmSubspace_504_le_kernel
+#print axioms Paper60.CharacterHeckeWork.CM504.endpoint_of_local_kernel
+#print axioms Paper60.CharacterHeckeWork.CM504.endpoint_of_local_dim_complement
+#print axioms Paper60.CharacterHeckeWork.CM510.endpoint_of_finrank_le
+#print axioms Paper60.CharacterHeckeWork.CM510.endpoint_of_ramifiedSquare
+#print axioms Paper60.CharacterHeckeWork.CM510.endpoint_of_localType
+#print axioms Paper60.CharacterHeckeWork.CM540.endpoint_of_finrank_le
+#print axioms Paper60.CharacterHeckeWork.CM540.endpoint_of_ribet
+#print axioms Paper60.CharacterHeckeWork.CM540.endpoint_of_support_dim_complement
+#print axioms Paper60.CharacterHeckeWork.CM540.endpoint_of_support_pilot_extension
+#print axioms Paper60.CharacterHeckeWork.CM540.endpoint_of_local_dim_complement
+#print axioms Paper60.CharacterHeckeWork.CM540.endpoint_of_local_pilot_extension
+#print axioms Paper60.CharacterHeckeWork.CM567.endpoint_of_finrank_le
+#print axioms Paper60.CharacterHeckeWork.CM567.endpoint_of_ribet
+#print axioms Paper60.CharacterHeckeWork.CM567.endpoint_of_local_kernel
+#print axioms Paper60.CharacterHeckeWork.CM567.endpoint_of_support_kernel37
+#print axioms Paper60.CharacterHeckeWork.CM567.pilot_kernel_add_four_le
+#print axioms Paper60.CharacterHeckeWork.CM567.endpoint_of_local_dim_complement
+#print axioms Paper60.CharacterHeckeWork.CM567.endpoint_of_pilot_extension
+#print axioms Paper60.CharacterHeckeWork.CM570.endpoint_of_finrank_le
+#print axioms Paper60.CharacterHeckeWork.CM570.endpoint_of_ribet
+#print axioms Paper60.CharacterHeckeWork.CM570.endpoint_of_ramifiedSquare
+#print axioms Paper60.CharacterHeckeWork.CM570.endpoint_of_twistLevel
+#print axioms Paper60.CharacterHeckeWork.CM570.endpoint_of_localType
+#print axioms Paper60.CharacterHeckeWork.CM570.endpoint_of_support_dim_complement
+#print axioms Paper60.CharacterHeckeWork.CM600.endpoint_of_finrank_le
+#print axioms Paper60.CharacterHeckeWork.CM600.endpoint_of_eq_bot
+#print axioms Paper60.CharacterHeckeWork.CM600.endpoint_of_ribet
+#print axioms Paper60.CharacterHeckeWork.CM600.endpoint_of_local
+#print axioms Paper60.CharacterHeckeWork.CM600.endpoint_of_twistLevel_twoAdic
+#print axioms Paper60.CharacterHeckeWork.CM600.endpoint_of_localType
+#print axioms Paper60.CharacterHeckeWork.CM600.finrank_cm_add_thirty_le_of_support
+#print axioms Paper60.CharacterHeckeWork.CM600.endpoint_of_support_dim_complement
+#print axioms Paper60.CharacterHeckeWork.CM600.endpoint_of_support_two_complements
+#print axioms Paper60.CharacterHeckeWork.CM600.endpoint_of_ramifiedSquare_dim_complement
+#print axioms Paper60.CharacterHeckeWork.CM630.endpoint_of_finrank_le
+#print axioms Paper60.CharacterHeckeWork.CM630.endpoint_of_eq_bot
+#print axioms Paper60.CharacterHeckeWork.CM630.endpoint_of_ribet
+#print axioms Paper60.CharacterHeckeWork.CM630.endpoint_of_ramifiedSquare_noCM3
+#print axioms Paper60.CharacterHeckeWork.CM630.endpoint_of_twistLevel_noCM3
+#print axioms Paper60.CharacterHeckeWork.CM630.pilot_kernel_add_eighteen_le
+#print axioms Paper60.CharacterHeckeWork.CM630.finrank_cm_add_eighteen_le_of_ramifiedSquare
+#print axioms Paper60.CharacterHeckeWork.CM630.endpoint_of_local_dim_complement
+#print axioms Paper60.CharacterHeckeWork.CM630.endpoint_of_pilot_extension
+#print axioms Paper60.CharacterHeckeWork.CM630.endpoint_of_local_kernel
+#print axioms Paper60.CharacterHeckeWork.CM630.endpoint_of_twistLevel_dim_complement
+#print axioms Paper60.CharacterHeckeWork.CM630.endpoint_of_support_dim_complement
+#print axioms Paper60.CharacterHeckeWork.CM840.endpoint_of_finrank_le
+#print axioms Paper60.CharacterHeckeWork.CM840.endpoint_of_eq_bot
+#print axioms Paper60.CharacterHeckeWork.CM840.endpoint_of_ribet
+#print axioms Paper60.CharacterHeckeWork.CM840.endpoint_of_local
+#print axioms Paper60.CharacterHeckeWork.CM840.endpoint_of_twistLevel_twoAdic
+#print axioms Paper60.CharacterHeckeWork.CM840.endpoint_of_localType
+#print axioms Paper60.CharacterHeckeWork.CM840.finrank_cm_add_fortyeight_le_of_ramifiedSquare
+#print axioms Paper60.CharacterHeckeWork.CM840.endpoint_of_ramifiedSquare_dim_complement
+#print axioms Paper60.CharacterHeckeWork.CM840.endpoint_of_ramifiedSquare_two_complements
+#print axioms Paper60.CharacterHeckeWork.CM840.endpoint_of_support_dim_complement
+example : ∀ (N : ℕ) [NeZero N] (D q : ℕ) (hq : q.Prime ∧ Nat.Coprime q N), TauCeti.kroneckerSym (-(D : ℤ)) q = -1 → Paper60.CMBridgeWork.DimensionBridge.cmSubspaceBy N 1 D ≤ LinearMap.ker (Paper60.CMBridgeWork.DimensionBridge.lrEndFamily N 2 (Sum.inr ⟨q,hq⟩)) := Paper60.CharacterHeckeWork.CMInertKernel.result
+#print axioms Paper60.CharacterHeckeWork.CMInertKernel.result
+example : ∀ (N : ℕ) [NeZero N], (∀ (D : ℕ), Int.IsFundamentalDiscr (-(D : ℤ)) → ∀ x ∈ Paper60.CMBridgeWork.DimensionBridge.cmIndexBy N 1 D, D ∣ N) → ∀ b : ℕ → ℕ, (∀ D ∈ Paper60.CMBridgeWork.DimensionBridge.discSet N, Module.finrank ℂ (Paper60.CMBridgeWork.DimensionBridge.cmSubspaceBy N 1 D) ≤ b D) → Module.finrank ℂ (Paper60.CMBridgeWork.DimensionBridge.cmSubspace N 1) ≤ Finset.sum (Paper60.CMBridgeWork.DimensionBridge.discSet N) b := Paper60.CharacterHeckeWork.CMResidualKernelBound.result
+#print axioms Paper60.CharacterHeckeWork.CMResidualKernelBound.finrank_cmSubspace_le_of_certs
+#print axioms Paper60.CharacterHeckeWork.CMResidualKernelBound.result
+example : 2 * (Paper60.CMBridgeWork.DimensionBridge.B 504 1) + 1 < (Paper60.Analytic.genus (CongruenceSubgroup.Gamma0 504) : ℤ) := Paper60.CharacterHeckeWork.CMScore504.result
+#print axioms Paper60.CharacterHeckeWork.CMScore504.B_504_one
+#print axioms Paper60.CharacterHeckeWork.CMScore504.result
+#print axioms Paper60.CharacterHeckeWork.CMScore504.cm504_endpoint_of_finrank_le
+#print axioms Paper60.CharacterHeckeWork.CMScore504.cm504_endpoint_of_ribet
+example : Paper60.CMBridgeWork.DimensionBridge.RibetHeckeCount → (2 * Module.finrank ℂ (Paper60.CMBridgeWork.DimensionBridge.cmSubspace 510 1) + 1 < Paper60.Analytic.genus (CongruenceSubgroup.Gamma0 510)) ∧ (2 * Module.finrank ℂ (Paper60.CMBridgeWork.DimensionBridge.cmSubspace 570 1) + 1 < Paper60.Analytic.genus (CongruenceSubgroup.Gamma0 570)) ∧ (2 * Module.finrank ℂ (Paper60.CMBridgeWork.DimensionBridge.cmSubspace 630 1) + 1 < Paper60.Analytic.genus (CongruenceSubgroup.Gamma0 630)) ∧ (2 * Module.finrank ℂ (Paper60.CMBridgeWork.DimensionBridge.cmSubspace 840 1) + 1 < Paper60.Analytic.genus (CongruenceSubgroup.Gamma0 840)) := Paper60.CharacterHeckeWork.CMUniformFour.result
+#print axioms Paper60.CharacterHeckeWork.CMUniformFour.result
+#print axioms Paper60.OpenAILevel16Work.Model.XInvariant
+#print axioms Paper60.OpenAILevel16Work.Model.YInvariant
+#print axioms Paper60.OpenAILevel16Work.Model.YGrowth_firstColumnBezout16
+#print axioms Paper60.OpenAILevel16Work.Model.YGrowth_YGrowth_scaledColumnBezout16
+#print axioms Paper60.OpenAILevel16Work.Model.YGrowth_YGrowth_vecMul_nonintegral16
+#print axioms Paper60.OpenAILevel16Work.Model.Nonconstant_XBernoulliNumeratorAtTwo16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_FractDiv16
+#print axioms Paper60.OpenAILevel16Work.Model.Nonconstant_Nonconstant_TwoBernoulliSum16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_ScaledMatrixEntries16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_AnalyticEquation_ScaledBezout16
+#print axioms Paper60.OpenAILevel16Work.Model.DegreeTwo_XNegativeBernoulliResidues16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_XProperGcdNegativeNumerator16
+#print axioms Paper60.OpenAILevel16Work.Model.DegreeTwo_DegreeTwo_XPolarBernoulliNumerator16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_PoleDivisor_XGcdEightNumerator16
+#print axioms Paper60.OpenAILevel16Work.Model.DegreeTwo_XProperGcdPolarNumerator16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_ScaledMatrix16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_PoleDivisor_ScaleSmul16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_cuspGrowth_comp_scale16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus18_CompactCoordinates16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_ScaleFactors16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_CompactCoordinateUnique16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_Genus16_CompactPolynomialRelation16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_YPoleNumerator16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_YPolarBernoulliNumerator16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_YProperGcdPolarNumerator16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_YProperGcdNegativeNumerator16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_CompactCoordinatesUniquePair16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount20_MDiffEtaProd16
+#print axioms Paper60.OpenAILevel16Work.Model.YHolomorphic
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_XHolomorphic
+#print axioms Paper60.OpenAILevel16Work.Model.Nonconstant_SiegelProdTransform16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus18_SiegelFirstCoordinate16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_CuspOrderNumeratorWidth16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus20_CompactCoordinatesOfSiegelGrowth16
+#print axioms Paper60.OpenAILevel16Work.Model.XHolomorphic
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_SiegelProdBigO16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_CompactCoordinates16
+#print axioms Paper60.OpenAILevel16Work.Model.Nonconstant_X16ScaledDecayAtTwo
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_BernoulliNumeratorConversion16
+#print axioms Paper60.OpenAILevel16Work.Model.Nonconstant
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_PoleDivisor_SiegelProductPositiveLeadingNorm16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_PolarGrowthExponents16
+#print axioms Paper60.OpenAILevel16Work.Model.DegreeTwo_DegreeTwo_ExtensionNonconstant16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_X16GrowthNumeratorNonneg16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_Y16GrowthNumeratorNonneg
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_UniqueCompactCoordinates16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_CuspOrderBalance16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_PolarCuspWidthArithmetic16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_PolarCuspWidthTwoArithmetic16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount20_WidthTwoLaurentOrders16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus20_CuspGrowthEtaProd16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount20_PolarScaledExponents16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount20_ModularCount20_WidthTwoLaurentOrderOfGrowth16
+#print axioms Paper60.OpenAILevel16Work.Model.XGrowth
+#print axioms Paper60.OpenAILevel16Work.Model.YGrowth
+#print axioms Paper60.OpenAILevel16Work.Model.YDescent
+#print axioms Paper60.OpenAILevel16Work.Model.XDescent
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_CompactCoordinateOrderAtCusp16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_CompactOrderNonnegOfBounded16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus18_CompactOrderWidthTwo16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_PolarBottomRowResidue16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_PolarBottomRowDichotomy16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus18_CompactCoordinateOrderOnInterior16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus18_PolarScaleFactors16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus20_PolarCuspOrderArithmetic16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount20_PolarCuspOrderPair16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_PoleDivisor_SumOfSingleDoublePole16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_AnalyticEquation_PolarCuspOrbitUnique16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_PoleDivisor_PolarCuspClass16
+#print axioms Paper60.OpenAILevel16Work.Model.DegreeTwo_DegreeTwo_CompactXOrderNonnegOnOpen16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_PolarRepresentativeArithmetic16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus18_PolarLaurentOrders16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_PolarCuspSignedGeneratorArithmetic16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_QuinticPolarPowerOrders16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount20_PolarRepresentative16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount20_QuinticCoordinateChange16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_SiegelProdBoundedOfNumeratorNonneg16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_Genus16_XYPoleOrdersDistinct
+#print axioms Paper60.OpenAILevel16Work.Model.Genus18_PolarQuinticTermOrders16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount20_QuinticExpanded16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus20_ScaleBezout16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_CuspCoprimeAfterScaling16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_PoleDivisor_ExactPolarOrbitReduction16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_PoleDivisor_ScaleAtCompositeCusp16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus18_Genus18_CompositeCuspFactorCases16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus18_ScaleCuspComplementCoprime16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_ModularCount18_CompositeCuspFactors16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_CompositeCuspScale16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus18_CompositeCuspFiniteCases16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_CompositeCuspNonpolarNumerators16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus18_CompositeCuspPolarResidue16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount18_ModularCount18_CompositeCuspDeterminantCoprime16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus18_CompositePolarFactors16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus20_Genus16_CompositeScaleTranslationArithmetic
+#print axioms Paper60.OpenAILevel16Work.Model.Genus20_EtaProd16BoundedAtNonpolarCusps
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount20_ModularCount20_CompositeNonpolarScaledSiegelBound16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus20_Genus20_CompactOrdersAwayFromPolarRepresentative16
+#print axioms Paper60.OpenAILevel16Work.Model.ModularCount20_NonpolarXBound16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_ScaleTriangularFactorCorrected16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_NonpolarYBound16
+#print axioms Paper60.OpenAILevel16Work.Model.DegreeTwo_NonconstantOfExtendsAtPole16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_CompactXNonnegAtNonpolarCusp16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_Genus16_CompactYNonnegAtNonpolarCusp16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_Genus16_PolarXTotalPoleOrder
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_CompactXOrdersAtRepresentedCusps16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_CoordinateInvariance16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_PoleDivisor_XOfPolarRepresentativeOrder16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_AnalyticEquation_CoordinateEtaHolomorphic16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_CoordinateMDiff16
+#print axioms Paper60.OpenAILevel16Work.Model.DegreeTwo_LocalMultiplicityOfDoublePole16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_CompactCoordinatesExist16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_CompactCoordinatesOrdersAwayFromPolarCusp16
+#print axioms Paper60.OpenAILevel16Work.Model.DegreeTwo_DegreeTwo_MapDegreeOfSingleDoublePole16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_AnalyticEquation_CompositePolarNumerators16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_PolarXTotalOfRepresentativeOrder16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_PolarBernoulliSums16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_CompactCoordinatesUnique16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_AnalyticEquation_SiegelRowNonintegral16
+#print axioms Paper60.OpenAILevel16Work.Model.Genus16_CompactCoordinateInteriorOrders16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_OrderFromAdjacentGrowthBounds16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_PoleDivisor_OrderFromAdjacentGrowthBoundsY16
+#print axioms Paper60.OpenAILevel16Work.Model.AnalyticEquation_AnalyticEquation_FractIntCastDivSixteen
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_PoleDivisor_FractIntCastDiv16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_PolarCuspThreeWidthTwoTranslation16
+#print axioms Paper60.OpenAILevel16Work.Model.DegreeTwo_DegreeTwo_CompactSpace16
+#print axioms Paper60.OpenAILevel16Work.Model.PoleDivisor_PoleDivisor_PolarDiagonalResidueEven16
+#print axioms Paper60.CMBridgeWork.OldMultiplicity.result
+#print axioms Paper60.CMBridgeWork.LocalCharacterCount.result
+#print axioms Paper60.CMBridgeWork.CMThetaForms.result
+#print axioms Paper60.CMBridgeWork.BridgeAssembly.result
+#print axioms Paper60.CMBridgeWork.DimensionBridge.result
+#print axioms Paper60.CMBridgeWork.EvenCharacterTypes.result
+#print axioms Paper60.IndependentWork.HeckeChainDecomposition.result
+#print axioms Paper60.IndependentWork.HeckeChainsArithmetic.result
+
+
+#print axioms Subgroup.CompactifiedQuotient.order_ofCusp_eq_of_tendsto_norm_div_rpow
+#print axioms PaperLib.NumberTheory.EulerSystems.Kato.NewformTwistDescent.primitiveTwistLevel_primePow_factorization_eq_of_ne
+#print axioms PaperLib.NumberTheory.EulerSystems.Kato.NewformTwistDescent.exists_pTwistMinimal_decomposition
+#print axioms PaperLib.NumberTheory.EulerSystems.Kato.NewformTwistDescent.pTwistMinimal_arithmetic_trichotomy
+#print axioms Paper60.CharacterHeckeWork.CM510.badPrimeNonvanishing
+#print axioms Paper60.CharacterHeckeWork.CM510.cmSubspace_eq_bot_of_support_and_vanishing
+#print axioms Paper60.OpenAILevel16Work.Model.x_order_polarCusp
+#print axioms Paper60.OpenAILevel16Work.Model.y_order_polarCusp
+#print axioms Paper60.OpenAILevel16Work.Model.x_total_pole_order
+#print axioms Paper60.OpenAILevel16Work.Model.x_map_degree
+#print axioms Paper60.OpenAILevel16Work.Model.x_function_field_degree
+#print axioms Paper60.OpenAILevel16Work.Model.y_notMem_x_field
+#print axioms Paper60.OpenAILevel16Work.Model.coordinates_generate_field
+
+#print axioms Paper60.exists_nonmodular_of_isExceptionalLevel
+#print axioms Paper60.exceptional_modular_index_two
+#print axioms Paper60.table1_row0_full_aut
+#print axioms Paper60.table1_row1_full_aut
+#print axioms Paper60.table1_row2_full_aut

@@ -1,0 +1,191 @@
+import NormalizerDelta.Table2
+import Paper60.AutomorphismTables
+import Paper60.CurvePicardFaithfulness
+import Paper60.CurveQuotientGenus
+import Paper60.Gamma0ThirtySevenExceptional
+import Paper60.Level63CanonicalDiamond
+import Paper60.Level63CanonicalFaithful
+import Paper60.Level63CanonicalCoordinates
+import Paper60.Level63CuspCanonicalDivisor
+import Paper60.Level63CanonicalDifferentials
+import Paper60.Level63CanonicalDifferentialsCusps
+import Paper60.Level63EtaUThree
+import Paper60.Level63HurwitzBound
+import Paper60.Level63ModularIndex
+import Paper60.Level63ProductRelations
+import Paper60.Level63Criteria
+import Paper60.Level63EtaForms
+import Paper60.Level63ExactOrder
+import Paper60.Level63Specialization
+import Paper60.Level63HeckeAt127Vanishing
+import Paper60.Level63HighEtaCertificate
+import Paper60.Level63FrobeniusDescent
+import Paper60.Level63ModelPermutations
+import Paper60.Level63UpperBound
+import Paper60.Level63UpperQExpansion
+import Paper60.Levels
+import Paper60.SectionThreeNewformConductors
+import Paper60.Twists
+import Paper60.Level63Elkies
+import Paper60.Level63BaseOrder
+import Paper60.Level63StructureTable
+import Paper60.Level63BaseStructure
+import Paper60.Level63Proposition91
+
+-- Table 1 cases and the modular lifting criterion.
+import Paper60.AutomorphismLiftingWork.Level36
+import Paper60.AutomorphismLiftingWork.Level48
+import Paper60.AutomorphismLiftingWork.Level49
+import Paper60.AutomorphismLiftingWork.Level50
+import Paper60.AutomorphismLiftingWork.Level64
+import Paper60.AutomorphismLiftingWork.Level72
+import Paper60.AutomorphismLiftingWork.FreeLift
+import Paper60.AutomorphismLiftingWork.OrbifoldLift
+
+-- Class-number bounds and the three square-free levels.
+import Paper60.SectionSixClassNumbers.Lemma65
+import Paper60.SectionSixClassNumbers.IntegerTail
+import Paper60.SectionSixClassNumbers.SquarefreeSlice
+
+-- Modularity criterion, class-number checker, and local CM estimates.
+import Paper60.CMScanWork.MarkedIff
+import Paper60.CMScanWork.ReducedLoop
+import Paper60.CMScanWork.Primitive
+import Paper60.CMScanWork.ExactClass
+import Paper60.CMScanWork.WholeClass
+import Paper60.CMScanWork.LocalMonotone
+import Paper60.CMScanWork.OddOne
+import Paper60.CMScanWork.OddTwo
+import Paper60.CMScanWork.DyadicValues
+import Paper60.CMScanWork.SplitDominates
+import Paper60.CMScanWork.OddKappa
+import Paper60.CMScanWork.DyadicKappa
+import Paper60.CMScanWork.FirstTheta
+import Paper60.CMScanWork.RatioEstimate
+import Paper60.CMScanWork.RatioTail
+import Paper60.CMScanWork.FiniteTheta
+import Paper60.CMScanWork.Lemma67
+
+import Paper60.IndependentWork.FirstFailure65.Result
+import Paper60.IndependentWork.GammaOneFree.Result
+import Paper60.IndependentWork.GenusEnumeration.Result
+import Paper60.IndependentWork.HeckeInclusion.Result
+import Paper60.IndependentWork.MixedLevelConjugacy.Result
+import Paper60.IndependentWork.NonCMKernels.Result
+import Paper60.IndependentWork.Normalizer65.Result
+import Paper60.IndependentWork.SmallGenus.Result
+import Paper60.IndependentWork.Trace105.Result
+
+import Paper60.FullScanWork.Full68
+import Paper60.FullScanWork.Full69Scan
+import Paper60.FullScanWork.Product
+import Paper60.FullScanWork.SmallFactors
+import Paper60.FullScanWork.Tails
+import Paper60.FullScanWork.Finite
+import Paper60.FullScanWork.PrimePrune
+import Paper60.FullScanWork.PowerPrune
+import Paper60.FullScanWork.MaximumWitness
+import Paper60.FullScanWork.DiscCoverage
+import Paper60.FullScanWork.ClassFast
+import Paper60.FullScanWork.LocalPositive
+import Paper60.FullScanWork.UnitParity
+import Paper60.FullScanWork.ScoreSound
+import Paper60.FullScanWork.Prefix69
+import Paper60.FullScanWork.All134
+import Paper60.FullScanWork.Global69Bound
+import Paper60.IndependentWork.Eta105Closure.Result
+import Paper60.IndependentWork.Eta105Series.Result
+import Paper60.IndependentWork.Eta105Assembly.Result
+import Paper60.IndependentWork.EllipticKernelCount.Result
+import Paper60.IndependentWork.MixedLevelCurves.Result
+import Paper60.IndependentWork.SmallX1Models.Result
+
+import Paper60.X13ModelWork.CompactDescent.Result
+import Paper60.X13ModelWork.CuspDivisor.Result
+import Paper60.X13ModelWork.SexticExtension.Result
+import Paper60.X13ModelWork.DegreeAndGeneration.Result
+import Paper60.X13ModelWork.AutomorphismBound.Result
+import Paper60.X13ModelWork.ModularAutomorphisms.Result
+
+import Paper60.OpenAILevel16Work.ModularCount
+
+import Paper60.OpenAILevel16Work.Quintic
+
+import Paper60.CharacterHeckeWork.ConductorLocal.Result
+
+import Paper60.CharacterHeckeWork.EpsLocalId.Result
+
+import Paper60.CharacterHeckeWork.Hecke510.Result
+
+import Paper60.CharacterHeckeWork.Hecke630.Result
+
+import Paper60.CharacterHeckeWork.Hecke840.Result
+
+import Paper60.CharacterHeckeWork.Hecke720.Result
+
+import Paper60.CharacterHeckeWork.Hecke1080.Result
+
+import Paper60.CharacterHeckeWork.Hecke1440.Result
+
+import Paper60.CharacterHeckeWork.Hecke6912.Result
+
+import Paper60.CharacterHeckeWork.Hecke640.Result
+
+import Paper60.CharacterHeckeWork.Hecke800.Result
+
+import Paper60.CharacterHeckeWork.Hecke784.Result
+
+import Paper60.CharacterHeckeWork.Hecke540.Result
+
+import Paper60.CharacterHeckeWork.Hecke600.Result
+
+import Paper60.CharacterHeckeWork.Hecke900.Result
+
+import Paper60.CharacterHeckeWork.Hecke504.Result
+
+import Paper60.CharacterHeckeWork.Hecke756.Result
+
+import Paper60.CharacterHeckeWork.Hecke3072.Result
+
+import Paper60.CharacterHeckeWork.Hecke972.Result
+
+import Paper60.CharacterHeckeWork.Hecke567.Result
+
+import Paper60.CharacterHeckeWork.Hecke570.Result
+
+import Paper60.CharacterHeckeWork.ResidualLevelCoverage.Result
+
+import Paper60.CharacterHeckeWork.ResidualTraceAssembly.Result
+
+import Paper60.CharacterHeckeWork.CM504.Result
+import Paper60.CharacterHeckeWork.CM510.Result
+import Paper60.CharacterHeckeWork.CM540.Result
+import Paper60.CharacterHeckeWork.CM567.Result
+import Paper60.CharacterHeckeWork.CM570.Result
+import Paper60.CharacterHeckeWork.CM600.Result
+import Paper60.CharacterHeckeWork.CM630.Result
+import Paper60.CharacterHeckeWork.CM840.Result
+import Paper60.CharacterHeckeWork.CMInertKernel.Result
+import Paper60.CharacterHeckeWork.CMResidualKernelBound.Result
+import Paper60.CharacterHeckeWork.CMScore504.Result
+import Paper60.CharacterHeckeWork.CMUniformFour.Result
+import Paper60.OpenAILevel16Work.Model
+import Paper60.OpenAILevel16Work.PolarCusp
+import Paper60.CuspOrder
+import Paper60.AtkinLiMinimality
+import Paper60.CharacterHeckeWork.CM510.BadPrime
+import Paper60.CMBridgeWork.OldMultiplicity.Result
+import Paper60.CMBridgeWork.LocalCharacterCount.Result
+import Paper60.CMBridgeWork.CMThetaForms.Result
+import Paper60.CMBridgeWork.BridgeAssembly.Result
+import Paper60.CMBridgeWork.DimensionBridge.Result
+import Paper60.CMBridgeWork.EvenCharacterTypes.Result
+import Paper60.IndependentWork.HeckeChainDecomposition.Result
+import Paper60.IndependentWork.HeckeChainsArithmetic.Result
+
+-- Reviewed standalone cases.
+import Paper60.ExceptionalPositiveWork.Five
+import Paper60.NextCountsWork.FiveCounts
+import Paper60.NextCountsWork.Level21
+import Paper60.NextCountsWork.Level24A
+import Paper60.NextCountsWork.Level24B

@@ -1,0 +1,47 @@
+diff --git a/P2M/Sol/S_ModularCurve_coe_diamondAutHBar_eq_diamondAutBar_of_coe_eq.lean b/P2M/Sol/S_ModularCurve_coe_diamondAutHBar_eq_diamondAutBar_of_coe_eq.lean
+index 1a09df76..e2f1da56 100644
+--- a/P2M/Sol/S_ModularCurve_coe_diamondAutHBar_eq_diamondAutBar_of_coe_eq.lean
++++ b/P2M/Sol/S_ModularCurve_coe_diamondAutHBar_eq_diamondAutBar_of_coe_eq.lean
+@@ -606,10 +606,10 @@ theorem conj_mem_Gamma1 {M : ℕ} {γ A : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) (h
+   have hA1 : A₀ ∈ Gamma1' M := by
+     rw [Gamma1_to_Gamma0_mem]
+     exact (Gamma1_mem M A).mp hA
+-  haveI : (Gamma1' M).Normal := by
++  have hnormal : (Gamma1' M).Normal := by
+     show ((Gamma0Map M).ker).Normal
+     infer_instance
+-  have hconj : γ₀ * A₀ * γ₀⁻¹ ∈ Gamma1' M := Subgroup.Normal.conj_mem inferInstance A₀ hA1 γ₀
++  have hconj : γ₀ * A₀ * γ₀⁻¹ ∈ Gamma1' M := hnormal.conj_mem A₀ hA1 γ₀
+   rw [Gamma1_to_Gamma0_mem] at hconj
+   rw [Gamma1_mem]
+   exact hconj
+diff --git a/P2M/Sol/S_ModularCurve_diamondAut_congr_and_mul_and_one_and_inv_and_diamondAutBar.lean b/P2M/Sol/S_ModularCurve_diamondAut_congr_and_mul_and_one_and_inv_and_diamondAutBar.lean
+index 6529e856..27e04388 100644
+--- a/P2M/Sol/S_ModularCurve_diamondAut_congr_and_mul_and_one_and_inv_and_diamondAutBar.lean
++++ b/P2M/Sol/S_ModularCurve_diamondAut_congr_and_mul_and_one_and_inv_and_diamondAutBar.lean
+@@ -126,7 +126,7 @@ theorem solution
+     rw [ZMod.natCast_zmod_val, ZMod.coe_unitOfCoprime]
+ 
+   have hUmul : ∀ (d d' : ℕ) (hd : d.Coprime N) (hd' : d'.Coprime N),
+-      (⟨ZMod.unitOfCoprime (d * d') (Nat.Coprime.mul hd hd'), Subgroup.mem_top _⟩ : (⊤ : Subgroup (ZMod N)ˣ)) =
++      (⟨ZMod.unitOfCoprime (d * d') (Nat.coprime_mul_iff_left.mpr ⟨hd, hd'⟩), Subgroup.mem_top _⟩ : (⊤ : Subgroup (ZMod N)ˣ)) =
+         ⟨ZMod.unitOfCoprime d hd, Subgroup.mem_top _⟩ * ⟨ZMod.unitOfCoprime d' hd', Subgroup.mem_top _⟩ := by
+     intro d d' hd hd'
+     apply Subtype.ext; apply Units.ext
+@@ -138,14 +138,14 @@ theorem solution
+   have hmulQ : ∀ (d d' : ℕ), d.Coprime N → d'.Coprime N →
+       diamondAut N (d * d') = diamondAut N d * diamondAut N d' := by
+     intro d d' hd hd'
+-    rw [hU d hd, hU d' hd', hU (d * d') (Nat.Coprime.mul hd hd'), hUmul d d' hd hd', map_mul]
++    rw [hU d hd, hU d' hd', hU (d * d') (Nat.coprime_mul_iff_left.mpr ⟨hd, hd'⟩), hUmul d d' hd hd', map_mul]
+   have honeQ : diamondAut N 1 = AlgEquiv.refl := by
+     rw [hU 1 (Nat.coprime_one_left N), hUone, map_one]; rfl
+   have hinvQ : ∀ (d d' : ℕ), d.Coprime N → d'.Coprime N → ((d : ZMod N) * (d' : ZMod N) = 1) →
+       diamondAut N d * diamondAut N d' = AlgEquiv.refl := by
+     intro d d' hd hd' h1
+     rw [← hmulQ d d' hd hd', ← honeQ]
+-    exact DiamAutLaws.diamondAut_congr (Nat.Coprime.mul hd hd') (Nat.coprime_one_left N) (by rw [Nat.cast_mul, h1, Nat.cast_one])
++    exact DiamAutLaws.diamondAut_congr (Nat.coprime_mul_iff_left.mpr ⟨hd, hd'⟩) (Nat.coprime_one_left N) (by rw [Nat.cast_mul, h1, Nat.cast_one])
+ 
+   have hbar : ∀ d : ℕ, diamondAutBar N d = geomAut (AlgebraicClosure ℚ) (x1FunctionField N) (diamondAut N d) :=
+     DiamAutLaws.diamondAutBar_eq_geomAut N

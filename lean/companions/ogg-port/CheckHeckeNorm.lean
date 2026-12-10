@@ -1,0 +1,4 @@
+import Theorems.Thm_ModularCurve_qExpand_norm_heckeBetaHBar
+
+#check ModularCurve.qExpand_norm_heckeBetaHBar
+#print axioms ModularCurve.qExpand_norm_heckeBetaHBar

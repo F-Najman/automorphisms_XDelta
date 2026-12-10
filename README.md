@@ -20,6 +20,10 @@ against the logs. Statement numbers refer to the version of the paper of Novembe
 The results of Section 10 on the normalizer of Γ_Δ(N) are also formalized in Lean 4, see
 <https://github.com/F-Najman/normalizer-lean>.
 
+## Lean formalization
+
+The [Paper 60 Lean development](lean/README.md) contains the checked source, audit, and FLT replay for the formalization in progress. The [theorem status page](lean/STATUS.md) records proved results, their scope, and open inputs.
+
 ## Requirements
 
 * Magma. The logs were produced with V2.29-4.

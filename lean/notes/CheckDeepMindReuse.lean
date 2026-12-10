@@ -1,0 +1,9 @@
+import Paper60.AtkinLiMinimality
+import Paper60.CharacterHeckeWork.CM510.BadPrime
+import Paper60.OpenAILevel16Work.PolarCusp
+
+#print axioms Subgroup.CompactifiedQuotient.order_ofCusp_eq_of_tendsto_norm_div_rpow
+#print axioms PaperLib.NumberTheory.EulerSystems.Kato.NewformTwistDescent.primitiveTwistLevel_primePow_factorization_eq_of_ne
+#print axioms PaperLib.NumberTheory.EulerSystems.Kato.NewformTwistDescent.pTwistMinimal_arithmetic_trichotomy
+#print axioms Paper60.CharacterHeckeWork.CM510.badPrimeNonvanishing
+#print axioms Paper60.OpenAILevel16Work.Model.coordinates_generate_field

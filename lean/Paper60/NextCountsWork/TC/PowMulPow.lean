@@ -1,0 +1,58 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+import Mathlib.LinearAlgebra.Span.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Tactic.Ring
+
+/-!
+# Spans of monomials in two elements under a shear
+
+Verbatim copy of `TauCeti.LinearAlgebra.Span.PowMulPow` (TauCeti rev `0f7badd`), which has no
+`.olean` in the resolved package. Only the module header was changed.
+-/
+
+namespace TauCeti
+
+open Submodule
+
+section Semiring
+
+variable {R A : Type*} [Semiring R] [CommSemiring A] [Module R A] [IsScalarTower R A A]
+  [SMulCommClass R A A]
+
+theorem add_smul_pow_mul_pow_mem_span (u y : A) (c : R) (i j : ℕ) :
+    (u + c • y) ^ i * y ^ j ∈
+      span R ((fun p : ℕ × ℕ ↦ u ^ p.1 * y ^ p.2) '' {p | p.1 + p.2 = i + j}) := by
+  rw [add_pow, Finset.sum_mul]
+  refine sum_mem fun m hm ↦ ?_
+  have e : u ^ m * (c • y) ^ (i - m) * (i.choose m : A) * y ^ j =
+      i.choose m • c ^ (i - m) • (u ^ m * y ^ (i - m + j)) := by
+    rw [smul_pow, mul_smul_comm, smul_mul_assoc, smul_mul_assoc, nsmul_eq_mul, mul_smul_comm]
+    congr 1
+    ring
+  rw [e]
+  refine nsmul_mem (Submodule.smul_mem _ _ (subset_span ?_)) _
+  exact ⟨(m, i - m + j), by grind, rfl⟩
+
+end Semiring
+
+variable {R A : Type*} [Ring R] [CommSemiring A] [Module R A] [IsScalarTower R A A]
+  [SMulCommClass R A A]
+
+theorem span_add_smul_pow_mul_pow (u y : A) (c : R) (n : ℕ) :
+    span R ((fun p : ℕ × ℕ ↦ (u + c • y) ^ p.1 * y ^ p.2) '' {p | p.1 + p.2 < n}) =
+      span R ((fun p : ℕ × ℕ ↦ u ^ p.1 * y ^ p.2) '' {p | p.1 + p.2 < n}) := by
+  have key (v : A) (b : R) :
+      span R ((fun p : ℕ × ℕ ↦ (v + b • y) ^ p.1 * y ^ p.2) '' {p | p.1 + p.2 < n}) ≤
+        span R ((fun p : ℕ × ℕ ↦ v ^ p.1 * y ^ p.2) '' {p | p.1 + p.2 < n}) := by
+    refine span_le.mpr ?_
+    rintro _ ⟨p, hp, rfl⟩
+    refine span_mono (Set.image_mono fun q hq ↦ ?_) (add_smul_pow_mul_pow_mem_span v y b p.1 p.2)
+    grind
+  refine le_antisymm (key u c) ?_
+  simpa [add_assoc, ← add_smul] using key (u + c • y) (-c)
+
+end TauCeti

@@ -1,0 +1,17 @@
+import Definitions.Def_ModularCurve_XH
+import Definitions.Def_ModularCurve_XHOperators
+import Theorems.Thm_AlgebraicCurve_Pic0_pushforwardAlongHom_smul
+import Theorems.Thm_ModularCurve_laurentBaseChange_deck_galois_package
+import Theorems.Thm_ModularCurve_exists_constantReduction_pic0Map_eq_reductionQExpModL
+
+#check ModularCurve.JH
+#check ModularCurve.JH.tateGaloisRep
+#check AlgebraicCurve.Pic0.pushforwardAlongHom_smul
+#print axioms ModularCurve.JH
+#print axioms ModularCurve.JH.tateGaloisRep
+#print axioms AlgebraicCurve.Pic0.pushforwardAlongHom_smul
+#print axioms ModularCurve.laurentBaseChange_deck_galois_package
+#print axioms ModularCurve.exists_constantReduction_pic0Map_eq_reductionQExpModL
+#print axioms ModularCurve.heckePic0HBar
+#print axioms ModularCurve.heckePic0HBarTranspose
+#print axioms ModularCurve.diamondHBar

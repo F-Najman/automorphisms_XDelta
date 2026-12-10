@@ -1,0 +1,4 @@
+import Theorems.Thm_ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt
+
+#check ModularCurve.reductionQExpModL_gammaH_smul_of_isFrobeniusAt
+#print axioms ModularCurve.reductionQExpModL_gammaH_smul_of_isFrobeniusAt

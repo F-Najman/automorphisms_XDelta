@@ -1,0 +1,161 @@
+From 86a514470d13a9968e3b0aff7fe47c100857e77f Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Wed, 2 Dec 2026 13:30:26 +0100
+Subject: [PATCH] Build the Table 1 proof on Lean 4.37.0-rc1
+
+---
+ NormalizerDelta/Gamma1Count.lean |  2 +-
+ NormalizerDelta/SL2Surj.lean     |  2 +-
+ lake-manifest.json               | 24 ++++++++++++------------
+ lakefile.toml                    |  4 ++--
+ lean-toolchain                   |  2 +-
+ 5 files changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/NormalizerDelta/Gamma1Count.lean b/NormalizerDelta/Gamma1Count.lean
+index 2184e19..3b72c1f 100644
+--- a/NormalizerDelta/Gamma1Count.lean
++++ b/NormalizerDelta/Gamma1Count.lean
+@@ -317,7 +317,7 @@ theorem dvd_prod_mPart_iff {T : Finset ℕ} (hT : T ⊆ N.primeFactors) {p : ℕ
+   have hpp := Nat.prime_of_mem_primeFactors hp
+   constructor
+   · intro h
+-    obtain ⟨q, hq, hpq⟩ := (Prime.dvd_finset_prod_iff hpp.prime _).1 h
++    obtain ⟨q, hq, hpq⟩ := (Prime.dvd_finsetProd_iff hpp.prime _).1 h
+     have hqp := Nat.prime_of_mem_primeFactors (hT hq)
+     have := (Nat.prime_dvd_prime_iff_eq hpp hqp).1 (hpp.dvd_of_dvd_pow hpq)
+     rwa [this]
+diff --git a/NormalizerDelta/SL2Surj.lean b/NormalizerDelta/SL2Surj.lean
+index 670f6d2..22510d8 100644
+--- a/NormalizerDelta/SL2Surj.lean
++++ b/NormalizerDelta/SL2Surj.lean
+@@ -41,7 +41,7 @@ theorem exists_coprime_lift (N : ℕ) [NeZero N] (c d : ℤ)
+   · -- p ∤ t, so p ∣ N, so p ∣ c
+     have hpt : ¬ (p : ℤ) ∣ t := by
+       intro hpt
+-      obtain ⟨q, hq, hpq⟩ := (Prime.dvd_finset_prod_iff hpZ _).1 hpt
++      obtain ⟨q, hq, hpq⟩ := (Prime.dvd_finsetProd_iff hpZ _).1 hpt
+       have hq' := Finset.mem_filter.1 hq
+       have hqp : q.Prime := Nat.prime_of_mem_primeFactors hq'.1
+       have : p = q := (Nat.prime_dvd_prime_iff_eq hp hqp).1 (Int.natCast_dvd_natCast.1 hpq)
+diff --git a/lake-manifest.json b/lake-manifest.json
+index eb3a007..c3c77ab 100644
+--- a/lake-manifest.json
++++ b/lake-manifest.json
+@@ -1,21 +1,21 @@
+ {"version": "1.3.0",
+  "packagesDir": ".lake/packages",
+  "packages":
+- [{"url": "https://github.com/leanprover-community/mathlib4.git",
++ [{"url": "https://github.com/leanprover-community/mathlib4",
+    "type": "git",
+    "subDir": null,
+    "scope": "",
+-   "rev": "c55e6e786f49471c72fbddbec5415808896aec1e",
++   "rev": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "name": "mathlib",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "v4.35.0-rc3",
++   "inputRev": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "inherited": false,
+    "configFile": "lakefile.lean"},
+   {"url": "https://github.com/leanprover-community/plausible",
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "fb13df72ecefd8ddbf9291021d7f33a8673eb57b",
++   "rev": "0d8633efc105d6b15b59a8103614ae0291ee8827",
+    "name": "plausible",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -25,7 +25,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "29ff470276c725ae01505d55b17148c18fc7dfd3",
++   "rev": "146200e1ecbf7397e361475b5c0905adc5fe0670",
+    "name": "LeanSearchClient",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -35,7 +35,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "7e81a29bda33a6b257bd37557a6aa6aebe175d96",
++   "rev": "cf947504529b8e2ee114e852133d13e4ac923e9b",
+    "name": "importGraph",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -45,7 +45,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1",
++   "rev": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+    "name": "proofwidgets",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -55,7 +55,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea",
++   "rev": "637fdbb8689a3387a82568b07355231f892144d7",
+    "name": "aesop",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "master",
+@@ -65,7 +65,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9",
++   "rev": "ad0c9f87cfe7b41b93446472004724a1646a22f4",
+    "name": "Qq",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "master",
+@@ -75,7 +75,7 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover-community",
+-   "rev": "3b7c8101932390d60e92a3f3d917901d5b5a773b",
++   "rev": "87486d547af639cb39c01f0d2f8025aa47d7dde1",
+    "name": "batteries",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "main",
+@@ -85,10 +85,10 @@
+    "type": "git",
+    "subDir": null,
+    "scope": "leanprover",
+-   "rev": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
++   "rev": "c830de39b67d5d447d854a4e390fff9bb0a9c897",
+    "name": "Cli",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "v4.35.0-rc3",
++   "inputRev": "v4.37.0-rc1",
+    "inherited": true,
+    "configFile": "lakefile.toml"}],
+  "name": "NormalizerLean",
+diff --git a/lakefile.toml b/lakefile.toml
+index 8fd3eb1..0fe6e13 100644
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -8,8 +8,8 @@ autoImplicit = false
+ 
+ [[require]]
+ name = "mathlib"
+-git = "https://github.com/leanprover-community/mathlib4.git"
+-rev = "v4.35.0-rc3"
++git = "https://github.com/leanprover-community/mathlib4"
++rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+ 
+ [[lean_lib]]
+ name = "NormalizerLean"
+diff --git a/lean-toolchain b/lean-toolchain
+index f0e00b3..0e037f5 100644
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.35.0-rc3
++leanprover/lean4:v4.37.0-rc1
+-- 
+2.43.0
+

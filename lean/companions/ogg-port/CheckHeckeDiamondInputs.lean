@@ -1,0 +1,4 @@
+import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
+
+#check ModularCurve.heckeDiamondInputsHAll
+#print axioms ModularCurve.heckeDiamondInputsHAll
