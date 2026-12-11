@@ -78,6 +78,11 @@ theorem subgroup_eq_pmOne (Δ : Subgroup (ZMod 16)ˣ) (hneg : (-1 : (ZMod 16)ˣ)
     genus_pmOne.ge⟩
   exact congrArg Subtype.val (hsub.elim x y)
 
+/-- The genus-at-least-two intermediate curves at level 16 have genus exactly two. -/
+theorem genus_for_level (Δ : Subgroup (ZMod 16)ˣ) (hneg : (-1 : (ZMod 16)ˣ) ∈ Δ)
+    (hg : 2 ≤ Analytic.genus (gammaDelta 16 Δ)) : Analytic.genus (gammaDelta 16 Δ) = 2 := by
+  rw [subgroup_eq_pmOne Δ hneg hg, genus_pmOne]
+
 /-- The compact analytic equivalence of Theorem 1.1 at level 16 for every allowed subgroup. -/
 theorem result_for_level (Δ : Subgroup (ZMod 16)ˣ) (hneg : (-1 : (ZMod 16)ˣ) ∈ Δ)
     (hg : 2 ≤ Analytic.genus (gammaDelta 16 Δ)) :
