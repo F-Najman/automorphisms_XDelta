@@ -607,6 +607,11 @@ example : Paper60.CMBridgeWork.DimensionBridge.RibetHeckeCount → (2 * Module.f
 #print axioms Paper60.OpenAILevel16Work.Automorphisms.isModular
 #print axioms Paper60.OpenAILevel16Work.Automorphisms.card_aut
 #print axioms Paper60.OpenAILevel16Work.Automorphisms.card_fieldAut
+#print axioms Paper60.OpenAILevel16Work.Classification.genus_gamma1
+#print axioms Paper60.OpenAILevel16Work.Classification.genus_pmOne
+#print axioms Paper60.OpenAILevel16Work.Classification.isModular_pmOne
+#print axioms Paper60.OpenAILevel16Work.Classification.subgroup_eq_pmOne
+#print axioms Paper60.OpenAILevel16Work.Classification.result_for_level
 
 #print axioms Paper60.exists_nonmodular_of_isExceptionalLevel
 #print axioms Paper60.exceptional_modular_index_two
