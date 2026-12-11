@@ -1,4 +1,4 @@
-import Paper60.FullScanTargets
+import Paper60.FullScanWork.GenusThreshold
 import Paper60.CompactCurve
 import Mathlib.Data.Finset.NatDivisors
 import TauCeti.Analysis.Complex.ModularForms.CongruenceSubgroups.Genus

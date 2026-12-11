@@ -1,6 +1,6 @@
 import Paper60.CMScanWork.Lemma67
 import Paper60.CMScanWork.WholeClass
-import Paper60.Levels
+import Paper60.FullScanWork.GenusThreshold
 
 /-! Real scan of Proposition 6.8 and the parity-aware integer scan of Proposition 6.9.
 The reference implementations are review_dfs_interval.sage and review_cm_exact_integer.c.
@@ -10,23 +10,12 @@ open CMScanSpec
 open scoped BigOperators
 
 def psiPP (p e : ℕ) := p^e + p^(e-1)
-def cuspsPP (p e : ℕ) : ℕ :=
-  ∑ j ∈ Finset.range (e+1), Nat.totient (p^(min j (e-j)))
-
 noncomputable def G (n : ℕ) : ℝ :=
   24 / Real.pi * (Real.log n + 2) * (∏ p ∈ n.primeFactors, kappa p (n.factorization p)) +
   7 * (∏ p ∈ n.primeFactors, (2:ℝ) / psiPP p (n.factorization p)) +
   6 * (∏ p ∈ n.primeFactors, (cuspsPP p (n.factorization p) : ℝ) / psiPP p (n.factorization p))
 
 def candidates : Set ℕ := {n | 2 ≤ n ∧ 1 ≤ G n}
-
-def threshold12 (n : ℕ) : ℤ :=
-  let nu2 := if 4 ∣ n then 0 else ∏ p ∈ n.primeFactors,
-    if p = 2 then 1 else if p % 4 = 1 then 2 else 0
-  let nu3 := if 9 ∣ n then 0 else ∏ p ∈ n.primeFactors,
-    if p = 3 then 1 else if p % 3 = 1 then 2 else 0
-  (Levels.psi n : ℤ) - 3 * (nu2 : ℕ) - 4 * (nu3 : ℕ) -
-    6 * (∏ p ∈ n.primeFactors, (cuspsPP p (n.factorization p) : ℤ))
 
 def localType (p e c : ℕ) : Prop :=
   if p = 2 then (c%2,c/2) ∈ twoTypes e

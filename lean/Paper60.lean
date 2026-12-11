@@ -177,6 +177,7 @@ import Paper60.CuspOrder
 import Paper60.AtkinLiMinimality
 import Paper60.CharacterHeckeWork.CM510.BadPrime
 import Paper60.CharacterHeckeWork.CMNext.Result
+import Paper60.CharacterHeckeWork.CMNext.GenusBound
 import Paper60.CharacterHeckeWork.CMNext.LocalConductor
 import Paper60.CMBridgeWork.OldMultiplicity.Result
 import Paper60.CMBridgeWork.LocalCharacterCount.Result

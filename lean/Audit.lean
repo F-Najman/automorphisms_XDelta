@@ -612,4 +612,7 @@ example : Paper60.CMBridgeWork.DimensionBridge.RibetHeckeCount → (2 * Module.f
 #print axioms Paper60.CharacterHeckeWork.CMNext.cmSubspace_eq_bot_of_squarefree
 #print axioms Paper60.CharacterHeckeWork.CMNext.finrank_cmSubspace_510
 #print axioms Paper60.CharacterHeckeWork.CMNext.finrank_cmSubspace_570
+#print axioms Paper60.CharacterHeckeWork.CMNext.cm_inequality_of_squarefree
+#print axioms Paper60.CharacterHeckeWork.CMNext.cm_inequality_510
+#print axioms Paper60.CharacterHeckeWork.CMNext.cm_inequality_570
 #print axioms Paper60.WeilInertiaModel.two_le_twist_conductor_of_rank_two_of_ramified
