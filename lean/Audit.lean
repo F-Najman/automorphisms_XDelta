@@ -594,6 +594,11 @@ example : Paper60.CMBridgeWork.DimensionBridge.RibetHeckeCount → (2 * Module.f
 #print axioms Paper60.OpenAILevel16Work.Model.x_function_field_degree
 #print axioms Paper60.OpenAILevel16Work.Model.y_notMem_x_field
 #print axioms Paper60.OpenAILevel16Work.Model.coordinates_generate_field
+#print axioms Paper60.OpenAILevel16Work.QuinticIdentity.residual_isBigO
+#print axioms Paper60.OpenAILevel16Work.QuinticIdentity.residual_order_infty
+#print axioms Paper60.OpenAILevel16Work.QuinticIdentity.quintic_identity
+#print axioms Paper60.OpenAILevel16Work.QuinticIdentity.exists_quintic_generators
+#print axioms Paper60.OpenAILevel16Work.QuinticIdentity.quintic_identity_magma
 
 #print axioms Paper60.exists_nonmodular_of_isExceptionalLevel
 #print axioms Paper60.exceptional_modular_index_two
