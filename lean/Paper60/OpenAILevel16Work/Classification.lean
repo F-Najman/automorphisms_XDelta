@@ -85,4 +85,25 @@ theorem result_for_level (Δ : Subgroup (ZMod 16)ˣ) (hneg : (-1 : (ZMod 16)ˣ) 
   rw [subgroup_eq_pmOne Δ hneg hg]
   exact result
 
+/-- Every allowed intermediate curve of genus at least two at level 16 has eight automorphisms. -/
+theorem card_aut_for_level (Δ : Subgroup (ZMod 16)ˣ) (hneg : (-1 : (ZMod 16)ˣ) ∈ Δ)
+    (hg : 2 ≤ Analytic.genus (gammaDelta 16 Δ)) : Nat.card (Aut (gammaDelta 16 Δ)) = 8 := by
+  rw [subgroup_eq_pmOne Δ hneg hg]
+  let P (G : Subgroup PSL(2, ℝ)) :=
+    ∀ d : DiscreteTopology G,
+      letI := d
+      Nat.card (G.CompactifiedQuotient ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ G.CompactifiedQuotient) = 8
+  have h : P (projectiveGroup (Gamma1 16)) := fun _ ↦ Automorphisms.card_aut
+  rw [ModularCount.projectiveGroup_pmOne] at h
+  exact h inferInstance
+
+/-- All eight automorphisms of a genus-at-least-two intermediate curve at level 16 are modular. -/
+theorem card_modular_aut_for_level (Δ : Subgroup (ZMod 16)ˣ)
+    (hneg : (-1 : (ZMod 16)ˣ) ∈ Δ) (hg : 2 ≤ Analytic.genus (gammaDelta 16 Δ)) :
+    Nat.card {u : Aut (gammaDelta 16 Δ) // IsModular u} = 8 := by
+  have hall : ∀ u : Aut (gammaDelta 16 Δ), IsModular u := by
+    rw [subgroup_eq_pmOne Δ hneg hg]
+    exact isModular_pmOne
+  exact (Nat.card_congr (Equiv.subtypeUnivEquiv hall)).trans (card_aut_for_level Δ hneg hg)
+
 end Paper60.OpenAILevel16Work.Classification
