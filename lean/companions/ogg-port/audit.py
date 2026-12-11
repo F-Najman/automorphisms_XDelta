@@ -38,11 +38,11 @@ def main():
             ).returncode
         if status:
             raise SystemExit(log.read_text())
-        expected = set(re.findall(r"^#print axioms ([\w.]+)$", sources[module], re.M))
+        expected = set(re.findall(r"^#print axioms (\S+)$", sources[module], re.M))
         diagnostics = log.read_text()
-        reports = dict(re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", diagnostics))
+        reports = dict(re.findall(r"^'(.+)' depends on axioms:\s*\[([^\]]*)\]", diagnostics, re.M))
         reports.update((name, "") for name in
-                       re.findall(r"'([^']+)' does not depend on any axioms", diagnostics))
+                       re.findall(r"^'(.+)' does not depend on any axioms", diagnostics, re.M))
         missing = {name for name in expected if not any(
             report == name or report.endswith(f".{name}") for report in reports)}
         if missing:

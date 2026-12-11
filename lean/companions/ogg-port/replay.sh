@@ -10,8 +10,8 @@ export PAPER60_BUILD=${PAPER60_BUILD:-"$project"}
 flt=$(cd "$1" && pwd)
 # Lake discovers dependencies recursively before Lean starts.
 ulimit -s 262144
-(cd "$PAPER60_BUILD" && lake build Paper60 \
-  +TauCeti.FieldTheory.FunctionField.Differential.Equivariance)
+mapfile -t tau_targets < <(awk '/^import TauCeti\./ {print "+" $2}' "$port"/Check*.lean | sort -u)
+(cd "$PAPER60_BUILD" && lake build Paper60 "${tau_targets[@]}")
 python3 "$port/prepare.py" "$flt" "$PAPER60_BUILD"
 cd "$flt"
 export OGG_PORT_OLEAN_DIR=${OGG_PORT_OLEAN_DIR:-"$flt/.lake/paper60-flt/lib/lean"}

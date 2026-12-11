@@ -236,6 +236,24 @@ private def goodEigenspaceCoordinates (n : ℕ) (e : W ≃ₗ[k] (Fin n → k))
   simp only [OldformMultiplicity.jointEigenspace, Submodule.mem_iInf, Module.End.mem_eigenspace_iff,
     Matrix.mulVecLin_apply, ← h, ← map_smul e, e.injective.eq_iff]
 
+omit [Algebra ℤ_[p] k] [Algebra ℚ_[p] k] [IsScalarTower ℤ_[p] ℚ_[p] k] in
+include p in
+/-- The specialized coefficient map embeds the integral primitive packet
+ring in any characteristic-zero target field. -/
+theorem primitivePacket_specialization_injective [CharZero k]
+    {L : ℕ} (hL : L ∣ M) {ε : DirichletCharacter ℂ L}
+    {g : CuspForm (CongruenceSubgroup.Gamma1 L) 2} (hg : CuspForm.IsPrimitiveForm ε g)
+    (htriv : ∀ u : (ZMod M)ˣ, u ∈ H → DirichletCharacter.changeLevel hL ε (u : ZMod M) = 1)
+    (f : (MvPolynomial.eval₂Hom (Int.castRingHom ℂ) (primitivePacket M S hL ε g)).range →+* k) :
+    Function.Injective f := by
+  obtain ⟨w, hw₀, hw⟩ := exists_cuspHeckeEigenvector_of_primitivePacket M H S hL hg htriv
+  apply ringHom_injective_of_isIntegral_int f
+  refine isIntegral_packetRange (primitivePacket M S hL ε g) ?_
+  intro j
+  obtain ⟨P, hP, _, hPann⟩ := TateComparison.exists_monic_annihilating_polynomial M H S p
+    (heckeDiamondInputsHAll M H) j
+  exact isIntegral_eigenvalue_of_monic_annihilator hP hPann hw₀ (hw j)
+
 set_option maxHeartbeats 700000 in
 /-- On the actual intermediate Jacobian, every compatible primitive
 packet has a block of dimension `2 * (M / L).divisors.card` after extending Tate coefficients. -/
@@ -254,12 +272,7 @@ theorem finrank_intermediateTateEigenspace_of_primitivePacket [CharZero k] (hS :
   let a (j : GoodHeckeGen M S) := ev.rangeRestrict (MvPolynomial.X j)
   have hea (j : GoodHeckeGen M S) : e (a j) = q j := MvPolynomial.eval₂Hom_X' _ _ _
   obtain ⟨w, hw₀, hw⟩ := exists_cuspHeckeEigenvector_of_primitivePacket M H S hL hg htriv
-  have hint (j : GoodHeckeGen M S) : IsIntegral ℤ (q j) := by
-    obtain ⟨P, hP, _, hPann⟩ := TateComparison.exists_monic_annihilating_polynomial M H S p
-      (heckeDiamondInputsHAll M H) j
-    exact isIntegral_eigenvalue_of_monic_annihilator hP hPann hw₀ (hw j)
-  have hf : Function.Injective f := ringHom_injective_of_isIntegral_int f
-    (isIntegral_packetRange q hint)
+  have hf := primitivePacket_specialization_injective M H S p k hL hg htriv f
   change Module.finrank k (heckeEigenspace T (fun j => f (a j))) = 2 * (M / L).divisors.card
   obtain ⟨n, A, eC, eT, hC, hT⟩ := exists_integral_goodOperator_matrices M H S p k
   obtain ⟨m, levels, hlevels, chars, forms, G, hprim, hsep, _, _, hli, hspan, hHecke, hdiamond, _⟩ :=
@@ -360,19 +373,13 @@ theorem exists_primitiveForm_exact_intermediateTate_multiplicity [CharZero k]
         ∀ j, f (ev.rangeRestrict (MvPolynomial.X j)) = a.val j := by
   obtain ⟨L, hL, ε, g, hg, hε, f, ha⟩ := exists_primitiveForm_of_intermediateTateEigencharacter
     M H S p k a
-  have hf : Function.Injective f := by
-    obtain ⟨w, hw₀, hw⟩ := exists_cuspHeckeEigenvector_of_primitivePacket M H S hL hg hε
-    apply ringHom_injective_of_isIntegral_int f
-    refine isIntegral_packetRange (primitivePacket M S hL ε g) ?_
-    intro j
-    obtain ⟨P, hP, _, hPann⟩ := TateComparison.exists_monic_annihilating_polynomial M H S p
-      (heckeDiamondInputsHAll M H) j
-    exact isIntegral_eigenvalue_of_monic_annihilator hP hPann hw₀ (hw j)
+  have hf := primitivePacket_specialization_injective M H S p k hL hg hε f
   have hdim := finrank_intermediateTateEigenspace_of_primitivePacket M H S p k hS hL hg hε f
   rw [funext ha] at hdim
   exact ⟨L, hL, ε, g, hg, hε, hdim, f, hf, ha⟩
 
 #print axioms exists_integral_goodOperator_matrices
+#print axioms primitivePacket_specialization_injective
 #print axioms finrank_intermediateTateEigenspace_of_primitivePacket
 #print axioms intermediateTateEigencharacter_of_primitivePacket
 #print axioms exists_primitiveForm_exact_intermediateTate_multiplicity

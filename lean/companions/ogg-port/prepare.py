@@ -60,6 +60,8 @@ def main():
     newform_patch = Path(__file__).with_name("flt-newform-lean-4.37.patch")
     intermediate_hecke_patch = Path(__file__).with_name("flt-intermediate-hecke-lean-4.37.patch")
 
+    arithmetic_oldforms_patch = Path(__file__).with_name("flt-arithmetic-oldforms-lean-4.37.patch")
+
     def applied(patch):
         return subprocess.run(
             ["git", "-C", str(flt), "apply", "--reverse", "--check", str(patch)],
@@ -75,6 +77,8 @@ def main():
         subprocess.run(["git", "-C", str(flt), "apply", str(newform_patch)], check=True)
     if not applied(intermediate_hecke_patch):
         subprocess.run(["git", "-C", str(flt), "apply", str(intermediate_hecke_patch)], check=True)
+    if not applied(arithmetic_oldforms_patch):
+        subprocess.run(["git", "-C", str(flt), "apply", str(arithmetic_oldforms_patch)], check=True)
 
 
 if __name__ == "__main__":
