@@ -173,6 +173,7 @@ import Paper60.CharacterHeckeWork.CMUniformFour.Result
 import Paper60.OpenAILevel16Work.Model
 import Paper60.OpenAILevel16Work.PolarCusp
 import Paper60.OpenAILevel16Work.QuinticIdentity
+import Paper60.OpenAILevel16Work.Automorphisms
 import Paper60.CuspOrder
 import Paper60.AtkinLiMinimality
 import Paper60.CharacterHeckeWork.CM510.BadPrime

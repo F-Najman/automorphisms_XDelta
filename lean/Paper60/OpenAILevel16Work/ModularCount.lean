@@ -1,5 +1,6 @@
-import Paper60.X13ModelWork.ModularAutomorphisms.Result
-import Paper60.IndependentWork.X16Hyperelliptic.Result
+import Paper60.NormalizerOrder
+import NormalizerDelta.Gamma1Count
+
 open CongruenceSubgroup Paper60 Paper60.Analytic NormalizerLean TauCeti
 open scoped MatrixGroups Polynomial
 noncomputable section
@@ -14,8 +15,13 @@ theorem result : Nat.card {u : Paper60.Analytic.Aut (CongruenceSubgroup.Gamma1 1
       rw [sl2zToPSL2R_neg, map_one]
     rw [hNeg, Subgroup.zpowers_one_eq_bot, sup_bot_eq]
   have hMem : (-1 : (ZMod 16)ˣ) ∈ NormalizerLean.pmOne 16 := Subgroup.mem_zpowers _
-  rw [Paper60.X13ModelWork.ModularAutomorphisms.card_modularAut_congr hProj,
-    card_modularAut, card_modularQuotient_eq_card_slNormalizerQuotient 16 (NormalizerLean.pmOne 16) hMem]
+  have hcard : Nat.card {u : Aut (Gamma1 16) // IsModular u} =
+      Nat.card {u : Aut (gammaDelta 16 (NormalizerLean.pmOne 16)) // IsModular u} := by
+    rw [card_modularAut, card_modularAut]
+    unfold ModularQuotient
+    rw [hProj]
+  rw [hcard, card_modularAut,
+    card_modularQuotient_eq_card_slNormalizerQuotient 16 (NormalizerLean.pmOne 16) hMem]
   change Nat.card (NormalizerLean.BG (gammaDeltaReal 16 (NormalizerLean.pmOne 16))) = 8
   rw [gammaDeltaReal_eq_normalizerLean]
   change Nat.card (NormalizerLean.BG (NormalizerLean.pmGamma1R 16)) = 8

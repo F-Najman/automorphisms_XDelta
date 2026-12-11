@@ -192,7 +192,8 @@ private theorem xPullback_eq {f : F16curve} (hf : Extends16 f x16)
   intro P
   simp [xPullback, MeromorphicFunction.ratFuncEquiv_X, xMap]
 
-private theorem x_transcendental {f : F16curve} (hf : Extends16 f x16) :
+/-- The degree-two coordinate is transcendental over the complex constants. -/
+theorem x_transcendental {f : F16curve} (hf : Extends16 f x16) :
     Transcendental ℂ f := by
   apply X13ModelWork.SexticExtension.transcendental_of_notMem_range
   rintro ⟨c, rfl⟩
