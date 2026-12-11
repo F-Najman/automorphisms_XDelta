@@ -75,6 +75,18 @@ example : Level63Conclusion ↔ Nat.card (Analytic.Aut (gammaDelta 63 delta63)) 
 #print axioms Level63Frobenius.square_fixes_of_charpoly
 
 -- Section 3, including the assumptions in the local newform realization.
+#print axioms OldformMultiplicity.exists_finset_jointEigenspace_eq
+#print axioms OldformMultiplicity.finrank_jointEigenspace_map_finite
+#print axioms OldformMultiplicity.finrank_jointEigenspace_map
+#print axioms OldformMultiplicity.finrank_jointEigenspace_eq_of_common_field
+#print axioms OldformMultiplicity.finrank_jointEigenspace_transpose_eq
+#print axioms OldformMultiplicity.finrank_jointEigenspace_transpose_eq_of_common_field
+#print axioms OldformMultiplicity.finrank_jointEigenspace_transpose_eq_card
+#print axioms OldformMultiplicity.card_twice_oldforms
+#print axioms OldformMultiplicity.finrank_jointEigenspace_transpose_eq_card_of_domain
+#print axioms OldformMultiplicity.finrank_jointEigenspace_transpose_eq_card_of_basis
+#print axioms OldformMultiplicity.exists_basis_index_of_eigenvector
+#print axioms OldformMultiplicity.finrank_jointEigenspace_transpose_eq_twice_oldforms_of_domain
 #print axioms twist_character_sq_conductor_dvd
 #print axioms twist_character_conductor_dvd_of_odd_order
 #print axioms localDirichletGaloisCharacter_artinConductor_eq_factorization

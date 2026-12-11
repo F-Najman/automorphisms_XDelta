@@ -25,6 +25,7 @@ import Paper60.Level63UpperBound
 import Paper60.Level63UpperQExpansion
 import Paper60.Levels
 import Paper60.SectionThreeNewformConductors
+import Paper60.SectionThreeOldformMultiplicity
 import Paper60.Twists
 import Paper60.Level63Elkies
 import Paper60.Level63BaseOrder
