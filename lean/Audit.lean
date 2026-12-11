@@ -600,3 +600,11 @@ example : Paper60.CMBridgeWork.DimensionBridge.RibetHeckeCount → (2 * Module.f
 #print axioms Paper60.table1_row0_full_aut
 #print axioms Paper60.table1_row1_full_aut
 #print axioms Paper60.table1_row2_full_aut
+
+-- Trivial-nebentypus CM vanishing at every positive squarefree level.
+#print axioms Paper60.CharacterHeckeWork.CMNext.not_forall_good_prime_eq_quadratic_twist
+#print axioms Paper60.CharacterHeckeWork.CMNext.not_hasCMBy_of_squarefree
+#print axioms Paper60.CharacterHeckeWork.CMNext.cmSubspace_eq_bot_of_squarefree
+#print axioms Paper60.CharacterHeckeWork.CMNext.finrank_cmSubspace_510
+#print axioms Paper60.CharacterHeckeWork.CMNext.finrank_cmSubspace_570
+#print axioms Paper60.WeilInertiaModel.two_le_twist_conductor_of_rank_two_of_ramified
