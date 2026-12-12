@@ -62,3 +62,25 @@ Open: 3–12, 15–23, 27–29, 32–34, 36–41. Hurwitz with Lagrange (|Aut| =
 
 Not formalized: the paper cites Ogg, Kenku–Momose, Elkies and Harrison. The existence direction at 37, 63, 108
 is proved (`ExceptionalPositiveWork/Five.lean`, Proposition 9.1).
+
+## Update (2026-12-12, afternoon): rows with only triangle cases left
+
+Rows 6, 10, 16, 17, 20, 27, 37 have every candidate order kM > 12(g−1), but the fixed-point method cannot finish
+them: the modular group acts with signature (0;2,2,2,3) (rows 6, 20, 27; normalizers Γ₀(7)⁺, Γ₀(5)⁺, Γ₀(6)⁺) or
+(0;2,2,2,4) (rows 10, 16, 17, 37; Γ₀(8)⁺, Γ₀(10)⁺, Γ₀(6)⁺), so every stabilizer order (≤ 3, resp. ≤ 4) divides an
+index of every candidate triangle signature. Proved instead (`NearHurwitzWork/Level{28,32,40a,40b,45,54,96}.lean`):
+genus, modular count, and #Aut in an explicit finite set:
+
+| row | N | g | M | #Aut ∈ |
+|---|---|---|---|---|
+| 6 | 28 | 4 | 36 | {36, 72, 108, 144, 252} |
+| 10 | 32 | 5 | 32 | {32, 64, 96, 160, 192} |
+| 16 | 40 | 9 | 64 | {64, 128, 192, 320, 384} |
+| 17 | 40 | 5 | 32 | {32, 64, 96, 160, 192} |
+| 20 | 45 | 5 | 48 | {48, 96, 144, 192, 336} |
+| 27 | 54 | 10 | 108 | {108, 216, 324, 432, 756} |
+| 37 | 96 | 17 | 128 | {128, 256, 384, 640, 768} |
+
+Finishing them needs either group theory of the possible overgroups (e.g. no group of order 252 acting with
+signature (2,3,7) in genus 4) or the paper's inputs (finite-field computations, or Lemma 8.2 with the Jacobian
+decomposition, marked a) in the paper's table for rows 16 and 37).
