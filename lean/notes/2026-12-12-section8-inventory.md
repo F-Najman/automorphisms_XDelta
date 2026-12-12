@@ -23,7 +23,7 @@ Proved "genus ∧ #Aut = M ∧ all modular": rows 0 (21, also `X21HyperellipticW
 Open: 3–12, 15–23, 27–29, 32–34, 36–41. Hurwitz with Lagrange (|Aut| = kM ≤ 84(g−1), k ≥ 2, excluding orders
 > 24(g−1) that are not triangle-group orders) decides none of them by orders alone; the near-Hurwitz rows are
 36 (75: only k = 2, signature (2,3,10)), 39 (128: only k = 3, (2,3,8)), 40 (144: only k = 2, (2,3,8)),
-41 (192: k = 2 or 5). In progress (Claude, `NearHurwitzWork/`): 39, 40, 36, then 41.
+41 (192: k = 2 or 5). Proved 2026-12-12 (Claude, `NearHurwitzWork/`): rows 36 (75, g 17, #Aut 240), 40 (144, g 25, 576) and 41 (192, g 41, 384), all modular — a sharpened gap lemma (`Gap.three_of_branch`: for n > 6(2g−2) the quotient is a triangle orbifold, the branch indices listed by `GapChecks`) and a modular automorphism with a fixed point of order 12 (row 40: τ ↦ τ + 1/12 fixing ∞) or 6 (rows 36, 41: an elliptic normalizer element). Row 39 (128): genus 17, #Aut ∈ {256, 768}; excluding 768 needs a centralizer argument in the 2-group of modular automorphisms (signature (0;2,4,8) inside (2,3,8)), not a fixed-point argument.
 
 | row | N | g | M | possible k ≥ 2 |
 |---|---|---|---|---|
