@@ -174,11 +174,7 @@ import Paper60.OpenAILevel16Work.Model
 import Paper60.OpenAILevel16Work.PolarCusp
 import Paper60.OpenAILevel16Work.QuinticIdentity
 import Paper60.OpenAILevel16Work.Classification
-import Paper60.X18ModelWork.ModularCount
-import Paper60.X18ModelWork.YangModel
-import Paper60.X18ModelWork.CuspArithmetic
-import Paper60.X18ModelWork.FourierCertificate
-import Paper60.X18ModelWork.FunctionField
+import Paper60.X18ModelWork.Classification
 import Paper60.CuspOrder
 import Paper60.AtkinLiMinimality
 import Paper60.CharacterHeckeWork.CM510.BadPrime

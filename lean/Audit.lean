@@ -632,6 +632,12 @@ example : Paper60.CMBridgeWork.DimensionBridge.RibetHeckeCount → (2 * Module.f
 #print axioms Paper60.X18ModelWork.FunctionField.coordinates_generate_field
 #print axioms Paper60.X18ModelWork.FunctionField.exists_sextic_generators
 #print axioms Paper60.X18ModelWork.FunctionField.exists_quadratic_model
+#print axioms Paper60.X18ModelWork.Automorphisms.exists_branch_map
+#print axioms Paper60.X18ModelWork.Automorphisms.finite_card_fieldAut_le
+#print axioms Paper60.X18ModelWork.Automorphisms.card_fieldAut
+#print axioms Paper60.X18ModelWork.Automorphisms.isModular
+#print axioms Paper60.X18ModelWork.Classification.invariants_for_level
+#print axioms Paper60.X18ModelWork.Classification.result_for_level
 
 #print axioms Paper60.exists_nonmodular_of_isExceptionalLevel
 #print axioms Paper60.exceptional_modular_index_two
