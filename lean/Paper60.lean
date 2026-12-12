@@ -176,7 +176,7 @@ import Paper60.OpenAILevel16Work.QuinticIdentity
 import Paper60.OpenAILevel16Work.Classification
 import Paper60.X18ModelWork.Classification
 import Paper60.X20ModelWork.ModularCount
-import Paper60.X20ModelWork.QuarticIdentity
+import Paper60.X20ModelWork.CyclicQuartic
 import Paper60.CuspOrder
 import Paper60.AtkinLiMinimality
 import Paper60.CharacterHeckeWork.CM510.BadPrime
