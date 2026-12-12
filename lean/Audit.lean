@@ -275,6 +275,9 @@ example : Paper60.FullScanSpec.Goal.Global69Bound := Paper60.FullScanWork.Global
 #print axioms Paper60.X13ModelWork.DegreeAndGeneration.result
 #print axioms Paper60.X13ModelWork.AutomorphismBound.result
 #print axioms Paper60.X13ModelWork.ModularAutomorphisms.result
+#print axioms Paper60.X13ModelWork.Classification.subgroup_eq_pm13
+#print axioms Paper60.X13ModelWork.Classification.invariants_for_level
+#print axioms Paper60.X13ModelWork.Classification.result_for_level
 example : Nat.card (Paper60.Analytic.Aut (CongruenceSubgroup.Gamma1 13)) = 12 :=
   Paper60.X13ModelWork.ModularAutomorphisms.card_aut_Gamma1_13
 example : ∀ u : Paper60.Analytic.Aut (CongruenceSubgroup.Gamma1 13), Paper60.Analytic.IsModular u :=
@@ -612,6 +615,23 @@ example : Paper60.CMBridgeWork.DimensionBridge.RibetHeckeCount → (2 * Module.f
 #print axioms Paper60.OpenAILevel16Work.Classification.isModular_pmOne
 #print axioms Paper60.OpenAILevel16Work.Classification.subgroup_eq_pmOne
 #print axioms Paper60.OpenAILevel16Work.Classification.result_for_level
+#print axioms Paper60.X18ModelWork.ModularCount.genus_and_card_modularAut_for_level
+#print axioms Paper60.X18ModelWork.BranchStabilizer.f18Poly_separable
+#print axioms Paper60.X18ModelWork.BranchStabilizer.ncard_branch_stabilizer
+#print axioms Paper60.X18ModelWork.YangModel.sextic_relation
+#print axioms Paper60.X18ModelWork.Coordinates.exists_coordinates
+#print axioms Paper60.X18ModelWork.CuspArithmetic.orders_nonnegative_away_from_infinity
+#print axioms Paper60.X18ModelWork.FourierCertificate.xJet_certificate
+#print axioms Paper60.X18ModelWork.FourierCertificate.wJet_certificate
+#print axioms Paper60.X18ModelWork.FourierCertificate.residual_certificate
+#print axioms Paper60.X18ModelWork.FourierAnalysis.residual_isBigO
+#print axioms Paper60.X18ModelWork.CubicIdentity.x_order_infty
+#print axioms Paper60.X18ModelWork.CubicIdentity.y_order_infty
+#print axioms Paper60.X18ModelWork.CubicIdentity.exists_cubic_coordinates
+#print axioms Paper60.X18ModelWork.FunctionField.x_function_field_degree
+#print axioms Paper60.X18ModelWork.FunctionField.coordinates_generate_field
+#print axioms Paper60.X18ModelWork.FunctionField.exists_sextic_generators
+#print axioms Paper60.X18ModelWork.FunctionField.exists_quadratic_model
 
 #print axioms Paper60.exists_nonmodular_of_isExceptionalLevel
 #print axioms Paper60.exceptional_modular_index_two
