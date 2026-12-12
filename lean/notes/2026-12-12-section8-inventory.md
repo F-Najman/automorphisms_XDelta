@@ -1,0 +1,64 @@
+# §8 inventory: full automorphism groups of the small-level curves (2026-12-12)
+
+Base: Codex's last commit 3ad0551 (branch codex/paper60-arithmetic-oldforms). Proved endpoints found by grep
+(`table1_row*_full_aut`, `card_aut_le`, `result_for_level`). STATUS.md mentions only levels 13, 16, 18 and 63; the
+Table 1 rows below are not on it.
+
+## X₁(N) (§8, list b)
+
+| N | genus | #Aut | Lean |
+|---|---|---|---|
+| 13 | 2 | 12 | `X13ModelWork.Classification.result_for_level` |
+| 16 | 2 | 8 | `OpenAILevel16Work.Classification.result_for_level` |
+| 18 | 2 | 12 | `X18ModelWork.Classification.result_for_level` |
+| 20 | 3 | 16 | open: model done (Codex), automorphism bound in progress (Claude, `X20ModelWork/`) |
+| 21, 22, 24, 30 | 5, 6, 5, 9 | — | open (the paper uses canonical models over finite fields) |
+
+## Table 1 (42 rows; zero-based), genus from Sage `GammaH(N, …).genus()`
+
+Proved "genus ∧ #Aut = M ∧ all modular": rows 0 (21, also `X21HyperellipticWork/` with the paper's octic),
+1, 2 (24), 13 (36), 24 (48), 25 (49, Klein quartic, Hurwitz), 26 (50, Bring's curve), 31 (64, Hurwitz),
+35 (72). Rows 14 (37) and 30 (63) are exceptional: `ExceptionalPositiveWork`, Proposition 9.1.
+
+Open: 3–12, 15–23, 27–29, 32–34, 36–41. Hurwitz with Lagrange (|Aut| = kM ≤ 84(g−1), k ≥ 2, excluding orders
+> 24(g−1) that are not triangle-group orders) decides none of them by orders alone; the near-Hurwitz rows are
+36 (75: only k = 2, signature (2,3,10)), 39 (128: only k = 3, (2,3,8)), 40 (144: only k = 2, (2,3,8)),
+41 (192: k = 2 or 5). In progress (Claude, `NearHurwitzWork/`): 39, 40, 36, then 41.
+
+| row | N | g | M | possible k ≥ 2 |
+|---|---|---|---|---|
+| 3 | 25 | 4 | 10 | 2–7, 9, 12 |
+| 4 | 26 | 4 | 8 | 2–9 |
+| 5 | 26 | 4 | 12 | 2–6, 9, 10, 12 |
+| 6 | 28 | 4 | 36 | 2, 3, 4, 7 |
+| 7 | 28 | 4 | 8 | 2–9 |
+| 8 | 30 | 5 | 16 | 2–6, 9, 10, 12 |
+| 9 | 31 | 6 | 10 | 2–9 |
+| 10 | 32 | 5 | 32 | 2, 3, 5, 6 |
+| 11 | 33 | 5 | 8 | 2–9 |
+| 12 | 36 | 7 | 36 | 2–6, 8, 14 |
+| 15 | 40 | 7 | 8 | 2–9 |
+| 16 | 40 | 9 | 64 | 2, 3, 5, 6 |
+| 17 | 40 | 5 | 32 | 2, 3, 5, 6 |
+| 18 | 42 | 9 | 16 | 2–9 |
+| 19 | 44 | 8 | 8 | 2–9 |
+| 20 | 45 | 5 | 48 | 2, 3, 4, 7 |
+| 21, 22 | 48 | 7 | 32 | 2, 3, 4, 9 |
+| 23 | 48 | 13 | 64 | 2, 3, 4, 9 |
+| 27 | 54 | 10 | 108 | 2, 3, 4, 7 |
+| 28 | 56 | 9 | 32 | 2–6, 9, 10, 12 |
+| 29 | 60 | 15 | 16 | 2–9 |
+| 32 | 69 | 13 | 8 | 2–9 |
+| 33 | 72 | 13 | 48 | 2–6, 9, 10, 12 |
+| 34 | 72 | 25 | 96 | 2–6, 9, 10, 12 |
+| 36 | 75 | 17 | 240 | 2 |
+| 37 | 96 | 17 | 128 | 2, 3, 5, 6 |
+| 38 | 120 | 33 | 64 | 2–9 |
+| 39 | 128 | 17 | 256 | 3 |
+| 40 | 144 | 25 | 576 | 2 |
+| 41 | 192 | 41 | 384 | 2, 5 |
+
+## The 37 curves X₀(N) of §8 list a)
+
+Not formalized: the paper cites Ogg, Kenku–Momose, Elkies and Harrison. The existence direction at 37, 63, 108
+is proved (`ExceptionalPositiveWork/Five.lean`, Proposition 9.1).
