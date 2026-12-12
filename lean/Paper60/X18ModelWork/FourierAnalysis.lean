@@ -1,6 +1,5 @@
 import Paper60.X18ModelWork.FourierCertificate
-import Paper60.IndependentWork.EulerProductAtCusp
-import Mathlib.Analysis.Polynomial.Basic
+import Paper60.IndependentWork.EulerQuotient
 
 /-! The Fourier certificate for Yang's cubic on the actual width-one cusp chart of X₁(18). -/
 
@@ -9,27 +8,14 @@ namespace Paper60.X18ModelWork.FourierAnalysis
 open Asymptotics Complex Filter Polynomial
 open UpperHalfPlane hiding I
 open Coordinates FourierCertificate IndependentWork.EulerProductAtCusp
-open IndependentWork.X13Hyperelliptic (etaProd siegelProd row scale coe_scale)
+open IndependentWork.X13Hyperelliptic (etaProd)
+open IndependentWork.EulerQuotient (evalAt evalAt_continuous evalAt_X eval_isBigO_of_dvd)
 open scoped Real Topology
 
 noncomputable section
 
 /-- The Euler product remaining after the powers of the nome cancel. -/
-def eulerProduct (e : Fin 9 → ℤ) (q : ℂ) : ℂ :=
-  ∏ i : Fin 9, eulerFactors 18 (i.val + 1) q ^ e i
-
-private def evalAt (q : ℂ) : Polynomial ℤ →+* ℂ := Polynomial.eval₂RingHom (Int.castRingHom ℂ) q
-
-private theorem evalAt_continuous (p : Polynomial ℤ) : Continuous fun q : ℂ ↦ evalAt q p := by
-  change Continuous fun q : ℂ ↦ Polynomial.eval₂ (Int.castRingHom ℂ) q p
-  simpa only [Polynomial.eval_map] using (p.map (Int.castRingHom ℂ)).continuous
-
-@[simp] private theorem evalAt_X (q : ℂ) : evalAt q X = q := by
-  simp [evalAt]
-
-@[simp] private theorem evalAt_prefactorProduct (q : ℂ) (e : Fin 9 → ℤ) :
-    evalAt q (prefactorProduct e X) = prefactorProduct e q := by
-  simp [prefactorProduct, FourierCertificate.leadingFactors]
+abbrev eulerProduct := IndependentWork.EulerQuotient.eulerProduct 18
 
 @[simp] private theorem evalAt_xJet (q : ℂ) : evalAt q (xJet X) = xJet q := by
   simp only [xJet, map_add, map_sub, map_mul, map_pow, map_one, map_ofNat, evalAt_X]
@@ -41,59 +27,11 @@ private theorem evalAt_continuous (p : Polynomial ℤ) : Continuous fun q : ℂ 
     evalAt q (normalizedResidual X x y) = normalizedResidual q (evalAt q x) (evalAt q y) := by
   simp only [normalizedResidual, map_add, map_sub, map_mul, map_pow, map_ofNat, evalAt_X]
 
-private theorem eval_isBigO_of_dvd {p : Polynomial ℤ} (h : X ^ 13 ∣ p) :
-    (fun q : ℂ ↦ evalAt q p) =O[𝓝 (0 : ℂ)] (fun q ↦ q ^ 13) := by
-  obtain ⟨r, hr⟩ := h
-  refine ((isBigO_refl (fun q : ℂ ↦ q ^ 13) (𝓝 0)).mul
-    ((evalAt_continuous r).continuousAt.tendsto.isBigO_one ℂ)).congr
-      (fun q ↦ ?_) (fun q ↦ mul_one _)
-  simp [hr]
-
-private theorem prefactorProduct_tendsto (e : Fin 9 → ℤ) :
-    Tendsto (fun q : ℂ ↦ prefactorProduct e q) (𝓝 0) (𝓝 1) := by
-  have h := Jet.prod (by decide : 0 < 13) Finset.univ (f := fun (i : Fin 9) q ↦ eulerFactors 18 (i.val + 1) q ^ (e i).toNat)
-    (a := fun _ ↦ 1) (fun i _ ↦ by
-      simpa only [one_pow] using (eulerFactors_jet (N := 18) (by decide : 0 < 13) (by decide) (i.val + 1)
-        (by omega) (by omega)).pow (by decide) (e i).toNat)
-  rw [Finset.prod_const_one] at h
-  exact h.right
-
-private theorem eulerProduct_jet (e : Fin 9 → ℤ) :
-    Jet 13 (eulerProduct e) (fun q ↦ prefactorProduct e q / prefactorProduct (fun i ↦ -e i) q) 1 := by
-  have h := Jet.prod (by decide : 0 < 13) Finset.univ (f := fun (i : Fin 9) q ↦ eulerFactors 18 (i.val + 1) q ^ e i)
-    (a := fun _ ↦ 1) (fun i _ ↦ by
-      simpa only [one_zpow] using (eulerFactors_jet (N := 18) (by decide : 0 < 13) (by decide) (i.val + 1)
-        (by omega) (by omega)).zpow (by decide) one_ne_zero (e i))
-  have ht : Tendsto (fun q : ℂ ↦ prefactorProduct e q / prefactorProduct (fun i ↦ -e i) q)
-      (𝓝 0) (𝓝 (1 / 1)) :=
-    (prefactorProduct_tendsto e).div (prefactorProduct_tendsto (fun i ↦ -e i)) one_ne_zero
-  refine ⟨by simpa only [div_one] using ht, ?_⟩
-  refine h.diff.congr' ?_ Filter.EventuallyEq.rfl
-  filter_upwards [Metric.ball_mem_nhds (0 : ℂ) zero_lt_one] with q hq
-  have hq₁ : ‖q‖ < 1 := mem_ball_zero_iff.mp hq
-  have hf (i : Fin 9) : FourierCertificate.leadingFactors (i.val + 1) q ≠ 0 := by
-    exact mul_ne_zero (TauCeti.one_sub_pow_ne_zero hq₁ (by omega))
-      (TauCeti.one_sub_pow_ne_zero hq₁ (by omega))
-  change (eulerProduct e q - ∏ i : Fin 9, FourierCertificate.leadingFactors (i.val + 1) q ^ e i) =
-    eulerProduct e q - prefactorProduct e q / prefactorProduct (fun i ↦ -e i) q
-  apply congrArg (fun w : ℂ ↦ eulerProduct e q - w)
-  unfold prefactorProduct
-  rw [← Finset.prod_div_distrib]
-  apply Finset.prod_congr rfl
-  intro i _
-  conv_lhs => rw [← (e i).toNat_sub_toNat_neg, zpow_sub₀ (hf i), zpow_natCast, zpow_natCast]
-
 private theorem eulerProduct_jet_of_cert (e : Fin 9 → ℤ) (p : Polynomial ℤ)
     (hp : Tendsto (fun q : ℂ ↦ evalAt q p) (𝓝 0) (𝓝 1))
     (h : X ^ 13 ∣ prefactorProduct e X - p * prefactorProduct (fun i ↦ -e i) X) :
-    Jet 13 (eulerProduct e) (fun q ↦ evalAt q p) 1 := by
-  refine (eulerProduct_jet e).trans ⟨hp, ?_⟩
-  have h₂ := (eval_isBigO_of_dvd h).mul
-    (((prefactorProduct_tendsto (fun i ↦ -e i)).inv₀ one_ne_zero).isBigO_one ℂ)
-  refine (h₂.congr_right (fun q ↦ mul_one _)).congr' ?_ Filter.EventuallyEq.rfl
-  filter_upwards [(prefactorProduct_tendsto (fun i ↦ -e i)).eventually_ne one_ne_zero] with q hq
-  simp only [map_sub, map_mul, evalAt_prefactorProduct]
-  field_simp [hq]
+    Jet 13 (eulerProduct e) (fun q ↦ evalAt q p) 1 :=
+  IndependentWork.EulerQuotient.eulerProduct_jet_of_cert 18 13 (by decide) (by decide) e p hp h
 
 theorem xEuler_jet : Jet 13 (eulerProduct xExponents) xJet 1 := by
   simpa only [evalAt_xJet] using eulerProduct_jet_of_cert xExponents (xJet X) (by
@@ -111,44 +49,8 @@ private theorem etaProd_eq_eulerProduct (e : Fin 9 → ℤ) (τ : ℍ) (k : ℤ)
     (hs : ∑ i : Fin 9, e i = 0)
     (hb : 18 * (∑ i : Fin 9, (e i : ℝ) *
       bernoulliFun 2 (((i.val + 1 : ℕ) : ℝ) / 18)) = 2 * k) :
-    etaProd 18 Finset.univ etaIndex e τ = nome τ ^ k * eulerProduct e (nome τ) := by
-  have hterm (i : Fin 9) :
-      TauCeti.ModularForm.siegelFunction (fun j ↦ (row etaIndex i j : ℝ) / 18)
-        (scale 18 τ : ℂ) =
-      ((-1 : ℂ) * Complex.exp (π * I *
-        (bernoulliFun 2 (((i.val + 1 : ℕ) : ℝ) / 18) : ℂ) * (18 * (τ : ℂ)))) *
-        eulerFactors 18 (i.val + 1) (nome τ) := by
-    have hr : (fun j ↦ (row etaIndex i j : ℝ) / 18) =
-        ![(((i.val + 1 : ℕ) : ℝ) / 18), 0] := by
-      ext j
-      fin_cases j <;> simp [row, etaIndex]
-    rw [hr, coe_scale]
-    simpa only [Nat.cast_ofNat, neg_one_mul] using
-      siegelFunction_eq_eulerFactors (N := 18) (by decide) τ (i.val + 1) (by omega)
-  have hp : etaProd 18 Finset.univ etaIndex e τ =
-      ∏ i : Fin 9, (((-1 : ℂ) * Complex.exp (π * I *
-        (bernoulliFun 2 (((i.val + 1 : ℕ) : ℝ) / 18) : ℂ) * (18 * (τ : ℂ)))) *
-        eulerFactors 18 (i.val + 1) (nome τ)) ^ e i := by
-    unfold etaProd siegelProd
-    exact Finset.prod_congr rfl fun i _ ↦ congrArg (· ^ e i) (hterm i)
-  rw [hp]
-  simp_rw [mul_zpow, Finset.prod_mul_distrib]
-  rw [Finset.prod_zpow_eq_zpow_sum_of_isUnit _ (by simp : IsUnit (-1 : ℂ)), hs, zpow_zero, one_mul]
-  simp only [← Complex.exp_intCast_mul, ← Complex.exp_sum]
-  have he : (∑ i : Fin 9, (e i : ℂ) *
-      (π * I * (bernoulliFun 2 (((i.val + 1 : ℕ) : ℝ) / 18) : ℂ) * (18 * (τ : ℂ)))) =
-      π * I * (τ : ℂ) * (18 *
-        ((∑ i : Fin 9, (e i : ℝ) * bernoulliFun 2 (((i.val + 1 : ℕ) : ℝ) / 18) : ℝ) : ℂ)) := by
-    push_cast
-    rw [← mul_assoc, Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    ring
-  have hb' : (18 : ℂ) * ↑(∑ i : Fin 9, (e i : ℝ) *
-      bernoulliFun 2 (((i.val + 1 : ℕ) : ℝ) / 18)) = 2 * (k : ℂ) := by exact_mod_cast hb
-  rw [he, hb', eulerProduct, nome, ← Complex.exp_intCast_mul]
-  congr 2
-  ring
+    etaProd 18 Finset.univ etaIndex e τ = nome τ ^ k * eulerProduct e (nome τ) :=
+  IndependentWork.EulerQuotient.etaProd_eq_eulerProduct 18 e τ k hs hb
 
 theorem xCoord_eq_eulerProduct (τ : ℍ) :
     xCoord τ = eulerProduct xExponents (nome τ) / nome τ ^ 3 := by

@@ -100,7 +100,8 @@ theorem coordinates_bounded_at_cusp (γ : SL(2, ℤ))
         =O[atImInfty] fun _ ↦ (1 : ℝ) := by
     obtain ⟨n, k, hn, hk, hnk, hdiv, hcop, h⟩ := etaProd_growth_at_cusp m γ
     have hs : 0 ≤ cuspBernoulliSum m (n * γ 0 0) := by
-      unfold cuspBernoulliSum
+      change 0 ≤ ∑ i : Fin 9, (m i : ℝ) *
+        bernoulliFun 2 (Int.fract ((etaIndex i * (n * γ 0 0) : ℤ) / (18 : ℝ)))
       rw [bernoulli_sum]
       exact div_nonneg (by exact_mod_cast hm _ (numerators_nonnegative γ hn hk hnk hdiv hcop hγ))
         (by norm_num)
@@ -137,29 +138,6 @@ private theorem cusp_eq_infinity (γ : SL(2, ℤ)) (hc : (18 : ℤ) ∣ γ 1 0)
   · right
     simp [hc', he]
 
-private theorem order_nonnegative_at_bounded_cusp {f : MeromorphicFunction X18} {u : ℍ → ℂ}
-    (hf : ∀ τ : ℍ, f (ofQuotient (Quotient.mk _ τ)) = (u τ : OnePoint ℂ))
-    (hi : ∀ γ ∈ Gamma1 18, ∀ τ : ℍ, u (γ • τ) = u τ)
-    (γ : SL(2, ℤ)) (hb : (fun τ : ℍ ↦ u (γ • τ)) =O[atImInfty] fun _ ↦ (1 : ℝ)) :
-    0 ≤ MeromorphicFunction.order (ofCusp ((Gamma1 18).cuspOrbitOfSL2Z γ)) f := by
-  obtain ⟨D, hDc, hDs⟩ := ((Gamma1 18).isCuspPoint_map_sl2zToPSL2R_smul_infty γ).exists_cuspDatum
-    (σ := (sl2zToPSL2R γ)⁻¹) (inv_smul_smul _ _)
-  have he : D.cuspOrbit = (Gamma1 18).cuspOrbitOfSL2Z γ := by
-    apply Subtype.ext
-    rw [Subgroup.CuspDatum.cuspOrbit_val, Subgroup.cuspOrbitOfSL2Z_val, hDc]
-  have hF (τ : ℍ) : f.finitePart (ofQuotient (Quotient.mk _ τ)) = u τ :=
-    MeromorphicFunction.finitePart_of_eq_coe (hf τ)
-  have hm := (meromorphicAt_ofCusp_iff D hF).mp (f.meromorphicAt_finitePart (ofCusp D.cuspOrbit))
-  have hs (g : MulAction.stabilizer ((Gamma1 18).map sl2zToPSL2R) D.cusp) (τ : ℍ) :
-      u (g • τ) = u τ := apply_smul_of_mem_map (Gamma1 18) hi
-        (g : (Gamma1 18).map sl2zToPSL2R).2 τ
-  rw [← he, MeromorphicFunction.order_apply, meromorphicOrderAt_ofCusp D hF]
-  have h := (TauCeti.Subgroup.CuspDatum.isBigO_exp_iff_neg_le_meromorphicOrderAt_cuspExtension
-    D 0 u hs hm).mp (by
-      rw [hDs, inv_inv]
-      simpa [UpperHalfPlane.sl2zToPSL2R_smul] using hb)
-  simpa using h
-
 /-- The two descended coordinates have no poles away from the single cusp at infinity. -/
 theorem orders_nonnegative_away_from_infinity
     {x y : MeromorphicFunction X18}
@@ -177,7 +155,7 @@ theorem orders_nonnegative_away_from_infinity
     obtain ⟨γ, rfl⟩ := (Gamma1 18).cuspOrbitOfSL2Z_surjective p
     have hb := coordinates_bounded_at_cusp γ fun ⟨hc, ha⟩ ↦
       hP (congrArg ofCusp (cusp_eq_infinity γ hc ha))
-    exact ⟨order_nonnegative_at_bounded_cusp (fun τ ↦ (hxy τ).1) x_invariant γ hb.1,
-      order_nonnegative_at_bounded_cusp (fun τ ↦ (hxy τ).2) y_invariant γ hb.2⟩
+    exact ⟨IndependentWork.GeneralizedEta.order_nonnegative_at_bounded_cusp 18 (fun τ ↦ (hxy τ).1) x_invariant γ hb.1,
+      IndependentWork.GeneralizedEta.order_nonnegative_at_bounded_cusp 18 (fun τ ↦ (hxy τ).2) y_invariant γ hb.2⟩
 
 end Paper60.X18ModelWork.CuspArithmetic

@@ -99,32 +99,61 @@ theorem prod (hn : 0 < n) {ι : Type*} (s : Finset ι) {f g : ι → ℂ → ℂ
 
 end Jet
 
-private theorem eulerTail_jet {n N : ℕ} (hn : 0 < n) (hN : n ≤ N) (j : ℕ) :
-    Jet n (eulerTail N j) (fun _ ↦ 1) 1 := by
+private theorem eulerTail_jet {n N : ℕ} (hN : 0 < N) (j : ℕ)
+    (hj : n ≤ N + j) : Jet n (eulerTail N j) (fun _ ↦ 1) 1 := by
   refine ⟨tendsto_const_nhds, IsBigO.of_bound 2 ?_⟩
   filter_upwards [Metric.ball_mem_nhds (0 : ℂ) (by norm_num : (0 : ℝ) < 1 / 4)] with q hq
   have hsmall : ‖q‖ < 1 / 4 := mem_ball_zero_iff.mp hq
   have hq₁ : ‖q‖ ≤ 1 := by linarith
-  have hqN : ‖q ^ N‖ < 1 / 4 := by
+  let A := ‖q ^ N‖
+  let B := ‖q ^ j‖
+  have hA : 0 ≤ A := norm_nonneg _
+  have hB : 0 ≤ B := norm_nonneg _
+  have ha : A < 1 / 4 := by
+    change ‖q ^ N‖ < _
     rw [norm_pow]
-    exact (pow_le_pow_of_le_one (norm_nonneg q) hq₁ (by omega : 1 ≤ N)).trans_lt (by simpa only [pow_one] using hsmall)
-  have htail := TauCeti.norm_tprod_one_sub_pow_mul_sub_one_le_div (q := q ^ N)
-    (by linarith) (w := q ^ j) (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg q) hq₁)
+    exact (pow_le_pow_of_le_one (norm_nonneg q) hq₁ hN).trans_lt
+      (by simpa only [pow_one] using hsmall)
+  have hb : B ≤ 1 := by
+    change ‖q ^ j‖ ≤ _
+    rw [norm_pow]
+    exact pow_le_one₀ (norm_nonneg q) hq₁
+  let Y := A * B / (1 - A)
+  have ha₁ : 0 < 1 - A := by linarith
+  have hY₀ : 0 ≤ Y := div_nonneg (mul_nonneg hA hB) ha₁.le
+  have hY : Y < 1 / 3 := by
+    apply (div_lt_iff₀ ha₁).mpr
+    linarith [mul_le_of_le_one_right hA hb]
+  have hY₁ : 0 < 1 - Y := by linarith
+  have htail := TauCeti.norm_tprod_one_sub_pow_mul_sub_one_le (q := q ^ N)
+    (by change A < 1; linarith) (q ^ j)
   change ‖eulerTail N j q - 1‖ ≤ 2 * ‖q ^ n‖
-  apply htail.trans
-  apply (div_le_iff₀ (show 0 < 1 - 2 * ‖q ^ N‖ by linarith)).2
   calc
-    ‖q ^ N‖ ≤ ‖q ^ n‖ := by
-      simp only [norm_pow]
-      exact pow_le_pow_of_le_one (norm_nonneg q) hq₁ hN
-    _ ≤ 2 * ‖q ^ n‖ * (1 - 2 * ‖q ^ N‖) := by
+    ‖eulerTail N j q - 1‖ ≤ Real.exp Y - 1 := htail
+    _ ≤ Y / (1 - Y) := by
+      have hh := Real.exp_bound_div_one_sub_of_interval hY₀ (by linarith : Y < 1)
       calc
-        ‖q ^ n‖ = ‖q ^ n‖ * 1 := by ring
-        _ ≤ ‖q ^ n‖ * (2 * (1 - 2 * ‖q ^ N‖)) := by gcongr; linarith
-        _ = _ := by ring
+        _ ≤ 1 / (1 - Y) - 1 := sub_le_sub_right hh 1
+        _ = _ := by
+          field_simp [hY₁.ne']
+          ring
+    _ = (A * B) / ((1 - A) * (1 - Y)) := by rw [div_div]
+    _ ≤ 2 * (A * B) := by
+      apply (div_le_iff₀ (mul_pos ha₁ hY₁)).mpr
+      have hh : (1 / 2 : ℝ) ≤ (1 - A) * (1 - Y) := calc
+        _ = (3 / 4) * (2 / 3) := by norm_num
+        _ ≤ _ := mul_le_mul (by linarith) (by linarith) (by norm_num) ha₁.le
+      nlinarith [mul_le_mul_of_nonneg_left hh (mul_nonneg hA hB)]
+    _ ≤ 2 * ‖q ^ n‖ := by
+      have hh : A * B ≤ ‖q ^ n‖ := by
+        dsimp only [A, B]
+        rw [← norm_mul, ← pow_add, norm_pow, norm_pow]
+        exact pow_le_pow_of_le_one (norm_nonneg q) hq₁ hj
+      linarith
 
-/-- Omitting the Euler tails preserves the first `n` Taylor coefficients. -/
-theorem eulerFactors_jet {n N : ℕ} (hn : 0 < n) (hN : n ≤ N)
+/-- For nonzero indices below the level, the first discarded factor has exponent at least
+`N + 1`. -/
+theorem eulerFactors_jet_succ {n N : ℕ} (hn : 0 < n) (hN : n ≤ N + 1)
     (j : ℕ) (hj : 0 < j) (hj' : j < N) :
     Jet n (eulerFactors N j) (leadingFactors N j) 1 := by
   have h : Tendsto (leadingFactors N j : ℂ → ℂ) (𝓝 0) (𝓝 1) := by
@@ -134,7 +163,14 @@ theorem eulerFactors_jet {n N : ℕ} (hn : 0 < n) (hN : n ≤ N)
         ((tendsto_const_nhds (x := (1 : ℂ))).sub (q_pow_tendsto_zero (by omega : N - j ≠ 0)))
   unfold eulerFactors
   simpa only [mul_one] using (Jet.refl h).mul hn
-    ((eulerTail_jet hn hN j).mul hn (eulerTail_jet hn hN (N - j)))
+    ((eulerTail_jet (by omega) j (by omega)).mul hn
+      (eulerTail_jet (by omega) (N - j) (by omega)))
+
+/-- Omitting the Euler tails preserves the first `n` Taylor coefficients. -/
+theorem eulerFactors_jet {n N : ℕ} (hn : 0 < n) (hN : n ≤ N)
+    (j : ℕ) (hj : 0 < j) (hj' : j < N) :
+    Jet n (eulerFactors N j) (leadingFactors N j) 1 :=
+  eulerFactors_jet_succ hn (by omega) j hj hj'
 
 /-- The parameter `q = exp(2πiτ)` at the cusp infinity. -/
 def nome (τ : ℍ) : ℂ := Complex.exp (2 * π * I * (τ : ℂ))

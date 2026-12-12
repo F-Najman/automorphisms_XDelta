@@ -638,6 +638,20 @@ example : Paper60.CMBridgeWork.DimensionBridge.RibetHeckeCount → (2 * Module.f
 #print axioms Paper60.X18ModelWork.Automorphisms.isModular
 #print axioms Paper60.X18ModelWork.Classification.invariants_for_level
 #print axioms Paper60.X18ModelWork.Classification.result_for_level
+#print axioms Paper60.X20ModelWork.ModularCount.genus_and_card_modularAut_for_level
+#print axioms Paper60.X20ModelWork.Coordinates.exists_coordinates
+#print axioms Paper60.X20ModelWork.CuspArithmetic.orders_nonnegative_away_from_infinity
+#print axioms Paper60.X20ModelWork.FourierCertificate.residual_certificate
+#print axioms Paper60.X20ModelWork.QuarticIdentity.x_order_infty
+#print axioms Paper60.X20ModelWork.QuarticIdentity.y_order_infty
+#print axioms Paper60.X20ModelWork.QuarticIdentity.exists_quartic_coordinates
+#print axioms Paper60.X20ModelWork.PlaneQuartic.coordinates_generate_field
+#print axioms Paper60.X20ModelWork.PlaneQuartic.exists_plane_quartic_generators
+#print axioms Paper60.X20ModelWork.CyclicQuartic.exists_cyclic_quartic_generators
+#print axioms Paper60.X20ModelWork.CyclicQuartic.binaryQuartic_zero_iff
+#print axioms Paper60.X20ModelWork.CyclicQuartic.gradient_eq_zero
+#print axioms Paper60.X20ModelWork.CyclicQuartic.hessian_factor
+#print axioms Paper60.X20ModelWork.CyclicQuartic.binaryHessian_separable
 
 #print axioms Paper60.exists_nonmodular_of_isExceptionalLevel
 #print axioms Paper60.exceptional_modular_index_two
