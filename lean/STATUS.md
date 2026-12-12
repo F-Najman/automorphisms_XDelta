@@ -14,6 +14,10 @@ This page records the scope of the Lean development. **Proved** refers to the st
 
 The initial public snapshot covered 426 checked declarations in `Audit.lean`. The separate FLT replay checks the companion endpoints listed in its [audit](companions/ogg-port/audit.py). [Build instructions](README.md#build-and-audit)
 
+## In progress
+
+- **Level 18 automorphisms (§8.1).** Show that each automorphism of the meromorphic function field preserves the sextic's rational subfield. Its Möbius action must preserve the branch set, and the subgroup fixing the rational subfield has order two. This gives an upper bound of twelve, which can be compared with the checked modular count. [Sextic model](Paper60/X18ModelWork/FunctionField.lean) · [Branch set](Paper60/X18ModelWork/BranchStabilizer.lean) · [Modular count](Paper60/X18ModelWork/ModularCount.lean)
+
 ## First independent targets
 
 1. **Rank-two newform realization.** `Paper60.OggPort.finrank_intermediateTateEigenspace_of_primitivePacket` proves the exact dimension on the actual intermediate Jacobian, and `intermediateTateEigencharacter_of_primitivePacket` proves occurrence. Both permit omission of any finite set of primes. At the primitive level, `intermediateTateEigenrepresentation_equiv_of_primitiveQuotient` identifies the block with a rank-two Galois quotient once its native good-prime and diamond eigenvalues match. The quotient comparison and compatible maps between levels are the next inputs to the Galois decomposition. [Multiplicity](companions/ogg-port/CheckNewformMultiplicity.lean) · [Primitive quotient](companions/ogg-port/CheckNewformQuotient.lean)
