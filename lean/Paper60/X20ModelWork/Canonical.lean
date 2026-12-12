@@ -1,8 +1,27 @@
--- DRAFT (does not compile yet): removed from Paper60/X20ModelWork/CyclicCover.lean at handoff.
--- Part 1 belongs in `section Vanish` (generic k), part 2 in `namespace Model` after `section Roots`.
--- See HANDOFF.md for the error list and fixes.
+import Paper60.X20ModelWork.CyclicCover
+import TauCeti.FieldTheory.FunctionField.RiemannRoch.Automorphism
+import TauCeti.FieldTheory.FunctionField.Differential.CanonicalDivisor
+import TauCeti.FieldTheory.FunctionField.Automorphism.HigherGenus
 
-/-! ## Part 1: hyperflex_relations (Vanish section) -/
+/-! # The canonical linear system of the cyclic quartic cover `w⁴ = 8s³ - 8s² + 1`
+
+For a field `F / ℂ` with a `CyclicCover.Model s w`, the divisor `H = 4 P₁` (four times the pole of
+`s`) is canonical and `L(H) = ⟨1, s, w⟩`.  A place `Q` with `ℓ(4 Q) ≥ 3` is one of the four
+ramified places of `F / ℂ(s)` (the hyperflexes of the plane quartic).  Hence every automorphism of
+`F / ℂ` permutes these four places, the stabilizer of `P₁` fixes `s`, and `F` has at most
+`4 · 4 = 16` automorphisms. -/
+
+namespace Paper60.X20ModelWork.CyclicCover
+
+open TauCeti Polynomial
+open scoped IntermediateField
+
+noncomputable section
+
+section Vanish
+
+variable {k F : Type*} [Field k] [Field F] [Algebra k F] {Q : Place k F}
+
 
 /-- **No hyperflex at an unramified point.** If `w = w₀ + (h - β t)` with `t` a uniformizer and
 `h` vanishing to order four, and `w ^ 4 = q₀ + q₁ t + q₂ t² + q₃ t³` with `w₀ ^ 4 = q₀`, then the
@@ -53,7 +72,17 @@ theorem hyperflex_relations {t h : F} (ht : Q.ord t = 1) (hh : Vanish Q 4 h)
   · linear_combination (-q₂) * h1 + 4 * w₀ ^ 3 * β * h2 + 6 * w₀ ^ 4 * h3 + 6 * q₃ * hq₀
 
 
-/-! ## Part 2: section Canonical (Model namespace) -/
+
+end Vanish
+
+variable {F : Type*} [Field F] [Algebra ℂ F]
+
+namespace Model
+
+variable {s w : F} (m : Model s w)
+
+include m
+
 
 /-! ### The canonical divisor `4 P₁` -/
 
@@ -104,7 +133,7 @@ theorem w_mem_H : w ∈ riemannRochSpace m.H := by
   · simpa using m.ord_w_nonneg h
 
 /-- The sections `1, s, w` of `L(4 P₁)`. -/
-def basis : Fin 3 → F := ![1, s, w]
+def basis (_m : Model s w) : Fin 3 → F := ![1, s, w]
 
 theorem basis_linearIndependent : LinearIndependent ℂ m.basis := by
   apply m.polePlace.linearIndependent_of_injective_ord
@@ -158,17 +187,19 @@ theorem exists_eq_of_mem_H {h : F} (hh : h ∈ riemannRochSpace m.H) :
 
 /-- The Riemann–Roch identity for the divisor `4 Q`. -/
 theorem dim_four_ofPoint (Q : Place ℂ F) :
-    (((4 : ℤ) • AlgebraicGeometry.WeilDivisor.ofPoint Q).dim : ℤ) =
-      2 + (m.H - (4 : ℤ) • AlgebraicGeometry.WeilDivisor.ofPoint Q).dim := by
+    (Divisor.dim ((4 : ℤ) • AlgebraicGeometry.WeilDivisor.ofPoint Q : Divisor ℂ F) : ℤ) =
+      2 + Divisor.dim (m.H - (4 : ℤ) • AlgebraicGeometry.WeilDivisor.ofPoint Q : Divisor ℂ F) := by
   have h := m.H_isRiemannRochDivisor ((4 : ℤ) • AlgebraicGeometry.WeilDivisor.ofPoint Q)
   rw [Divisor.degree_zsmul, Divisor.degree_ofPoint, m.degree_eq_one, m.genus_eq_three'] at h
   push_cast at h
   omega
 
+omit m in
 theorem four_ofPoint_nonneg (Q : Place ℂ F) :
-    0 ≤ (4 : ℤ) • AlgebraicGeometry.WeilDivisor.ofPoint Q :=
+    (0 : Divisor ℂ F) ≤ (4 : ℤ) • AlgebraicGeometry.WeilDivisor.ofPoint Q :=
   zsmul_nonneg (AlgebraicGeometry.WeilDivisor.ofPoint_nonneg Q) (by norm_num)
 
+omit m [Algebra ℂ F] in
 /-- The Taylor expansion of the cubic. -/
 theorem qPoly_add (a t : F) :
     qPoly (a + t) = qPoly a + (24 * a ^ 2 - 16 * a) * t + (24 * a - 8) * t ^ 2 + 8 * t ^ 3 := by
@@ -177,22 +208,22 @@ theorem qPoly_add (a t : F) :
 /-- **The points of contact of order four are the four ramified places.**  If `ℓ(4 Q) ≥ 3`, then
 `Q` is the pole of `s` or one of the places over the roots of the cubic. -/
 theorem eq_ramified_of_three_le_dim {Q : Place ℂ F}
-    (hQ : 3 ≤ ((4 : ℤ) • AlgebraicGeometry.WeilDivisor.ofPoint Q).dim) :
+    (hQ : 3 ≤ Divisor.dim ((4 : ℤ) • AlgebraicGeometry.WeilDivisor.ofPoint Q : Divisor ℂ F)) :
     Q = m.polePlace ∨ ∃ (c : ℂ) (hc : qPoly c = 0), Q = m.zeroPlace hc := by
   classical
   by_cases hP : Q = m.polePlace
   · exact Or.inl hP
   right
   have hRR := m.dim_four_ofPoint Q
-  have h1 : 1 ≤ (m.H - (4 : ℤ) • AlgebraicGeometry.WeilDivisor.ofPoint Q).dim := by omega
+  have h1 : 1 ≤ Divisor.dim (m.H - (4 : ℤ) • AlgebraicGeometry.WeilDivisor.ofPoint Q : Divisor ℂ F) := by omega
   rw [Divisor.one_le_dim_iff_riemannRochSpace_ne_bot m.hF] at h1
   obtain ⟨h, hmem, hne⟩ := (Submodule.ne_bot_iff _).mp h1
   have hmemH : h ∈ riemannRochSpace m.H :=
-    riemannRochSpace_mono (sub_le_self _ (m.four_ofPoint_nonneg Q)) hmem
+    riemannRochSpace_mono (sub_le_self _ (four_ofPoint_nonneg Q)) hmem
   obtain ⟨a, ha⟩ := m.exists_eq_of_mem_H hmemH
   have hord : 4 ≤ Q.ord h := by
     have := (mem_riemannRochSpace_iff_neg_le_ord hne).mp hmem Q
-    rw [AlgebraicGeometry.WeilDivisor.coeff_sub, m.coeff_H, if_neg hP,
+    rw [AlgebraicGeometry.WeilDivisor.coeff_sub, m.coeff_H, ite_eq_right hP,
       AlgebraicGeometry.WeilDivisor.coeff_zsmul,
       AlgebraicGeometry.WeilDivisor.coeff_ofPoint_self] at this
     omega
@@ -210,9 +241,9 @@ theorem eq_ramified_of_three_le_dim {Q : Place ℂ F}
     · omega
   by_cases hw0 : w₀ = 0
   · -- `w` vanishes at `Q`, so `Q` lies over a root of the cubic.
-    rw [hw0, map_zero, sub_zero] at hw₀
+    simp only [hw₀', hw0, map_zero, sub_zero] at hw₀
     by_contra hZ
-    push_neg at hZ
+    push Not at hZ
     have := m.ord_w_eq_zero_of_ne hP hZ
     rcases hw₀ with h0 | h0
     · exact m.w_ne_zero h0
@@ -223,6 +254,7 @@ theorem eq_ramified_of_three_le_dim {Q : Place ℂ F}
     have : w = w₀' + (w - w₀') := by ring
     rw [this]
     exact ord_algebraMap_add_of_vanish hw0 hw₀
+  have hfd := m.finiteDimensional
   have htord : Q.ord t = 1 := m.ord_sub_eq_one hwunit htpos
   -- The constant term of the line vanishes.
   have hline : h = algebraMap ℂ F (a 0 + a 1 * s₀ + a 2 * w₀) +
@@ -246,9 +278,10 @@ theorem eq_ramified_of_three_le_dim {Q : Place ℂ F}
   set h' := algebraMap ℂ F (a 2)⁻¹ * h with hh'
   have hh'van : Vanish Q 4 h' := (vanish_zero_algebraMap _).zero_mul_left hvan
   have hw : w = w₀' + (h' - algebraMap ℂ F (a 1 / a 2) * t) := by
-    rw [hh', hline, map_div₀]
-    field_simp
-    ring
+    have hA : algebraMap ℂ F (a 2)⁻¹ * algebraMap ℂ F (a 2) = 1 := by
+      rw [← map_mul, inv_mul_cancel₀ ha2, map_one]
+    rw [hh', hline, div_eq_mul_inv, map_mul]
+    linear_combination (w₀' - w) * hA
   have hrel : (w₀' + (h' - algebraMap ℂ F (a 1 / a 2) * t)) ^ 4 =
       algebraMap ℂ F (qPoly s₀) + algebraMap ℂ F (24 * s₀ ^ 2 - 16 * s₀) * t +
         algebraMap ℂ F (24 * s₀ - 8) * t ^ 2 + algebraMap ℂ F 8 * t ^ 3 := by
@@ -291,3 +324,9 @@ theorem eq_ramified_of_three_le_dim {Q : Place ℂ F}
 
 end Canonical
 
+
+end Model
+
+end
+
+end Paper60.X20ModelWork.CyclicCover

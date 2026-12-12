@@ -11,7 +11,7 @@ Table 1 rows below are not on it.
 | 13 | 2 | 12 | `X13ModelWork.Classification.result_for_level` |
 | 16 | 2 | 8 | `OpenAILevel16Work.Classification.result_for_level` |
 | 18 | 2 | 12 | `X18ModelWork.Classification.result_for_level` |
-| 20 | 3 | 16 | open: model done (Codex), automorphism bound in progress (Claude, `X20ModelWork/`) |
+| 20 | 3 | 16 | `X20ModelWork.Classification.result_for_level` (model: Codex; bound: Claude, 2026-12-12 — Kummer model w⁴ = 8s³ − 8s² + 1, the four hyperflexes characterised by ℓ(4Q) ≥ 3, orbit–stabilizer ≤ 4·4) |
 | 21, 22, 24, 30 | 5, 6, 5, 9 | — | open (the paper uses canonical models over finite fields) |
 
 ## Table 1 (42 rows; zero-based), genus from Sage `GammaH(N, …).genus()`

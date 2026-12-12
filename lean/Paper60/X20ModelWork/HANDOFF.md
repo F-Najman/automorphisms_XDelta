@@ -1,8 +1,48 @@
-# Handoff: the automorphism bound for X₁(20) (§8.1)
+# Handoff: the automorphism bound for X₁(20) (§8.1) — DONE (2026-12-12)
 
-Worker: Claude (Fable 5.1), 2026-12-12. Branch `claude/paper60-x20` on top of Codex's 3ad0551.
-Nothing is committed. All new material is under `lean/Paper60/X20ModelWork/` (this file and
-`CyclicCover.lean`) and `~/automorphisms_XDelta_x20/scratch/x20/`.
+**Status: all three targets are proved.** Sections 1–4 below are the first worker's handoff
+(Claude Fable 5.1, 2026-12-12, branch `claude/paper60-x20` on top of Codex's 3ad0551) and are
+kept as the record of the route; section 0 is the state after the second worker (Claude
+Fable 5.2, same day) finished. `CyclicCover.lean`, this file and the draft are committed; the
+four new Lean files of section 0 are **not committed**.
+
+## 0. Final state
+
+| File (under `lean/Paper60/X20ModelWork/`) | Content | Status |
+|---|---|---|
+| `CyclicCover.lean` | Kummer model, places, genus 3 (unchanged) | committed, built |
+| `Canonical.lean` | `hyperflex_relations`; `Model.H`, `dim_H = 3`, `exists_eq_of_mem_H`; Lemma A `Model.eq_ramified_of_three_le_dim` | new, built |
+| `FieldAutomorphisms.lean` | `affine_eq_id`; `Model.four_zeroPlace_sub_principal`, `dim_four_zeroPlace`, `smul_eq_polePlace_or`, `line_at_zeroPlace`, `apply_s_of_smul_polePlace`, `mem_fixingSubgroup_of_apply_eq`, `finite_algEquiv`, **`Model.card_algEquiv_le`** (`Nat.card (F ≃ₐ[ℂ] F) ≤ 16`) | new, built |
+| `AutomorphismBound.lean` | `exists_cyclicCover_model`, `finite_fieldAut`, `card_fieldAut_le`, `finite_aut`, **`card_aut_le`**, **`all_modular`**, `card_aut` (= 16), all in namespace `Paper60.X20ModelWork` | new, built |
+| `Classification.lean` | `invariants_for_level` (genus 3, 16 automorphisms, all modular), **`result_for_level`**, namespace `Paper60.X20ModelWork` | new, built |
+| `drafts/Canonical_draft.lean.txt` | superseded by `Canonical.lean`; can be deleted | obsolete |
+
+Checks (Lean v4.37.0-rc1, 2026-12-12): `lake build Paper60.X20ModelWork.Classification` succeeds;
+`scratch/x20/Axioms.lean` restates the three targets with `#check (… : …)` and gives
+`propext, Classical.choice, Quot.sound` for `finite_aut`, `card_aut_le`, `all_modular`,
+`card_aut`, `invariants_for_level`, `result_for_level`, `CyclicCover.Model.card_algEquiv_le`,
+`exists_cyclicCover_model`; `lake env leanchecker -v` replays the four new modules. No `sorry`,
+no `native_decide`, no new axiom. Each new file elaborates in 2–3 s with 4–5 GB peak RSS (almost
+all of it imports).
+
+Deviations from the planned route of section 3:
+* **Step 5 (stabilizer).** The case split over the six permutations with the √5 certificates
+  was replaced by `affine_eq_id`: if `x ↦ a₀ + a₁ x` sends three roots `d₁, d₂, d₃` of
+  `q = 8x³ - 8x² + 1` to three distinct roots, then the quadratic `q(a₀ + a₁ x) - a₁³ q(x)` has
+  three distinct roots, so its coefficients vanish, which gives `a₁ = 1 - 3a₀` and
+  `a₀ (3a₀ - 2) = 0`; the case `a₀ = 2/3, a₁ = -1` contradicts the constant coefficient
+  (`8a₀³ - 8a₀² + 1 - a₁³ = 22/27 ≠ 0`). This needs no bijection bookkeeping and no
+  `r`; the permutation data in `certs.sage` are no longer used.
+* **Step 3.** `smul_H` is not stated separately; `smul_eq_polePlace_or` (for any `Q` with
+  `ℓ(4Q) = 3`, `σ • Q` is `polePlace` or some `zeroPlace hc`) uses `smul_comm` and
+  `WeilDivisor.smul_ofPoint` directly. The line lemma is stated with `Vanish`.
+* **Step 5, last part.** `σ s = s → σ ∈ ℂ⟮s⟯.fixingSubgroup` uses the equalizer of `σ` and `id`
+  as an intermediate field (`AlgHom.equalizer … |>.toIntermediateField`).
+* **Step 7.** Nonconstancy of `u`: if `u` and hence `z` were constants, then `⊤ = ℂ⟮u, z⟯ = ⊥`,
+  so the eta coordinate `f` would be constant, contradicting `x_order_infty`.
+
+Not done here (outside `X20ModelWork/`, so not this worker's to edit): `STATUS.md` still lists
+X₁(20) as in progress, and no top-level file imports `Paper60.X20ModelWork.Classification` yet.
 
 Target (unchanged, frozen in meaning):
 ```lean
@@ -137,7 +177,7 @@ generic over `{F : Type*} [Field F] [Algebra ℂ F]`.
   `differentExponent_ramified = 3`, `coeff_ofPoint_eq_ite`, `different_eq`
   (`Diff = 3 • ∑ ofPoint (ramified i)`), `degree_different = 12`, **`genus_eq_three`**.
 
-### `scratch/x20/Canonical_draft.lean` — **does not compile** (removed from the main file at handoff)
+### `scratch/x20/Canonical_draft.lean` — historical; superseded by `Canonical.lean` (see section 0)
 Contains two parts to be re-inserted:
 1. `hyperflex_relations` (goes in `section Vanish`): everything compiled except the last two
    `linear_combination`s (lines "constructor / ·linear_combination …"); from
@@ -170,7 +210,7 @@ Contains two parts to be re-inserted:
 No other files were created under `X20ModelWork/`. `AutomorphismBound.lean` and
 `Classification.lean` do not exist yet.
 
-## 3. Next steps (in order), with the subtleties
+## 3. Next steps as planned at the first handoff (all done; see section 0 for the deviations)
 
 1. Re-insert and fix the two parts of `Canonical_draft.lean` (≈ 30 min).
 2. **Linear equivalence** `(4 : ℤ) • ofPoint (zeroPlace hc) - Divisor.principal m.hF (Units.mk0 (s - c) _) = m.H`
