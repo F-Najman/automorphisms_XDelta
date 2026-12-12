@@ -15,13 +15,12 @@ import TauCeti.FieldTheory.FunctionField.Automorphism.HurwitzBound
   (`triple_768_32`).  In that case the modular automorphism `τ ↦ τ + 1/8` (`L128Eight`, order
   `8`) fixes the cusp `∞`, so the cusp `∞` has ramification index exactly `8`.
 
-**Open.**  The fixed-point argument used for rows 36, 40, 41 cannot exclude `768` here: the
-modular group (order `256 = 2⁸`) acts with signature `(0; 2, 4, 8)`, and `(2, 4, 8)` is a
-subgroup of index `3` of the triangle group `(2, 3, 8)` (Singerman's list), so every modular
-automorphism with a fixed point has order dividing `8`.  Excluding `768` needs a finer invariant
-(see the report: in the modular group the cusp stabilizer square `t²` and the order-four elliptic
-element `y` are not conjugate, `|C(t²)| = 64 ≠ 16 = |C(y)|` and `#Fix(t²) = 8 ≠ 4 = #Fix(y)`,
-while in a group of order `768` with signature `(2, 3, 8)` they would be conjugate). -/
+**Finished in `Row39Full.lean`** (`table1_row39_genus_full_aut`: `#Aut = 256`, all modular).  The
+fixed-point argument used for rows 36, 40, 41 cannot exclude `768` here: the modular group (order
+`256 = 2⁸`) acts with signature `(0; 2, 4, 8)`, a subgroup of index `3` of the triangle group
+`(2, 3, 8)`.  `Row39Full` excludes `768` instead by conjugacy: the point fixed by an order-four
+elliptic modular element `y` would lie in the Aut-orbit of `∞`, forcing `y² ~ t⁴` in Aut, which
+contradicts the centralizer sizes in the modular group (`Row39Group.false_of_conj_centralizer_gap`). -/
 
 namespace Paper60.NearHurwitzWork.L128
 
