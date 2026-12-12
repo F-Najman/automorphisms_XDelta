@@ -1,6 +1,7 @@
 import Paper60.ClaudeWork.DescentModular
 import Paper60.ClaudeWork.CorollaryX1Levels
 import Paper60.ClaudeWork.DescentCorollaries
+import Paper60.ClaudeWork.Corollary105
 
 /-! Axiom audit of the results in `Paper60/ClaudeWork/` (branch `claude/paper60-corollaries`).
 Run with `lake env lean Paper60/ClaudeWork/Audit.lean`; every line should report only
@@ -30,3 +31,11 @@ open Paper60.ClaudeWork
 #print axioms DescentCorollaries.remark_9_2
 #print axioms DescentCorollaries.remark_9_2_at_63
 #print axioms DescentCorollaries.remark_9_2_at_108
+-- Corollary 10.5: descent to X₀(N) when h_Δ = h(N), the modular count i_Δ·s_Δ, and #Aut given Theorem 1.1.
+#print axioms Corollary105.projective_normalizer_le_top_iff
+#print axioms Corollary105.modular_descends_of_hDelta
+#print axioms Corollary105.modular_descends_iff
+#print axioms Corollary105.card_modularAut_of_hDelta
+#print axioms Corollary105.card_modularAut_of_hDelta_of_not_dvd
+#print axioms Corollary105.corollary_10_5
+#print axioms Corollary105.corollary_10_5_of_not_dvd
