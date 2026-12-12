@@ -76,6 +76,18 @@ def binaryHessian {R : Type*} [CommRing R] (a b : R) : R :=
 
 variable {K : Type*} [Field K] [CharZero K]
 
+omit [CharZero K] in
+/-- The zeros of the homogeneous binary quartic in the cyclic presentation. -/
+theorem binaryQuartic_zero_iff {s : K} (hs : s ^ 2 = 5) (a b : K) :
+    binaryQuartic a b = 0 ↔
+      a = 0 ∨ a = 2 * b ∨ a = (-1 + s) * b ∨ a = (-1 - s) * b := by
+  have h : a ^ 2 + 2 * a * b - 4 * b ^ 2 =
+      (a - (-1 + s) * b) * (a - (-1 - s) * b) := by
+    linear_combination b ^ 2 * hs
+  rw [binaryQuartic_factor, h]
+  simp only [mul_eq_zero, sub_eq_zero]
+  tauto
+
 noncomputable def cyclicPolynomial : MvPolynomial (Fin 3) K :=
   binaryQuartic (MvPolynomial.X 0) (MvPolynomial.X 1) - MvPolynomial.X 2 ^ 4
 

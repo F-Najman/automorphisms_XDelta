@@ -16,7 +16,7 @@ The initial public snapshot covered 426 checked declarations in `Audit.lean`. Th
 
 ## In progress
 
-- **The automorphism bound for X₁(20) (§8.1).** Use the repeated line in the Hessian to constrain the projective action on the plane quartic. Bound the projective stabilizer of the four roots of the binary quartic and the subgroup acting trivially on the base. [Cyclic quartic and Hessian](Paper60/X20ModelWork/CyclicQuartic.lean)
+- **The automorphism bound for X₁(20) (§8.1).** Use the repeated line in the Hessian to constrain the projective action on the plane quartic. Bound the projective stabilizer of the four verified binary roots and the subgroup acting trivially on the base. [Cyclic quartic and Hessian](Paper60/X20ModelWork/CyclicQuartic.lean)
 
 ## First independent targets
 

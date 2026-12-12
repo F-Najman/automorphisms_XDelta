@@ -648,6 +648,7 @@ example : Paper60.CMBridgeWork.DimensionBridge.RibetHeckeCount → (2 * Module.f
 #print axioms Paper60.X20ModelWork.PlaneQuartic.coordinates_generate_field
 #print axioms Paper60.X20ModelWork.PlaneQuartic.exists_plane_quartic_generators
 #print axioms Paper60.X20ModelWork.CyclicQuartic.exists_cyclic_quartic_generators
+#print axioms Paper60.X20ModelWork.CyclicQuartic.binaryQuartic_zero_iff
 #print axioms Paper60.X20ModelWork.CyclicQuartic.gradient_eq_zero
 #print axioms Paper60.X20ModelWork.CyclicQuartic.hessian_factor
 #print axioms Paper60.X20ModelWork.CyclicQuartic.binaryHessian_separable
