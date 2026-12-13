@@ -984,3 +984,14 @@ end
 #print axioms Paper60.SectionEight.Central80.sylow_count
 #print axioms Paper60.CMBridgeWork.IdealCharacters.exists_quadratic_subfield
 #print axioms Paper60.CMBridgeWork.IdealCharacters.not_dvd_discr_of_trivial_inertia
+
+-- Remark 9.3. Finite Yang lattice, unit signs and conditional transfer.
+#print axioms Paper60.Yang37.orbit_partition
+#print axioms Paper60.Yang37.orbit_sizes
+#print axioms Paper60.Yang37.inertia_candidates
+#print axioms Paper60.Yang37.unit_signs
+#print axioms Paper60.Yang37.generator_signs
+#print axioms Paper60.Yang37.order_of_image_of_upper
+#print axioms Paper60.Yang37.no_seven_of_image
+#print axioms Paper60.Yang37.order_of_injective_image
+#print axioms Paper60.Yang37.order_in_Yang_quotient

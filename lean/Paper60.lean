@@ -3,6 +3,7 @@ import Paper60.AutomorphismTables
 import Paper60.CurvePicardFaithfulness
 import Paper60.CurveQuotientGenus
 import Paper60.Gamma0ThirtySevenExceptional
+import Paper60.Yang37
 import Paper60.Level63CanonicalDiamond
 import Paper60.Level63CanonicalFaithful
 import Paper60.Level63CanonicalCoordinates

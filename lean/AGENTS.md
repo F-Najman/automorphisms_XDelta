@@ -1,11 +1,12 @@
 # Paper 60 contributor instructions
 
-Read `STATUS.md` and the target's Lean statement before choosing a task. Run from this `lean/` directory. The repo's root README points to the underlying paper data. Keep proof and computational certificate inputs together.
+Read the [current handoff](HANDOFF.md), `STATUS.md` and the target's Lean statement before choosing a task. Run from this `lean/` directory. The repo's root README points to the underlying paper data. Keep proof and computational certificate inputs together.
 
-For parallel work, take one bounded target in a dedicated branch or worktree. Assign public `Paper60.lean`, `Audit.lean`, and shared FLT patch edits to the integrator. These proposed file groups allow the first four assignments to proceed independently.
+For parallel work, take one bounded target in a dedicated branch or worktree. Assign public `Paper60.lean`, `Audit.lean`, and shared FLT patch edits to the integrator. These file groups can be assigned independently.
 
 | Assignment | Suggested file scope |
 | --- | --- |
+| Remark 9.3 | Use [Yang37](Paper60/Yang37.lean) and the [Ogg comparison](notes/2026-12-13-ogg-reuse.md). Add new Yang37-prefixed modules for the geometric comparison and unit descent. |
 | Primitive irreducibility and twists | `companions/ogg-port/CheckPrimitive*.lean` |
 | Residual X₀ trace certificates | New level files under `Paper60/SectionSeven/`, using `outstandingX0` from `ExtraCoverage.lean` and the [generators](certificates/extra/README.md) |
 | CM newforms | Use the [proof map](notes/2026-12-13-cm-restriction.md). Work independently on `ThetaTransformationLaw` under `Paper60/CMBridgeWork/` or `Ribet.Reciprocity` under `companions/ogg-port/`. |

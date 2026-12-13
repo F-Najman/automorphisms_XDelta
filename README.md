@@ -22,6 +22,8 @@ The results of Section 10 on the normalizer of Γ_Δ(N) are also formalized in L
 
 ## Lean formalization
 
+For the latest work on this branch, see the [agent handoff, next proofs and cost estimates](lean/HANDOFF.md).
+
 The [Paper 60 Lean development](lean/README.md) contains the checked source, audit, and FLT replay for the formalization in progress. The [theorem status page](lean/STATUS.md) records proved results, their scope, and open inputs.
 
 ## Requirements
