@@ -77,3 +77,11 @@ The computed order 21 concerns the lattice quotient of these coordinates.
 now excludes order 48 for finite actions with the specified modular elements,
 two free involutions and fixed-point counts. Applying this to X₁(24) requires
 the geometric counts and matrix witnesses.
+
+[Yang37.Descent.cuspidal_order](Paper60/Yang37Inertia.lean) proves that
+pullback from XΔ₃₇ to X₁(37) preserves the order of every complex analytic
+divisor class represented by a cusp divisor. The two elliptic matrices
+supply the fixed points and generate the deck action modulo Γ₁.
+[fricke_pullback_coordinates](Paper60/Yang37FibreFricke.lean) verifies the
+zero-to-infinity marking on the actual divisor pullbacks. The remaining
+order-21 comparison concerns principal divisors upstairs.
