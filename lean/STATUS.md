@@ -40,3 +40,8 @@ This branch starts at the integrated handoff `47bb097`. The current assignments 
   X₁(24) under the remaining order-48 hypothesis.
 * Section 7 — test additional divisor-level trace certificates for the residual
   X₀ list, checking the prime and strict inequality at each target.
+
+[Central48.coset_action](Paper60/SectionEight/Central48Group.lean) proves that a
+self-normalizing subgroup of order 16 in a group of order 48 acts as a point
+stabilizer in the full three-letter coset action of the ambient group. The
+kernel has order eight. The exclusion of order 48 remains open.
