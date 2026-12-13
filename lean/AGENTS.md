@@ -6,11 +6,11 @@ For parallel work, take one bounded target in a dedicated branch or worktree. As
 
 | Assignment | Suggested file scope |
 | --- | --- |
-| Remark 9.3 | Use [Yang37](Paper60/Yang37.lean) and the [Ogg comparison](notes/2026-12-13-ogg-reuse.md). Add new Yang37-prefixed modules for the geometric comparison and unit descent. |
+| Remark 9.3 | Use [Yang37](Paper60/Yang37.lean) and the [Ogg comparison](notes/2026-12-13-ogg-reuse.md). Add new Yang37-prefixed modules for the three [principal-divisor comparisons](Paper60/Yang37Picard.lean). |
 | Primitive irreducibility and twists | `companions/ogg-port/CheckPrimitive*.lean` |
 | Residual X₀ trace certificates | New level files under `Paper60/SectionSeven/`, using `outstandingX0` from `ExtraCoverage.lean` and the [generators](certificates/extra/README.md) |
 | CM newforms | Use the [proof map](notes/2026-12-13-cm-restriction.md). Work independently on `ThetaTransformationLaw` under `Paper60/CMBridgeWork/` or `Ribet.Reciprocity` under `companions/ogg-port/`. |
-| X₁(24) | Exclude order 48 in new `Paper60/SectionEight/Central48*.lean` modules using [Central80](Paper60/SectionEight/Central80.lean). |
+| X₁(22) and X₁(30) | Start with the [unramified covers](Paper60/SectionEight/X1Covers.lean). The [level 24 classification](Paper60/SectionEight/Central48Classification.lean) is complete. |
 
 Check the exact field, subgroup, operators and normalization on the targeted declaration. In particular, the native FLT diamond index differs by inversion from the positive geometric diamond in the descent argument. A checked conditional theorem keeps its hypotheses visible in the status page.
 

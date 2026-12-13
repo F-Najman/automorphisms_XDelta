@@ -4,6 +4,7 @@ import Paper60.CurvePicardFaithfulness
 import Paper60.CurveQuotientGenus
 import Paper60.Gamma0ThirtySevenExceptional
 import Paper60.Yang37
+import Paper60.Yang37Picard
 import Paper60.Level63CanonicalDiamond
 import Paper60.Level63CanonicalFaithful
 import Paper60.Level63CanonicalCoordinates
@@ -242,6 +243,7 @@ import Paper60.CMBridgeWork.RibetRestriction
 import Paper60.CMBridgeWork.RibetRay
 import Paper60.CMBridgeWork.ThetaForwardCusps
 import Paper60.SectionSeven.ExtraCoverage
+import Paper60.SectionSeven.ResidualTraceFormula
 import Paper60.SectionEight.Central21
 import Paper60.SectionEight.Central24
 import Paper60.SectionEight.Central80
