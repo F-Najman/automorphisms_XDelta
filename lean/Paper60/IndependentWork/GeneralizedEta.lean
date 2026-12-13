@@ -69,11 +69,12 @@ theorem mdiff_etaProd (N : ℕ) [NeZero N] (m : Fin (N / 2) → ℤ) : MDiff (et
 private theorem scale_cusp (N : ℕ) [NeZero N] (γ : SL(2, ℤ)) :
     ∃ (n k : ℤ) (δ : SL(2, ℤ)) (b : ℝ) (ha : 0 < (k : ℝ) / n),
       0 < n ∧ 0 < k ∧ n * k = N ∧ k ∣ γ 1 0 ∧ IsCoprime (γ 0 0) k ∧
-      δ 0 0 = n * γ 0 0 ∧ ∀ τ : ℍ,
+      k = Int.gcd (N : ℤ) (γ 1 0) ∧ δ 0 0 = n * γ 0 0 ∧ ∀ τ : ℍ,
         scale N (γ • τ) = δ • aff ((k : ℝ) / n) b ha τ := by
   have hN₀ : (N : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne N
-  obtain ⟨k, n, r, hk, hnr, hN, hc⟩ :=
-    Int.exists_gcd_one' (Int.gcd_pos_of_ne_zero_left (γ 1 0) hN₀)
+  have hk := Int.gcd_pos_of_ne_zero_left (γ 1 0) hN₀
+  obtain ⟨n, r, hnr, hN, hc⟩ := Int.exists_gcd_one hk
+  generalize he : Int.gcd (N : ℤ) (γ 1 0) = k at hk hN hc
   have hkz : (0 : ℤ) < k := by exact_mod_cast hk
   have hnz : 0 < n := by
     by_contra! h
@@ -111,7 +112,7 @@ private theorem scale_cusp (N : ℕ) [NeZero N] (γ : SL(2, ℤ)) :
     refine ⟨γ 1 1, -γ 0 1 * r, ?_⟩
     rw [hc] at hdet
     linear_combination hdet
-  refine ⟨n, k, δ, (t : ℝ) / n, ha, hnz, hkz, hN.symm, hdiv, hcop, rfl, fun τ ↦ ?_⟩
+  refine ⟨n, k, δ, (t : ℝ) / n, ha, hnz, hkz, hN.symm, hdiv, hcop, rfl, rfl, fun τ ↦ ?_⟩
   have hn0 : (n : ℂ) ≠ 0 := by exact_mod_cast hnz.ne'
   have hnC : (N : ℂ) = (n : ℂ) * (k : ℂ) := by exact_mod_cast hN
   have hcC : (γ 1 0 : ℂ) = (r : ℂ) * (k : ℂ) := by exact_mod_cast hc
@@ -170,17 +171,27 @@ private theorem siegelProd_growth (N : ℕ) [NeZero N] (m : Fin (N / 2) → ℤ)
     rw [show e i = -(π * m i * bernoulliFun 2 (Int.fract (r i 0))) from rfl, hr]
     ring
 
+/-- The scaling factor at a cusp keeps track of the exact common divisor of the level
+and the lower-left entry. -/
+theorem etaProd_growth_at_cusp_gcd (N : ℕ) [NeZero N] (m : Fin (N / 2) → ℤ) (γ : SL(2, ℤ)) :
+    ∃ (n k : ℤ), 0 < n ∧ 0 < k ∧ n * k = N ∧ k ∣ γ 1 0 ∧ IsCoprime (γ 0 0) k ∧
+      k = Int.gcd (N : ℤ) (γ 1 0) ∧
+      (fun τ : ℍ ↦ etaProd N Finset.univ etaIndex m (γ • τ)) =O[atImInfty]
+        fun τ ↦ Real.exp (-(π * cuspBernoulliSum N m (n * γ 0 0)) * ((k : ℝ) / n) * τ.im) := by
+  obtain ⟨n, k, δ, b, ha, hn, hk, hnk, hdiv, hcop, he, hδ, h⟩ := scale_cusp N γ
+  refine ⟨n, k, hn, hk, hnk, hdiv, hcop, he, ?_⟩
+  have hh := (siegelProd_growth N m δ).comp_tendsto (tendsto_aff _ b ha)
+  simp only [Function.comp_def, aff_im, hδ] at hh
+  exact hh.congr (fun τ ↦ (congrArg (siegelProd N Finset.univ etaIndex m) (h τ)).symm)
+    (fun τ ↦ by ring_nf)
+
 /-- The exponential rate bound in the original coordinates at an arbitrary cusp. -/
 theorem etaProd_growth_at_cusp (N : ℕ) [NeZero N] (m : Fin (N / 2) → ℤ) (γ : SL(2, ℤ)) :
     ∃ (n k : ℤ), 0 < n ∧ 0 < k ∧ n * k = N ∧ k ∣ γ 1 0 ∧ IsCoprime (γ 0 0) k ∧
       (fun τ : ℍ ↦ etaProd N Finset.univ etaIndex m (γ • τ)) =O[atImInfty]
         fun τ ↦ Real.exp (-(π * cuspBernoulliSum N m (n * γ 0 0)) * ((k : ℝ) / n) * τ.im) := by
-  obtain ⟨n, k, δ, b, ha, hn, hk, hnk, hdiv, hcop, hδ, h⟩ := scale_cusp N γ
-  refine ⟨n, k, hn, hk, hnk, hdiv, hcop, ?_⟩
-  have hh := (siegelProd_growth N m δ).comp_tendsto (tendsto_aff _ b ha)
-  simp only [Function.comp_def, aff_im, hδ] at hh
-  exact hh.congr (fun τ ↦ (congrArg (siegelProd N Finset.univ etaIndex m) (h τ)).symm)
-    (fun τ ↦ by ring_nf)
+  obtain ⟨n, k, hn, hk, hnk, hdiv, hcop, _, h⟩ := etaProd_growth_at_cusp_gcd N m γ
+  exact ⟨n, k, hn, hk, hnk, hdiv, hcop, h⟩
 
 theorem cuspGrowth_etaProd (N : ℕ) [NeZero N] (m : Fin (N / 2) → ℤ) : CuspGrowth (etaProd N Finset.univ etaIndex m) := by
   intro γ
