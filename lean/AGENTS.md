@@ -6,7 +6,7 @@ For parallel work, take one bounded target in a dedicated branch or worktree. As
 
 | Assignment | Suggested file scope |
 | --- | --- |
-| Remark 9.3 | Use [Yang37](Paper60/Yang37.lean) and the [Ogg comparison](notes/2026-12-13-ogg-reuse.md). Add new Yang37-prefixed modules for the three [principal-divisor comparisons](Paper60/Yang37Picard.lean). |
+| Remark 9.3 | The [analytic theorem](Paper60/Yang37Exact.lean) is complete. Coordinate algebraic Jacobian comparisons with the Ogg project. |
 | Primitive irreducibility and twists | `companions/ogg-port/CheckPrimitive*.lean` |
 | Residual X₀ trace certificates | New level files under `Paper60/SectionSeven/`, using `outstandingX0` from `ExtraCoverage.lean` and the [generators](certificates/extra/README.md) |
 | CM newforms | Use the [proof map](notes/2026-12-13-cm-restriction.md). Work independently on `ThetaTransformationLaw` under `Paper60/CMBridgeWork/` or `Ribet.Reciprocity` under `companions/ogg-port/`. |

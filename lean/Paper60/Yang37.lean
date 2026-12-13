@@ -3,9 +3,10 @@ import Mathlib
 /-! # The finite Yang lattice calculation for the level-37 cusp difference
 
 For Remark 9.3 we check the integer presentation in the coordinates
-of OggCES.J1.Cuspidal.fullYangOrders_entry at N = 37. The comparison with the
-geometric cusp classes and the descent of the two modular units remain open.
-See notes/2026-12-13-ogg-reuse.md for the source formulas and plan.
+of OggCES.J1.Cuspidal.fullYangOrders_entry at N = 37. The analytic proof in
+Yang37Exact uses two eta products and Riemann–Roch. It proves the comparison
+for every multiple of the relevant Fourier divisor without a general presentation.
+See notes/2026-12-13-ogg-reuse.md for the source formulas.
 
 Column j corresponds to g = j+1. Row zero is the label (1,0). The remaining
 rows have (d,x) = (37,2), ..., (37,18). The redundant label (37,1) has been

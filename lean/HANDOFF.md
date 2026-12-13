@@ -6,20 +6,20 @@
 
 ## Start here
 
-This branch builds on `codex/paper60-ribet-count` at `47bb097`. It includes the [classification of X₁(24)](Paper60/SectionEight/Central48Classification.lean) at `1409553`, the [reduction of Remark 9.3](Paper60/Yang37Picard.lean) and [arithmetic checks for 40 residual levels](Paper60/SectionSeven/ResidualTraceFormula.lean). The compact analytic X₁(24) has exactly 16 automorphisms, all modular. The other two results still need comparisons described below.
+This branch builds on `codex/paper60-ribet-count` at `47bb097`. The [classification of X₁(24)](Paper60/SectionEight/Central48Classification.lean) gives exactly 16 automorphisms, all modular. [Remark 9.3](notes/2026-12-13-remark93.md) is proved on the compact analytic curve at `46eadb8`, with the extension to either standard cusp fibre at `b2cdfcb`. The [arithmetic checks for 40 residual levels](Paper60/SectionSeven/ResidualTraceFormula.lean) still require the analytic trace comparison.
 
 From a new checkout directory run
 
 ```bash
 git clone --branch codex/paper60-cusps-and-small-levels https://github.com/F-Najman/automorphisms_XDelta.git paper60-next
 cd paper60-next
-git switch -c work/remark93-principal
+git switch -c work/x1-22-deck
 cd lean
-lake build Paper60.SectionEight.Central80 Paper60.Yang37Picard Paper60.SectionSeven.ResidualTraceFormula
+lake build Paper60.SectionEight.Central80 Paper60.Yang37Exact Paper60.SectionSeven.ResidualTraceFormula
 {
-  printf '%s\n' 'import Paper60.SectionEight.Central80' 'import Paper60.Yang37Picard' \
+  printf '%s\n' 'import Paper60.SectionEight.Central80' 'import Paper60.Yang37Exact' \
     'import Paper60.SectionSeven.ResidualTraceFormula'
-  grep -E '^#print axioms Paper60\.(Yang37\.|SectionEight\.Central(48[^.]*|80)\.|SectionSeven\.ResidualTraceFormula\.)' Audit.lean
+  grep -E '^#print axioms Paper60\.(IndependentWork\.GeneralizedEta\.|Yang37\.|SectionEight\.Central(48[^.]*|80)\.|SectionSeven\.ResidualTraceFormula\.)' Audit.lean
 } | lake env lean -j2 -s65536 --stdin
 ```
 
@@ -27,11 +27,9 @@ With an existing checkout, fetch the branch, inspect ongoing work and create a f
 
 ## Suggested first assignment for a new agent
 
-Work on [`Yang37.PrincipalComparison`](Paper60/Yang37Picard.lean). Let D be `fourierDifference` on X₁(37). For n = 3, 7 and 21 prove that nD is principal exactly when its row coordinates belong to the [Yang lattice](Paper60/Yang37.lean). The finite calculation rules out membership for 3 and 7 and proves membership for 21. Thus a first milestone is the forward implication for n = 7, which would rule out order seven. For n = 21 only the reverse implication is needed.
+Continue the small-level classification at X₁(22). Read [`X1Covers.cover_22`](Paper60/SectionEight/X1Covers.lean) and check the degree-five unramified map to the genus-two X₀(22). First identify its deck group inside the automorphisms of the compact analytic X₁(22). Show that every automorphism normalizing this group induces an automorphism of X₀(22) and identify the kernel of descent. Check which base automorphisms lift. The next problem is to rule out additional conjugates of the deck group.
 
-The two analytic zero-cusp differences have the same order by the diamond action. [Fricke](Paper60/Yang37FibreFricke.lean) and [injectivity on cuspidal classes](Paper60/Yang37Inertia.lean) identify this order with that of D. The proof uses the elliptic stabilizers and needs no further descent of modular units to XΔ₃₇(37). The [marked fibres](Paper60/Yang37FibreMarked.lean) exhaust the two fibres over the standard cusps of X₀(37). Each marked cusp has [six distinct unramified lifts](Paper60/Yang37Fibre.lean). The theorem `remark93_of_principal_comparison` covers every point over zero other than the base cusp.
-
-Read the [Ogg comparison](notes/2026-12-13-ogg-reuse.md). Test a specialized level-37 statement using `fullYangCuspidalEquiv` on the Ogg pin. Check the divisor representatives, deleted row (37,1) and scalar extension to the complex curve. A source comparison across pins still requires a checked transfer to Paper 60. Use a new Yang37-prefixed module and leave shared imports, audit and FLT patches to the integrator.
+The [level 24 proof](Paper60/SectionEight/Central48Pair.lean) and [descent of meromorphic functions](Paper60/Yang37Descent.lean) may help. The deck group has order five here, so arguments specific to two involutions need to be reconsidered. Use new modules in `Paper60/SectionEight/` and leave shared audits and exports to the integrator.
 
 ## Independent work in priority order
 
@@ -63,12 +61,12 @@ The table retains the estimates from `47bb097`. No new cost estimate was made fo
 | Deferred Ogg comparisons | $400 | $400 |
 | **Total** | **$2,200** | **$1,930** |
 
-The $270 reduction spans two commits and several agents. The finite Yang proof adds no further deduction until its geometric comparison is established. See the [full estimate](notes/2026-12-13-costs.md) and [earlier $2,560 to $2,200 comparison](notes/2026-12-13-costs-baseline.md).
+The $270 reduction spans two commits and several agents. The table predates the analytic proof of Remark 9.3. See the [full estimate](notes/2026-12-13-costs.md) and [earlier $2,560 to $2,200 comparison](notes/2026-12-13-costs-baseline.md).
 
 ## Verification and handback
 
-* The three modules above built together. All **98** focused axiom reports passed the checks in `verify.sh`. The [Sage replay](certificates/extra/verify_trace_formula.py) checked all 40 rows against the outstanding list, PARI cusp forms and cuspidal modular symbols. From `lean/` run `sage -python certificates/extra/verify_trace_formula.py`.
-* The last combined main audit at `47bb097` recorded **797** reports. On this branch a build through the older level-63 dependency ran out of memory at `Level63CanonicalGeneratorsBatch13`. The level-24 proof now builds independently of that scan. The complete umbrella build and expanded main audit still need a replay with `bash verify.sh` from `lean/` on a machine with sufficient memory.
+* All **126** focused axiom reports for the three imports above passed the checks in `verify.sh`. The changed level-37 files and `GeneralizedEta` were compiled directly with the pinned Lean environment. A Lake rebuild of the older `GenusEnumeration.Result` ran out of memory. For that dependency and the level-13 imports we reused compiled files from a checkout with matching source files. The commands above describe a fresh replay with sufficient memory. The [Sage replay](certificates/extra/verify_trace_formula.py) checked all 40 rows against the outstanding list, PARI cusp forms and cuspidal modular symbols. From `lean/` run `sage -python certificates/extra/verify_trace_formula.py`.
+* The last combined main audit at `47bb097` recorded **797** reports. The level-24 and level-37 proofs can be checked independently of the level-63 scans. The complete umbrella build and expanded main audit still need a replay with `bash verify.sh` from `lean/` on a machine with sufficient memory.
 * The [previous companion replay](notes/2026-12-13-cm-restriction.md#replay) recorded **132** gonality and **462** FLT reports. These companion sources are unchanged on this branch. Neither companion is implied by the main audit. Follow the [FLT replay](companions/ogg-port/README.md#replay) or [gonality instructions](companions/gonality/README.md#reusing-the-proofs) when working there.
 * Build each changed module on its own pin. Inspect hypotheses and `#print axioms` for every endpoint. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. A theorem conditional on the target input remains conditional.
 * Send the integrator the branch, commit, file list, named declarations, unresolved hypotheses and replay commands. The integrator owns `Paper60.lean`, `Audit.lean`, shared certificate lists, FLT patches and status. After staging all new files, regenerate the repository checksums from the repository root with `bash code/make_manifest.sh`, stage `MANIFEST.sha256`, and run `sha256sum -c MANIFEST.sha256`.

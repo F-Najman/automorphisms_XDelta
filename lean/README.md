@@ -3,7 +3,7 @@
 This is the Lean development for Filip Najman's *Automorphisms of the modular curves X_Δ(N)*. It includes the checked Paper 60 source package and the FLT comparison developed on the same Mathlib pin. The working manuscript revision is `395e542`, which adds Remark 7.3 to the public preprint. [Preprint](https://hexagonmath.org/2611.00443v1)
 
 - [Start here for the next assignment, costs and replay checks](HANDOFF.md)
-- [Remark 9.3 and the Ogg/CES comparison](notes/2026-12-13-ogg-reuse.md)
+- [Proof of Remark 9.3](notes/2026-12-13-remark93.md) · [Ogg/CES comparison](notes/2026-12-13-ogg-reuse.md)
 - [Theorem status and open work](STATUS.md)
 - [Assignments and collaboration](AGENTS.md)
 - [FLT replay and mathematical interfaces](companions/ogg-port/README.md)
