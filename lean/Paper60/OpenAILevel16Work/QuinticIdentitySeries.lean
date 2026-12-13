@@ -36,7 +36,7 @@ set_option maxRecDepth 10000 in
 private theorem xJet_cert : X ^ 11 ∣ -prefactorProduct mx (X : Polynomial ℤ) -
     xJet X * prefactorProduct (fun i ↦ -mx i) X := by
   unfold prefactorProduct
-  norm_num [Fin.prod_univ_succ, mx, xJet, leadingFactors]
+  norm_num [Fin.prod_univ_succ, mx, xJet, leadingFactors, IndependentWork.EulerProductAtCusp.leadingFactors]
   apply dvd11_of_finCheck
   ring_nf
   intro i
@@ -47,7 +47,7 @@ set_option maxRecDepth 10000 in
 private theorem yJet_cert : X ^ 11 ∣ 2 * prefactorProduct my (X : Polynomial ℤ) -
     yJet X * prefactorProduct (fun i ↦ -my i) X := by
   unfold prefactorProduct
-  norm_num [Fin.prod_univ_succ, my, yJet, leadingFactors]
+  norm_num [Fin.prod_univ_succ, my, yJet, leadingFactors, IndependentWork.EulerProductAtCusp.leadingFactors]
   apply dvd11_of_finCheck
   ring_nf
   intro i
@@ -76,7 +76,7 @@ private theorem evalAt_continuous (p : Polynomial ℤ) : Continuous fun q : ℂ 
 
 @[simp] private theorem evalAt_prefactorProduct (q : ℂ) (e : Fin 8 → ℤ) :
     evalAt q (prefactorProduct e X) = prefactorProduct e q := by
-  simp [prefactorProduct, leadingFactors]
+  simp [prefactorProduct, leadingFactors, IndependentWork.EulerProductAtCusp.leadingFactors]
 
 @[simp] private theorem evalAt_xJet (q : ℂ) : evalAt q (xJet X) = xJet q := by
   simp only [xJet, map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_ofNat, evalAt_X]
