@@ -28,3 +28,15 @@ The main [audit](Audit.lean) and [full gonality audit](companions/gonality/Audit
 5. **Table 1.** Resolve the remaining candidate orders for rows 6, 10, 16, 17, 20, 27 and 37 in [NearHurwitzWork](Paper60/NearHurwitzWork).
 
 The ready targets can be developed on distinct branches. Cross-project model and reduction work should be coordinated with the Ogg formalization. [Contributor instructions](AGENTS.md)
+
+## Work in progress on `codex/paper60-cusps-and-small-levels`
+
+This branch starts at the integrated handoff `47bb097`. The current assignments are
+
+* Remark 9.3 — identify the marked cusp fibres of the degree-six map from X₁(37)
+  and use the two elliptic stabilizers to descend principal divisors supported on cusps.
+  The comparison with the Ogg presentation is a separate step.
+* Section 8 — analyze the action on the three cosets of the modular subgroup of
+  X₁(24) under the remaining order-48 hypothesis.
+* Section 7 — test additional divisor-level trace certificates for the residual
+  X₀ list, checking the prime and strict inequality at each target.
