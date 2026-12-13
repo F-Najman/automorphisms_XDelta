@@ -1083,3 +1083,32 @@ end
 #print axioms Paper60.SectionEight.Central48Covers.cover_seven
 #print axioms Paper60.SectionEight.Central48.classification_24
 #print axioms Paper60.SectionEight.Central48.card_aut_ne_48
+
+-- Remark 9.3. Two eta units and the Riemann–Roch lower bound.
+#print axioms Paper60.IndependentWork.GeneralizedEta.etaProd_growth_at_cusp_gcd
+#print axioms Paper60.Yang37.etaUnit_invariant
+#print axioms Paper60.Yang37.etaUnit_ne_zero
+#print axioms Paper60.Yang37.etaUnit_exists
+#print axioms Paper60.Yang37.width_one
+#print axioms Paper60.Yang37.order_of_growth
+#print axioms Paper60.Yang37.order_of_bounded
+#print axioms Paper60.Yang37.cusp_dichotomy
+#print axioms Paper60.Yang37.fourier_coeff
+#print axioms Paper60.Yang37.fourier_coeff_else
+#print axioms Paper60.Yang37.liftedDivisor_off
+#print axioms Paper60.Yang37.signed_bernoulli
+#print axioms Paper60.Yang37.etaUnit_marked_growth
+#print axioms Paper60.Yang37.etaUnit_bounded
+#print axioms Paper60.Yang37.etaUnit_order_bound
+#print axioms Paper60.Yang37.liftedDivisor_degree
+#print axioms Paper60.Yang37.etaUnit_divisor
+#print axioms Paper60.Yang37.target_principal
+#print axioms Paper60.Yang37.order_dvd_twenty_one
+#print axioms Paper60.Yang37.five_principal_divisors
+#print axioms Paper60.Yang37.five_orders_impossible
+#print axioms Paper60.Yang37.exclude_small
+#print axioms Paper60.Yang37.infinity_order
+#print axioms Paper60.Yang37.fourier_order
+#print axioms Paper60.Yang37.principal_iff
+#print axioms Paper60.Yang37.principalComparison
+#print axioms Paper60.Yang37.remark93
