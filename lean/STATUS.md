@@ -66,3 +66,9 @@ list against the successive exclusions and verifies the traces by PARI cusp
 forms and by cuspidal modular symbols. The analytic conclusion
 `strictTrace_of_comparison` still assumes the trace formula for the actual
 operator. All 40 levels remain on the unconditional list.
+
+[Yang37.pullback_coordinates](Paper60/Yang37Fibre.lean) identifies both
+marked differences with the signed Yang vectors after pulling back and
+evaluating the retained rows. Each marked fibre has six distinct points,
+all with multiplicity one, for both [cusp families](Paper60/Yang37FibreLabels.lean).
+The computed order 21 concerns the lattice quotient of these coordinates.
