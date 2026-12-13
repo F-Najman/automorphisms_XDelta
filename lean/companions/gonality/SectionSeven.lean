@@ -1,5 +1,5 @@
 import HeckeApplications
-import Paper60.SectionSeven.Coverage
+import Paper60.SectionSeven.ResidualCoverage
 import Paper60.SectionSeven.CM
 import Paper60.SectionSeven.X1
 
@@ -48,14 +48,20 @@ theorem gonalityOrTrace_above_500 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 500 < N)
     gonalityOrTrace Δ (leastMissingPrime N) :=
   (largeLevels hn Δ.index_pos).imp_left (strict_gammaDelta_of_pointCount Δ hs)
 
-/-- Only the full diamond quotient at one of the 107 residual levels can remain. -/
-theorem sectionSeven_reduction (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N) :
-    (∃ p, p.Prime ∧ ¬ p ∣ N ∧ gonalityOrTrace Δ p) ∨ (Δ = ⊤ ∧ N ∈ residualX0) := by
-  rcases numericalAbove200 hn Δ.index_pos with h | ⟨p, hp, hg, ht⟩ | ⟨hi, hm⟩
+/-- Only the full diamond quotient at one of the 65 remaining levels can remain. -/
+theorem sectionSeven_reduction_refined (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N) :
+    (∃ p, p.Prime ∧ ¬ p ∣ N ∧ gonalityOrTrace Δ p) ∨ (Δ = ⊤ ∧ N ∈ openX0) := by
+  rcases numericalAbove200_refined hn Δ.index_pos with h | ⟨p, hp, hg, ht⟩ | ⟨hi, hm⟩
   · obtain ⟨hp, hg⟩ := leastMissingPrime_spec (NeZero.ne N)
     exact Or.inl ⟨_, hp, hg, Or.inl (strict_gammaDelta_of_pointCount Δ hs h)⟩
   · exact Or.inl ⟨p, hp, hg, Or.inr ht⟩
   · exact Or.inr ⟨Subgroup.index_eq_one.mp hi, hm⟩
+
+/-- The earlier reduction follows by forgetting the new certificates. -/
+theorem sectionSeven_reduction (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N) :
+    (∃ p, p.Prime ∧ ¬ p ∣ N ∧ gonalityOrTrace Δ p) ∨ (Δ = ⊤ ∧ N ∈ residualX0) :=
+  (sectionSeven_reduction_refined Δ hs hn).imp_right fun h ↦
+    ⟨h.1,(List.mem_filter.mp h.2).1⟩
 
 theorem gonalityOrTrace_intermediate (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N)
     (hne : Δ ≠ ⊤) : ∃ p, p.Prime ∧ ¬ p ∣ N ∧ gonalityOrTrace Δ p :=
@@ -79,6 +85,14 @@ theorem intermediate_numerical_of_character_bounds (hs : (-1 : (ZMod N)ˣ) ∈ �
 
 /-- The actual CM cusp-space inequality and either strict numerical inequality of
 Proposition 4.1(a,c) for the full diamond quotient at squarefree level. -/
+theorem squarefree_X0_numerical_refined (hn : 200 < N) (hsq : Squarefree N)
+    (hex : N ∉ openX0) :
+    2 * Module.finrank ℂ (cmSubspace N 1) + 1 < Analytic.genus (Gamma0 N) ∧
+      ∃ p, p.Prime ∧ ¬ p ∣ N ∧ gonalityOrTrace (N := N) ⊤ p := by
+  refine ⟨cm_inequality_gamma0_of_squarefree N hn hsq, ?_⟩
+  exact (sectionSeven_reduction_refined (N := N) ⊤ (Subgroup.mem_top _) hn).resolve_right
+    (fun h => hex h.2)
+
 theorem squarefree_X0_numerical (hn : 200 < N) (hsq : Squarefree N)
     (hex : N ∉ residualX0) :
     2 * Module.finrank ℂ (cmSubspace N 1) + 1 < Analytic.genus (Gamma0 N) ∧

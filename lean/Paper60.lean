@@ -225,3 +225,15 @@ import Paper60.SectionSeven.Check222
 import Paper60.SectionSeven.TraceTransfer
 import Paper60.SectionEight.PointCount
 import Paper60.SectionSeven.Coverage
+import Paper60.CMBridgeWork.OddCharacterCount
+import Paper60.CMBridgeWork.ThetaMultiplicity
+import Paper60.CMBridgeWork.RibetReduction
+import Paper60.CMBridgeWork.RibetBound
+import Paper60.CMBridgeWork.RibetModulus
+import Paper60.CMBridgeWork.RibetEuler
+import Paper60.SectionSeven.Ribet
+import Paper60.SectionSeven.ResidualCoverage
+import Paper60.SectionEight.X1Covers
+import Paper60.SectionEight.X1Fields
+import Paper60.SectionEight.X1Descent
+import Paper60.NearHurwitzWork.RefineHurwitz

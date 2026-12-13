@@ -149,8 +149,10 @@ example : Nat.card (Analytic.projectiveGroup (gammaDelta 630 ExceptionalCusps.de
 #print axioms Paper60.GonalityBridge.strict_gammaDelta_above_500
 #print axioms Paper60.GonalityBridge.gonalityOrTrace_above_500
 #print axioms Paper60.GonalityBridge.sectionSeven_reduction
+#print axioms Paper60.GonalityBridge.sectionSeven_reduction_refined
 #print axioms Paper60.GonalityBridge.gonalityOrTrace_intermediate
 #print axioms Paper60.GonalityBridge.squarefree_X0_numerical
+#print axioms Paper60.GonalityBridge.squarefree_X0_numerical_refined
 #print axioms Paper60.GonalityBridge.squarefree_X0_above_500
 #print axioms Paper60.GonalityBridge.numerical_above_500_of_ribetHeckeCount
 #print axioms Paper60.GonalityBridge.strict_X1_above_60

@@ -780,3 +780,134 @@ example : Paper60.CMBridgeWork.DimensionBridge.RibetHeckeCount → (2 * Module.f
 #print axioms Paper60.SectionSeven.strictTraceDelta_444
 #print axioms Paper60.SectionSeven.allIntermediate
 #print axioms Paper60.SectionSeven.numericalAbove200
+#print axioms Paper60.CMBridgeWork.CharacterExtension.extend
+
+-- §6. The character count is unconditional. Keep the two existence
+-- statements explicit when passing to actual CM newforms.
+section
+open Paper60.CMBridgeWork Paper60.CMBridgeWork.IdealCharacters
+open NumberField
+
+example (K : Type) [Field K] [NumberField K] (σ : K →+* ℂ) (D : ℕ)
+    (hK : Module.finrank ℚ K = 2) (hd : discr K = -(D : ℤ)) :
+    BridgeAssembly.HeckeCharCount K σ D :=
+  heckeCharCount σ hK hd (hd ▸ TauCeti.Multiquadratic.isFundamentalDiscr_discr hK)
+
+example : ThetaModularity → RibetUnramified → DimensionBridge.RibetHeckeCount :=
+  ribetHeckeCount_of_unramified
+
+example : ThetaGoodPrimes → RibetUnramified → DimensionBridge.RibetHeckeCount :=
+  ribetHeckeCount_of_goodPrimes
+
+example (hr : RibetModulus) (N : ℕ) [NeZero N] (χ : (ZMod N)ˣ →* ℂˣ)
+    (hχ : DimensionBridge.IsEvenChar χ) :
+    (Module.finrank ℂ (DimensionBridge.cmSubspace N χ) : ℤ) ≤ DimensionBridge.B N χ :=
+  cm_upper_of_modulus hr hχ
+
+end
+
+#print axioms Paper60.CMBridgeWork.IdealCharacters.part_compatible
+#print axioms Paper60.CMBridgeWork.IdealCharacters.card_fiber
+#print axioms Paper60.CMBridgeWork.IdealCharacters.primitive_iff
+#print axioms Paper60.CMBridgeWork.IdealCharacters.card_primitive_fiber
+#print axioms Paper60.CMBridgeWork.IdealCharacters.theta_iff
+#print axioms Paper60.CMBridgeWork.IdealCharacters.units_pm
+#print axioms Paper60.CMBridgeWork.IdealCharacters.count_via_parts
+#print axioms Paper60.CMBridgeWork.IdealCharacters.fixed_count
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exact_crt
+#print axioms Paper60.CMBridgeWork.IdealCharacters.allowed_product
+#print axioms Paper60.CMBridgeWork.IdealCharacters.LocalShape.count
+#print axioms Paper60.CMBridgeWork.IdealCharacters.global_injective
+#print axioms Paper60.CMBridgeWork.IdealCharacters.global_surjective
+#print axioms Paper60.CMBridgeWork.IdealCharacters.quadratic_shape
+#print axioms Paper60.CMBridgeWork.IdealCharacters.lemma62
+#print axioms Paper60.CMBridgeWork.IdealCharacters.lemma62_odd
+#print axioms Paper60.CMBridgeWork.IdealCharacters.heckeCharCount
+#print axioms Paper60.CMBridgeWork.IdealCharacters.prime_separation
+#print axioms Paper60.CMBridgeWork.IdealCharacters.primitive_ext
+#print axioms Paper60.CMBridgeWork.IdealCharacters.primitive_eq_of_coefficients
+#print axioms Paper60.CMBridgeWork.IdealCharacters.unique_theta_character
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaSeries_count
+#print axioms Paper60.CMBridgeWork.IdealCharacters.theta_nebentypus
+#print axioms Paper60.CMBridgeWork.IdealCharacters.heckeRibet
+#print axioms Paper60.CMBridgeWork.IdealCharacters.cmInputs
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ribetHeckeCount
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ribet_upper
+#print axioms Paper60.CMBridgeWork.IdealCharacters.cm_upper
+#print axioms Paper60.CMBridgeWork.IdealCharacters.intCast_mem_prime_pow_iff
+#print axioms Paper60.CMBridgeWork.IdealCharacters.units_factorPow_surjective
+#print axioms Paper60.CMBridgeWork.IdealCharacters.card_units_prime_pow
+#print axioms Paper60.CMBridgeWork.IdealCharacters.card_units_mul_of_isCoprime
+#print axioms Paper60.CMBridgeWork.IdealCharacters.units_factor_pow_mul_surjective
+#print axioms Paper60.CMBridgeWork.IdealCharacters.inert_prime_ideal
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ramified_prime_ideal
+#print axioms Paper60.CMBridgeWork.IdealCharacters.split_prime_ideals
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaInduces_of_prime_thetaCoeff
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaCoeff_inert_prime
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaCoeff_inert_prime_sq
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaCoeff_ramified_prime
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaCoeff_split_prime
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaCoeff_split_prime_sq
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaCoeff_prime_sq_sub_thetaCoeff_sq
+#print axioms Paper60.CMBridgeWork.IdealCharacters.twoPrimePowers_sup
+#print axioms Paper60.CMBridgeWork.IdealCharacters.twoPrimePowers_inf
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_twoPrimePowers_of_dvd_normalized
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_twoPrimePowers_of_dvd
+#print axioms Paper60.CMBridgeWork.IdealCharacters.twoPrimePowers_injective
+#print axioms Paper60.CMBridgeWork.IdealCharacters.twoPrimePowers_one_right_injective
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.level_and_form
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.eq
+#print axioms Paper60.CMBridgeWork.IdealCharacters.RibetExistence.atLevel
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ribetExistence_of_away
+#print axioms Paper60.CMBridgeWork.IdealCharacters.theta_nebentypus_away
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ribetHeckeCount_of_away
+#print axioms Paper60.CMBridgeWork.IdealCharacters.RibetAwayAtLevel.divisibility
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaIndex_count
+#print axioms Paper60.CMBridgeWork.IdealCharacters.index_le_thetaIndex
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_primitive
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaCoeff_eq_of_agree
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.primitive
+#print axioms Paper60.CMBridgeWork.IdealCharacters.RibetModulus.divisibility
+#print axioms Paper60.CMBridgeWork.IdealCharacters.RibetUnramified.away
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ribetHeckeCount_of_unramified
+#print axioms Paper60.CMBridgeWork.IdealCharacters.matchesAway_iff_trace_det
+#print axioms Paper60.CMBridgeWork.IdealCharacters.cm_upper_of_modulus
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exact_of_common_pullback
+#print axioms Paper60.CMBridgeWork.IdealCharacters.primitive_ext_away
+#print axioms Paper60.CMBridgeWork.IdealCharacters.primitive_eq_of_coefficients_away
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.unique_character
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaModularity.goodPrimes
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaGoodPrimes.exists_match
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ribetAtLevel_of_goodPrimes
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ribetHeckeCount_of_goodPrimes
+
+#print axioms Paper60.SectionSeven.cm_inequality_of_ribetDivisibility
+#print axioms Paper60.SectionSeven.cm_inequality_gammaDelta_of_ribetDivisibility
+#print axioms Paper60.SectionSeven.Residual.trace_ge_matrix
+#print axioms Paper60.SectionSeven.Residual.strictTrace_of_degeneracy
+#print axioms Paper60.SectionSeven.Residual.etaCoeff_of_stages
+#print axioms Paper60.SectionSeven.residualTraceLevels_spec
+#print axioms Paper60.SectionSeven.residualTrace
+#print axioms Paper60.SectionSeven.openX0_spec
+#print axioms Paper60.SectionSeven.numericalAbove200_refined
+#print axioms Paper60.NearHurwitzWork.not_perfect_of_index_seven
+#print axioms Paper60.NearHurwitzWork.perfect_of_hurwitz_bound
+#print axioms Paper60.NearHurwitzWork.table1_row6_genus_card_aut_refined
+#print axioms Paper60.NearHurwitzWork.table1_row27_genus_card_aut_refined
+#print axioms Paper60.SectionEight.X1Covers.cover_21
+#print axioms Paper60.SectionEight.X1Covers.cover_22
+#print axioms Paper60.SectionEight.X1Covers.cover_24
+#print axioms Paper60.SectionEight.X1Covers.cover_30
+#print axioms Paper60.SectionEight.X1Descent.isModular_iff_descends_21
+#print axioms Paper60.SectionEight.X1Descent.isModular_iff_descends_24
+#print axioms Paper60.SectionEight.X1Descent.card_descends_21
+#print axioms Paper60.SectionEight.X1Descent.card_descends_24
+#print axioms Paper60.SectionEight.X1Descent.deck_involution_21
+#print axioms Paper60.SectionEight.X1Descent.deck_involution_24
+#print axioms Paper60.SectionEight.X1Descent.corollary_1_2_at_21_iff_centrality
+#print axioms Paper60.SectionEight.X1Descent.corollary_1_2_at_24_iff_centrality
+#print axioms Paper60.SectionEight.X1Fields.finrank_x1_x0_22
+#print axioms Paper60.SectionEight.X1Fields.finrank_x1_x0_30
+#print axioms Paper60.SectionEight.X1Fields.squareRoot_presentation_21
+#print axioms Paper60.SectionEight.X1Fields.squareRoot_presentation_24
+#print axioms Paper60.SectionSeven.cm_inequality_gammaDelta_of_ribetModulus

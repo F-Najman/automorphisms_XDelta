@@ -7,8 +7,8 @@ For parallel work, take one bounded target in a dedicated branch or worktree. As
 | Assignment | Suggested file scope |
 | --- | --- |
 | Primitive irreducibility and twists | `companions/ogg-port/CheckPrimitive*.lean` |
-| Residual X₀ trace certificates | New level files under `Paper60/SectionSeven/`, using `residualX0` |
-| CM character bounds | `Paper60/CMBridgeWork/` and the interface in `Paper60/SectionSeven/CM.lean` |
+| Residual X₀ trace certificates | New level files under `Paper60/SectionSeven/`, using `openX0` from `ResidualCoverage.lean` |
+| CM newforms | Use [the existing count](notes/2026-12-13-ribet-count.md). Work on `RibetModulus` or `ThetaGoodPrimes` in a new module under `Paper60/CMBridgeWork/`. |
 
 Check the exact field, subgroup, operators and normalization on the targeted declaration. In particular, the native FLT diamond index differs by inversion from the positive geometric diamond in the descent argument. A checked conditional theorem keeps its hypotheses visible in the status page.
 
