@@ -54,9 +54,9 @@ The ready targets can be developed on distinct branches. Cross-project model and
 
 ### In progress · Remark 9.3
 
-The next target is the upper bound on the actual analytic curve. Construct
-the level-37 generalized eta product with exponents `exponents false`.
-Use the exact cusp scaling factor and the width-one charts to bound the
-orders at the 18 signed Fourier cusps. Boundedness at the other cusps
-and degree zero should then identify its divisor with 21 times
-`fourierDifference`. This would leave the lower bounds at 3 and 7.
+[Two eta products](Paper60/Yang37Unit.lean) give [two principal relations](Paper60/Yang37Principal.lean)
+on the compact analytic intermediate curve. Write P, Q, R for the points above
+infinity labelled by 1, 2, 4. We have 21[Q−P] = 0 and [R−P] = 5[Q−P].
+In particular the orders in Remark 9.3 divide 21. If 3 or 7 annihilates [Q−P],
+the [five principal divisors](Paper60/Yang37Five.lean) would give five functions
+in L(7R) with distinct orders at P. The remaining step is the Riemann–Roch contradiction.
