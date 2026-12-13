@@ -237,3 +237,12 @@ import Paper60.SectionEight.X1Covers
 import Paper60.SectionEight.X1Fields
 import Paper60.SectionEight.X1Descent
 import Paper60.NearHurwitzWork.RefineHurwitz
+import Paper60.CMBridgeWork.RibetRestriction
+import Paper60.CMBridgeWork.RibetRay
+import Paper60.CMBridgeWork.ThetaForwardCusps
+import Paper60.SectionSeven.ExtraCoverage
+import Paper60.SectionEight.Central21
+import Paper60.SectionEight.Central24
+import Paper60.SectionEight.Central80
+import Paper60.CMBridgeWork.RibetField
+import Paper60.CMBridgeWork.RibetRamification

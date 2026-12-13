@@ -88,12 +88,18 @@ For CM forms, vanishing of the primitive Fourier coefficients at good inert prim
 
 At squarefree ambient level the geometric comparisons give simultaneous Galois, Hecke and diamond coordinates for the entire Tate module. On the full diamond quotient all the corresponding classical primitive forms have trivial nebentypus and no CM. The squarefree full diamond quotient has an explicit non-CM realization with an empty CM quotient, conditional on restriction irreducibility and the twist conductor condition. Its restriction hypothesis reduces to the Ribet input at each primitive level. Independently of squarefreeness, the exact arithmetic Tate rank is twice the analytic genus. A surjective CM projection of rank $2g_{\mathrm{CM}}$ therefore determines the dimension of the non-CM part used by Corollary 3.4 and Proposition 3.5. [Squarefree coordinates and CM vanishing](CheckSquarefreeFullTateDecomposition.lean) · [Non-CM realization](CheckSquarefreeNonCMRealization.lean) · [Exact rank](CheckArithmeticTateGenusRank.lean) · [Rank-nullity in Section 3](CheckSectionThreeCMRank.lean)
 
+## CM restriction and inertia
+
+[CheckRibetTate](CheckRibetTate.lean) constructs the continuous character of the quadratic subgroup from the actual CM newform. [Inertia](CheckRibetInertia.lean) and [vanishing](CheckRibetVanishing.lean) control the discriminant and give unconditional CM vanishing at levels supported on primes congruent to 1 modulo 4. The [inertia patch](flt-inertia-lean-4.37.patch) changes one Mathlib lemma name to `isCyclic_of_injective_ringHom` in the proof of the restriction of inertia to a number field.
+
+The [Frobenius weights](CheckRibetWeights.lean) and [rational principal-ideal relation](CheckRibetRational.lean) are checked. [CheckRibetRay](CheckRibetRay.lean) uses the open input `Paper60.OggPort.Ribet.Reciprocity` for general principal ideals and the modulus bound. See the [proof map](../../notes/2026-12-13-cm-restriction.md) for the exact dependencies.
+
 ## Replay
 
 Run `bash companions/ogg-port/replay.sh PATH_TO_FLT` from the Lean project. `PATH_TO_FLT`
 should be a dedicated checkout pinned to FLT `6e837e75355538c7f80bab5b956861e86c4eacc2`.
 See the [checkout and command](../../README.md#flt-companion). The runner builds Paper 60 and the
-Tau Ceti modules imported by the companion, applies the four local FLT patches, and checks
+Tau Ceti modules imported by the companion, applies the five local FLT patches, and checks
 the companion modules in dependency order. The [arithmetic oldforms patch](flt-arithmetic-oldforms-lean-4.37.patch)
 updates the pinned Chebotarev, Tate continuity and degeneracy dependencies for Lean 4.37. A checked copy of the Paper 63 divisor rigidity lemma
 supplies the Hecke companion input.

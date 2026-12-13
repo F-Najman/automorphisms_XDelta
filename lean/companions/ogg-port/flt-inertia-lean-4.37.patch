@@ -1,0 +1,9 @@
+diff --git a/P2M/Sol/S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.lean b/P2M/Sol/S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.lean
+index 2c548929..b7f56a9a 100644
+--- a/P2M/Sol/S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.lean
++++ b/P2M/Sol/S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.lean
+@@ -1241,3 +1241,3 @@ theorem isCyclic_range_tameChar [Finite (B ⧸ 𝔓)] : IsCyclic (tameChar (G :=
+   letI : Field (B ⧸ 𝔓) := Ideal.Quotient.field 𝔓
+-  exact isCyclic_of_subgroup_isDomain ((Units.coeHom (B ⧸ 𝔓)).comp (tameChar (G := G) 𝔓 hϖP hgen hreg).range.subtype)
++  exact isCyclic_of_injective_ringHom ((Units.coeHom (B ⧸ 𝔓)).comp (tameChar (G := G) 𝔓 hϖP hgen hreg).range.subtype)
+     (Units.val_injective.comp Subtype.val_injective)

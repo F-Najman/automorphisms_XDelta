@@ -1,5 +1,5 @@
 import HeckeApplications
-import Paper60.SectionSeven.ResidualCoverage
+import Paper60.SectionSeven.ExtraCoverage
 import Paper60.SectionSeven.CM
 import Paper60.SectionSeven.X1
 
@@ -48,6 +48,15 @@ theorem gonalityOrTrace_above_500 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 500 < N)
     gonalityOrTrace Δ (leastMissingPrime N) :=
   (largeLevels hn Δ.index_pos).imp_left (strict_gammaDelta_of_pointCount Δ hs)
 
+/-- Only the full diamond quotient in the explicitly enumerated list can remain. -/
+theorem sectionSeven_reduction_extra (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N) :
+    (∃ p, p.Prime ∧ ¬ p ∣ N ∧ gonalityOrTrace Δ p) ∨ (Δ = ⊤ ∧ N ∈ outstandingX0) := by
+  rcases numericalAbove200_extra hn Δ.index_pos with h | ⟨p, hp, hg, ht⟩ | ⟨hi, hm⟩
+  · obtain ⟨hp, hg⟩ := leastMissingPrime_spec (NeZero.ne N)
+    exact Or.inl ⟨_, hp, hg, Or.inl (strict_gammaDelta_of_pointCount Δ hs h)⟩
+  · exact Or.inl ⟨p, hp, hg, Or.inr ht⟩
+  · exact Or.inr ⟨Subgroup.index_eq_one.mp hi, hm⟩
+
 /-- Only the full diamond quotient at one of the 65 remaining levels can remain. -/
 theorem sectionSeven_reduction_refined (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N) :
     (∃ p, p.Prime ∧ ¬ p ∣ N ∧ gonalityOrTrace Δ p) ∨ (Δ = ⊤ ∧ N ∈ openX0) := by
@@ -82,6 +91,16 @@ theorem intermediate_numerical_of_character_bounds (hs : (-1 : (ZMod N)ˣ) ∈ �
       ∃ p, p.Prime ∧ ¬ p ∣ N ∧ gonalityOrTrace Δ p :=
   ⟨cm_inequality_gammaDelta_of_character_bounds N Δ hs hchars,
     gonalityOrTrace_intermediate Δ hs hn hne⟩
+
+/-- The actual CM cusp-space inequality and either strict numerical inequality of
+Proposition 4.1(a,c) for the full diamond quotient at squarefree level. -/
+theorem squarefree_X0_numerical_extra (hn : 200 < N) (hsq : Squarefree N)
+    (hex : N ∉ outstandingX0) :
+    2 * Module.finrank ℂ (cmSubspace N 1) + 1 < Analytic.genus (Gamma0 N) ∧
+      ∃ p, p.Prime ∧ ¬ p ∣ N ∧ gonalityOrTrace (N := N) ⊤ p := by
+  refine ⟨cm_inequality_gamma0_of_squarefree N hn hsq, ?_⟩
+  exact (sectionSeven_reduction_extra (N := N) ⊤ (Subgroup.mem_top _) hn).resolve_right
+    (fun h => hex h.2)
 
 /-- The actual CM cusp-space inequality and either strict numerical inequality of
 Proposition 4.1(a,c) for the full diamond quotient at squarefree level. -/
