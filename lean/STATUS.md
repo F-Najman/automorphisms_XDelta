@@ -58,3 +58,11 @@ positive level. The same module proves `invariant_of_fixed` by evaluating the
 constant quotient at a fixed point and `class_zero_of_invariant` for the
 resulting principal divisor. The next step is to supply the fixed points and
 generation argument for Δ₃₇.
+
+[ResidualTraceFormula.strict_scaledSquareTrace](Paper60/SectionSeven/ResidualTraceFormula.lean)
+proves the strict inequality for the arithmetic expression at all 40 listed
+levels. The [Sage check](certificates/extra/verify_trace_formula.py) matches the
+list against the successive exclusions and verifies the traces by PARI cusp
+forms and by cuspidal modular symbols. The analytic conclusion
+`strictTrace_of_comparison` still assumes the trace formula for the actual
+operator. All 40 levels remain on the unconditional list.
