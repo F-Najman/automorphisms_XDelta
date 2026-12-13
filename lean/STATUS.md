@@ -51,3 +51,12 @@ The ready targets can be developed on distinct branches. Cross-project model and
   forms and by cuspidal modular symbols. The analytic conclusion
   `strictTrace_of_comparison` still assumes the trace formula for the actual
   operator. All 40 levels remain on the unconditional list.
+
+### In progress · Remark 9.3
+
+The next target is the upper bound on the actual analytic curve. Construct
+the level-37 generalized eta product with exponents `exponents false`.
+Use the exact cusp scaling factor and the width-one charts to bound the
+orders at the 18 signed Fourier cusps. Boundedness at the other cusps
+and degree zero should then identify its divisor with 21 times
+`fourierDifference`. This would leave the lower bounds at 3 and 7.
