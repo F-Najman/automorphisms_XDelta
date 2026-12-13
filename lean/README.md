@@ -5,6 +5,8 @@ This is the Lean development for Filip Najman's *Automorphisms of the modular cu
 - [Theorem status and open work](STATUS.md)
 - [Assignments and collaboration](AGENTS.md)
 - [FLT replay and mathematical interfaces](companions/ogg-port/README.md)
+- [Full gonality replay with Paper 63](companions/gonality/README.md#reusing-the-proofs)
+- [Level 222 trace certificate](notes/2026-12-13-level222.md)
 - [Certificate inputs for level 63](certificates/level63/README.md)
 - [Paper computations](../README.md)
 

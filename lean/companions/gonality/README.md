@@ -12,9 +12,22 @@ The gonality is taken on the meromorphic function field of `Paper60.Analytic.Cur
 
 For each of the 107 levels on the scan outside 510, 540, 570, 600, 630 and 840, `Paper60.GonalityBridge.scan_X0_strict` proves that the actual complex gonality of $X_0(N)$ exceeds $2(\ell+1)$, where ℓ is the least prime away from $N$. Changing the good prime while keeping that threshold fixed cannot clear any of the six remaining levels with this estimate. Reinstating the levels on the paper’s CM exception list leaves exactly 19. The computation certifies the list reduction. Proving the CM or modular-symbol tests at the retained levels is separate work. The good-prime estimate suffices for all 107 conclusions independently of the classical Abramovich bound. [Prime comparison and exact list](PrimeScan.lean)
 
-## The large-level proof in the published paper
+## Section 7 without the spectral estimate
 
-Write $i$ for the index of Δ in the unit group and ℓ for the least good prime. The companion proves the strict gonality threshold on the actual curve for all $N>500$ and $i\ge2$ except $(N,i)=(630,2)$. It also proves it for $N>200$, $N\ne210$, $i\ge4$, and at $N=210$ for $i\ge7$. For $X_0(N)$ above level 500, whenever the paper’s numerical Abramovich test is strict, the good-prime estimate gives the required geometric inequality except at $N=1050,1260$. Lean verifies the numerical difference between the estimates in these three cases. The geometric use of Abramovich’s bound in those cases is still an external input. [Analytic statements](LargeLevelGonality.lean) · [Large least good primes](LargePrime.lean) · [Small primes](SmallPrime.lean) · [The $X_0$ comparison](X0Large.lean)
+Let ℓ be the least prime away from the level. For every signed Δ at every level above 500, [SectionSeven](SectionSeven.lean) gives one of the following two strict inequalities at ℓ.
+
+- The complex gonality is greater than $2(ℓ+1)$.
+- The real trace of the inverse-diamond-corrected Hecke square is greater than $(ℓ+1)^2$, with zero imaginary part.
+
+The point-count estimate misses exactly the eight index-one levels 510, 540, 570, 600, 630, 840, 1050 and 1260, and the index-two case at 630. All nine pairs have trace certificates. In particular, 630, 1050 and 1260 use the level-105 trace at 11. This proves the alternative without invoking Abramovich's theorem. The older [comparison of the bounds](LargeLevelGonality.lean) and [exceptional arithmetic calculations](ExceptionalCounts.md) remain available for the stronger goal of proving gonality alone.
+
+For levels above 200, `gonalityOrTrace_intermediate` covers every proper signed subgroup. The prime in the trace branch may differ from ℓ. For full diamond quotients the same alternative is proved outside `residualX0`, a [list of 107 levels up to 438](../../Paper60/SectionSeven/TraceTransfer.lean). This list concerns levels below 500. The earlier group of 107 successful entries in Remark 7.3 concerns levels above 500.
+
+The CM condition of Proposition 4.1(a,c) is separate. The [CM comparison](../../Paper60/SectionSeven/CM.lean) proves the cusp-space inequality at squarefree X₀ above 200. For general Δ it accepts individual character bounds. Outside the 58 levels of Proposition 6.9 those bounds follow given `RibetHeckeCount`. The numerical theorems alone do not prove the correspondence identity or the full automorphism classification.
+
+## Small levels
+
+The [enumeration](../../Paper60/SectionEight/PointCount.lean) proves exactly 978 of the 1,449 signed subgroups of genus at least two at levels 13 through 200 pass the least-prime point-count test. [SectionEight](SectionEight.lean) shows that at least 978 meet the actual gonality threshold and at least 979 satisfy the trace or gonality inequality, using the trace at 105. The strict gonality bound for X₁ holds at every level above 60.
 
 ## Hecke correspondences and cusp preservation in §§4–5
 
@@ -34,6 +47,13 @@ The public FLT replay builds the divisor rigidity and Hecke correspondence slice
 `HeckeDivisor.lean` using the pinned Paper 60 dependencies and `GonalityDivisorUniqueness.lean`.
 Follow the [FLT replay command](../ogg-port/README.md#replay) to check this slice and its consumers.
 
-The full gonality audit, including `Paper63AnalyticGonality` and the supersingular applications,
-also needs the corresponding Paper 63 proof modules on the same pins. The Lean sources for the
-Paper 60 side are here so the comparison can be replayed as those dependencies become available.
+The complete audit also uses [Paper 63](https://github.com/F-Najman/formalization_papers/tree/d545bab9ba483111ef6fcb3ef2a490ae46e157b6/gonality-density). With Paper 60 already built, run the following from the `lean` directory. The script checks the two projects' Lean and TauCeti pins and combines the compiled TauCeti modules in a temporary directory. It leaves both dependency trees untouched.
+
+```bash
+git clone https://github.com/F-Najman/formalization_papers.git ../../formalization_papers
+git -C ../../formalization_papers checkout --detach d545bab9ba483111ef6fcb3ef2a490ae46e157b6
+(cd ../../formalization_papers/gonality-density && lake build)
+python3 companions/gonality/verify-full.py ../../formalization_papers/gonality-density
+```
+
+For an existing built checkout at these pins, run just the last command with the actual path. It rebuilds the companion modules and checks every axiom report in [Audit.lean](Audit.lean).

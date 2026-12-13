@@ -1,4 +1,4 @@
-import Paper60.Levels
+import Paper60.SectionSeven.LargePrime
 
 /-!
 # The good-prime estimate in the scan of Proposition 7.1(c)
@@ -8,14 +8,6 @@ The arithmetic test compares the good-prime lower bound for gonality with
 -/
 
 namespace Paper60.Levels
-
-/-- The good-prime estimate exceeds the scan threshold after clearing denominators. -/
-def goodPrimeGonalityBound (n p : ℕ) : Prop :=
-  24 * (leastMissingPrime n + 1) * (p ^ 2 + 1) < psi n * (p - 1)
-
-instance (n p : ℕ) : Decidable (goodPrimeGonalityBound n p) := by
-  unfold goodPrimeGonalityBound
-  infer_instance
 
 /-- The levels where the good-prime estimate at the least good prime fails. -/
 def goodPrimeGonalityExceptions : List ℕ :=

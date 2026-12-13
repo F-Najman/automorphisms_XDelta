@@ -7,6 +7,8 @@ import ExceptionalCharacters
 import ExceptionalCounts
 import ExceptionalBoundaryThreshold
 import ExceptionalSupersingularGonality
+import SectionSeven
+import SectionEight
 
 open Paper60 CongruenceSubgroup TauCeti TauCeti.RiemannSurface
 open scoped MatrixGroups
@@ -142,3 +144,24 @@ example : Nat.card (Analytic.projectiveGroup (gammaDelta 630 ExceptionalCusps.de
 #print axioms Paper60.ExceptionalSupersingular.fixed_sum_bound
 #print axioms Paper60.ExceptionalSupersingular.geometric_gonality_at_least_twenty_four
 #print axioms Paper60.ExceptionalSupersingular.geometric_gonality_of_49_boundary_sections
+
+#print axioms Paper60.GonalityBridge.strict_gammaDelta_of_pointCount
+#print axioms Paper60.GonalityBridge.strict_gammaDelta_above_500
+#print axioms Paper60.GonalityBridge.gonalityOrTrace_above_500
+#print axioms Paper60.GonalityBridge.sectionSeven_reduction
+#print axioms Paper60.GonalityBridge.gonalityOrTrace_intermediate
+#print axioms Paper60.GonalityBridge.squarefree_X0_numerical
+#print axioms Paper60.GonalityBridge.squarefree_X0_above_500
+#print axioms Paper60.GonalityBridge.numerical_above_500_of_ribetHeckeCount
+#print axioms Paper60.GonalityBridge.strict_X1_above_60
+#print axioms Paper60.Hecke.correspondence_above_500
+#print axioms Paper60.Hecke.twisted_cusps_above_500
+#print axioms Paper60.Hecke.correspondence_X1_above_60
+#print axioms Paper60.GonalityBridge.gonalityOrTrace_above_438
+#print axioms Paper60.GonalityBridge.intermediate_numerical_of_character_bounds
+
+#print axioms Paper60.SectionEight.pointCount_le_strict
+#print axioms Paper60.SectionEight.strict_le_either
+#print axioms Paper60.SectionEight.small_levels_gonality
+#print axioms Paper60.SectionEight.level105_either
+#print axioms Paper60.SectionEight.small_levels_either
