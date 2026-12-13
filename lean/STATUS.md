@@ -85,3 +85,14 @@ supply the fixed points and generate the deck action modulo Γ₁.
 [fricke_pullback_coordinates](Paper60/Yang37FibreFricke.lean) verifies the
 zero-to-infinity marking on the actual divisor pullbacks. The remaining
 order-21 comparison concerns principal divisors upstairs.
+
+[Yang37.reduction_to_fourier](Paper60/Yang37Picard.lean) reduces both analytic
+orders to the order of one actual Fourier-side divisor class. The conditional
+`order_of_principal_comparison` needs the comparison with the lattice only
+for multiples 3, 7 and 21 of that divisor. The diamond, Fricke and injectivity
+steps in this reduction are unconditional.
+
+[Central48.exclude](Paper60/SectionEight/Central48Hurwitz.lean) proves the
+genus-five exclusion from two free nonconjugate involutions and the modular
+witnesses, including all Riemann–Hurwitz counts. The [witnesses at level 24](Paper60/SectionEight/Central48Matrices.lean)
+are checked on X₁(24). Integration with the two degree-two quotients is in progress.
