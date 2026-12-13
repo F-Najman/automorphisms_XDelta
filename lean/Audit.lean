@@ -1112,3 +1112,4 @@ end
 #print axioms Paper60.Yang37.principal_iff
 #print axioms Paper60.Yang37.principalComparison
 #print axioms Paper60.Yang37.remark93
+#print axioms Paper60.Yang37.fibre_pair_order

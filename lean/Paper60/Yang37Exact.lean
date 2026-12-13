@@ -89,4 +89,31 @@ theorem remark93 (x : X delta37) (hx : Level37.forgetful x = baseCusp ⊤ .zero)
   obtain ⟨b,hb⟩ := downstairs_difference .zero x hx hne
   rw [hb, reduction_to_fourier, fourier_order]
 
+/-- The order is independent of the choice of base point in either of the
+two fibres over the cusps of X₀(37). -/
+theorem fibre_pair_order (s : Side) (x y : X delta37)
+    (hx : Level37.forgetful x = baseCusp ⊤ s) (hy : Level37.forgetful y = baseCusp ⊤ s)
+    (hne : x ≠ y) :
+    addOrderOf ((orderSystem (X delta37)).divisorClass (ofPoint x - ofPoint y)) = 21 := by
+  obtain ⟨i, rfl⟩ : ∃ i : I, y = downstairs s i := by
+    rcases (downstairs_fibre s y).mp hy with h | h | h <;> exact ⟨_,h⟩
+  let u := deck delta37 (projectiveDiamondLift s i)
+  have hu : u (baseCusp delta37 s) = downstairs s i := deck_baseCusp _ _ _
+  have hx' : Level37.forgetful (u.symm x) = baseCusp ⊤ s := by
+    have hover : Level37.forgetful (u (u.symm x)) = Level37.forgetful (u.symm x) :=
+      deck_over (le_top : delta37 ≤ ⊤) (projectiveDiamondLift s i) _
+    rw [← hover, u.apply_symm_apply, hx]
+  have hne' : u.symm x ≠ baseCusp delta37 s := by
+    intro he
+    exact hne (by rw [← hu, ← he, u.apply_symm_apply])
+  rw [← hu, point_difference_order u.symm, u.symm_apply_apply]
+  obtain ⟨b,hb⟩ := downstairs_difference s _ hx' hne'
+  rw [hb]
+  cases s with
+  | zero => rw [reduction_to_fourier, fourier_order]
+  | infinity =>
+    unfold markedDifference
+    rw [point_difference_order (frickeAut delta37), fricke_marked, fricke_marked]
+    exact (reduction_to_fourier b).trans fourier_order
+
 end Paper60.Yang37
