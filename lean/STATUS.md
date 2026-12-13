@@ -96,3 +96,9 @@ steps in this reduction are unconditional.
 genus-five exclusion from two free nonconjugate involutions and the modular
 witnesses, including all Riemann–Hurwitz counts. The [witnesses at level 24](Paper60/SectionEight/Central48Matrices.lean)
 are checked on X₁(24). Integration with the two degree-two quotients is in progress.
+
+[Yang37.downstairs_fibre](Paper60/Yang37FibreMarked.lean) checks that the
+three distinct marked points exhaust each standard cusp fibre over X₀(37).
+[remark93_of_principal_comparison](Paper60/Yang37Picard.lean) now quantifies
+over every nonbase point above zero. Its remaining hypothesis is precisely
+`PrincipalComparison`.

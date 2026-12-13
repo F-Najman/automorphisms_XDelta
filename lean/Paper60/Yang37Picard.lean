@@ -1,3 +1,4 @@
+import Paper60.Yang37FibreMarked
 import Paper60.Yang37Inertia
 import Paper60.Yang37FibreFricke
 
@@ -148,5 +149,16 @@ theorem order_of_principal_comparison (h : PrincipalComparison) (b : Bool) :
   intro he
   have hbad := lower false _ ((hc (21 / p) (by rcases hdiv with h|h <;> rw [h] <;> decide)).mp he)
   omega
+
+/-- For every point over zero other than the standard zero cusp, this single
+comparison implies the order claimed in Remark 9.3 on the analytic curve. -/
+theorem remark93_of_principal_comparison (h : PrincipalComparison)
+    (x : X delta37) (hx : Level37.forgetful x = baseCusp ⊤ .zero)
+    (hne : x ≠ baseCusp delta37 .zero) :
+    addOrderOf ((orderSystem (X delta37)).divisorClass
+      (ofPoint x - ofPoint (baseCusp delta37 .zero))) = 21 := by
+  obtain ⟨b, hb⟩ := downstairs_difference .zero x hx hne
+  rw [hb]
+  exact order_of_principal_comparison h b
 
 end Paper60.Yang37
