@@ -72,3 +72,8 @@ marked differences with the signed Yang vectors after pulling back and
 evaluating the retained rows. Each marked fibre has six distinct points,
 all with multiplicity one, for both [cusp families](Paper60/Yang37FibreLabels.lean).
 The computed order 21 concerns the lattice quotient of these coordinates.
+
+[Central48.exclude_of_fixed_counts](Paper60/SectionEight/Central48Action.lean)
+now excludes order 48 for finite actions with the specified modular elements,
+two free involutions and fixed-point counts. Applying this to X₁(24) requires
+the geometric counts and matrix witnesses.
