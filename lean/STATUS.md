@@ -62,3 +62,10 @@ the [five principal divisors](Paper60/Yang37Five.lean) give five functions
 in L(7R) with distinct orders at P. This is impossible by [Riemann–Roch](Paper60/Yang37RiemannRoch.lean),
 since the curve has genus four and dim L(7R) = 4. The [exact order](Paper60/Yang37Exact.lean)
 then follows for both zero-cusp differences by Fricke and the diamond action.
+
+### In progress · X₁(22)
+
+The next target is descent along the unramified degree-five map X₁(22) → X₀(22).
+Identify the deck group with the diamonds, construct descent on its normalizer
+and compute the kernel. A separate calculation tests a trace-zero Atkin–Lehner
+involution commuting with the diamonds. The full classification remains open.
