@@ -45,3 +45,9 @@ This branch starts at the integrated handoff `47bb097`. The current assignments 
 self-normalizing subgroup of order 16 in a group of order 48 acts as a point
 stabilizer in the full three-letter coset action of the ambient group. The
 kernel has order eight. The exclusion of order 48 remains open.
+
+[Central48.unique_three_of_noncommuting](Paper60/SectionEight/Central48Core.lean)
+reduces the order-48 case to a unique Sylow 3-subgroup given two nonconjugate
+elements with centralizer M and noncommuting a, b in M for which a, b, ab avoid
+both conjugacy classes. The applications to the two deck involutions and to
+fixed points on the curve still need verification.
