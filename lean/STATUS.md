@@ -51,3 +51,10 @@ reduces the order-48 case to a unique Sylow 3-subgroup given two nonconjugate
 elements with centralizer M and noncommuting a, b in M for which a, b, ab avoid
 both conjugacy classes. The applications to the two deck involutions and to
 fixed points on the curve still need verification.
+
+[Yang37.Descent.exists_pullback](Paper60/Yang37Descent.lean) proves descent
+of invariant meromorphic functions for every inclusion of diamond subgroups at
+positive level. The same module proves `invariant_of_fixed` by evaluating the
+constant quotient at a fixed point and `class_zero_of_invariant` for the
+resulting principal divisor. The next step is to supply the fixed points and
+generation argument for Δ₃₇.
