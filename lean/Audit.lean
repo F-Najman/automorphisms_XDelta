@@ -1226,3 +1226,14 @@ end
 #print axioms Paper60.SectionEight.ThirtyBounds.possible_orders
 #print axioms Paper60.SectionEight.Thirty.possible_orders
 #print axioms Paper60.SectionEight.Thirty.orders_of_card_C
+#print axioms Paper60.SectionEight.ThirtyParity.no_index_two
+#print axioms Paper60.SectionEight.ThirtyParity.sign_trivial
+#print axioms Paper60.SectionEight.ThirtyCosets.power
+#print axioms Paper60.SectionEight.ThirtyCosets.powers_in_core
+#print axioms Paper60.SectionEight.ThirtyCosets.square_in_core
+#print axioms Paper60.SectionEight.Thirty.central_of_index_five
+#print axioms Paper60.SectionEight.Thirty.smaller_class_of_index_nine
+#print axioms Paper60.SectionEight.Thirty.card_of_centralizer
+#print axioms Paper60.SectionEight.Thirty.classification_iff
+#print axioms Paper60.SectionEight.Thirty.classification_of_row_eight
+#print axioms Paper60.NearHurwitzWork.exists_branch_finset_genus

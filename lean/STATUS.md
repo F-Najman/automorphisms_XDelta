@@ -104,5 +104,12 @@ three. The full group order and the full order in row 8 are still open.
 32, 64, 96, 128, 160, 192, 288, 320 and 384. The Hurwitz order 672 is
 impossible for any compact Riemann surface of genus nine. If the centralizer
 of the upper deck involution has order 32, the only possibilities are
-32, 160 and 288. The next step is to examine the parity of the action on
-the five or nine modular cosets in the last two cases.
+32, 160 and 288. Under that same hypothesis, the [even action on
+cosets](Paper60/SectionEight/ThirtyCosets.lean) rules out 160 and 288.
+The [parity proof](Paper60/SectionEight/ThirtyParity.lean) uses the fact
+that a quadratic cover of a genus-zero curve needs at least two branch points.
+
+[Thirty.classification_iff](Paper60/SectionEight/ThirtyReduction.lean)
+reduces the full analytic classification to order 16 for the image of
+descent on the genus-five curve. Order 16 for its full automorphism group
+would suffice. The next target is to identify the modular part of this image.

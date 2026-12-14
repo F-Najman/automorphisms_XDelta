@@ -29,15 +29,15 @@ variable {X : Type}
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
 
 /-- **Riemann–Hurwitz for `F → F^G`, keeping the set of branch places.** -/
-theorem exists_branch_finset
+theorem exists_branch_finset_genus
     (G : Subgroup (MeromorphicFunction X ≃ₐ[ℂ] MeromorphicFunction X)) [Finite G] :
-    ∃ (γ : ℕ) (s : Finset (Place ℂ (IntermediateField.fixedField G))),
+    ∃ (s : Finset (Place ℂ (IntermediateField.fixedField G))),
       (∀ Q ∈ s, 2 ≤ Q.ramificationIdxIn (MeromorphicFunction X) ∧
         Q.ramificationIdxIn (MeromorphicFunction X) ∣ Nat.card G) ∧
       (∀ P : Place ℂ (MeromorphicFunction X),
         1 < Place.ramificationIdx (IntermediateField.fixedField G) P →
           P.restrict ℂ (IntermediateField.fixedField G) ∈ s) ∧
-      (Nat.card G : ℚ) * (2 * (γ : ℚ) - 2 +
+      (Nat.card G : ℚ) * (2 * (genus ℂ (IntermediateField.fixedField G) : ℚ) - 2 +
         ((s.val.map fun Q ↦ Q.ramificationIdxIn (MeromorphicFunction X)).map
           fun n : ℕ ↦ 1 - 1 / (n : ℚ)).sum) =
         2 * (genus ℂ (MeromorphicFunction X) : ℚ) - 2 := by
@@ -78,7 +78,7 @@ theorem exists_branch_finset
     simp
   have hGal : Nat.card (MeromorphicFunction X ≃ₐ[IntermediateField.fixedField G]
       MeromorphicFunction X) = Nat.card G := Nat.card_congr (PlaceStab.galEquiv G).toEquiv
-  refine ⟨genus ℂ (IntermediateField.fixedField G), s, ?_, ?_, ?_⟩
+  refine ⟨s, ?_, ?_, ?_⟩
   · intro P hPs
     have hP1 : 1 < P.ramificationIdxIn (MeromorphicFunction X) := by
       have := hfinite.mem_toFinset.mp hPs
@@ -96,6 +96,22 @@ theorem exists_branch_finset
     rw [hbranch] at hcastQ
     rw [hsum, ← hcard]
     linarith [hcastQ]
+
+/-- **Riemann–Hurwitz for `F → F^G`, keeping the set of branch places.** -/
+theorem exists_branch_finset
+    (G : Subgroup (MeromorphicFunction X ≃ₐ[ℂ] MeromorphicFunction X)) [Finite G] :
+    ∃ (γ : ℕ) (s : Finset (Place ℂ (IntermediateField.fixedField G))),
+      (∀ Q ∈ s, 2 ≤ Q.ramificationIdxIn (MeromorphicFunction X) ∧
+        Q.ramificationIdxIn (MeromorphicFunction X) ∣ Nat.card G) ∧
+      (∀ P : Place ℂ (MeromorphicFunction X),
+        1 < Place.ramificationIdx (IntermediateField.fixedField G) P →
+          P.restrict ℂ (IntermediateField.fixedField G) ∈ s) ∧
+      (Nat.card G : ℚ) * (2 * (γ : ℚ) - 2 +
+        ((s.val.map fun Q ↦ Q.ramificationIdxIn (MeromorphicFunction X)).map
+          fun n : ℕ ↦ 1 - 1 / (n : ℚ)).sum) =
+        2 * (genus ℂ (MeromorphicFunction X) : ℚ) - 2 := by
+  obtain ⟨s, hs⟩ := exists_branch_finset_genus G
+  exact ⟨_, s, hs⟩
 
 /-- **At most one branch point of index `m`**: two places of ramification index `m` lie over the
 same place of the fixed field of the full automorphism group. -/
