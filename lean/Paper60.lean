@@ -248,6 +248,6 @@ import Paper60.SectionEight.Central21
 import Paper60.SectionEight.Central24
 import Paper60.SectionEight.Central80
 import Paper60.SectionEight.DiamondClassification
-import Paper60.SectionEight.ThirtyImages
+import Paper60.SectionEight.ThirtyBase
 import Paper60.CMBridgeWork.RibetField
 import Paper60.CMBridgeWork.RibetRamification

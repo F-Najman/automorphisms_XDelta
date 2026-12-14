@@ -139,3 +139,14 @@ order 32 and modularity on the compact analytic X₁(30).
 * The number of automorphisms of the genus-five curve lifting to X₁(30)
   differs from 48. At odd modular index, exactly 48 lift if the full group
   upstairs has order 96.
+
+[Thirty.five_not_dvd_base](Paper60/SectionEight/ThirtyBase.lean) rules out
+a factor of five in the full group of X₀(30). In genus three, divisibility
+by eight leaves only 40 and 80 as candidates divisible by five. The
+[Sylow count](Paper60/SectionEight/ThirtyGenusThree.lean) excludes 40 and
+forces a quotient of order five at 80. The [prime-index obstruction](Paper60/SectionEight/ThirtyParity.lean)
+excludes that quotient since only one branch index is divisible by five.
+Consequently, if X₁(30) has 320 automorphisms, the normalizer of the
+diamonds has order 64, its index is five and exactly 16 automorphisms
+of X₀(30) lift to X₁(30). Work continues on centrality of the upper deck
+involution in this case.

@@ -1276,3 +1276,12 @@ end
 #print axioms Paper60.SectionEight.Thirty.alternatives_of_full
 #print axioms Paper60.SectionEight.Thirty.orders_of_lower
 #print axioms Paper60.SectionEight.Thirty.classification_iff_images
+#print axioms Paper60.SectionEight.ThirtyParity.no_prime_quotient
+#print axioms Paper60.SectionEight.ThirtyGenusThree.five_not_dvd
+#print axioms Paper60.SectionEight.Thirty.genus_lower_field
+#print axioms Paper60.SectionEight.Thirty.finite_lower_field
+#print axioms Paper60.SectionEight.Thirty.finite_lower
+#print axioms Paper60.SectionEight.Thirty.eight_dvd_base
+#print axioms Paper60.SectionEight.Thirty.five_not_dvd_base
+#print axioms Paper60.SectionEight.Thirty.five_not_dvd_normalizer
+#print axioms Paper60.SectionEight.Thirty.normalizer_of_320
