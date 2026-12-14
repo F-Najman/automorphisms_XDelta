@@ -99,3 +99,10 @@ generates the upper deck group. Every nonidentity power acts freely.
 [Every automorphism descends](Paper60/SectionEight/ThirtyCentral.lean) to the
 genus-five intermediate curve **if** the modular subgroup has index at most
 three. The full group order and the full order in row 8 are still open.
+
+[Hurwitz and Sylow bounds](Paper60/SectionEight/ThirtyBounds.lean) leave
+32, 64, 96, 128, 160, 192, 288, 320 and 384. The Hurwitz order 672 is
+impossible for any compact Riemann surface of genus nine. If the centralizer
+of the upper deck involution has order 32, the only possibilities are
+32, 160 and 288. The next step is to examine the parity of the action on
+the five or nine modular cosets in the last two cases.

@@ -1222,3 +1222,7 @@ end
 #print axioms Paper60.SectionEight.Thirty.classification_of_card
 #print axioms Paper60.SectionEight.Thirty.card_C_of_middle
 #print axioms Paper60.SectionEight.Central80.orbit_bound_of_genus
+#print axioms Paper60.SectionEight.ThirtyBounds.not_hurwitz
+#print axioms Paper60.SectionEight.ThirtyBounds.possible_orders
+#print axioms Paper60.SectionEight.Thirty.possible_orders
+#print axioms Paper60.SectionEight.Thirty.orders_of_card_C
