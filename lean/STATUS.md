@@ -86,3 +86,11 @@ rules out this count. Only order twenty remains.
 
 These results concern the compact complex curves. The comparison with curves
 over the algebraic closure of ℚ remains open.
+
+## In progress on `codex/paper60-x1-30`
+
+For the compact analytic X₁(30) the target is to prove that all automorphisms
+are modular and that there are 32. The [degree-four cover](Paper60/SectionEight/DiamondCovers.lean)
+is unramified. Work is underway to identify the deck generator, prove the
+factorization through Table 1 row 8 (zero-based), and bound the orders
+of the full group and the centralizer of the deck involution.
