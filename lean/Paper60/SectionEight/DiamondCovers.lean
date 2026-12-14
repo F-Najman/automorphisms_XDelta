@@ -99,7 +99,7 @@ theorem genus_x0_30 : Analytic.genus (gammaDelta 30 ⊤) = 3 :=
     (by rw [Nat.card_eq_fintype_card]; decide +kernel)
     (by decide +kernel) (by decide)
 
-private theorem projective_index (N : ℕ) [NeZero N] (D : Subgroup (ZMod N)ˣ)
+theorem projective_index (N : ℕ) [NeZero N] (D : Subgroup (ZMod N)ˣ)
     (hD : (-1 : (ZMod N)ˣ) ∈ D) :
     (projectiveGroup (gammaDelta N D)).relIndex psl2zToPSL2R.range = D.index * (Gamma0 N).index := by
   have hcenter : (gammaDelta N D).withCenter = gammaDelta N D :=

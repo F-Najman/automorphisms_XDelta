@@ -1180,3 +1180,11 @@ end
 #print axioms Paper60.SectionEight.Diamond22.mem_range_iff
 #print axioms Paper60.SectionEight.Diamond22.count_lifts
 #print axioms Paper60.SectionEight.Diamond22.card_modular_base
+
+-- Level 30 and the two double covers through Table 1 row 8.
+#print axioms Paper60.SectionEight.ThirtyCovers.hD
+#print axioms Paper60.SectionEight.ThirtyCovers.index_D
+#print axioms Paper60.SectionEight.ThirtyCovers.genus_middle
+#print axioms Paper60.SectionEight.ThirtyCovers.cover_upper
+#print axioms Paper60.SectionEight.ThirtyCovers.cover_lower
+#print axioms Paper60.SectionEight.DiamondCovers.projective_index
