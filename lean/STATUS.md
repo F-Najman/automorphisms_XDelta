@@ -201,3 +201,10 @@ diamond groups, their generators would commute and the only nonidentity
 squares in their normal closure would be the three free involutions.
 This contradicts the free pair obstruction. The next step is to control
 the signs of the actions on the three involutions and the six groups.
+
+[ThirtyFour.no_index_four and ThirtyFour.dependent](Paper60/SectionEight/ThirtyFour.lean)
+exclude a normal subgroup of index four at order 384. For the signature
+(2,3,8) the ramification indices in a degree-four Galois quotient divide
+2, 1 and 4 respectively, too little ramification for Riemann–Hurwitz.
+Thus the two sign characters cannot be independent. Their actual values
+on the modular generators still need to be checked.

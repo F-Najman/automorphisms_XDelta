@@ -1312,3 +1312,5 @@ end
 #print axioms Paper60.SectionEight.ThirtyQuarticClosure.squares
 #print axioms Paper60.SectionEight.Thirty.central_of_three_diamonds
 #print axioms Paper60.SectionEight.Thirty.six_conjugates
+#print axioms Paper60.SectionEight.ThirtyFour.no_index_four
+#print axioms Paper60.SectionEight.ThirtyFour.dependent
