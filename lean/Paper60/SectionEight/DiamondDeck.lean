@@ -25,18 +25,18 @@ def group : Subgroup (Analytic.Aut (gammaDelta N D)) where
   mul_mem' {_ v} hu hv x := (hu (v x)).trans (hv x)
   inv_mem' {u} hu x := (hu (u.symm x)).symm.trans (congrArg (forget h) (u.apply_symm_apply x))
 
-private abbrev Classes (D E : Subgroup (ZMod N)ˣ) := Γ E ⧸ (Γ D).subgroupOf (Γ E)
+abbrev Classes (D E : Subgroup (ZMod N)ˣ) := Γ E ⧸ (Γ D).subgroupOf (Γ E)
 
-private theorem card_classes : Nat.card (Classes D E) = degree (forget h) := by
+theorem card_classes : Nat.card (Classes D E) = degree (forget h) := by
   let := isFiniteRelIndex h
   change Nat.card (Γ E ⧸ (Γ D).subgroupOf (Γ E)) =
     degree (Subgroup.compactifiedQuotientMap (projectiveGroup_mono h))
   rw [Subgroup.degree_compactifiedQuotientMap, ← Subgroup.index_eq_card]
 
-private def ofClass (q : Classes D E) : group h :=
+def ofClass (q : Classes D E) : group h :=
   ⟨deck D q.out, deck_over h q.out⟩
 
-private theorem ofClass_injective : Function.Injective (ofClass h) := by
+theorem ofClass_injective : Function.Injective (ofClass h) := by
   intro a b hab
   have he := (normalizerAut_eq_iff (gammaDelta N D)).mp (congrArg Subtype.val hab)
   rw [QuotientGroup.eq] at he
