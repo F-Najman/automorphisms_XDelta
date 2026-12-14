@@ -2,7 +2,7 @@ import Paper60.NearHurwitzWork.Row39Orbit
 import Paper60.SectionEight.CentralRamification
 import Mathlib.Combinatorics.Pigeonhole
 
-/-! # A genus-five branch orbit with Sylow stabilizers
+/-! # A branch orbit with Sylow stabilizers
 
 At orders 80, 144 and 336 the signature forces an orbit with full
 Sylow stabilizer of order 5, 9 or 7. Count that orbit by stabilizer, bounding
@@ -59,11 +59,11 @@ private theorem card_stab (P : Place ℂ FX) :
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
 
-/-- The total contribution of all points with a given stabilizer is at most `8 + 2m`. -/
-private theorem bound_stab (hg : genus ℂ FX = 5) (H : Subgroup A)
+/-- The total contribution of all points with a given stabilizer is at most `2g − 2 + 2m`. -/
+private theorem bound_stab {b : ℕ} (hg : 2 * (genus ℂ FX : ℤ) - 2 = b) (H : Subgroup A)
     {m : ℕ} (hm : 1 < m) (hc : Nat.card H = m)
     (s : Finset (Place ℂ FX)) (hs : ∀ P ∈ s, stabilizer P = H) :
-    s.card * (m - 1) ≤ 8 + 2 * m := by
+    s.card * (m - 1) ≤ b + 2 * m := by
   classical
   let L := IntermediateField.fixedField H
   have hL : IsFunctionField ℂ L := fixedField_isFunctionField H
@@ -99,19 +99,18 @@ private theorem bound_stab (hg : genus ℂ FX = 5) (H : Subgroup A)
           Finset.sum_const, nsmul_eq_mul]
       _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg hsub
         (fun P _ _ => by have := Place.ramificationIdx_pos L P; omega)
-  have h : (s.card : ℤ) * (m - 1 : ℤ) ≤ 8 + 2 * m := by
-    change 2 * (↑(5 : ℕ) : ℤ) - 2 = (m : ℤ) * (2 * (genus ℂ L : ℤ) - 2) +
+  have h : (s.card : ℤ) * (m - 1 : ℤ) ≤ b + 2 * m := by
+    change (b : ℤ) = (m : ℤ) * (2 * (genus ℂ L : ℤ) - 2) +
       Divisor.degree D at hRH
-    norm_num at hRH
     nlinarith [show (0 : ℤ) ≤ ↑m * (genus ℂ L : ℤ) by positivity]
   have hcast : ((m - 1 : ℕ) : ℤ) = ↑m - 1 := by rw [Nat.cast_sub hm.le, Nat.cast_one]
   rw [← hcast] at h
   exact_mod_cast h
 
 /-- Count a branch orbit by its Sylow stabilizers. -/
-theorem orbit_bound (hg : genus ℂ FX = 5) {p m k r : ℕ} [Fact p.Prime]
+theorem orbit_bound_of_genus {b : ℕ} (hg : 2 * (genus ℂ FX : ℤ) - 2 = b) {p m k r : ℕ} [Fact p.Prime]
     (hcard : Nat.card A = r * m) (hm : 1 < m)
-    (hpow : p ^ (Nat.card A).factorization p = m) (hk : 8 + 2 * m < (k + 1) * (m - 1))
+    (hpow : p ^ (Nat.card A).factorization p = m) (hk : b + 2 * m < (k + 1) * (m - 1))
     (P : Place ℂ FX) (he : Place.ramificationIdx E P = m) :
     r ≤ Nat.card (Sylow p A) * k := by
   classical
@@ -139,5 +138,13 @@ theorem orbit_bound (hg : genus ℂ FX = 5) {p m k r : ℕ} [Fact p.Prime]
     rw [← heq, show f Q = _ from dite_eq_left hQ]
     rfl)
   exact (not_lt_of_ge ((Nat.mul_le_mul_right _ hS).trans hb)) hk
+
+/-- Genus-five specialization. -/
+theorem orbit_bound (hg : genus ℂ FX = 5) {p m k r : ℕ} [Fact p.Prime]
+    (hcard : Nat.card A = r * m) (hm : 1 < m)
+    (hpow : p ^ (Nat.card A).factorization p = m) (hk : 8 + 2 * m < (k + 1) * (m - 1))
+    (P : Place ℂ FX) (he : Place.ramificationIdx E P = m) :
+    r ≤ Nat.card (Sylow p A) * k := by
+  exact orbit_bound_of_genus (b := 8) (by rw [hg]; norm_num) hcard hm hpow hk P he
 
 end Paper60.SectionEight.Central80

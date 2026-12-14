@@ -94,5 +94,8 @@ are modular and that there are 32. The [degree-four cover](Paper60/SectionEight/
 is unramified, as are both [double covers through Table 1 row 8](Paper60/SectionEight/ThirtyCovers.lean).
 The intermediate genus is five. The [Atkin–Lehner matrix at 2](Paper60/SectionEight/ThirtyMatrices.lean)
 acts with order eight. Its square is a diamond of order four and Fricke
-conjugates it to its inverse. The next steps are to identify the deck
-involution in this tower and bound its centralizer and the full group.
+conjugates it to its inverse. The [fourth power](Paper60/SectionEight/ThirtyTower.lean)
+generates the upper deck group. Every nonidentity power acts freely.
+[Every automorphism descends](Paper60/SectionEight/ThirtyCentral.lean) to the
+genus-five intermediate curve **if** the modular subgroup has index at most
+three. The full group order and the full order in row 8 are still open.
