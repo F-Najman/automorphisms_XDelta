@@ -69,5 +69,7 @@ The [deck group](Paper60/SectionEight/DiamondDeck.lean) has order five.
 [Descent](Paper60/SectionEight/DiamondNormalizer.lean) on its normalizer has exactly
 this kernel. Every modular automorphism of the base has [five lifts](Paper60/SectionEight/DiamondModular.lean).
 The Atkin–Lehner involution at 2 is [central with ten fixed points](Paper60/SectionEight/DiamondFixed.lean).
-The next step is to prove normality of the deck group using the [orbit bound](Paper60/SectionEight/DiamondOrbit.lean)
-and the modular subgroup of order twenty. The full classification remains open.
+The [orbit bound](Paper60/SectionEight/DiamondOrbit.lean) and [Sylow argument](Paper60/SectionEight/Diamond120.lean)
+prove normality. [Every automorphism descends](Paper60/SectionEight/Diamond22.lean).
+The desired classification is equivalent to the descent image having order four.
+Work continues on bounding that image using the action on the ten fixed points.
