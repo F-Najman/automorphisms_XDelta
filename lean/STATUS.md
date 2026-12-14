@@ -166,5 +166,29 @@ rules out two mutually normalizing cyclic groups of order four with all
 three involutions acting freely. Their product of order 16 cannot act
 freely by Riemann–Hurwitz. This proves descent at order 192. For orders
 divisible by 128 the normalizer of an order-64 overgroup of the modular
-subgroup forces 128 to divide the centralizer order as well. Work continues
-on the remaining possibilities for the genus-five group.
+subgroup forces 128 to divide the centralizer order as well. The [genus-five order
+bound](Paper60/SectionEight/Central48Bounds.lean) now applies even when
+the modular subgroup is not known to be self-normalizing. Normality of
+this subgroup would make the lower deck involution central. Burnside
+transfer and the Sylow counts therefore exclude orders 80, 144 and 336.
+The triangle signature test also excludes 112, 128 and 176.
+
+[Thirty.compatible_orders](Paper60/SectionEight/ThirtyMiddleOrders.lean)
+gives the following necessary conditions. The last column counts
+automorphisms of the intermediate curve that lift along the upper
+double cover. Each has exactly two lifts.
+
+| Order on X₁(30) | Possible full orders on the genus-five curve (Table 1, row 8) | Number lifting |
+| ---: | --- | ---: |
+| 32 | 16, 32, 48, 64, 96, 160, 192 | 16 |
+| 64 | 32, 64, 96, 160, 192 | 32 |
+| 96 | 48, 96, 192 | 48 |
+| 128 | 64, 192 | 64 |
+| 192 | 96, 192 | 96 |
+| 320 | 160 | 160 |
+| 384 | 64, 192 | 64 if descent fails, 192 otherwise |
+
+The conjectured pair is (32, 16). The table records bounds only. In
+particular, the pair (384, 192) could have 64 or 192 liftable
+automorphisms on the evidence above. The next descent question is
+whether the exceptional index-three centralizer at order 384 is possible.

@@ -9,8 +9,9 @@ open Subgroup
 
 /-- If a cyclic Sylow subgroup of odd order and index 16 has 16 conjugates,
 Burnside transfer gives a normal subgroup of order 16. -/
-theorem sylow_count {A : Type*} [Group A] [Finite A] {p m : ℕ} [Fact p.Prime]
-    (M : Subgroup A) (hM : Nat.card M = 16) (hn : normalizer (M : Set A) = M)
+theorem sylow_count_of_center {A : Type*} [Group A] [Finite A] {p m : ℕ} [Fact p.Prime]
+    (M : Subgroup A) (hM : Nat.card M = 16)
+    (hn : M.Normal → ∃ z ∈ center A, orderOf z = 2)
     (hA : Nat.card A = 16 * m) (hm : 1 < m) (hc : Nat.Coprime 16 m)
     (hpow : p ^ (Nat.card A).factorization p = m) (u : A) (hu : orderOf u = m) :
     Nat.card (Sylow p A) ∣ 16 ∧ Nat.card (Sylow p A) ≠ 16 := by
@@ -47,9 +48,26 @@ theorem sylow_count {A : Type*} [Group A] [Finite A] {p m : ℕ} [Fact p.Prime]
       (Nat.eq_one_of_dvd_one ((Nat.dvd_gcd hd ((orderOf_dvd_natCard (f x)).trans hP.dvd)).trans
         hc.gcd_eq_one.dvd))
   have he := eq_of_le_of_card_ge hle (by rw [hk, hM])
-  rw [he, normalizer_eq_top] at hn
+  obtain ⟨z,hz,h2⟩ := hn (he.symm ▸ (inferInstance : f.ker.Normal))
+  have hzP := center_le_normalizer (P : Set A) hz
+  rw [hN] at hzP
+  have hd := P.toSubgroup.orderOf_dvd_natCard hzP
+  rw [h2, hP] at hd
+  have hd' := Nat.dvd_gcd (by decide : 2 ∣ 16) hd
+  rw [hc.gcd_eq_one] at hd'
+  contradiction
+
+/-- The self-normalizing case used at level 24. -/
+theorem sylow_count {A : Type*} [Group A] [Finite A] {p m : ℕ} [Fact p.Prime]
+    (M : Subgroup A) (hM : Nat.card M = 16) (hn : normalizer (M : Set A) = M)
+    (hA : Nat.card A = 16 * m) (hm : 1 < m) (hc : Nat.Coprime 16 m)
+    (hpow : p ^ (Nat.card A).factorization p = m) (u : A) (hu : orderOf u = m) :
+    Nat.card (Sylow p A) ∣ 16 ∧ Nat.card (Sylow p A) ≠ 16 := by
+  apply sylow_count_of_center M hM _ hA hm hc hpow u hu
+  intro h
+  rw [normalizer_eq_top] at hn
   have hh := congrArg Nat.card (congrArg (fun S : Subgroup A => ↥S) hn)
-  rw [card_top, hk, hA] at hh
+  rw [card_top, hM, hA] at hh
   omega
 
 end Paper60.SectionEight.Central80

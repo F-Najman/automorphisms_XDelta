@@ -6,7 +6,7 @@
 
 ## Start here
 
-This branch builds on `codex/paper60-x1-22` at `963f102`. For the compact analytic X₁(30), [seven orders](Paper60/SectionEight/ThirtyOrders.lean) remain possible. The [classification criterion](Paper60/SectionEight/ThirtyImages.lean) separates the even-index and index-three obstructions. Both are open.
+This branch builds on `codex/paper60-x1-22` at `963f102`. For the compact analytic X₁(30) and its genus-five intermediate curve, the [compatible orders](Paper60/SectionEight/ThirtyMiddleOrders.lean) are listed in [the status table](STATUS.md#in-progress-on-codexpaper60-x1-30). The [classification criterion](Paper60/SectionEight/ThirtyImages.lean) separates the even-index and index-three obstructions. Both are open.
 
 The [classification of X₁(22)](Paper60/SectionEight/DiamondClassification.lean) gives exactly 20 automorphisms, all modular. Every automorphism descends to X₀(22). The four modular automorphisms of X₀(22) each have five lifts. No other base automorphism lifts. The [proof outline](STATUS.md#level-22-classification) explains the fixed-point argument.
 
@@ -19,10 +19,10 @@ git clone --branch codex/paper60-x1-30 https://github.com/F-Najman/automorphisms
 cd paper60-next
 git switch -c work/x1-30-images
 cd lean
-lake build Paper60.SectionEight.ThirtyImages Paper60.SectionEight.DiamondClassification Paper60.SectionEight.Central80
+lake build Paper60.SectionEight.ThirtyMiddleOrders Paper60.SectionEight.DiamondClassification Paper60.SectionEight.Central80
 {
-  printf '%s\n' 'import Paper60.SectionEight.ThirtyImages' 'import Paper60.SectionEight.DiamondClassification' 'import Paper60.SectionEight.Central80'
-  grep -E '^#print axioms Paper60\.(SectionEight\.(Thirty|DiamondMatrix\.|DiamondInvolution\.|Central80\.orbit_bound|DiamondCovers\.projective_index)|NearHurwitzWork\.exists_branch_finset_genus)' Audit.lean
+  printf '%s\n' 'import Paper60.SectionEight.ThirtyMiddleOrders' 'import Paper60.SectionEight.DiamondClassification' 'import Paper60.SectionEight.Central80'
+  grep -E '^#print axioms Paper60\.(SectionEight\.(Thirty|DiamondMatrix\.|DiamondInvolution\.|Central80\.|DiamondCovers\.projective_index)|NearHurwitzWork\.exists_branch_finset_genus)' Audit.lean
 } | lake env lean -j2 -s65536 --stdin
 ```
 
@@ -32,8 +32,12 @@ With an existing checkout, fetch the branch, inspect ongoing work and create a f
 
 For X₁(30), start with [Thirty.classification_iff_images](Paper60/SectionEight/ThirtyImages.lean). The modular subgroup has order 32. The cyclic group of four diamonds gives two [unramified double covers](Paper60/SectionEight/ThirtyCovers.lean) through the genus-five curve of Table 1, zero-based row 8. The base X₀(30) has genus three.
 
-1. Prove `¬ 16 ∣ Nat.card fullDescent.range`. The image consists of base automorphisms lifting all the way to X₁(30). It lies in `lowerDescent.range`, the group lifting to the middle curve. Proving that 16 does not divide the order of either this latter group or the full analytic group of X₀(30) would suffice. This excludes every even modular index.
-2. Rule out `Nat.card descend.range = 48`. With the first step, [odd-index descent](Paper60/SectionEight/ThirtyOdd.lean) leaves 32 or 96 upstairs. Order 96 gives exactly 48 liftable middle automorphisms. If fewer than 16 base automorphisms lift to the middle curve, [Thirty.upper_alternatives](Paper60/SectionEight/ThirtyMiddle.lean) shows that the 48 would be the whole middle group. In that case the self-normalizing subgroup `U` allows [Central48.coset_action](Paper60/SectionEight/Central48Group.lean) to compute its normal core. The additional hypotheses in the level 24 proof need separate verification here.
+[Thirty.descent_alternatives](Paper60/SectionEight/ThirtySmallNormalizer.lean) proves descent for all candidates below 384. Failure would force full order 384, a centralizer of order 128 and three conjugate upper deck involutions. The [intermediate curve](Paper60/SectionEight/ThirtyMiddleOrders.lean) would have order 64 or 192, with exactly 64 liftable automorphisms. For the last descent case, analyze the action on the three conjugates and the cyclic stabilizers of the (2,3,8) signature. The [free pair obstruction](Paper60/SectionEight/ThirtyFreePair.lean) works in genus nine for two mutually normalizing cyclic groups of order four with all three involutions free. At order 192 the proof uses the centralizer order 64 to put the squares of its elements in the modular group. This step requires a new argument at 128.
+
+The two classification tasks below still suffice independently of the remaining descent question.
+
+1. Prove `¬ 16 ∣ Nat.card fullDescent.range`. The image consists of base automorphisms lifting all the way to X₁(30). It lies in `lowerDescent.range`, the group lifting to the middle curve. Proving that 16 does not divide the order of either this latter group or the full analytic group of X₀(30) would suffice. [Thirty.five_not_dvd_base](Paper60/SectionEight/ThirtyBase.lean) already excludes a factor of five. In the [order-320 case](Paper60/SectionEight/Thirty320.lean) the two base images coincide and have order 16.
+2. Exclude exactly 48 liftable middle automorphisms. By the descent alternatives and the kernel of order two, this is precisely the order-96 case upstairs. If fewer than 16 base automorphisms lift to the middle curve, [Thirty.upper_alternatives](Paper60/SectionEight/ThirtyMiddle.lean) shows that the 48 would be the whole middle group. In that case the self-normalizing subgroup `U` allows [Central48.coset_action](Paper60/SectionEight/Central48Group.lean) to compute its normal core. The additional hypotheses in the level 24 proof need separate verification here.
 
 An independent proof of order 16 for row 8 finishes both steps at once by [Thirty.classification_of_row_eight](Paper60/SectionEight/ThirtyReduction.lean). The 16 modular automorphisms already [lift twice each](Paper60/SectionEight/ThirtyLifts.lean). No comparison over the algebraic closure of ℚ is assumed.
 
@@ -71,7 +75,7 @@ The $270 reduction spans two commits and several agents. The table predates the 
 
 ## Verification and handback
 
-* The three imports above built successfully. All **97** focused axiom reports for the level 30 work passed the checks in `verify.sh` using the pinned environment. The preceding level 22 branch had **109** focused reports. These proofs are independent of the older genus enumeration.
+* The three imports above built successfully. All **139** focused axiom reports for the level 30 work and the shared genus-five bounds passed the checks in `verify.sh` using the pinned environment. The preceding level 22 branch had **109** focused reports. These proofs are independent of the older genus enumeration.
 * On the [preceding branch](https://github.com/F-Najman/automorphisms_XDelta/blob/becd76d/lean/HANDOFF.md), **126** focused reports covering level 24, Remark 9.3 and the residual trace formula passed. The changed level-37 files and `GeneralizedEta` were compiled directly with the pinned Lean environment. A Lake rebuild of the older `GenusEnumeration.Result` ran out of memory. For that dependency and the level-13 imports we reused compiled files from a checkout with matching source files. The [Sage replay](certificates/extra/verify_trace_formula.py) checked all 40 rows against the outstanding list, PARI cusp forms and cuspidal modular symbols. From `lean/` run `sage -python certificates/extra/verify_trace_formula.py`.
 * The last combined main audit at `47bb097` recorded **797** reports. The level-24 and level-37 proofs can be checked independently of the level-63 scans. The complete umbrella build and expanded main audit still need a replay with `bash verify.sh` from `lean/` on a machine with sufficient memory.
 * The [previous companion replay](notes/2026-12-13-cm-restriction.md#replay) recorded **132** gonality and **462** FLT reports. These companion sources are unchanged on this branch. Neither companion is implied by the main audit. Follow the [FLT replay](companions/ogg-port/README.md#replay) or [gonality instructions](companions/gonality/README.md#reusing-the-proofs) when working there.

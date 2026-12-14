@@ -1299,3 +1299,10 @@ end
 #print axioms Paper60.SectionEight.Thirty.central_of_192
 #print axioms Paper60.SectionEight.Thirty.descent_alternatives
 #print axioms Paper60.SectionEight.ThirtyFreePair.no_pair
+#print axioms Paper60.SectionEight.Central80.sylow_count_of_center
+#print axioms Paper60.SectionEight.Central80.exclude_of_center
+#print axioms Paper60.SectionEight.Central80.orders_of_center
+#print axioms Paper60.SectionEight.Thirty.center_of_normal_middle
+#print axioms Paper60.SectionEight.Thirty.remaining_middle_orders
+#print axioms Paper60.SectionEight.Thirty.compatible_orders
+#print axioms Paper60.SectionEight.Thirty.failure_of_descent
