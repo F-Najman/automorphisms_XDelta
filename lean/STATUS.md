@@ -14,7 +14,7 @@ This page records the scope of the Lean development. **Proved** refers to the st
 | §6, CM and numerical scans | **Proved** the primitive [character count](notes/2026-12-13-ribet-count.md), exact for D > 4 and an upper bound for D = 3, 4. The [theta sum](Paper60/CMBridgeWork/ThetaForwardSeries.lean) converges and is holomorphic. For actual CM newforms, the [Tate character](companions/ogg-port/CheckRibetTate.lean) exists and [D divides 4N](companions/ogg-port/CheckRibetInertia.lean). The finite numerical scans in [6.8](Paper60/FullScanWork/Full68.lean) and [6.9](Paper60/FullScanWork/Global69Bound.lean) are exhaustive. | The [global Proposition 6.1](Paper60/CMBridgeWork/ThetaForwardCusps.lean) is equivalent to `ThetaTransformationLaw` and `RibetModulus`. For the upper bound in Proposition 6.3, the second alone suffices. Prove the general [ray identity and conductor bound](companions/ogg-port/CheckRibetRay.lean). The Jacobian comparison remains separate. |
 | §7, levels above 200 | **Proved** the strict trace or complex gonality inequality for every proper signed subgroup and all full diamond quotients outside [40 levels](Paper60/SectionSeven/ExtraCoverage.lean) between 201 and 438. [25 more certificates](certificates/extra/README.md) supplement the preceding 42. The cusp-space CM inequality holds for [squarefree X₀](Paper60/SectionSeven/CM.lean) and [all intermediate subgroups when every prime factor is 1 modulo 4](companions/ogg-port/CheckRibetVanishing.lean). | Prove the [analytic trace comparison](Paper60/SectionSeven/ResidualTraceFormula.lean) or an independent criterion for the remaining X₀ levels. The [general CM inequality](Paper60/SectionSeven/Ribet.lean) outside the 58 exceptional levels still needs the good-prime converse with a modulus bound. Link these estimates to the correspondence identity. |
 | §8, levels 13–200 | Of the 1,449 signed subgroups of genus at least two, exactly 978 pass the point-count estimate. At least 979 satisfy the strict gonality or trace inequality including the trace at 105. [Subgroup count](Paper60/SectionEight/PointCount.lean) · [Geometric statement](companions/gonality/SectionEight.lean) | The paper counts 1,362 curves satisfying a full criterion. Its count includes CM and other branches. These two counts measure different things. |
-| Corollary 1.2 and small models | **Proved** for the compact analytic curves [X₁(13), X₁(16), X₁(18)](Paper60/ClaudeWork/CorollaryX1Small.lean), [X₁(20)](Paper60/X20ModelWork/Classification.lean), [X₁(21)](Paper60/SectionEight/Central21.lean) and [X₁(24)](Paper60/SectionEight/Central48Classification.lean), with orders 12, 8, 12, 16, 24 and 16. At level 24 all automorphisms are modular. | Complete the classifications at 22 and 30, using the [checked covers](Paper60/SectionEight/X1Covers.lean) of degrees 5 and 4. The general corollary assumes the analytic classification. |
+| Corollary 1.2 and small models | **Proved** for the compact analytic curves [X₁(13), X₁(16), X₁(18)](Paper60/ClaudeWork/CorollaryX1Small.lean), [X₁(20)](Paper60/X20ModelWork/Classification.lean), [X₁(21)](Paper60/SectionEight/Central21.lean), [X₁(22)](Paper60/SectionEight/DiamondClassification.lean) and [X₁(24)](Paper60/SectionEight/Central48Classification.lean), with orders 12, 8, 12, 16, 24, 20 and 16. At levels 22 and 24 all automorphisms are modular. | Complete level 30 using the [degree-four cover](Paper60/SectionEight/DiamondCovers.lean). The general corollary assumes the analytic classification. |
 | §§10–11, normalizers and tables | **Proved** all 42 Table 1 modular orders and all 28 Table 2 normalizer indices on the stated groups. Claude's work also proves full analytic orders for zero-based rows 36, 39, 40 and 41. The [refined Hurwitz bounds](Paper60/NearHurwitzWork/RefineHurwitz.lean) exclude orders 252 and 756 in rows 6 and 27 respectively. [Table 1](Paper60/AutomorphismTables.lean) · [Table 2](vendor/normalizer-lean/NormalizerDelta/Table2.lean) · [Remaining orders](notes/2026-12-12-section8-inventory.md) | Finish the full automorphism orders and compare with the geometric curves. The new general corollaries still use the stated classification hypotheses. |
 
 The main [audit](Audit.lean) and [full gonality audit](companions/gonality/Audit.lean) have separate replay commands. The FLT comparison has its own [audit](companions/ogg-port/audit.py). [Build instructions](README.md#build-and-audit)
@@ -24,7 +24,7 @@ The main [audit](Audit.lean) and [full gonality audit](companions/gonality/Audit
 1. **Restriction and conductor inputs.** `irreducible_on_open_subgroup_of_primitivePacket` reduces strong irreducibility to ordinary irreducibility and exclusion of continuous quadratic self-twists. Squarefree primitive forms of trivial nebentypus have no such self-twists, and their strong irreducibility follows from ordinary irreducibility. For trivial nebentypus and a Tate prime away from the primitive level, `irreducible_of_trivialPrimitivePacket_of_ribet` constructs the required integral adic model and matches the pinned Ribet theorem. The upstream Ribet replay and the conductor comparison for twists are the next inputs to Corollary 3.4. [Restriction criterion](companions/ogg-port/CheckPrimitiveIrreducibilityProjectiveTrace.lean) · [Squarefree restriction](companions/ogg-port/CheckSquarefreeTateRestriction.lean) · [Ribet reduction](companions/ogg-port/CheckPrimitiveIrreducibilityRibet.lean)
 2. **Trace certificates.** The [arithmetic formula](Paper60/SectionSeven/ResidualTraceFormula.lean) passes all 40 tests. For independent certificates use [`outstandingX0`](Paper60/SectionSeven/ExtraCoverage.lean) and [the new generators](certificates/extra/README.md). A strict certificate at a divisor gives one at all multiples where its prime remains good.
 3. **CM.** Use the [new proof map](notes/2026-12-13-cm-restriction.md). The slash transformation of the ideal sum and the principal-ideal identity with a conductor bound are independent. The upper bound only needs the second.
-4. **Small models.** At 22 and 30 the checked extension degrees over X₀ are 5 and 4. The compact analytic classification at level 24 is complete.
+4. **Small models.** At level 30, determine whether the order-four deck group is normal. The compact analytic classifications at 22 and 24 are complete.
 5. **Table 1.** Resolve the remaining candidate orders for rows 6, 10, 16, 17, 20, 27 and 37 in [NearHurwitzWork](Paper60/NearHurwitzWork).
 
 The ready targets can be developed on distinct branches. Cross-project model and reduction work should be coordinated with the Ogg formalization. [Contributor instructions](AGENTS.md)
@@ -63,7 +63,12 @@ in L(7R) with distinct orders at P. This is impossible by [Riemann–Roch](Paper
 since the curve has genus four and dim L(7R) = 4. The [exact order](Paper60/Yang37Exact.lean)
 then follows for both zero-cusp differences by Fricke and the diamond action.
 
-### In progress · X₁(22)
+## Level 22 classification
+
+[Diamond22.classification_22](Paper60/SectionEight/DiamondClassification.lean) proves
+that the compact analytic X₁(22) has exactly twenty automorphisms, all modular.
+Exactly four automorphisms of X₀(22) lift. These are precisely its modular
+automorphisms, and each has five lifts.
 
 The [deck group](Paper60/SectionEight/DiamondDeck.lean) has order five.
 [Descent](Paper60/SectionEight/DiamondNormalizer.lean) on its normalizer has exactly
@@ -73,4 +78,11 @@ The [orbit bound](Paper60/SectionEight/DiamondOrbit.lean) and [Sylow argument](P
 prove normality. [Every automorphism descends](Paper60/SectionEight/Diamond22.lean).
 The desired classification is equivalent to the descent image having order four.
 [Excluding order three](Paper60/SectionEight/DiamondThree.lean) leaves 20, 40 and 80.
-The remaining step is to exclude a square root of the bielliptic involution fixing a point.
+If eight divides the group order, a [cyclic stabilizer](Paper60/SectionEight/DiamondStabilizer.lean)
+contains an element of order four squaring to the bielliptic involution.
+[Riemann–Hurwitz](Paper60/SectionEight/DiamondFour.lean) gives four fixed points for
+this element. The [free action of the diamonds](Paper60/SectionEight/DiamondAction.lean)
+rules out this count. Only order twenty remains.
+
+These results concern the compact complex curves. The comparison with curves
+over the algebraic closure of ℚ remains open.

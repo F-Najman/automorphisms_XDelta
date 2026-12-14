@@ -1171,3 +1171,12 @@ end
 #print axioms Paper60.SectionEight.DiamondAction.no_four
 #print axioms Paper60.SectionEight.Central48.ram_stab
 #print axioms Paper60.SectionEight.CentralRamification.isCyclic_ramificationGroup_zero
+#print axioms Paper60.SectionEight.DiamondFour.count
+#print axioms Paper60.SectionEight.DiamondStabilizer.cyclic_of_fixed
+#print axioms Paper60.SectionEight.DiamondStabilizer.exists_four
+#print axioms Paper60.SectionEight.Diamond22.eight_not_dvd
+#print axioms Paper60.SectionEight.Diamond22.card_range
+#print axioms Paper60.SectionEight.Diamond22.classification_22
+#print axioms Paper60.SectionEight.Diamond22.mem_range_iff
+#print axioms Paper60.SectionEight.Diamond22.count_lifts
+#print axioms Paper60.SectionEight.Diamond22.card_modular_base
