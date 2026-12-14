@@ -54,10 +54,14 @@ private theorem ram_stab (H : Subgroup B) [Finite H] (x : X) :
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
 
-private theorem hurwitz (hg : genus ℂ FX = 5) (H : Subgroup B) [Finite H]
+/-- Riemann–Hurwitz when every nontrivial point stabilizer equals the same
+prime-order cyclic subgroup. The quotient genus is that of the fixed field. -/
+theorem hurwitz_fixed_field (H : Subgroup B) [Finite H]
     {u : B} (hu : u ∈ H) (hp : (orderOf u).Prime)
     (hfix : ∀ v ∈ H, ∀ x : X, v x = x → v ∈ zpowers u) :
-    {x : X | u x = x}.Finite ∧ ∃ γ : ℕ, (8 : ℤ) = Nat.card H * (2 * (γ : ℤ) - 2) +
+    {x : X | u x = x}.Finite ∧ 2 * (genus ℂ FX : ℤ) - 2 =
+      Nat.card H * (2 * (genus ℂ (IntermediateField.fixedField
+        (H.map autField.toMonoidHom)) : ℤ) - 2) +
       (Nat.card {x : X | u x = x} : ℤ) * ((orderOf u : ℤ) - 1) := by
   classical
   let G := H.map autField.toMonoidHom
@@ -107,9 +111,18 @@ private theorem hurwitz (hg : genus ℂ FX = 5) (H : Subgroup B) [Finite H]
     (isIntegrallyClosedIn_of_isAlgClosed : IsIntegrallyClosedIn ℂ E)
     (isIntegrallyClosedIn_of_isAlgClosed : IsIntegrallyClosedIn ℂ FX)).mpr
     (fun P ↦ Place.isTame_of_charZero ℂ E P)
-  rw [geometricDegree_eq_finrank, ← IsGaloisGroup.card_eq_finrank G E FX, hg, hdeg, hc,
+  rw [geometricDegree_eq_finrank, ← IsGaloisGroup.card_eq_finrank G E FX, hdeg, hc,
     show Nat.card G = Nat.card H from card_map_of_injective autField.injective] at hRH
-  exact ⟨hf, genus ℂ E, by simpa using hRH⟩
+  exact ⟨hf, hRH⟩
+
+private theorem hurwitz (hg : genus ℂ FX = 5) (H : Subgroup B) [Finite H]
+    {u : B} (hu : u ∈ H) (hp : (orderOf u).Prime)
+    (hfix : ∀ v ∈ H, ∀ x : X, v x = x → v ∈ zpowers u) :
+    {x : X | u x = x}.Finite ∧ ∃ γ : ℕ, (8 : ℤ) = Nat.card H * (2 * (γ : ℤ) - 2) +
+      (Nat.card {x : X | u x = x} : ℤ) * ((orderOf u : ℤ) - 1) := by
+  obtain ⟨hf, h⟩ := hurwitz_fixed_field H hu hp hfix
+  rw [hg] at h
+  exact ⟨hf, genus ℂ (IntermediateField.fixedField (H.map autField.toMonoidHom)), by simpa using h⟩
 
 private theorem hurwitz_cyclic (hg : genus ℂ FX = 5) {u : B} (hp : (orderOf u).Prime) :
     {x : X | u x = x}.Finite ∧ ∃ γ : ℕ, (8 : ℤ) = orderOf u * (2 * (γ : ℤ) - 2) +

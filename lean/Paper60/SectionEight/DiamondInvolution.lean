@@ -51,6 +51,9 @@ private def act : Norm →* Aut H where
       (Subgroup.conjAct_pointwise_smul_eq_self b.property)
       (Subgroup.conjAct_pointwise_smul_eq_self a.property)).symm
 
+theorem modular_group : ∃ M : Subgroup (Aut (gammaDelta 22 (pmOne 22))),
+    ∀ u, u ∈ M ↔ IsModular u := ⟨act.range, fun _ => Iff.rfl⟩
+
 private theorem act_eq_one_iff (g : Norm) (M : SL(2, ℝ))
     (hg : (g : PSL(2, ℝ)) = projSL M) : act g = 1 ↔ M ∈ R := by
   have hker : projSL.ker ≤ R := by

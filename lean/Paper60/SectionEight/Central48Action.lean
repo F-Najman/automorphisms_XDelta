@@ -108,7 +108,7 @@ private theorem fixed_eq (u : G) : fixedBy X u = fixedPoints (zpowers u) X := by
       (zpowers_le.mpr (show u ∈ stabilizer G x from hx)) g.property
   · exact fun h => h ⟨u, mem_zpowers _⟩
 
-private theorem fixed_mod {p : ℕ} [Fact p.Prime] {a : G} (ha : orderOf a = p)
+theorem fixed_mod {p : ℕ} [Fact p.Prime] {a : G} (ha : orderOf a = p)
     {S : Set X} [Finite S] (hs : ∀ g ∈ zpowers a, ∀ x ∈ S, g • x ∈ S) :
     Nat.card S ≡ Nat.card (S ∩ fixedBy X a : Set X) [MOD p] := by
   let T : SubMulAction (zpowers a) X := ⟨S, fun g _ hx => hs g g.property _ hx⟩

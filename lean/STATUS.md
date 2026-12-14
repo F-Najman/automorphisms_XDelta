@@ -65,7 +65,9 @@ then follows for both zero-cusp differences by Fricke and the diamond action.
 
 ### In progress · X₁(22)
 
-The next target is descent along the unramified degree-five map X₁(22) → X₀(22).
-Identify the deck group with the diamonds, construct descent on its normalizer
-and compute the kernel. A separate calculation tests a trace-zero Atkin–Lehner
-involution commuting with the diamonds. The full classification remains open.
+The [deck group](Paper60/SectionEight/DiamondDeck.lean) has order five.
+[Descent](Paper60/SectionEight/DiamondNormalizer.lean) on its normalizer has exactly
+this kernel. Every modular automorphism of the base has [five lifts](Paper60/SectionEight/DiamondModular.lean).
+The Atkin–Lehner involution at 2 is [central with ten fixed points](Paper60/SectionEight/DiamondFixed.lean).
+The next step is to prove normality of the deck group using the [orbit bound](Paper60/SectionEight/DiamondOrbit.lean)
+and the modular subgroup of order twenty. The full classification remains open.
