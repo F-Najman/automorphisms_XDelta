@@ -192,3 +192,12 @@ The conjectured pair is (32, 16). The table records bounds only. In
 particular, the pair (384, 192) could have 64 or 192 liftable
 automorphisms on the evidence above. The next descent question is
 whether the exceptional index-three centralizer at order 384 is possible.
+
+[Thirty.six_conjugates](Paper60/SectionEight/ThirtySixConjugates.lean)
+further shows that failure of descent requires six conjugate cyclic
+groups of order four, two per upper deck involution. Exactly 16 base
+automorphisms would lift all the way to X₁(30). With three conjugate
+diamond groups, their generators would commute and the only nonidentity
+squares in their normal closure would be the three free involutions.
+This contradicts the free pair obstruction. The next step is to control
+the signs of the actions on the three involutions and the six groups.

@@ -25,7 +25,7 @@ private theorem square_in_M {L : Subgroup G} (hl : M ≤ L) (hc : Nat.card L = 6
     omega
   exact sq_mem_of_index_two hi (⟨u,hu⟩ : L)
 
-private theorem free_conjugate {a : G} (ha : ∀ x : X, a x ≠ x) (g : G) :
+theorem free_conjugate {a : G} (ha : ∀ x : X, a x ≠ x) (g : G) :
     ∀ x : X, MulAut.conj g a x ≠ x := by
   intro x hx
   apply ha (g⁻¹ x)
@@ -34,7 +34,7 @@ private theorem free_conjugate {a : G} (ha : ∀ x : X, a x ≠ x) (g : G) :
   rw [show (g * a * g⁻¹) x = x from hx, Diffeomorph.inv_apply]
   exact (g.apply_symm_apply x).symm
 
-private theorem normalizes_conjugate {k : G} (hk : K = zpowers k) (g : G)
+theorem normalizes_conjugate {k : G} (hk : K = zpowers k) (g : G)
     {a : G} (ha : a ∈ N.normalCore) : a ∈ normalizer (zpowers (MulAut.conj g k) : Set G) := by
   change a ∈ normalizer (zpowers ((MulAut.conj g).toMonoidHom k) : Set G)
   rw [← MonoidHom.map_zpowers, ← hk, ← map_equiv_normalizer_eq]

@@ -1306,3 +1306,9 @@ end
 #print axioms Paper60.SectionEight.Thirty.remaining_middle_orders
 #print axioms Paper60.SectionEight.Thirty.compatible_orders
 #print axioms Paper60.SectionEight.Thirty.failure_of_descent
+#print axioms Paper60.SectionEight.Thirty.free_conjugate
+#print axioms Paper60.SectionEight.Thirty.normalizes_conjugate
+#print axioms Paper60.SectionEight.ThirtyFreePair.commute_of_distinct_squares
+#print axioms Paper60.SectionEight.ThirtyQuarticClosure.squares
+#print axioms Paper60.SectionEight.Thirty.central_of_three_diamonds
+#print axioms Paper60.SectionEight.Thirty.six_conjugates

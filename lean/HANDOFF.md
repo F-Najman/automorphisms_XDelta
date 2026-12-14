@@ -21,7 +21,7 @@ git switch -c work/x1-30-images
 cd lean
 lake build Paper60.SectionEight.ThirtyMiddleOrders Paper60.SectionEight.DiamondClassification Paper60.SectionEight.Central80
 {
-  printf '%s\n' 'import Paper60.SectionEight.ThirtyMiddleOrders' 'import Paper60.SectionEight.DiamondClassification' 'import Paper60.SectionEight.Central80'
+  printf '%s\n' 'import Paper60.SectionEight.ThirtySixConjugates' 'import Paper60.SectionEight.DiamondClassification' 'import Paper60.SectionEight.Central80'
   grep -E '^#print axioms Paper60\.(SectionEight\.(Thirty|DiamondMatrix\.|DiamondInvolution\.|Central80\.|DiamondCovers\.projective_index)|NearHurwitzWork\.exists_branch_finset_genus)' Audit.lean
 } | lake env lean -j2 -s65536 --stdin
 ```
@@ -75,7 +75,7 @@ The $270 reduction spans two commits and several agents. The table predates the 
 
 ## Verification and handback
 
-* The three imports above built successfully. All **139** focused axiom reports for the level 30 work and the shared genus-five bounds passed the checks in `verify.sh` using the pinned environment. The preceding level 22 branch had **109** focused reports. These proofs are independent of the older genus enumeration.
+* The three imports above built successfully. All **145** focused axiom reports for the level 30 work and the shared genus-five bounds passed the checks in `verify.sh` using the pinned environment. The preceding level 22 branch had **109** focused reports. These proofs are independent of the older genus enumeration.
 * On the [preceding branch](https://github.com/F-Najman/automorphisms_XDelta/blob/becd76d/lean/HANDOFF.md), **126** focused reports covering level 24, Remark 9.3 and the residual trace formula passed. The changed level-37 files and `GeneralizedEta` were compiled directly with the pinned Lean environment. A Lake rebuild of the older `GenusEnumeration.Result` ran out of memory. For that dependency and the level-13 imports we reused compiled files from a checkout with matching source files. The [Sage replay](certificates/extra/verify_trace_formula.py) checked all 40 rows against the outstanding list, PARI cusp forms and cuspidal modular symbols. From `lean/` run `sage -python certificates/extra/verify_trace_formula.py`.
 * The last combined main audit at `47bb097` recorded **797** reports. The level-24 and level-37 proofs can be checked independently of the level-63 scans. The complete umbrella build and expanded main audit still need a replay with `bash verify.sh` from `lean/` on a machine with sufficient memory.
 * The [previous companion replay](notes/2026-12-13-cm-restriction.md#replay) recorded **132** gonality and **462** FLT reports. These companion sources are unchanged on this branch. Neither companion is implied by the main audit. Follow the [FLT replay](companions/ogg-port/README.md#replay) or [gonality instructions](companions/gonality/README.md#reusing-the-proofs) when working there.

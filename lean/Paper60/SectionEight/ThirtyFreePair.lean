@@ -66,6 +66,11 @@ private theorem comm_four (hd : Disjoint (zpowers a) (zpowers b))
     exact mul_mem hx (inv_mem y.property)
   exact mul_inv_eq_iff_eq_mul.mp (by simpa using mul_inv_eq_one.mp he : x.val * y.val * x.val⁻¹ = y.val)
 
+theorem commute_of_distinct_squares (ha : orderOf a = 4) (hb : orderOf b = 4)
+    (hne : a ^ 2 ≠ b ^ 2) (hn : a ∈ normalizer (zpowers b : Set A))
+    (hm : b ∈ normalizer (zpowers a : Set A)) : Commute a b :=
+  comm_four (disjoint_four ha hb hne) hn hm ⟨a,mem_zpowers _⟩ ⟨b,mem_zpowers _⟩
+
 variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X]
   [CompactSpace X] [T2Space X] [ConnectedSpace X]
 
