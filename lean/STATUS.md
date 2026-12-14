@@ -24,7 +24,7 @@ The main [audit](Audit.lean) and [full gonality audit](companions/gonality/Audit
 1. **Restriction and conductor inputs.** `irreducible_on_open_subgroup_of_primitivePacket` reduces strong irreducibility to ordinary irreducibility and exclusion of continuous quadratic self-twists. Squarefree primitive forms of trivial nebentypus have no such self-twists, and their strong irreducibility follows from ordinary irreducibility. For trivial nebentypus and a Tate prime away from the primitive level, `irreducible_of_trivialPrimitivePacket_of_ribet` constructs the required integral adic model and matches the pinned Ribet theorem. The upstream Ribet replay and the conductor comparison for twists are the next inputs to Corollary 3.4. [Restriction criterion](companions/ogg-port/CheckPrimitiveIrreducibilityProjectiveTrace.lean) · [Squarefree restriction](companions/ogg-port/CheckSquarefreeTateRestriction.lean) · [Ribet reduction](companions/ogg-port/CheckPrimitiveIrreducibilityRibet.lean)
 2. **Trace certificates.** The [arithmetic formula](Paper60/SectionSeven/ResidualTraceFormula.lean) passes all 40 tests. For independent certificates use [`outstandingX0`](Paper60/SectionSeven/ExtraCoverage.lean) and [the new generators](certificates/extra/README.md). A strict certificate at a divisor gives one at all multiples where its prime remains good.
 3. **CM.** Use the [new proof map](notes/2026-12-13-cm-restriction.md). The slash transformation of the ideal sum and the principal-ideal identity with a conductor bound are independent. The upper bound only needs the second.
-4. **Small models.** At level 30, determine whether the order-four deck group is normal. The compact analytic classifications at 22 and 24 are complete.
+4. **Small models.** At level 30, rule out nonmodular lifts from the genus-five curve. The compact analytic classifications at 22 and 24 are complete.
 5. **Table 1.** Resolve the remaining candidate orders for rows 6, 10, 16, 17, 20, 27 and 37 in [NearHurwitzWork](Paper60/NearHurwitzWork).
 
 The ready targets can be developed on distinct branches. Cross-project model and reduction work should be coordinated with the Ogg formalization. [Contributor instructions](AGENTS.md)
@@ -96,9 +96,8 @@ The intermediate genus is five. The [Atkin–Lehner matrix at 2](Paper60/Section
 acts with order eight. Its square is a diamond of order four and Fricke
 conjugates it to its inverse. The [fourth power](Paper60/SectionEight/ThirtyTower.lean)
 generates the upper deck group. Every nonidentity power acts freely.
-[Every automorphism descends](Paper60/SectionEight/ThirtyCentral.lean) to the
-genus-five intermediate curve **if** the modular subgroup has index at most
-three. The full group order and the full order in row 8 are still open.
+[Every automorphism descends](Paper60/SectionEight/ThirtyOdd.lean) to the
+genus-five intermediate curve **if** the modular subgroup has odd index. The full group order and the full order in row 8 are still open.
 
 [Hurwitz and Sylow bounds](Paper60/SectionEight/ThirtyBounds.lean) leave
 32, 64, 96, 128, 160, 192, 288, 320 and 384. The Hurwitz order 672 is
@@ -113,5 +112,8 @@ that a quadratic cover of a genus-zero curve needs at least two branch points.
 reduces the full analytic classification to order 16 for the image of
 descent on the genus-five curve. Order 16 for its full automorphism group
 would suffice. All [16 modular automorphisms](Paper60/SectionEight/ThirtyLifts.lean)
-lift twice. It remains to rule out nonmodular lifts. Work continues on
-descent when the modular index is odd.
+lift twice. It remains to rule out nonmodular lifts. If any automorphism
+fails to descend, the normalizer of the cyclic order-four diamond group
+has order divisible by 64. At modular index nine, parity and Sylow
+conjugacy force the upper deck involution to be central.
+Work continues on the normalizer of the lower double cover.

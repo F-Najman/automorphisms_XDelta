@@ -1246,3 +1246,7 @@ end
 #print axioms Paper60.SectionEight.Thirty.two_lifts
 #print axioms Paper60.SectionEight.Thirty.four_lifts
 #print axioms Paper60.SectionEight.Thirty.classification_iff_lifts
+#print axioms Paper60.SectionEight.ThirtyCosets.mem_three_core
+#print axioms Paper60.SectionEight.Thirty.central_of_index_nine
+#print axioms Paper60.SectionEight.Thirty.central_of_odd_index
+#print axioms Paper60.SectionEight.Thirty.descent_or_large_normalizer

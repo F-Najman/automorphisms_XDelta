@@ -2,7 +2,7 @@ import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.GroupTheory.IndexNormal
 import Mathlib.Tactic.IntervalCases
 
-/-! # Even permutations on five or nine modular cosets
+/-! # Even permutations on three, five or nine modular cosets
 
 A permutation of 2-power order on five letters cannot contain a four-cycle
 if it is even. The corresponding obstruction on nine letters is an
@@ -14,7 +14,7 @@ namespace Paper60.SectionEight.ThirtyCosets
 open Equiv Equiv.Perm Subgroup
 
 private theorem short_cycles {Y : Type*} [Fintype Y] [DecidableEq Y]
-    (σ : Perm Y) (hs : sign σ = 1) (m : ℕ) (hm : m = 4 ∨ m = 8)
+    (σ : Perm Y) (hs : sign σ = 1) (m : ℕ) (hm : m = 2 ∨ m = 4 ∨ m = 8)
     (hc : Fintype.card Y = m + 1) : m ∉ σ.cycleType := by
   intro h
   obtain ⟨s, he⟩ := Multiset.exists_cons_of_mem h
@@ -27,7 +27,7 @@ private theorem short_cycles {Y : Type*} [Fintype Y] [DecidableEq Y]
     have h2 := two_le_of_mem_cycleType (σ := σ) (n := a) (by rw [he]; simp [ha])
     omega
   rw [sign_of_cycleType, he, hz] at hs
-  rcases hm with rfl | rfl <;> exact absurd hs (by decide)
+  rcases hm with rfl | rfl | rfl <;> exact absurd hs (by decide)
 
 theorem power {Y : Type*} [Fintype Y] [DecidableEq Y] (σ : Perm Y)
     (hs : sign σ = 1) (ho : orderOf σ ∣ 8) :
@@ -42,7 +42,7 @@ theorem power {Y : Type*} [Fintype Y] [DecidableEq Y] (σ : Perm Y)
     rw [← orderOf_dvd_iff_pow_eq_one, ← lcm_cycleType, Multiset.lcm_dvd]
     intro m hm
     have hu := (Multiset.le_sum_of_mem hm).trans (sum_cycleType_le σ)
-    have h4 := short_cycles σ hs 4 (.inl rfl) h
+    have h4 := short_cycles σ hs 4 (.inr (.inl rfl)) h
     rcases hb m hm with rfl | rfl | rfl
     · exact dvd_refl _
     · contradiction
@@ -50,10 +50,30 @@ theorem power {Y : Type*} [Fintype Y] [DecidableEq Y] (σ : Perm Y)
   · intro h
     rw [← orderOf_dvd_iff_pow_eq_one, ← lcm_cycleType, Multiset.lcm_dvd]
     intro m hm
-    have h8 := short_cycles σ hs 8 (.inr rfl) h
+    have h8 := short_cycles σ hs 8 (.inr (.inr rfl)) h
     rcases hb m hm with rfl | rfl | rfl <;> first | decide | contradiction
 
 variable {A : Type*} [Group A] [Finite A]
+
+/-- If all permutation actions are even, elements of 2-power order
+act trivially on any orbit of size three. -/
+theorem mem_three_core (L : Subgroup A) (hi : L.index = 3) (u : A)
+    (hu : orderOf u ∣ 32) (he : ∀ f : A →* ℤˣ, f u = 1) : u ∈ L.normalCore := by
+  classical
+  let Y := A ⧸ L
+  let : Fintype Y := Fintype.ofFinite Y
+  let f := MulAction.toPermHom A Y
+  have hc : Fintype.card Y = 3 :=
+    (Nat.card_eq_fintype_card (α := Y)).symm.trans (L.index_eq_card.symm.trans hi)
+  have hn := short_cycles (f u) (he (sign.comp f)) 2 (.inl rfl) hc
+  rw [normalCore_eq_ker, MonoidHom.mem_ker, ← cycleType_eq_zero]
+  change (f u).cycleType = 0
+  by_contra h
+  obtain ⟨m, hm⟩ := Multiset.exists_mem_of_ne_zero h
+  have hl := two_le_of_mem_cycleType hm
+  have hb := (Multiset.le_sum_of_mem hm).trans (sum_cycleType_le (f u))
+  have hd := (dvd_of_mem_cycleType hm).trans ((orderOf_map_dvd f u).trans hu)
+  rcases (show m = 2 ∨ m = 3 by omega) with rfl | rfl <;> contradiction
 
 theorem powers_in_core (M : Subgroup A) (t : A) (ht : orderOf t = 8)
     (he : ∀ f : A →* ℤˣ, f t = 1) :
