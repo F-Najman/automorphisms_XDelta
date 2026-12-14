@@ -10,7 +10,7 @@ For parallel work, take one bounded target in a dedicated branch or worktree. As
 | Primitive irreducibility and twists | `companions/ogg-port/CheckPrimitive*.lean` |
 | Residual X₀ trace certificates | New level files under `Paper60/SectionSeven/`, using `outstandingX0` from `ExtraCoverage.lean` and the [generators](certificates/extra/README.md) |
 | CM newforms | Use the [proof map](notes/2026-12-13-cm-restriction.md). Work independently on `ThetaTransformationLaw` under `Paper60/CMBridgeWork/` or `Ribet.Reciprocity` under `companions/ogg-port/`. |
-| X₁(30) | Use [the degree-four cover](Paper60/SectionEight/DiamondCovers.lean) and [descent on its normalizer](Paper60/SectionEight/DiamondNormalizer.lean). The [level 22](Paper60/SectionEight/DiamondClassification.lean) and [level 24](Paper60/SectionEight/Central48Classification.lean) classifications are complete. |
+| X₁(30) | Start with [the two descent images](Paper60/SectionEight/ThirtyImages.lean) and [the seven possible orders](Paper60/SectionEight/ThirtyOrders.lean). The [level 22](Paper60/SectionEight/DiamondClassification.lean) and [level 24](Paper60/SectionEight/Central48Classification.lean) classifications are complete. |
 
 Check the exact field, subgroup, operators and normalization on the targeted declaration. In particular, the native FLT diamond index differs by inversion from the positive geometric diamond in the descent argument. A checked conditional theorem keeps its hypotheses visible in the status page.
 

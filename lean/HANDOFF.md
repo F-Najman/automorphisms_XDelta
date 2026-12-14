@@ -1,26 +1,28 @@
 # Paper 60 handoff for Codex and Claude Code
 
-14 December 2026 · `codex/paper60-x1-22` · working manuscript `395e542`
+14 December 2026 · `codex/paper60-x1-30` · working manuscript `395e542`
 
 **Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. The five positive cases and their index-two statements are checked on the compact analytic curves. The general exclusion and geometric comparison are open. Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a theorem.
 
 ## Start here
 
-This branch builds on `codex/paper60-cusps-and-small-levels` at `becd76d`. The [classification of X₁(22)](Paper60/SectionEight/DiamondClassification.lean) gives exactly 20 automorphisms, all modular. Every automorphism descends to X₀(22). The four modular automorphisms of X₀(22) each have five lifts. No other base automorphism lifts. The [proof outline](STATUS.md#level-22-classification) explains the fixed-point argument.
+This branch builds on `codex/paper60-x1-22` at `963f102`. For the compact analytic X₁(30), [seven orders](Paper60/SectionEight/ThirtyOrders.lean) remain possible. The [classification criterion](Paper60/SectionEight/ThirtyImages.lean) separates the even-index and index-three obstructions. Both are open.
+
+The [classification of X₁(22)](Paper60/SectionEight/DiamondClassification.lean) gives exactly 20 automorphisms, all modular. Every automorphism descends to X₀(22). The four modular automorphisms of X₀(22) each have five lifts. No other base automorphism lifts. The [proof outline](STATUS.md#level-22-classification) explains the fixed-point argument.
 
 The [classification of X₁(24)](Paper60/SectionEight/Central48Classification.lean) gives exactly 16 automorphisms, all modular. [Remark 9.3](notes/2026-12-13-remark93.md) is proved on the compact analytic curve at `46eadb8`, with the extension to either standard cusp fibre at `b2cdfcb`. The [arithmetic checks for 40 residual levels](Paper60/SectionSeven/ResidualTraceFormula.lean) still require the analytic trace comparison.
 
 From a new checkout directory run
 
 ```bash
-git clone --branch codex/paper60-x1-22 https://github.com/F-Najman/automorphisms_XDelta.git paper60-next
+git clone --branch codex/paper60-x1-30 https://github.com/F-Najman/automorphisms_XDelta.git paper60-next
 cd paper60-next
-git switch -c work/x1-30-deck
+git switch -c work/x1-30-images
 cd lean
-lake build Paper60.SectionEight.DiamondClassification Paper60.SectionEight.Central80
+lake build Paper60.SectionEight.ThirtyImages Paper60.SectionEight.DiamondClassification Paper60.SectionEight.Central80
 {
-  printf '%s\n' 'import Paper60.SectionEight.DiamondClassification' 'import Paper60.SectionEight.Central80'
-  grep -E '^#print axioms Paper60\.SectionEight\.(Diamond|Central48[^.]*\.|Central80\.|CentralRamification\.)' Audit.lean
+  printf '%s\n' 'import Paper60.SectionEight.ThirtyImages' 'import Paper60.SectionEight.DiamondClassification' 'import Paper60.SectionEight.Central80'
+  grep -E '^#print axioms Paper60\.(SectionEight\.(Thirty|DiamondMatrix\.|DiamondInvolution\.|Central80\.orbit_bound|DiamondCovers\.projective_index)|NearHurwitzWork\.exists_branch_finset_genus)' Audit.lean
 } | lake env lean -j2 -s65536 --stdin
 ```
 
@@ -28,16 +30,19 @@ With an existing checkout, fetch the branch, inspect ongoing work and create a f
 
 ## Suggested first assignment for a new agent
 
-Continue the small-level classification at X₁(30). [DiamondCovers.cover_30](Paper60/SectionEight/DiamondCovers.lean) gives an unramified degree-four map from genus nine to the genus-three X₀(30). Apply [DiamondDeck.card_group and DiamondDeck.free](Paper60/SectionEight/DiamondDeck.lean) to this cover. Prove the deck group is cyclic by exhibiting a diamond of order four. Its involution should give the genus-five intermediate quotient of Table 1, zero-based row 8. Check the actual subgroup and prove the quotient identification.
+For X₁(30), start with [Thirty.classification_iff_images](Paper60/SectionEight/ThirtyImages.lean). The modular subgroup has order 32. The cyclic group of four diamonds gives two [unramified double covers](Paper60/SectionEight/ThirtyCovers.lean) through the genus-five curve of Table 1, zero-based row 8. The base X₀(30) has genus three.
 
-[DiamondModular](Paper60/SectionEight/DiamondModular.lean) applies since neither 4 nor 9 divides 30. All modular automorphisms normalize the deck group and every modular base automorphism has four lifts. [DiamondDeck.card_norm](Paper60/SectionEight/DiamondNormalizer.lean) computes the normalizer order from the descent image. Bound that image and rule out extra conjugates of the deck group. The [level 22 Sylow proof](Paper60/SectionEight/Diamond22.lean) uses the prime degree five. At level 30 consider the centralizer of the deck involution and the intermediate curve as well.
+1. Prove `¬ 16 ∣ Nat.card fullDescent.range`. The image consists of base automorphisms lifting all the way to X₁(30). It lies in `lowerDescent.range`, the group lifting to the middle curve. Proving that 16 does not divide the order of either this latter group or the full analytic group of X₀(30) would suffice. This excludes every even modular index.
+2. Rule out `Nat.card descend.range = 48`. With the first step, [odd-index descent](Paper60/SectionEight/ThirtyOdd.lean) leaves 32 or 96 upstairs. Order 96 gives exactly 48 liftable middle automorphisms. If fewer than 16 base automorphisms lift to the middle curve, [Thirty.upper_alternatives](Paper60/SectionEight/ThirtyMiddle.lean) shows that the 48 would be the whole middle group. In that case the self-normalizing subgroup `U` allows [Central48.coset_action](Paper60/SectionEight/Central48Group.lean) to compute its normal core. The additional hypotheses in the level 24 proof need separate verification here.
+
+An independent proof of order 16 for row 8 finishes both steps at once by [Thirty.classification_of_row_eight](Paper60/SectionEight/ThirtyReduction.lean). The 16 modular automorphisms already [lift twice each](Paper60/SectionEight/ThirtyLifts.lean). No comparison over the algebraic closure of ℚ is assumed.
 
 ## Independent work in priority order
 
 | Assignment | First deliverable | Where to work |
 |---|---|---|
 | **CM arithmetic, highest impact on §§6–7** | Prove the ray identity for general principal generators with a consistent split-prime labelling and D Norm(𝔣) ∣ N. The rational-generator case is done. `Ribet.Reciprocity` would imply `RibetModulus`, sufficient for the upper bound without theta modularity. | [CheckRibetRay](companions/ogg-port/CheckRibetRay.lean), [ray descent](Paper60/CMBridgeWork/RibetRay.lean), [proof map](notes/2026-12-13-cm-restriction.md) |
-| **X₁(30)** | Identify the cyclic deck group and its intermediate quotient, then bound the normalizer and possible conjugates. | [Covers](Paper60/SectionEight/DiamondCovers.lean) and [modular lifts](Paper60/SectionEight/DiamondModular.lean) |
+| **X₁(30)** | Bound the liftable group on X₀(30) or exclude 48 liftable automorphisms on the middle curve. | [Descent images](Paper60/SectionEight/ThirtyImages.lean) and [remaining orders](Paper60/SectionEight/ThirtyOrders.lean) |
 | **Residual X₀ computations** | Prove the comparison in `strictTrace_of_comparison` between twelve times the real trace of Tₚ² and `scaledSquareTrace N p` at the least good prime. The strict arithmetic inequality holds for all 40 rows. Direct trace or gonality certificates can also discharge individual cases. | [Formula](Paper60/SectionSeven/ResidualTraceFormula.lean), [level list](Paper60/SectionSeven/ExtraCoverage.lean) and [generators](certificates/extra/README.md) |
 | **CM analytic direction** | Prove `ThetaTransformationLaw` for the convergent weight-two ideal series. Start with the lattice sum by ideal classes. The cusp decay, Hecke recurrences and newness reduction are available. | [ThetaForwardCusps](Paper60/CMBridgeWork/ThetaForwardCusps.lean) and [CM count](notes/2026-12-13-ribet-count.md) |
 | **Galois and geometric comparisons** | Supply ordinary irreducibility, general self-twist exclusions and twist conductors for the actual primitive blocks. Complete the marked correspondence and the CM quotient comparison. | [FLT companion](companions/ogg-port/README.md) and [status](STATUS.md) |
@@ -66,7 +71,7 @@ The $270 reduction spans two commits and several agents. The table predates the 
 
 ## Verification and handback
 
-* The two imports above built successfully. All **109** focused axiom reports passed the checks in `verify.sh` using the pinned environment. The level 22 proof is independent of the older genus enumeration.
+* The three imports above built successfully. All **97** focused axiom reports for the level 30 work passed the checks in `verify.sh` using the pinned environment. The preceding level 22 branch had **109** focused reports. These proofs are independent of the older genus enumeration.
 * On the [preceding branch](https://github.com/F-Najman/automorphisms_XDelta/blob/becd76d/lean/HANDOFF.md), **126** focused reports covering level 24, Remark 9.3 and the residual trace formula passed. The changed level-37 files and `GeneralizedEta` were compiled directly with the pinned Lean environment. A Lake rebuild of the older `GenusEnumeration.Result` ran out of memory. For that dependency and the level-13 imports we reused compiled files from a checkout with matching source files. The [Sage replay](certificates/extra/verify_trace_formula.py) checked all 40 rows against the outstanding list, PARI cusp forms and cuspidal modular symbols. From `lean/` run `sage -python certificates/extra/verify_trace_formula.py`.
 * The last combined main audit at `47bb097` recorded **797** reports. The level-24 and level-37 proofs can be checked independently of the level-63 scans. The complete umbrella build and expanded main audit still need a replay with `bash verify.sh` from `lean/` on a machine with sufficient memory.
 * The [previous companion replay](notes/2026-12-13-cm-restriction.md#replay) recorded **132** gonality and **462** FLT reports. These companion sources are unchanged on this branch. Neither companion is implied by the main audit. Follow the [FLT replay](companions/ogg-port/README.md#replay) or [gonality instructions](companions/gonality/README.md#reusing-the-proofs) when working there.

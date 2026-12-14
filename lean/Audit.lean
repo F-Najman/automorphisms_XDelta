@@ -1270,3 +1270,9 @@ end
 #print axioms Paper60.SectionEight.Thirty.exclude_odd_orders
 #print axioms Paper60.SectionEight.Thirty.remaining_orders
 #print axioms Paper60.SectionEight.Thirty.odd_orders
+#print axioms Paper60.SectionEight.Thirty.full_le_lower
+#print axioms Paper60.SectionEight.Thirty.card_N
+#print axioms Paper60.SectionEight.Thirty.even_iff_full
+#print axioms Paper60.SectionEight.Thirty.alternatives_of_full
+#print axioms Paper60.SectionEight.Thirty.orders_of_lower
+#print axioms Paper60.SectionEight.Thirty.classification_iff_images
