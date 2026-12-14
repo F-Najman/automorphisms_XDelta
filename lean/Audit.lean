@@ -1264,3 +1264,9 @@ end
 #print axioms Paper60.SectionEight.Thirty.middle_orders
 #print axioms Paper60.SectionEight.Thirty.upper_alternatives
 #print axioms Paper60.SectionEight.Thirty.upper_orders_of_base
+#print axioms Paper60.SectionEight.ThirtyTransfer.normal_of_sixteen
+#print axioms Paper60.SectionEight.ThirtyBranch.normal
+#print axioms Paper60.SectionEight.Thirty.index_two_of_diamond_normal
+#print axioms Paper60.SectionEight.Thirty.exclude_odd_orders
+#print axioms Paper60.SectionEight.Thirty.remaining_orders
+#print axioms Paper60.SectionEight.Thirty.odd_orders

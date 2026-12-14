@@ -99,14 +99,19 @@ generates the upper deck group. Every nonidentity power acts freely.
 [Every automorphism descends](Paper60/SectionEight/ThirtyOdd.lean) to the
 genus-five intermediate curve **if** the modular subgroup has odd index. The full group order and the full order in row 8 are still open.
 
-[Hurwitz and Sylow bounds](Paper60/SectionEight/ThirtyBounds.lean) leave
-32, 64, 96, 128, 160, 192, 288, 320 and 384. The Hurwitz order 672 is
-impossible for any compact Riemann surface of genus nine. If the centralizer
-of the upper deck involution has order 32, the only possibilities are
-32, 160 and 288. Under that same hypothesis, the [even action on
-cosets](Paper60/SectionEight/ThirtyCosets.lean) rules out 160 and 288.
-The [parity proof](Paper60/SectionEight/ThirtyParity.lean) uses the fact
-that a quadratic cover of a genus-zero curve needs at least two branch points.
+[Thirty.remaining_orders](Paper60/SectionEight/ThirtyOrders.lean) leaves
+**32, 64, 96, 128, 192, 320 and 384** unconditionally. At odd modular
+index only 32 and 96 remain. The [Hurwitz order 672](Paper60/SectionEight/ThirtyBounds.lean)
+is impossible for any compact Riemann surface of genus nine.
+
+At orders 160 and 288 the [branch orbit](Paper60/SectionEight/ThirtyBranch.lean)
+of length 32 forces exactly sixteen Sylow subgroups at 5 and 3 respectively.
+The central upper deck involution and [Burnside transfer](Paper60/SectionEight/ThirtyTransfer.lean)
+would make the modular subgroup normal. Its squares generate the four
+diamonds, so these would also be normal. Fricke interchanges the two
+generators, giving a subgroup of index two. The [parity proof](Paper60/SectionEight/ThirtyParity.lean)
+excludes such a subgroup because a quadratic cover of the genus-zero
+base would be branched above at most one point.
 
 [Thirty.classification_iff](Paper60/SectionEight/ThirtyReduction.lean)
 reduces the full analytic classification to order 16 for the image of
@@ -124,5 +129,5 @@ and the full middle group has order 16 or 48. Under the same hypothesis
 every automorphism upstairs descends and the only possible orders upstairs
 are 32 and 96. Order 96 would require all 48 middle automorphisms to lift.
 This applies in particular if the full analytic group of X₀(30) has order
-eight. The bound on the lower image remains open. Work continues on
-excluding orders 160 and 288 without that bound.
+eight. The bound on the lower image remains open. Work continues on comparing the
+two images of descent on X₀(30).
