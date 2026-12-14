@@ -1188,3 +1188,10 @@ end
 #print axioms Paper60.SectionEight.ThirtyCovers.cover_upper
 #print axioms Paper60.SectionEight.ThirtyCovers.cover_lower
 #print axioms Paper60.SectionEight.DiamondCovers.projective_index
+#print axioms Paper60.SectionEight.DiamondMatrix.projective
+#print axioms Paper60.SectionEight.DiamondMatrix.modular_group
+#print axioms Paper60.SectionEight.DiamondMatrix.act_eq_one_iff
+#print axioms Paper60.SectionEight.DiamondMatrix.diamond_over
+#print axioms Paper60.SectionEight.DiamondMatrix.fixed_of_trace_zero
+#print axioms Paper60.SectionEight.ThirtyMatrices.card_deck
+#print axioms Paper60.SectionEight.ThirtyMatrices.witnesses

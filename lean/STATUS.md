@@ -91,6 +91,8 @@ over the algebraic closure of ℚ remains open.
 
 For the compact analytic X₁(30) the target is to prove that all automorphisms
 are modular and that there are 32. The [degree-four cover](Paper60/SectionEight/DiamondCovers.lean)
-is unramified. Work is underway to identify the deck generator, prove the
-factorization through Table 1 row 8 (zero-based), and bound the orders
-of the full group and the centralizer of the deck involution.
+is unramified, as are both [double covers through Table 1 row 8](Paper60/SectionEight/ThirtyCovers.lean).
+The intermediate genus is five. The [Atkin–Lehner matrix at 2](Paper60/SectionEight/ThirtyMatrices.lean)
+acts with order eight. Its square is a diamond of order four and Fricke
+conjugates it to its inverse. The next steps are to identify the deck
+involution in this tower and bound its centralizer and the full group.
