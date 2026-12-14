@@ -1285,3 +1285,10 @@ end
 #print axioms Paper60.SectionEight.Thirty.five_not_dvd_base
 #print axioms Paper60.SectionEight.Thirty.five_not_dvd_normalizer
 #print axioms Paper60.SectionEight.Thirty.normalizer_of_320
+#print axioms Paper60.SectionEight.ThirtyFiveAction.fourth_in_core
+#print axioms Paper60.SectionEight.ThirtyFiveAction.centralizes_eight
+#print axioms Paper60.SectionEight.ThirtyFiveAction.square_one
+#print axioms Paper60.SectionEight.ThirtyFiveAction.dihedral_bound
+#print axioms Paper60.SectionEight.Thirty.central_of_320
+#print axioms Paper60.SectionEight.Thirty.middle_of_320
+#print axioms Paper60.SectionEight.Thirty.lower_of_320

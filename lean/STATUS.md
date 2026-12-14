@@ -148,5 +148,11 @@ forces a quotient of order five at 80. The [prime-index obstruction](Paper60/Sec
 excludes that quotient since only one branch index is divisible by five.
 Consequently, if X₁(30) has 320 automorphisms, the normalizer of the
 diamonds has order 64, its index is five and exactly 16 automorphisms
-of X₀(30) lift to X₁(30). Work continues on centrality of the upper deck
-involution in this case.
+of X₀(30) lift to X₁(30). The [upper deck
+involution](Paper60/SectionEight/Thirty320.lean) would be central. Its five
+possible conjugates would otherwise generate a group of exponent two
+whose order is at most eight by the Fricke relation. Conjugation by an
+element of order five then acts trivially, a contradiction.
+Thus order 320 forces the full middle group to have order 160, with every
+automorphism lifting. Both descent images on X₀(30) coincide in this
+case. Work continues on the remaining possible noncentral cases.
