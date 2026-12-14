@@ -112,4 +112,6 @@ that a quadratic cover of a genus-zero curve needs at least two branch points.
 [Thirty.classification_iff](Paper60/SectionEight/ThirtyReduction.lean)
 reduces the full analytic classification to order 16 for the image of
 descent on the genus-five curve. Order 16 for its full automorphism group
-would suffice. The next target is to identify the modular part of this image.
+would suffice. All [16 modular automorphisms](Paper60/SectionEight/ThirtyLifts.lean)
+lift twice. It remains to rule out nonmodular lifts. Work continues on
+descent when the modular index is odd.

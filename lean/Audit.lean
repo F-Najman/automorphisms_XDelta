@@ -1237,3 +1237,12 @@ end
 #print axioms Paper60.SectionEight.Thirty.classification_iff
 #print axioms Paper60.SectionEight.Thirty.classification_of_row_eight
 #print axioms Paper60.NearHurwitzWork.exists_branch_finset_genus
+#print axioms Paper60.SectionEight.Thirty.restriction_ker
+#print axioms Paper60.SectionEight.Thirty.card_U
+#print axioms Paper60.SectionEight.Thirty.U_le_range
+#print axioms Paper60.SectionEight.Thirty.mem_U
+#print axioms Paper60.SectionEight.Thirty.lifts_iff
+#print axioms Paper60.SectionEight.Thirty.lifts_modular
+#print axioms Paper60.SectionEight.Thirty.two_lifts
+#print axioms Paper60.SectionEight.Thirty.four_lifts
+#print axioms Paper60.SectionEight.Thirty.classification_iff_lifts
