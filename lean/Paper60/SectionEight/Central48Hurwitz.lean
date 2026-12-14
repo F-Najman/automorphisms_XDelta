@@ -27,7 +27,7 @@ local instance : MulAction B X where
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
-private theorem ram_stab (H : Subgroup B) [Finite H] (x : X) :
+theorem ram_stab (H : Subgroup B) [Finite H] (x : X) :
     Place.ramificationIdx (IntermediateField.fixedField (H.map autField.toMonoidHom)) (place x)
       = Nat.card (H ⊓ stabilizer B x : Subgroup B) := by
   let G := H.map autField.toMonoidHom

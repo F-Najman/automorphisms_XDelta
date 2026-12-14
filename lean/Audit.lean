@@ -1165,3 +1165,9 @@ end
 #print axioms Paper60.SectionEight.Central48.hurwitz_fixed_field
 #print axioms Paper60.SectionEight.DiamondModular.liftsEquiv
 #print axioms Paper60.SectionEight.Diamond22.descent
+#print axioms Paper60.SectionEight.Diamond22.free_five
+#print axioms Paper60.SectionEight.Diamond22.three_not_dvd
+#print axioms Paper60.SectionEight.Diamond22.possible_orders
+#print axioms Paper60.SectionEight.DiamondAction.no_four
+#print axioms Paper60.SectionEight.Central48.ram_stab
+#print axioms Paper60.SectionEight.CentralRamification.isCyclic_ramificationGroup_zero

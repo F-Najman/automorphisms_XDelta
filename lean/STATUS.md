@@ -72,4 +72,5 @@ The Atkin–Lehner involution at 2 is [central with ten fixed points](Paper60/Se
 The [orbit bound](Paper60/SectionEight/DiamondOrbit.lean) and [Sylow argument](Paper60/SectionEight/Diamond120.lean)
 prove normality. [Every automorphism descends](Paper60/SectionEight/Diamond22.lean).
 The desired classification is equivalent to the descent image having order four.
-Work continues on bounding that image using the action on the ten fixed points.
+[Excluding order three](Paper60/SectionEight/DiamondThree.lean) leaves 20, 40 and 80.
+The remaining step is to exclude a square root of the bielliptic involution fixing a point.

@@ -27,7 +27,7 @@ variable (G : Subgroup (MeromorphicFunction X ≃ₐ[ℂ] MeromorphicFunction X)
 local notation "E" => (IntermediateField.fixedField G)
 
 /-- **Inertia groups are cyclic** (characteristic zero, residue field `ℂ`). -/
-private theorem isCyclic_ramificationGroup_zero (P : Place ℂ FX) :
+theorem isCyclic_ramificationGroup_zero (P : Place ℂ FX) :
     IsCyclic (Place.ramificationGroup E P 0) := by
   have hFE := fixedField_isFunctionField G
   have hsep : Algebra.IsSeparable (P.restrict ℂ E).ResidueField P.ResidueField :=
