@@ -64,7 +64,7 @@ theorem centralizer_eq {z : G} (hz : z ∈ J) (hne : z ≠ 1) :
     apply hne
     exact (MulAut.conj g).injective (he.trans (map_one _).symm)
 
-private theorem sq_core {A : Type*} [Group A] [Finite A] (L : Subgroup A)
+theorem sq_core {A : Type*} [Group A] [Finite A] (L : Subgroup A)
     (hi : L.index ≤ 3) {t : A} (ht : t ∈ L) : t ^ 2 ∈ L.normalCore := by
   have hi' : L.normalCore.index ≤ 2 * L.index := by
     have hb := L.index_normalCore_le_factorial_index

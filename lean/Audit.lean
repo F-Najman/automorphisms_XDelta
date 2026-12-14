@@ -1292,3 +1292,10 @@ end
 #print axioms Paper60.SectionEight.Thirty.central_of_320
 #print axioms Paper60.SectionEight.Thirty.middle_of_320
 #print axioms Paper60.SectionEight.Thirty.lower_of_320
+#print axioms Paper60.SectionEight.Thirty.sq_core
+#print axioms Paper60.SectionEight.Thirty.central_of_small_normalizer
+#print axioms Paper60.SectionEight.Thirty.normalizer_64_le_C
+#print axioms Paper60.SectionEight.Thirty.dvd_128_centralizer
+#print axioms Paper60.SectionEight.Thirty.central_of_192
+#print axioms Paper60.SectionEight.Thirty.descent_alternatives
+#print axioms Paper60.SectionEight.ThirtyFreePair.no_pair

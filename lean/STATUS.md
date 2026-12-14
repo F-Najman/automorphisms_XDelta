@@ -155,4 +155,16 @@ whose order is at most eight by the Fricke relation. Conjugation by an
 element of order five then acts trivially, a contradiction.
 Thus order 320 forces the full middle group to have order 160, with every
 automorphism lifting. Both descent images on X₀(30) coincide in this
-case. Work continues on the remaining possible noncentral cases.
+case.
+
+[Thirty.descent_alternatives](Paper60/SectionEight/ThirtySmallNormalizer.lean)
+proves that **every automorphism descends to the genus-five curve unless
+the group has order 384, the upper deck involution has three conjugates
+and its centralizer has order 128**. In particular descent holds for all
+six smaller candidates. The [genus-nine obstruction](Paper60/SectionEight/ThirtyFreePair.lean)
+rules out two mutually normalizing cyclic groups of order four with all
+three involutions acting freely. Their product of order 16 cannot act
+freely by Riemann–Hurwitz. This proves descent at order 192. For orders
+divisible by 128 the normalizer of an order-64 overgroup of the modular
+subgroup forces 128 to divide the centralizer order as well. Work continues
+on the remaining possibilities for the genus-five group.
