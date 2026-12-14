@@ -17,7 +17,7 @@ open NormalizerLean (pmOne)
 noncomputable section
 attribute [local instance] finite_aut
 
-private theorem normalizes_generator {A : Type*} [Group A] [Finite A]
+theorem normalizes_generator {A : Type*} [Group A] [Finite A]
     {L : Subgroup A} {d g : A} (h : L = zpowers d) (hd : MulAut.conj g d ∈ L) :
     g ∈ normalizer (L : Set A) := by
   apply mem_normalizer_iff_map_conj_eq.mpr

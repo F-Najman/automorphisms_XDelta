@@ -1250,3 +1250,17 @@ end
 #print axioms Paper60.SectionEight.Thirty.central_of_index_nine
 #print axioms Paper60.SectionEight.Thirty.central_of_odd_index
 #print axioms Paper60.SectionEight.Thirty.descent_or_large_normalizer
+#print axioms Paper60.SectionEight.Thirty.normalizes_generator
+#print axioms Paper60.SectionEight.Thirty.genus_middle_field
+#print axioms Paper60.SectionEight.Thirty.finite_middle_field
+#print axioms Paper60.SectionEight.Thirty.finite_middle
+#print axioms Paper60.SectionEight.Thirty.card_B
+#print axioms Paper60.SectionEight.Thirty.square_lower
+#print axioms Paper60.SectionEight.Thirty.lower_generator
+#print axioms Paper60.SectionEight.Thirty.middle_normalizer_le
+#print axioms Paper60.SectionEight.Thirty.card_R
+#print axioms Paper60.SectionEight.Thirty.eight_dvd_lower
+#print axioms Paper60.SectionEight.Thirty.middle_self_normalizing
+#print axioms Paper60.SectionEight.Thirty.middle_orders
+#print axioms Paper60.SectionEight.Thirty.upper_alternatives
+#print axioms Paper60.SectionEight.Thirty.upper_orders_of_base

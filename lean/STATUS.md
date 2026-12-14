@@ -116,4 +116,13 @@ lift twice. It remains to rule out nonmodular lifts. If any automorphism
 fails to descend, the normalizer of the cyclic order-four diamond group
 has order divisible by 64. At modular index nine, parity and Sylow
 conjugacy force the upper deck involution to be central.
-Work continues on the normalizer of the lower double cover.
+
+For the [lower double cover](Paper60/SectionEight/ThirtyMiddle.lean), the
+number of liftable automorphisms of X₀(30) is a multiple of eight. If
+fewer than 16 lift, then the genus-five modular subgroup is self-normalizing
+and the full middle group has order 16 or 48. Under the same hypothesis
+every automorphism upstairs descends and the only possible orders upstairs
+are 32 and 96. Order 96 would require all 48 middle automorphisms to lift.
+This applies in particular if the full analytic group of X₀(30) has order
+eight. The bound on the lower image remains open. Work continues on
+excluding orders 160 and 288 without that bound.
