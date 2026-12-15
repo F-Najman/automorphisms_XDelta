@@ -268,3 +268,12 @@ import Paper60.CMBridgeWork.ThetaPrimitiveLevel
 import Paper60.CMBridgeWork.RayResidual
 import Paper60.CMBridgeWork.ThetaMatch
 import Paper60.CMBridgeWork.ThetaExponents
+import Paper60.CMBridgeWork.ThetaNewAt
+import Paper60.CMBridgeWork.ThetaLevelSupport
+import Paper60.CMBridgeWork.ThetaDirect
+import Paper60.CMBridgeWork.ThetaLevelDual
+import Paper60.CMBridgeWork.ThetaLevelFourier
+import Paper60.CMBridgeWork.ThetaLevel
+import Paper60.CMBridgeWork.ThetaPetersson
+import Paper60.CMBridgeWork.ThetaExactLevel
+import Paper60.CMBridgeWork.TraceUnit

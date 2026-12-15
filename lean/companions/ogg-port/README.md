@@ -94,19 +94,19 @@ At squarefree ambient level the geometric comparisons give simultaneous Galois, 
 
 [Consistent Frobenius labels](CheckRibetFrobenius.lean), [fixed tame exponents](CheckRibetUniform.lean) and the [bounded ray criterion](CheckRibetEquivalence.lean) are checked. For p > N² the conductor away from p is already determined at residual precision. A [single residual-field bound](CheckRibetResidual.lean) together with unramifiedness at the opposite prime suffices.
 
-The [ordinary split-prime theorem](CheckRibetOrdinaryMatch.lean) constructs the unique primitive match without a sharp conductor estimate, under the [eigenvalue-one hypothesis](CheckRibetInertiaOrdinary.lean). The actual level divides the expected level and the prime supports agree. This leaves the local ordinarity theorem and the exponent comparison in `RepeatedExponents`. The [proof map](../../notes/2026-12-15-theta-ray.md) describes two ways to finish.
+[CheckRibetComplete](CheckRibetComplete.lean) proves the ordinary split-prime input, the Hecke–Ribet correspondence of Proposition 6.1, the CM dimension formula of Proposition 6.3, and the general CM inequality for Section 7 outside the 58 exceptions. [The proof map](../../notes/2026-12-15-ordinary.md) explains the varying-prime norm argument, the comparison of the FLT ordinary line with the Tate representation and exact newness for repeated prime powers.
 
 ## Replay
 
 Run `bash companions/ogg-port/replay.sh PATH_TO_FLT` from the Lean project. `PATH_TO_FLT`
 should be a dedicated checkout pinned to FLT `6e837e75355538c7f80bab5b956861e86c4eacc2`.
 See the [checkout and command](../../README.md#flt-companion). The runner builds Paper 60 and the
-Tau Ceti modules imported by the companion, applies the five local FLT patches, and checks
+Tau Ceti modules imported by the companion, applies the six local FLT patches, and checks
 the companion modules in dependency order. The [arithmetic oldforms patch](flt-arithmetic-oldforms-lean-4.37.patch)
 updates the pinned Chebotarev, Tate continuity and degeneracy dependencies for Lean 4.37. A checked copy of the Paper 63 divisor rigidity lemma
 supplies the Hecke companion input.
 
-The compatibility patches adapt source from the pinned FLT repository. [FLT Apache 2.0 license](FLT-LICENSE)
+The [ordinary-line patch](flt-ordinary-lean-4.37.patch) adapts the additional geometry and Hecke modules for primitive forms of arbitrary nebentypus. The compatibility patches adapt source from the pinned FLT repository. [FLT Apache 2.0 license](FLT-LICENSE)
 
 The dependency replay uses a larger Lean thread stack. Its module logs are under
 `PATH_TO_FLT/.lake/ogg-port-logs`. The companion audit writes objects and logs in
@@ -114,8 +114,10 @@ The dependency replay uses a larger Lean thread stack. Its module logs are under
 FLT build path `PATH_TO_FLT/.lake/paper60-flt/lib/lean`, followed by the pinned packages on
 `LEAN_PATH`, and run the check through `companions/gonality/verify.sh -- lean` as in `replay.sh`.
 
-The 15 December CM verification checked 537 axiom reports across 141 companion modules with cached dependencies, including the final three checks in [CheckRibetSplitTrace](CheckRibetSplitTrace.lean). A previous replay on the same pins checked 3,175 FLT modules and 261 axiom reports across
-65 companion modules. A fresh preparation reproduced the source of every module in that FLT closure.
+The combined 15 December replay checked 5,286 FLT dependency modules using cached objects and compared all their sources with a fresh application of the patches. The 146 companion modules preceding [the final assembly](CheckRibetComplete.lean) passed 557 axiom reports. A final replay of the six new CM modules, including the assembly, brought the total to **567 axiom reports across 147 modules**.
+
+
+Use the [tested import list](../../notes/2026-12-15-ordinary.md#combining-imports) when combining these results with Paper 60. The full umbrella and the full gonality companion each bring in a Tau Ceti definition that conflicts with FLT's `WeierstrassCurve.invar`.
 
 ## Remaining native endpoints
 

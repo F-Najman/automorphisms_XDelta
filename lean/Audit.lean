@@ -1518,3 +1518,46 @@ end
 -- ThetaExponents
 #print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.conductor_divisors
 #print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.of_exponent_lt
+
+-- ThetaNewAt
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.mem_cuspFormsOldAt_of_factorization_lt
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.not_factorization_lt_of_newAt
+
+-- ThetaLevelSupport
+#print axioms Paper60.CMBridgeWork.IdealCharacters.split_conductor_of_restriction_loss
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.support_of_exponent_lt
+#print axioms Paper60.CMBridgeWork.IdealCharacters.norm_support
+
+-- ThetaDirect
+#print axioms Paper60.CMBridgeWork.IdealCharacters.sum_qParam_pow_eq_zero
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaFunction_sum_zero
+
+-- ThetaLevelDual
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.dual_frequency
+
+-- ThetaLevelFourier
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.weightedPhase_sum_zero
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.dualMonomial_eq_qParam
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.summable_phase
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.dualClassSum_expand
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.dualClassSum_sum_zero
+
+-- ThetaLevel
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.thetaFunction_fricke
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.thetaFunction_fricke_sum_zero
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.vanishing_of_exponent_lt
+
+-- ThetaPetersson
+#print axioms Paper60.CMBridgeWork.IdealCharacters.newAt_of_translate_sums_zero
+
+-- ThetaExactLevel
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.exact_of_primitive
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaModularity
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ribetModulus_iff_away
+#print axioms Paper60.CMBridgeWork.IdealCharacters.heckeRibet_iff_away
+#print axioms Paper60.CMBridgeWork.IdealCharacters.RibetAway.heckeCount
+
+-- TraceUnit
+#print axioms Paper60.CMBridgeWork.TraceUnit.pow_dvd_norm
+#print axioms Paper60.CMBridgeWork.TraceUnit.norm_le_of_conjugates
+#print axioms Paper60.CMBridgeWork.TraceUnit.exists_unit_embedding

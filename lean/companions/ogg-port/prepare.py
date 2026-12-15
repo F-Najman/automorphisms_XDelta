@@ -64,6 +64,8 @@ def main():
 
     inertia_patch = Path(__file__).with_name("flt-inertia-lean-4.37.patch")
 
+    ordinary_patch = Path(__file__).with_name("flt-ordinary-lean-4.37.patch")
+
     def applied(patch):
         return subprocess.run(
             ["git", "-C", str(flt), "apply", "--reverse", "--check", str(patch)],
@@ -83,6 +85,8 @@ def main():
         subprocess.run(["git", "-C", str(flt), "apply", str(arithmetic_oldforms_patch)], check=True)
     if not applied(inertia_patch):
         subprocess.run(["git", "-C", str(flt), "apply", str(inertia_patch)], check=True)
+    if not applied(ordinary_patch):
+        subprocess.run(["git", "-C", str(flt), "apply", str(ordinary_patch)], check=True)
 
 
 if __name__ == "__main__":
