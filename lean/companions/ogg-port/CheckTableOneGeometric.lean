@@ -1,5 +1,6 @@
 import CheckFiniteAutComparison
 import CheckFourierLevel63
+import CheckRow16
 import Paper60.NextCountsWork.Level21
 import Paper60.NextCountsWork.Level24A
 import Paper60.NextCountsWork.Level24B
@@ -18,7 +19,7 @@ import Paper60.NearHurwitzWork.Row39Full
 import Paper60.NearHurwitzWork.Level144
 import Paper60.NearHurwitzWork.Level192
 
-/-! Table 1. Transfer the nineteen independently proved full orders to the
+/-! Table 1. Transfer the twenty proved full orders to the
 Fourier fields, keeping the modular and total counts separate. -/
 
 set_option autoImplicit false
@@ -27,9 +28,9 @@ namespace Paper60.OggPort.TableOne
 
 open ModularCurve NormalizerLean.Table1
 
-def provedRows : Finset (Fin 42) := {0, 1, 2, 8, 10, 11, 13, 14, 17, 24, 25, 26, 30, 31, 35, 36, 39, 40, 41}
+def provedRows : Finset (Fin 42) := {0, 1, 2, 8, 10, 11, 13, 14, 16, 17, 24, 25, 26, 30, 31, 35, 36, 39, 40, 41}
 
-theorem card_provedRows : provedRows.card = 19 := by decide
+theorem card_provedRows : provedRows.card = 20 := by decide
 
 def fullOrder (i : Fin 42) : ℕ :=
   if i = 14 ∨ i = 30 then 2 * (entries i).modularCount else (entries i).modularCount
@@ -60,7 +61,8 @@ private theorem analytic30 :
 theorem analytic_orders (i : Fin 42) (hi : i ∈ provedRows) :
     Nat.card (Analytic.Aut (gammaDelta (entries i).level (entries i).subgroup)) = fullOrder i := by
   simp only [provedRows, Finset.mem_insert, Finset.mem_singleton] at hi
-  rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact table1_row0_full_aut.1
   · exact table1_row1_full_aut.1
   · exact table1_row2_full_aut.1
@@ -69,6 +71,7 @@ theorem analytic_orders (i : Fin 42) (hi : i ∈ provedRows) :
   · exact table1_row11_genus_full_aut.2.1
   · exact table1_row13_genus_full_aut.2.1
   · exact analytic14
+  · exact table1_row16_genus_full_aut.2.1
   · exact table1_row17_genus_full_aut.2.1
   · exact table1_row24_genus_full_aut.2.1
   · exact table1_row25_genus_full_aut.2.1

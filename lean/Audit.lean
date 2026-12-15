@@ -1748,3 +1748,83 @@ end
 #print axioms Paper60.Row40Hecke.Normality.commute_of_frobenius_equivariant
 #print axioms Paper60.Row40Hecke.deckGroup_normal_of_central
 #print axioms Paper60.Row40Hecke.row16_of_frobenius_realization
+
+-- Row 16. Dimension bound on the genus-nine curve
+#print axioms Paper60.Row40Hecke.DimX.coe_denomX
+#print axioms Paper60.Row40Hecke.DimX.denomX_ne_zero
+#print axioms Paper60.Row40Hecke.DimX.denomX_order
+#print axioms Paper60.Row40Hecke.DimX.ratio_apply_ofQuotient
+#print axioms Paper60.Row40Hecke.DimX.ratio_finitePart_ofQuotient
+#print axioms Paper60.Row40Hecke.DimX.ratioLinear_injective
+#print axioms Paper60.Row40Hecke.DimX.coverLe
+#print axioms Paper60.Row40Hecke.DimX.cuspPeriod
+#print axioms Paper60.Row40Hecke.DimX.ratio_order_cuspOrbitOfSL2Z
+#print axioms Paper60.Row40Hecke.DimX.poleCusps_card
+#print axioms Paper60.Row40Hecke.DimX.polePoints_card
+#print axioms Paper60.Row40Hecke.DimX.poles_degree
+#print axioms Paper60.Row40Hecke.DimX.poles_nonneg
+#print axioms Paper60.Row40Hecke.DimX.ratio_order_ge
+#print axioms Paper60.Row40Hecke.DimX.ratio_mem
+#print axioms Paper60.Row40Hecke.DimX.finrank_SX_le
+#print axioms Paper60.Row40Hecke.DimX.finiteDimensional_SX
+
+-- Row 16. Characters of the Eisenstein factors
+#print axioms Paper60.Row40Hecke.Minus.kappa40_apply
+#print axioms Paper60.Row40Hecke.Minus.kappa8_apply
+#print axioms Paper60.Row40Hecke.Minus.psi5_apply
+#print axioms Paper60.Row40Hecke.Minus.psi5bar_apply
+#print axioms Paper60.Row40Hecke.Minus.isPrimitive_of_forall_not_factorsThrough
+#print axioms Paper60.Row40Hecke.Minus.not_factorsThrough_of_unit
+#print axioms Paper60.Row40Hecke.Minus.kappa40Z_isPrimitive
+#print axioms Paper60.Row40Hecke.Minus.chi8_isPrimitive
+#print axioms Paper60.Row40Hecke.Minus.kappa40_isPrimitive
+#print axioms Paper60.Row40Hecke.Minus.kappa8_isPrimitive
+#print axioms Paper60.Row40Hecke.Minus.psi5_isPrimitive
+#print axioms Paper60.Row40Hecke.Minus.psi5bar_isPrimitive
+
+-- Row 16. Cuspidality and diamond signs
+#print axioms Paper60.Row40Hecke.Minus.constantTermAt_Ea_eq_zero
+#print axioms Paper60.Row40Hecke.Minus.constantTermAt_Eb_eq_zero_of_dvd
+#print axioms Paper60.Row40Hecke.Minus.constantTermAt_Eb_eq_zero_of_isUnit
+#print axioms Paper60.Row40Hecke.Minus.Pmod_mem_cuspFormSubmodule
+#print axioms Paper60.Row40Hecke.Minus.coe_Pc
+#print axioms Paper60.Row40Hecke.Minus.diamondOpCusp_Pc
+#print axioms Paper60.Row40Hecke.Minus.chiP_eq_totZ
+#print axioms Paper60.Row40Hecke.Minus.totZ_delta
+#print axioms Paper60.Row40Hecke.Minus.totZ_nine
+#print axioms Paper60.Row40Hecke.Minus.Pc_mem_range
+#print axioms Paper60.Row40Hecke.Minus.resH_PX
+#print axioms Paper60.Row40Hecke.Minus.coe_PX
+#print axioms Paper60.Row40Hecke.Minus.delta_PX
+
+-- Row 16. Exact Gaussian integer coefficients
+#print axioms Paper60.Row40Hecke.Minus.coeff_Ea
+#print axioms Paper60.Row40Hecke.Minus.coeff_Eb
+#print axioms Paper60.Row40Hecke.Minus.coeff_Pc
+
+-- Row 16. Hecke action and pivot matrix
+#print axioms Paper60.Row40Hecke.Minus.coeffX_apply
+#print axioms Paper60.Row40Hecke.Minus.coeffX_heckeH
+#print axioms Paper60.Row40Hecke.Minus.coeffX_U2X
+#print axioms Paper60.Row40Hecke.Minus.coeffX_T7X
+#print axioms Paper60.Row40Hecke.Minus.diamondH_heckeH
+#print axioms Paper60.Row40Hecke.Minus.delta_heckeH_of_minus
+#print axioms Paper60.Row40Hecke.Minus.delta_minusBasis
+#print axioms Paper60.Row40Hecke.Minus.coeffX_P1
+#print axioms Paper60.Row40Hecke.Minus.coeffX_P2
+#print axioms Paper60.Row40Hecke.Minus.coeffX_minusBasis
+#print axioms Paper60.Row40Hecke.Minus.pivotMatrix_mul_adj
+#print axioms Paper60.Row40Hecke.Minus.eq_zero_of_pivots
+
+-- Row 16. Spanning, Hecke vanishing and the full cusp-space identity
+#print axioms Paper60.Row40Hecke.Minus.coeffX_sum
+#print axioms Paper60.Row40Hecke.Minus.coeffs_eq_zero
+#print axioms Paper60.Row40Hecke.Minus.minusBasis_linearIndependent
+#print axioms Paper60.Row40Hecke.Minus.finrank_W
+#print axioms Paper60.Row40Hecke.Minus.W_le_minus
+#print axioms Paper60.Row40Hecke.Minus.mem_W_of_minus
+#print axioms Paper60.Row40Hecke.Minus.coeffPZ_seven
+#print axioms Paper60.Row40Hecke.Minus.coeffX_T7X_minusBasis
+#print axioms Paper60.Row40Hecke.Minus.T7X_minusBasis
+#print axioms Paper60.Row40Hecke.Minus.T7X_minus
+#print axioms Paper60.Row40Hecke.Minus.identity

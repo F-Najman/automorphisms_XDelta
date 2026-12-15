@@ -3,9 +3,9 @@
 This is the Lean development for Filip Najman's *Automorphisms of the modular curves X_Δ(N)*. It includes the checked Paper 60 source package and the FLT comparison developed on the same Mathlib pin. The working manuscript revision is `395e542`, which adds Remark 7.3 to the public preprint. [Preprint](https://hexagonmath.org/2611.00443v1)
 
 - [Start here for the next assignment, costs and replay checks](HANDOFF.md)
-- [Geometric automorphisms, all five exceptional cases and the level-40 handoff](notes/2026-12-15-geometric-hecke.md) · [Revised estimate](notes/2026-12-15-geometric-hecke.md#planning-estimate)
+- [Geometric automorphisms, all five exceptional cases and the level-40 classification](notes/2026-12-15-geometric-hecke.md) · [Revised estimate](notes/2026-12-15-geometric-hecke.md#planning-estimate)
 - [Specialization, finite-field descent and squarefree X₀](notes/2026-12-15-specialization.md)
-- [Ribet irreducibility](notes/2026-12-15-ribet-irreducibility.md) · [Level 32](certificates/row32/README.md) · [Level 40](certificates/row40/README.md)
+- [Ribet irreducibility](notes/2026-12-15-ribet-irreducibility.md) · [Level 32](certificates/row32/README.md) · [Level 40, genus five](certificates/row40/README.md) · [Level 40, genus nine](companions/ogg-port/CheckRow16.lean)
 - [Propositions 6.1 and 6.3 and the Section 7 CM bound](notes/2026-12-15-ordinary.md)
 - [Level 33 classification](certificates/row33/README.md) · [Theta transformation and ray-class argument](notes/2026-12-15-theta-ray.md)
 - [Level 30 classifications and lift counts](certificates/row30/README.md) · [Section 7 for every level above 200](companions/gonality/SectionSeven.lean)

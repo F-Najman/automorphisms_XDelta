@@ -261,6 +261,7 @@ import Paper60.Row30.Tower
 import Paper60.Row33.Classification
 import Paper60.Row32.Classification
 import Paper60.Row40.Classification
+-- Includes the minus-space vanishing used by the FLT companion in CheckRow16.
 import Paper60.Row40Hecke.Result
 import Paper60.CMBridgeWork.ThetaTransformation
 import Paper60.CMBridgeWork.RayArtin

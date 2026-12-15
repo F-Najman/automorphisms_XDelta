@@ -25,9 +25,10 @@ normalizer come from `SectionEight/DiamondDeck.lean` and `DiamondNormalizer.lean
 `Row40.card_middle`, and modularity uses `Row40.middle_classification`. The lower bound 64 is
 `NearHurwitzWork.L40a.modular_card`.
 
-**Status of row 16.** In this project `row16_of_normal` stays conditional on its hypothesis `hnormal`. The cusp-space
-input for removing it is now proved (`Minus.T7X_minus`, below). The companion `Realization.row16_of_vanishing` turns that
-input into the full count; applying it is left to the integrator.
+**Row 16 is proved.** [CheckRow16](../../companions/ogg-port/CheckRow16.lean) applies
+`Realization.row16_of_vanishing` and `Realization.row16_fourier_of_vanishing` to `Minus.T7X_minus`.
+The two conclusions are order 64 and modularity of every automorphism, on the compact analytic
+curve and on the Fourier field over the algebraic closure of ℚ.
 
 ## Stage 3: the genuine T₇ on the five-dimensional space of Y
 
@@ -74,15 +75,10 @@ certificate. This stage is unconditional.
 stage 4 was superseded: Tau Ceti's weight-one Eisenstein series with character are compiled at the pin, and Clifford's
 theorem gives the dimension bound.
 
-**From the cusp-space identity to normality.** Even with `hminus`, the identity concerns the complex cusp space. To
-conclude that every automorphism of X normalizes the deck group (the hypothesis `hnormal` of `row16_of_normal`), one
-still needs:
-- a representation of Aut(X) on which F² − T₇F + 7⟨7⟩ = 0 holds (Eichler–Shimura at 7 on the Tate module of the
-  good reduction);
-- the identities on the two δ eigenspaces, transferred to that representation;
-- the fact that each automorphism commutes with a positive power of Frobenius.
-
-Stage 5 proves the linear algebra of that step conditionally. Nothing here assumes that automorphisms commute with B.
+**From the cusp-space identity to normality.** [CheckRow16Realization](../../companions/ogg-port/CheckRow16Realization.lean)
+transfers the two eigenspace identities to the rational 2-adic Tate module. A diamond twist gives
+the required Frobenius relation at 7. Equivariance and the finite automorphism group then give
+commutation with a positive power, as required by the linear algebra below.
 
 ## Stage 5: conditional linear algebra for normality ([Normality](Normality.lean), [Assembly](Assembly.lean))
 
@@ -109,15 +105,10 @@ The proof works in the commutative double centralizer of {F, H, E}. With W = F²
 Bézout for the quartic and X^(4k) − 7^(4k) inverts F^(8k) − 7^(4k) on δ = 1, while H = 0 kills it on δ = −1. So
 u preserves both eigenspaces. Neither finite-dimensionality nor an algebraically closed field is needed.
 
-**Convention.** On δ = 1, E² = 1, so E³ = E = E⁻¹. The hypotheses are therefore unchanged if E is replaced by E⁻¹,
-which covers the inversion between the FLT and geometric diamond conventions. The relation F² − HF + 7E = 0 must
-still be checked against the Eichler–Shimura normalization of the chosen Tate module. ⟨7⟩² = ⟨49⟩ = ⟨9⟩ = δ is
-consistent with ρ(deck) = E².
-
-**Remaining inputs (Codex).** The representation ρ, Frobenius F with equivariance, the Hecke operator H and the diamond
-E on the Tate module of the good reduction at 7, and the two δ-space identities there. The δ = −1 identity is H = 0,
-the stage-4 statement `Minus.T7X_minus` transferred to the Tate module. Codex's companion
-`Realization.row16_of_vanishing` performs that transfer.
+**Convention.** For the native diamond E, the Tate relation is E F² − H F + 7 = 0.
+The [twisted action](../../companions/ogg-port/CheckFourierTateRealization.lean) uses E F as Frobenius
+and conjugates the Galois action by the same diamond. Its constant term is 7E.
+The square E² acts as the deck involution because ⟨7⟩² = ⟨49⟩ = ⟨9⟩.
 
 ## The −1 eigenspace: `T7X_minus`
 

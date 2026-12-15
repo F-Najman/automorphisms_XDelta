@@ -7,7 +7,7 @@ For parallel work, take one bounded target in a dedicated branch or worktree. As
 | Assignment | Suggested file scope |
 | --- | --- |
 | Remark 9.3 | The [analytic theorem](Paper60/Yang37Exact.lean) is complete. Coordinate algebraic Jacobian comparisons with the Ogg project. |
-| Geometric comparisons | Start with [the proof map](notes/2026-12-15-geometric-hecke.md). Use `fourierAutEquiv` and `fourierForget_commutes_iff` in the FLT companion. Keep `Paper60/Row40Hecke` with Opus and read the [one remaining input](notes/2026-12-15-geometric-hecke.md#level-40-handoff) before attempting row 16. |
+| Geometric comparisons | Start with [the proof map](notes/2026-12-15-geometric-hecke.md). Use `fourierAutEquiv` and `fourierForget_commutes_iff` in the FLT companion. Reuse [the completed row 16](companions/ogg-port/CheckRow16.lean) for a diamond separated by Frobenius. Coordinate rows 20 and 37 with Opus before starting those levels. |
 | Good reduction | Reuse [the models, injectivity and Picard faithfulness](notes/2026-12-15-specialization.md). Frobenius commutation at 127 is proved for both level-63 curves. For another row, isolate its Hecke relations and certify any needed finite enumeration. |
 | Primitive irreducibility and twists | [Squarefree X₀](companions/ogg-port/CheckTwoFormTwistSectionThree.lean) is checked through cyclotomic descent and the analytic Hecke identity. Target other characters or repeated prime powers. |
 | Residual X₀ trace certificates | Done: `finalX0 = []`, `numericalAbove200_complete` and the [geometric gonality or trace alternative](companions/gonality/SectionSeven.lean) ([Brandt coverage](Paper60/SectionSeven/Brandt/Coverage.lean), [generators](scripts/brandt)) |

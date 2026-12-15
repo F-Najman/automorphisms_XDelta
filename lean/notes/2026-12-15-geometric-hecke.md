@@ -18,7 +18,7 @@ The map is the [inclusion of Fourier functions](../companions/ogg-port/CheckFour
 | X_Δ₆₃(63) | 9 | 96 | 48 | 48 |
 | X₀(108) | 10 | 216 | 108 | 108 |
 
-[Table 1](../companions/ogg-port/CheckTableOneGeometric.lean) now has one checked geometric statement for all nineteen previously established full orders. `TableOne.geometric_orders` compares each total to the actual `NormalizerLean.Table1.entries` row. The total is twice the modular order for indices 14 and 30 and equals it for the other seventeen. Row 16 remains outside `provedRows`.
+[Table 1](../companions/ogg-port/CheckTableOneGeometric.lean) now has one checked geometric statement for all twenty established full orders. `TableOne.geometric_orders` compares each total to the actual `NormalizerLean.Table1.entries` row. The total is twice the modular order for indices 14 and 30 and equals it for the other eighteen, including row 16.
 
 ## Scope of the comparison
 
@@ -38,15 +38,11 @@ The three level-63 commits `ef09528`, `81b24e4` and `4d4e343` supply the [matrix
 
 ## Level 40 handoff
 
-The four commits `9f62498`, `fb40627`, `250ed96` and `b9d235d` provide [the double cover, Hecke operators, eigenspaces and separation criterion](../Paper60/Row40Hecke/Result.lean). Keep edits to `Paper60/Row40Hecke` with Opus. The integration branch contains the [deck comparison](../companions/ogg-port/CheckFourierDeck40.lean), [Hecke comparisons](../companions/ogg-port/CheckHecke40Compare.lean), and [faithful rational Tate action](../companions/ogg-port/CheckFourierTateRealization.lean). For the native diamond E, Hecke operator H and Frobenius F the relation is E F² − H F + ℓ = 0. Using E F and composing the Galois action with conjugation by the same diamond gives the required quadratic with constant term ℓ E.
+The four commits `9f62498`, `fb40627`, `250ed96` and `b9d235d` provide [the double cover, Hecke operators, eigenspaces and separation criterion](../Paper60/Row40Hecke/Result.lean). The integration branch contains the [deck comparison](../companions/ogg-port/CheckFourierDeck40.lean), [Hecke comparisons](../companions/ogg-port/CheckHecke40Compare.lean), and [faithful rational Tate action](../companions/ogg-port/CheckFourierTateRealization.lean). For the native diamond E, Hecke operator H and Frobenius F the relation is E F² − H F + ℓ = 0. Using E F and composing the Galois action with conjugation by the same diamond gives the required quadratic with constant term ℓ E.
 
-**Exact next input for Opus** in `Paper60.Row40Hecke`
+Opus commit `3a77ed1` proves [`Minus.T7X_minus`](../Paper60/Row40Hecke/MinusVanishing.lean) for Δ = ⟨−1, 21⟩. Two products of weight-one Eisenstein series and their U₂ images span the minus eigenspace of the relative diamond ⟨9⟩. The coefficients at indices 1, 2, 4 and 5 distinguish these four forms. T₇ preserves the space and sends every basis vector to a form whose four coefficients vanish. The proof uses the dimension bound from [the degree-16 pole divisor](../Paper60/Row40Hecke/DimensionX.lean).
 
-```lean
-∀ f : SX, delta f = -f → T7X f = 0
-```
-
-Once a checked declaration exists, import its module in a new companion file and apply [Realization.row16_of_vanishing](../companions/ogg-port/CheckRow16Realization.lean) and `Realization.row16_fourier_of_vanishing`. This gives order 64 and modularity of every automorphism in both models. Until then the row is conditional. The geometric representation requires no additional assumptions.
+[CheckRow16](../companions/ogg-port/CheckRow16.lean) applies [the two realization theorems](../companions/ogg-port/CheckRow16Realization.lean) to this vanishing. `Paper60.table1_row16_genus_full_aut` proves genus 9, order 64 and modularity of every analytic automorphism. `Paper60.table1_row16_fourier_full_aut` proves order 64 and modularity on the Fourier field over the algebraic closure of ℚ for every embedding into ℂ. Neither theorem needs a Hecke or geometric hypothesis.
 
 ## Replay
 
@@ -61,11 +57,11 @@ lake env lean -j2 -s65536 Audit.lean
 bash companions/ogg-port/replay.sh /path/to/dedicated/pinned-flt
 ```
 
-The focused Lake builds completed here. Regenerating the seven level-63 coefficient rows and the level-40 coefficient file in a temporary directory reproduced all eight committed files byte for byte. The full import and main audit ran directly with pinned cached dependencies after Lake began rebuilding the large unchanged Section 6 scans. A parallel replay rebuilt all 193 companion modules in an empty output directory using the checks in `audit.py`. The 1,472 main reports and 807 companion reports use only `propext`, `Classical.choice` and `Quot.sound`. The full gonality companion was unchanged.
+The focused Lake builds completed here. Regenerating the seven level-63 coefficient rows and the level-40 coefficient file in a temporary directory reproduced all eight committed files byte for byte. The full import and main audit ran directly with pinned cached dependencies after Lake began rebuilding the large unchanged Section 6 scans. The initial replay built all 193 companion modules. For row 16 the incremental audit rebuilt the five affected modules, including the new `CheckRow16`, and validated the cached reports for the 189 unchanged modules. The 1,540 main reports and 809 companion reports use only `propext`, `Classical.choice` and `Quot.sound`. The full gonality companion was unchanged.
 
 ## Planning estimate
 
-These are rough allowances for remaining work on the same historical paid-worker scale as the [previous estimate](2026-12-15-specialization.md#planning-estimate). They are not charges for this run. The figures include the open level-40 input and exclude a standalone Abramovich proof.
+These are rough allowances for remaining work on the same historical paid-worker scale as the [previous estimate](2026-12-15-specialization.md#planning-estimate). They are not charges for this run. These figures predate the completion of row 16. They include that level-40 input and exclude a standalone Abramovich proof.
 
 | Remaining work | Previous | Revised |
 |---|---:|---:|

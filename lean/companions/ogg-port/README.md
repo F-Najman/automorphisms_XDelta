@@ -5,7 +5,7 @@ This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES]
 
 ## Arithmetic automorphisms and Table 1
 
-[Proof map](../../notes/2026-12-15-geometric-hecke.md) · [Group comparison](CheckLevel63HeckeComparison.lean) · [Proposition 9.1](CheckProposition91.lean) · [Five exceptional pairs](CheckFiveArithmetic.lean) · [Nineteen geometric orders](CheckTableOneGeometric.lean) · [Tate realization](CheckFourierTateRealization.lean) · [Conditional row 16](CheckRow16Realization.lean)
+[Proof map](../../notes/2026-12-15-geometric-hecke.md) · [Group comparison](CheckLevel63HeckeComparison.lean) · [Proposition 9.1](CheckProposition91.lean) · [Five exceptional pairs](CheckFiveArithmetic.lean) · [Twenty geometric orders](CheckTableOneGeometric.lean) · [Tate realization](CheckFourierTateRealization.lean) · [Row 16 realization](CheckRow16Realization.lean) · [Row 16 classification](CheckRow16.lean)
 
 ## Good reduction and specialization
 
@@ -122,7 +122,7 @@ The dependency replay uses a larger Lean thread stack. Its module logs are under
 FLT build path `PATH_TO_FLT/.lake/paper60-flt/lib/lean`, followed by the pinned packages on
 `LEAN_PATH`, and run the check through `companions/gonality/verify.sh -- lean` as in `replay.sh`.
 
-The combined 15 December replay checked 6,749 FLT dependency modules with cached objects, and all their sources matched a fresh preparation. The companion audit passed **807 axiom reports across 193 modules**.
+The combined 15 December replay checked 6,749 FLT dependency modules with cached objects, and all their sources matched a fresh preparation. After the level-40 integration, the companion audit passed **809 axiom reports across 194 modules**. It rebuilt the five affected modules and reused checked outputs for the other 189.
 
 
 Use the [tested import list](../../notes/2026-12-15-ordinary.md#combining-imports) when combining these results with Paper 60. The full umbrella and the full gonality companion each bring in a Tau Ceti definition that conflicts with FLT's `WeierstrassCurve.invar`.
