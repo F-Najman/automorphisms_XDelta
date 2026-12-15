@@ -1,6 +1,6 @@
 # Paper 60 theorem status
 
-[Agent handoff and priorities](HANDOFF.md) · [Remaining work and cost estimates](notes/2026-12-13-costs.md)
+[Agent handoff and priorities](HANDOFF.md) · [Remaining work and cost estimates](notes/2026-12-15-costs.md)
 
 This page records the scope of the Lean development. **Proved** refers to the stated Lean result, with its documented model and scope. **Conditional** means that the proof still requires a named mathematical input. The final target is Theorem 1.1 over the algebraic closure of ℚ, together with the corollaries and the numbered supporting results in the working manuscript. [Main analytic target](Paper60/MainStatement.lean) · [Audit](Audit.lean)
 
@@ -12,10 +12,10 @@ This page records the scope of the Lean development. **Proved** refers to the st
 | Corollary 3.4 and Proposition 3.5 | **Conditional.** On the stated Fourier model the cyclotomic descent and diamond conjugation checks use `NonCMJacobianRealization`. The exact arithmetic Tate rank is twice the analytic genus. Rank-nullity now derives the non-CM multiplicity from the dimension of a surjective CM quotient. At squarefree level on the full diamond quotient, the actual all-non-CM realization is assembled from the geometric coordinates under the explicit Ribet and twist conductor inputs. The marked Picard identity uses the resulting data and the checked Hecke normalization. [Input structure](companions/ogg-port/CheckCorollary34.lean) · [Exact Tate rank](companions/ogg-port/CheckArithmeticTateGenusRank.lean) · [Squarefree realization](companions/ogg-port/CheckSquarefreeNonCMRealization.lean) · [Assembly](companions/ogg-port/CheckSectionThreeCMRank.lean) | Discharge the representation and CM inputs. Finish the global comparisons for the geometric marked curve, correspondences, and Proposition 4.1. |
 | §5, modularity criterion | **Proved** for the marked orbifold equivalence. The non-CM kernel comparison and the Hecke-chain arithmetic have checked endpoints. [Marked equivalence](Paper60/CMScanWork/MarkedIff.lean) · [Chain arithmetic](Paper60/IndependentWork/HeckeChainsArithmetic/Result.lean) | Prove the CM isogeny argument, transport the chain multiplicities and show preservation of the cusps and elliptic markings from the geometric correspondence criteria. |
 | §6, CM and numerical scans | **Proved** the primitive [character count](notes/2026-12-13-ribet-count.md), exact for D > 4 and an upper bound for D = 3, 4. The [theta sum](Paper60/CMBridgeWork/ThetaForwardSeries.lean) converges and is holomorphic. For actual CM newforms, the [Tate character](companions/ogg-port/CheckRibetTate.lean) exists and [D divides 4N](companions/ogg-port/CheckRibetInertia.lean). The finite numerical scans in [6.8](Paper60/FullScanWork/Full68.lean) and [6.9](Paper60/FullScanWork/Global69Bound.lean) are exhaustive. | The [global Proposition 6.1](Paper60/CMBridgeWork/ThetaForwardCusps.lean) is equivalent to `ThetaTransformationLaw` and `RibetModulus`. For the upper bound in Proposition 6.3, the second alone suffices. Prove the general [ray identity and conductor bound](companions/ogg-port/CheckRibetRay.lean). The Jacobian comparison remains separate. |
-| §7, levels above 200 | **Proved** the strict trace or complex gonality inequality for every proper signed subgroup and all full diamond quotients ([`numericalAbove200_complete`](Paper60/SectionSeven/Brandt/Coverage.lean)). [25 more certificates](certificates/extra/README.md) supplement the preceding 42, and [quaternionic theta series](notes/2026-12-15-brandt-traces.md) settle all 40 levels left by them. The cusp-space CM inequality holds for [squarefree X₀](Paper60/SectionSeven/CM.lean) and [all intermediate subgroups when every prime factor is 1 modulo 4](companions/ogg-port/CheckRibetVanishing.lean). | The [general CM inequality](Paper60/SectionSeven/Ribet.lean) outside the 58 exceptional levels still needs the good-prime converse with a modulus bound. Link these estimates to the correspondence identity. |
+| §7, levels above 200 | **Proved** the strict trace or complex gonality inequality for every proper signed subgroup and all full diamond quotients ([`sectionSeven_complete`](companions/gonality/SectionSeven.lean), [numerical coverage](Paper60/SectionSeven/Brandt/Coverage.lean)). [25 more certificates](certificates/extra/README.md) supplement the preceding 42, and [quaternionic theta series](notes/2026-12-15-brandt-traces.md) settle all 40 levels left by them. The cusp-space CM inequality holds for [squarefree X₀](Paper60/SectionSeven/CM.lean) and [all intermediate subgroups when every prime factor is 1 modulo 4](companions/ogg-port/CheckRibetVanishing.lean). | The [general CM inequality](Paper60/SectionSeven/Ribet.lean) outside the 58 exceptional levels still needs the good-prime converse with a modulus bound. Link these estimates to the correspondence identity. |
 | §8, levels 13–200 | Of the 1,449 signed subgroups of genus at least two, exactly 978 pass the point-count estimate. At least 979 satisfy the strict gonality or trace inequality including the trace at 105. [Subgroup count](Paper60/SectionEight/PointCount.lean) · [Geometric statement](companions/gonality/SectionEight.lean) | The paper counts 1,362 curves satisfying a full criterion. Its count includes CM and other branches. These two counts measure different things. |
-| Corollary 1.2 and small models | **Proved** for the compact analytic curves [X₁(13), X₁(16), X₁(18)](Paper60/ClaudeWork/CorollaryX1Small.lean), [X₁(20)](Paper60/X20ModelWork/Classification.lean), [X₁(21)](Paper60/SectionEight/Central21.lean), [X₁(22)](Paper60/SectionEight/DiamondClassification.lean) and [X₁(24)](Paper60/SectionEight/Central48Classification.lean), with orders 12, 8, 12, 16, 24, 20 and 16. At levels 22 and 24 all automorphisms are modular. | Complete level 30 using the [two descent images](Paper60/SectionEight/ThirtyImages.lean). The general corollary assumes the analytic classification. |
-| §§10–11, normalizers and tables | **Proved** all 42 Table 1 modular orders and all 28 Table 2 normalizer indices on the stated groups. Claude's work also proves full analytic orders for zero-based rows 36, 39, 40 and 41. The [refined Hurwitz bounds](Paper60/NearHurwitzWork/RefineHurwitz.lean) exclude orders 252 and 756 in rows 6 and 27 respectively. [Table 1](Paper60/AutomorphismTables.lean) · [Table 2](vendor/normalizer-lean/NormalizerDelta/Table2.lean) · [Remaining orders](notes/2026-12-12-section8-inventory.md) | Finish the full automorphism orders and compare with the geometric curves. The new general corollaries still use the stated classification hypotheses. |
+| Corollary 1.2 and small models | **Proved** for the compact analytic curves [X₁(13), X₁(16), X₁(18)](Paper60/ClaudeWork/CorollaryX1Small.lean), [X₁(20)](Paper60/X20ModelWork/Classification.lean), [X₁(21)](Paper60/SectionEight/Central21.lean), [X₁(22)](Paper60/SectionEight/DiamondClassification.lean), [X₁(24)](Paper60/SectionEight/Central48Classification.lean) and [X₁(30)](Paper60/Row30/Classification.lean), with orders 12, 8, 12, 16, 24, 20, 16 and 32. All eight explicit §8(b) cases are settled analytically. | The general corollary assumes the analytic classification. |
+| §§10–11, normalizers and tables | **Proved** all 42 Table 1 modular orders and all 28 Table 2 normalizer indices on the stated groups. Full analytic orders are known in 16 of 42 rows, including [row 8](Paper60/Row30/Tower.lean) and rows 36, 39, 40 and 41. The [refined Hurwitz bounds](Paper60/NearHurwitzWork/RefineHurwitz.lean) exclude orders 252 and 756 in rows 6 and 27 respectively. [Table 1](Paper60/AutomorphismTables.lean) · [Table 2](vendor/normalizer-lean/NormalizerDelta/Table2.lean) · [Remaining orders](notes/2026-12-12-section8-inventory.md) | Finish the 26 remaining full automorphism orders and compare with the geometric curves. The new general corollaries still use the stated classification hypotheses. |
 
 The main [audit](Audit.lean) and [full gonality audit](companions/gonality/Audit.lean) have separate replay commands. The FLT comparison has its own [audit](companions/ogg-port/audit.py). [Build instructions](README.md#build-and-audit)
 
@@ -24,7 +24,7 @@ The main [audit](Audit.lean) and [full gonality audit](companions/gonality/Audit
 1. **Restriction and conductor inputs.** `irreducible_on_open_subgroup_of_primitivePacket` reduces strong irreducibility to ordinary irreducibility and exclusion of continuous quadratic self-twists. Squarefree primitive forms of trivial nebentypus have no such self-twists, and their strong irreducibility follows from ordinary irreducibility. For trivial nebentypus and a Tate prime away from the primitive level, `irreducible_of_trivialPrimitivePacket_of_ribet` constructs the required integral adic model and matches the pinned Ribet theorem. The upstream Ribet replay and the conductor comparison for twists are the next inputs to Corollary 3.4. [Restriction criterion](companions/ogg-port/CheckPrimitiveIrreducibilityProjectiveTrace.lean) · [Squarefree restriction](companions/ogg-port/CheckSquarefreeTateRestriction.lean) · [Ribet reduction](companions/ogg-port/CheckPrimitiveIrreducibilityRibet.lean)
 2. **Trace certificates.** Done: [`finalX0`](Paper60/SectionSeven/Brandt/Coverage.lean) is empty. The last four levels use Eichler orders (221, 247, 250) and the order of level 17² (289), with a Gauss-sum cusp criterion at composite level ([note](notes/2026-12-15-brandt-traces.md)). The [arithmetic formula](Paper60/SectionSeven/ResidualTraceFormula.lean) passes all 40 tests. A strict certificate at a divisor gives one at all multiples where its prime remains good.
 3. **CM.** Use the [new proof map](notes/2026-12-13-cm-restriction.md). The slash transformation of the ideal sum and the principal-ideal identity with a conductor bound are independent. The upper bound only needs the second.
-4. **Small models.** At level 30, descent to the genus-five curve is proved. Rule out the remaining orders 64, 96, 128, 192 and 320; this needs information about the particular curves (see the [note](notes/2026-12-15-x1-30-descent.md)). The compact analytic classifications at 22 and 24 are complete.
+4. **Small models.** The [level-30 proof](certificates/row30/README.md) finishes the explicit X₁ list. Test the canonical approach on other genus-five rows and pursue ordinary X₀ cases independently.
 5. **Table 1.** Resolve the remaining candidate orders for rows 6, 10, 16, 17, 20, 27 and 37 in [NearHurwitzWork](Paper60/NearHurwitzWork).
 
 The ready targets can be developed on distinct branches. Cross-project model and reduction work should be coordinated with the Ogg formalization. [Contributor instructions](AGENTS.md)
@@ -50,7 +50,7 @@ The ready targets can be developed on distinct branches. Cross-project model and
   list against the successive exclusions and verifies the traces by PARI cusp
   forms and by cuspidal modular symbols. The analytic conclusion
   `strictTrace_of_comparison` still assumes the trace formula for the actual
-  operator. All 40 levels remain on the unconditional list.
+  operator. The subsequent [Brandt certificates](Paper60/SectionSeven/Brandt/Coverage.lean) settle all 40 levels independently.
 
 ### Remark 9.3 · Exact order on the compact analytic curve
 
@@ -87,10 +87,15 @@ rules out this count. Only order twenty remains.
 These results concern the compact complex curves. The comparison with curves
 over the algebraic closure of ℚ remains open.
 
-## In progress on `codex/paper60-x1-30` and `claude/paper60-x1-30`
+## Level 30 classification
 
-For the compact analytic X₁(30) the target is to prove that all automorphisms
-are modular and that there are 32.
+[Row30.x1_classification](Paper60/Row30/Classification.lean) gives order 32 and modularity on the compact analytic X₁(30). [Table 1, row 8](Paper60/Row30/Tower.lean) gives genus five, order 16 and modularity for the intermediate subgroup generated by −1, 19 and 11. The proof uses the actual weight-two forms and their canonical quadrics on this curve. [Proof and replay](certificates/row30/README.md)
+
+Every intermediate automorphism lifts twice. Exactly eight base automorphisms lift through the tower, each in four ways. [Row30.base_images and Row30.base_lifts](Paper60/Row30/Tower.lean) settle both descent conditions without computing the full automorphism group of X₀(30).
+
+### Earlier group-theoretic bounds
+
+These bounds record the alternatives before imposing the canonical equations. Only the pair (32, 16) survives the [classification](Paper60/Row30/Classification.lean).
 
 **Descent is proved.** [Thirty.descent](Paper60/SectionEight/ThirtyDescent.lean)
 shows that the centralizer of the upper deck involution is the whole group.
@@ -105,7 +110,7 @@ centralizer at order 384. [Details and the GAP checks below](notes/2026-12-15-x1
 **Group theory alone cannot finish.** By GAP, for each of the orders 64, 96,
 128, 192 and 320 there is a genus-nine surface with a group of that order
 whose subgroup isomorphic to the modular group acts with the same topological
-type as on X₁(30). The remaining exclusions need information about X₁(30),
+type as on X₁(30). Excluding these cases requires information about X₁(30),
 X₀(30) or the genus-five curve as particular curves. If 16 does not divide
 the order of the automorphism group of X₀(30), then 64, 128, 192 and 320 are
 excluded; order 96 needs a separate argument. The [degree-four cover](Paper60/SectionEight/DiamondCovers.lean)
@@ -115,7 +120,7 @@ acts with order eight. Its square is a diamond of order four and Fricke
 conjugates it to its inverse. The [fourth power](Paper60/SectionEight/ThirtyTower.lean)
 generates the upper deck group. Every nonidentity power acts freely.
 [Every automorphism descends](Paper60/SectionEight/ThirtyOdd.lean) to the
-genus-five intermediate curve **if** the modular subgroup has odd index. The full group order and the full order in row 8 are still open.
+genus-five intermediate curve **if** the modular subgroup has odd index. The canonical argument settles both orders.
 
 [Thirty.remaining_orders](Paper60/SectionEight/ThirtyOrders.lean) leaves
 **32, 64, 96, 128, 192, 320 and 384** unconditionally. At odd modular
@@ -134,8 +139,8 @@ base would be branched above at most one point.
 [Thirty.classification_iff](Paper60/SectionEight/ThirtyReduction.lean)
 reduces the full analytic classification to order 16 for the image of
 descent on the genus-five curve. Order 16 for its full automorphism group
-would suffice. All [16 modular automorphisms](Paper60/SectionEight/ThirtyLifts.lean)
-lift twice. It remains to rule out nonmodular lifts. If any automorphism
+suffices. All [16 modular automorphisms](Paper60/SectionEight/ThirtyLifts.lean)
+lift twice. The exact count rules out nonmodular lifts. If any automorphism
 fails to descend, the normalizer of the cyclic order-four diamond group
 has order divisible by 64. At modular index nine, parity and Sylow
 conjugacy force the upper deck involution to be central.
@@ -147,8 +152,8 @@ and the full middle group has order 16 or 48. Under the same hypothesis
 every automorphism upstairs descends and the only possible orders upstairs
 are 32 and 96. Order 96 would require all 48 middle automorphisms to lift.
 This applies in particular if the full analytic group of X₀(30) has order
-eight. The bound on the lower image remains open. The [comparison of descent images](Paper60/SectionEight/ThirtyImages.lean)
-gives two precise remaining conditions. Together they are equivalent to
+eight. The lower image has order eight. The [comparison of descent images](Paper60/SectionEight/ThirtyImages.lean)
+gives two conditions, both now proved. Together they are equivalent to
 order 32 and modularity on the compact analytic X₁(30).
 
 * The number of automorphisms of X₀(30) lifting to X₁(30) is indivisible
@@ -206,7 +211,7 @@ double cover. Each has exactly two lifts.
 | 320 | 160 | 160 |
 | 384 | 192 | 192 |
 
-The conjectured pair is (32, 16). The table records bounds only. The last row
+The pair (32, 16) is proved. The table records earlier bounds only. The last row
 uses [Thirty.descent](Paper60/SectionEight/ThirtyDescent.lean): at order 384
 every automorphism descends, so 192 automorphisms of the genus-five curve lift.
 
