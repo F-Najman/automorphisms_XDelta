@@ -251,5 +251,6 @@ import Paper60.SectionEight.DiamondClassification
 import Paper60.SectionEight.ThirtySixConjugates
 import Paper60.SectionEight.ThirtyFour
 import Paper60.SectionEight.ThirtyDescent
+import Paper60.SectionSeven.Brandt.Coverage
 import Paper60.CMBridgeWork.RibetField
 import Paper60.CMBridgeWork.RibetRamification

@@ -1318,3 +1318,17 @@ end
 #print axioms Paper60.SectionEight.Thirty.descent
 #print axioms Paper60.SectionEight.Thirty.descends
 #print axioms Paper60.SectionEight.Thirty.card_eq_two_mul_descend
+#print axioms Paper60.SectionSeven.Brandt.card_shell_eq
+#print axioms Paper60.SectionSeven.Brandt.box_of_cert
+#print axioms Paper60.SectionSeven.Brandt.psd_of_ldl
+#print axioms Paper60.SectionSeven.Brandt.PrimeGram.thetaForm
+#print axioms Paper60.SectionSeven.Brandt.PrimeGram.coeff_thetaForm
+#print axioms Paper60.SectionSeven.Brandt.isCusp_sub_of_theta
+#print axioms Paper60.SectionSeven.Brandt.coeffLin_thetaCuspDiff
+#print axioms Paper60.SectionSeven.Brandt.coeffLin_thetaDiff
+#print axioms Paper60.SectionSeven.Residual.hecke_eq_of_jet_scaled
+#print axioms Paper60.SectionSeven.Residual.strictTrace_of_degeneracy_scaled
+#print axioms Paper60.SectionSeven.brandtLevels_spec
+#print axioms Paper60.SectionSeven.brandtTrace
+#print axioms Paper60.SectionSeven.finalX0_eq
+#print axioms Paper60.SectionSeven.numericalAbove200_brandt
