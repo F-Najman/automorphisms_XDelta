@@ -9,7 +9,8 @@ For parallel work, take one bounded target in a dedicated branch or worktree. As
 | Remark 9.3 | The [analytic theorem](Paper60/Yang37Exact.lean) is complete. Coordinate algebraic Jacobian comparisons with the Ogg project. |
 | Primitive irreducibility and twists | `companions/ogg-port/CheckPrimitive*.lean` |
 | Residual X₀ trace certificates | Done: `finalX0 = []`, `numericalAbove200_complete` and the [geometric gonality or trace alternative](companions/gonality/SectionSeven.lean) ([Brandt coverage](Paper60/SectionSeven/Brandt/Coverage.lean), [generators](scripts/brandt)) |
-| CM newforms | Use the [proof map](notes/2026-12-13-cm-restriction.md). Work independently on `ThetaTransformationLaw` under `Paper60/CMBridgeWork/` or `Ribet.Reciprocity` under `companions/ogg-port/`. |
+| CM newforms | Use the [proof map](notes/2026-12-15-theta-ray.md). Independent targets are the ordinary Tate condition and repeated exponents in [CheckRibetOrdinaryMatch](companions/ogg-port/CheckRibetOrdinaryMatch.lean). The theta transformation law and squarefree newness are proved. |
+| Level 33, row 11 | [Analytic classification](certificates/row33/README.md) is complete. Reuse the canonical action and the level-30 and level-33 net computations for other genus-five rows. |
 | X₁(30) and row 8 | [Analytic classification and lift counts](certificates/row30/README.md) are complete. Reuse [canonical_action](Paper60/Row30/Canonical.lean) when testing other genus-five rows. |
 
 Check the exact field, subgroup, operators and normalization on the targeted declaration. In particular, the native FLT diamond index differs by inversion from the positive geometric diamond in the descent argument. A checked conditional theorem keeps its hypotheses visible in the status page.

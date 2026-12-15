@@ -92,7 +92,9 @@ At squarefree ambient level the geometric comparisons give simultaneous Galois, 
 
 [CheckRibetTate](CheckRibetTate.lean) constructs the continuous character of the quadratic subgroup from the actual CM newform. [Inertia](CheckRibetInertia.lean) and [vanishing](CheckRibetVanishing.lean) control the discriminant and give unconditional CM vanishing at levels supported on primes congruent to 1 modulo 4. The [inertia patch](flt-inertia-lean-4.37.patch) changes one Mathlib lemma name to `isCyclic_of_injective_ringHom` in the proof of the restriction of inertia to a number field.
 
-The [Frobenius weights](CheckRibetWeights.lean) and [rational principal-ideal relation](CheckRibetRational.lean) are checked. [CheckRibetRay](CheckRibetRay.lean) uses the open input `Paper60.OggPort.Ribet.Reciprocity` for general principal ideals and the modulus bound. See the [proof map](../../notes/2026-12-13-cm-restriction.md) for the exact dependencies.
+[Consistent Frobenius labels](CheckRibetFrobenius.lean), [fixed tame exponents](CheckRibetUniform.lean) and the [bounded ray criterion](CheckRibetEquivalence.lean) are checked. For p > N² the conductor away from p is already determined at residual precision. A [single residual-field bound](CheckRibetResidual.lean) together with unramifiedness at the opposite prime suffices.
+
+The [ordinary split-prime theorem](CheckRibetOrdinaryMatch.lean) constructs the unique primitive match without a sharp conductor estimate, under the [eigenvalue-one hypothesis](CheckRibetInertiaOrdinary.lean). The actual level divides the expected level and the prime supports agree. This leaves the local ordinarity theorem and the exponent comparison in `RepeatedExponents`. The [proof map](../../notes/2026-12-15-theta-ray.md) describes two ways to finish.
 
 ## Replay
 
@@ -112,7 +114,7 @@ The dependency replay uses a larger Lean thread stack. Its module logs are under
 FLT build path `PATH_TO_FLT/.lake/paper60-flt/lib/lean`, followed by the pinned packages on
 `LEAN_PATH`, and run the check through `companions/gonality/verify.sh -- lean` as in `replay.sh`.
 
-A previous replay on the same pins checked 3,175 FLT modules and 261 axiom reports across
+The 15 December CM verification checked 537 axiom reports across 141 companion modules with cached dependencies, including the final three checks in [CheckRibetSplitTrace](CheckRibetSplitTrace.lean). A previous replay on the same pins checked 3,175 FLT modules and 261 axiom reports across
 65 companion modules. A fresh preparation reproduced the source of every module in that FLT closure.
 
 ## Remaining native endpoints

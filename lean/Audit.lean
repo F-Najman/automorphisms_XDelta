@@ -1388,3 +1388,133 @@ end
 #print axioms Paper60.Row30.middle_two_lifts
 #print axioms Paper60.Row30.base_images
 #print axioms Paper60.Row30.base_lifts
+
+-- Canonical system and analytic order on Table 1, row 11.
+#print axioms Paper60.Row33.genus_middle
+#print axioms Paper60.Row33.cover_upper
+#print axioms Paper60.Row33.cover_lower
+#print axioms Paper60.Row33.genus_middle_field
+#print axioms Paper60.Row33.finite_middle_field
+#print axioms Paper60.Row33.eta_character_one_on_delta
+#print axioms Paper60.Row33.qExpansion_etaForm
+#print axioms Paper60.Row33.etaCuspForm
+#print axioms Paper60.Row33.etaCuspForm_apply
+#print axioms Paper60.Row33.etaCuspForm_one
+#print axioms Paper60.Row33.denom_order
+#print axioms Paper60.Row33.poles_degree
+#print axioms Paper60.Row33.ratio_mem
+#print axioms Paper60.Row33.faithful
+#print axioms Paper60.Row33.r_generate
+#print axioms Paper60.Row33.field_bound
+#print axioms Paper60.Row33.modular_card
+#print axioms Paper60.Row33.middle_classification
+#print axioms Paper60.table1_row11_genus_full_aut
+#print axioms Paper60.Row33.etaCuspForm_independent
+#print axioms Paper60.Row33.det_net
+#print axioms Paper60.Row33.discLabel_eq
+#print axioms Paper60.Row33.centralizer_shape
+#print axioms Paper60.Row33.scalar_of_kernelLabel_eq
+#print axioms Paper60.Row33.card_le_eight
+#print axioms Paper60.Row33.sturm33
+#print axioms Paper60.Row33.rel_jet
+#print axioms Paper60.Row33.eval_relations
+#print axioms Paper60.Row33.sections_independent
+#print axioms Paper60.Row33.products_independent
+#print axioms Paper60.Row33.etaForm_quadrics
+#print axioms Paper60.Row33.r_independent
+#print axioms Paper60.Row33.products_r_independent
+#print axioms Paper60.Row33.r_quadrics
+#print axioms Paper60.Row33.quad_complete
+#print axioms Paper60.Row33.net_transport
+
+-- The transformation law for theta series of weight two.
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.thetaIdealSum_eq_latticeSums
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.level_cmLattice_dvd
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.point_mem_dual
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.isZLattice_cmLattice
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.linearTheta_S_smul
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.linearTheta_smul_eq_tsum_gaussSumTwisted
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.linearTheta_slash_of_mem_Gamma
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.linearTheta_slash_of_mem_Gamma1
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.linearTheta_cmLattice
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ThetaClasses.latticeSum_slash
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaTransforms
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaTransformationLaw
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaCuspForms
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_theta_eigenform
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_theta_newform_at_divisor
+#print axioms Paper60.CMBridgeWork.IdealCharacters.heckeRibet_iff_ribetModulus
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ribetHeckeCount_of_modulus
+
+-- RayArtin
+#print axioms Paper60.CMBridgeWork.IdealCharacters.FrobeniusLifts.product
+#print axioms Paper60.CMBridgeWork.IdealCharacters.FrobeniusLifts.congr
+
+-- RaySplit
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_nat_mod_split_pow
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_nat_approx_split
+#print axioms Paper60.CMBridgeWork.IdealCharacters.controlsNorm_or
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_labels_of_approx
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_labels_of_finiteRayPrecision
+
+-- RayConductor
+#print axioms Paper60.CMBridgeWork.IdealCharacters.remove_split_power
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_finiteRayPrecision_of_artin
+
+-- RayRecover
+#print axioms Paper60.CMBridgeWork.IdealCharacters.primeProduct_eq_of_away
+#print axioms Paper60.CMBridgeWork.IdealCharacters.rayRelation_of_away
+
+-- RayQuotient
+#print axioms Paper60.CMBridgeWork.IdealCharacters.norm_character_eq_one
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_character_field
+
+-- RaySupport
+#print axioms Paper60.CMBridgeWork.IdealCharacters.not_dvd_conductor_iff_unramified
+#print axioms Paper60.CMBridgeWork.IdealCharacters.not_dvd_conductor_of_not_dvd_discr
+
+-- ThetaLower
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.induces
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_thetaIndex_embedding
+#print axioms Paper60.CMBridgeWork.IdealCharacters.thetaIndex_le_index
+#print axioms Paper60.CMBridgeWork.IdealCharacters.finrank_cmSubspaceBy_ge
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_match_of_index_le
+#print axioms Paper60.CMBridgeWork.IdealCharacters.isThetaOf_of_index_le
+#print axioms Paper60.CMBridgeWork.IdealCharacters.theta_newform_of_index_le
+#print axioms Paper60.CMBridgeWork.IdealCharacters.theta_newform_of_finrank_le
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ribetModulus_iff_index_le
+
+-- ThetaPrimitiveLevel
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.conductor_dvd
+#print axioms Paper60.CMBridgeWork.IdealCharacters.theta_newform_of_primitive_nebentypus
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ringChar_eq_norm_of_squarefree
+#print axioms Paper60.CMBridgeWork.IdealCharacters.Exact.primitive_restriction
+#print axioms Paper60.CMBridgeWork.IdealCharacters.finiteRestriction_changeLevel
+#print axioms Paper60.CMBridgeWork.IdealCharacters.theta_induces_product
+#print axioms Paper60.CMBridgeWork.IdealCharacters.conductor_epsChar
+#print axioms Paper60.CMBridgeWork.IdealCharacters.theta_newform_of_primitive_restriction
+#print axioms Paper60.CMBridgeWork.IdealCharacters.theta_newform_of_squarefree_norm
+#print axioms Paper60.CMBridgeWork.IdealCharacters.theta_newform_of_squarefree_level
+
+-- ThetaPrimitiveLevel
+#print axioms Paper60.CMBridgeWork.IdealCharacters.conductor_product_of_coprime
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.conductor_product_dvd
+#print axioms Paper60.CMBridgeWork.IdealCharacters.theta_newform_of_ringChar_eq_norm
+
+-- RayResidual
+#print axioms Paper60.CMBridgeWork.IdealCharacters.norm_pow_sub_one_eq_of_unit_exponent
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exists_simultaneous_artin
+#print axioms Paper60.CMBridgeWork.IdealCharacters.exponent_le_residual
+#print axioms Paper60.CMBridgeWork.IdealCharacters.norm_factorization_le_of_exponents
+
+-- ThetaMatch
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.level_and_coefficients
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.level_dvd
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.dvd_level_iff
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.exact_of_squarefree_level
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ribetModulus_iff_away_and_modularity
+#print axioms Paper60.CMBridgeWork.IdealCharacters.ribetModulus_iff_away_and_nonsquarefree
+
+-- ThetaExponents
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.conductor_divisors
+#print axioms Paper60.CMBridgeWork.IdealCharacters.MatchesAway.of_exponent_lt
