@@ -27,3 +27,29 @@ normalizer come from `SectionEight/DiamondDeck.lean` and `DiamondNormalizer.lean
 
 **Row 16 is not complete.** `row16_of_normal` is conditional on its named hypothesis `hnormal`. Normality of the
 order-two deck group in Aut(X) is open.
+
+## Stage 3: the genuine T₇ on the five-dimensional space of Y
+
+| Declaration | File | Statement |
+|---|---|---|
+| `span_r`, `span_etaCuspForm`, `basis40`, `finrank_S40` | [Basis](Basis.lean) | the five eta forms `Row40.etaCuspForm` are a basis of S₂(Γ_Δ′(40)), of dimension 5 |
+| `repr_eq_pivots`, `eq_of_pivots` | Basis | a form is determined by its coefficients at the pivots 1, 2, 3, 5, 7 (`Row40.secCheck`) |
+| `coeff_etaSeries_49`, `at49_eq`, `coeffLM_49` | [Coeff49](Coeff49.lean) | degree-49 coefficients: (−3, 0, 3, 3, 0) on the five eta pieces, (−3, 0, 9, 3, 0) on the basis |
+| `T7`, `E7`, `B` | [Hecke7](Hecke7.lean) | `heckeH … 7`, `diamondH … ⟨7⟩` and `sumSqOp … 7` from `IndependentWork.HeckeInclusion`, so `B_eq : B = ⟨7⟩⁻¹ * T7 * T7` |
+| `coeff_T7` | Hecke7 | a_m(T₇f) = a_{7m}(f) + [7 ∣ m]·7·a_{m/7}(⟨7⟩f), from Tau Ceti's Γ₁ formula |
+| `E7_etaCuspForm`, `E7inv_etaCuspForm` | Hecke7 | ⟨7⟩ and ⟨7⟩⁻¹ act by (1, 1, 1, −1, −1), from the eta-quotient slash formula for (23 4; 40 7) and (7 4; 40 23) |
+| `T7_etaCuspForm`, `toMatrix_T7` | Hecke7 | the matrix of T₇ is `t7` |
+| `toMatrix_E7`, `toMatrix_B` | Hecke7 | ⟨7⟩ = diag(1, 1, 1, −1, −1); B = diag(4, 4, 16, 4, 4) |
+| `charpoly_B` | Hecke7 | `B.charpoly = (X - 4) ^ 4 * (X - 16)` |
+
+The basis argument repeats the span step of `Row30.canonical_action_of_card_eq_genus`. The ratios to `denom` of five
+independent forms with a common pole bound of degree 8 span the Riemann–Roch space of a canonical divisor. Every ratio
+of a cusp form lies in that space, and the ratio map is injective.
+
+The degree-49 coefficients come from [certificates/row40hecke/generate.py](../../certificates/row40hecke/generate.py).
+It replays the Euler products through degree 49 with `SectionSeven.Residual.etaCoeff_of_stages`. It reproduces the
+existing table `Row40.jet` (degrees 0–48) before writing the file, and rerunning it reproduces `Coeff49.lean`
+byte for byte.
+
+The starter's `samples` and `normalized_square` are kept in [Matrix](Matrix.lean), with `at49` taken from the
+certificate. This stage is unconditional.
