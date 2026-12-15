@@ -18,6 +18,8 @@ The full diamond quotient has trivial nebentypus at every lower level. The resul
 
 ## Next conductor problem
 
+**Update.** The [two-form twist and realization proofs](2026-12-15-specialization.md#squarefree-twists-and-the-section-3-applications) settle the squarefree X₀ problem below. The earlier account records the input at this checkpoint.
+
 Start with [CheckSquarefreeQuadraticConductor](../companions/ogg-port/CheckSquarefreeQuadraticConductor.lean). The declaration `exists_squarefreeTop_nonCMRealization_of_quadratic_conductor` constructs primitive coordinates and proves the implication from `TopQuadraticConductorBound` to `HasTopNonCMRealization` for those coordinates. It does **not** assert the conductor bound.
 
 The determinants of two primitive constituents are both cyclotomic. Taking determinants gives χ² = 1 for any twisting character χ. Its continuity follows from the actual Tate matrices. Schur's lemma on the open kernel excludes a nontrivial self-twist. Kronecker–Weber then gives a primitive quadratic Dirichlet character ε of level m. If m divides M, reduction of cyclotomic units gives the required kernel inclusion.

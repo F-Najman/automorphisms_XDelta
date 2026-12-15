@@ -7,7 +7,8 @@ For parallel work, take one bounded target in a dedicated branch or worktree. As
 | Assignment | Suggested file scope |
 | --- | --- |
 | Remark 9.3 | The [analytic theorem](Paper60/Yang37Exact.lean) is complete. Coordinate algebraic Jacobian comparisons with the Ogg project. |
-| Primitive irreducibility and twists | [Ribet irreducibility](companions/ogg-port/CheckPrimitiveIrreducibilityComplete.lean) is checked for trivial nebentypus and a prime away from the primitive level. See the [next conductor problem](notes/2026-12-15-ribet-irreducibility.md). |
+| Good reduction | Reuse [the models, injectivity and Picard faithfulness](notes/2026-12-15-specialization.md). Prove the Frobenius commutation input and certify the fixed-field count for a chosen row. |
+| Primitive irreducibility and twists | [Squarefree X₀](companions/ogg-port/CheckTwoFormTwistSectionThree.lean) is checked through cyclotomic descent and the analytic Hecke identity. Target other characters or repeated prime powers. |
 | Residual X₀ trace certificates | Done: `finalX0 = []`, `numericalAbove200_complete` and the [geometric gonality or trace alternative](companions/gonality/SectionSeven.lean) ([Brandt coverage](Paper60/SectionSeven/Brandt/Coverage.lean), [generators](scripts/brandt)) |
 | CM newforms | [Propositions 6.1 and 6.3](notes/2026-12-15-ordinary.md) are complete in the FLT companion. Reuse [CheckRibetComplete](companions/ogg-port/CheckRibetComplete.lean) for the general CM estimate outside the 58 levels. Distinguish the remaining Jacobian comparison and the §8 cases. |
 | Levels 32 and 40, rows 10 and 17 | [Level 32](certificates/row32/README.md) and [level 40](certificates/row40/README.md) have full analytic order 32. See the [remaining indices](STATUS.md#table-1-at-levels-32-and-40). |

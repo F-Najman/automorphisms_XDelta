@@ -3,8 +3,9 @@
 This is the Lean development for Filip Najman's *Automorphisms of the modular curves X_Δ(N)*. It includes the checked Paper 60 source package and the FLT comparison developed on the same Mathlib pin. The working manuscript revision is `395e542`, which adds Remark 7.3 to the public preprint. [Preprint](https://hexagonmath.org/2611.00443v1)
 
 - [Start here for the next assignment, costs and replay checks](HANDOFF.md)
-- [Ribet irreducibility and the next conductor problem](notes/2026-12-15-ribet-irreducibility.md) · [Level 32](certificates/row32/README.md) · [Level 40](certificates/row40/README.md)
-- [Propositions 6.1 and 6.3 and the Section 7 CM bound](notes/2026-12-15-ordinary.md) · [Updated costs](notes/2026-12-15-ribet-irreducibility.md#planning-estimate)
+- [Specialization, finite-field descent and squarefree X₀](notes/2026-12-15-specialization.md) · [Updated costs](notes/2026-12-15-specialization.md#planning-estimate)
+- [Ribet irreducibility](notes/2026-12-15-ribet-irreducibility.md) · [Level 32](certificates/row32/README.md) · [Level 40](certificates/row40/README.md)
+- [Propositions 6.1 and 6.3 and the Section 7 CM bound](notes/2026-12-15-ordinary.md)
 - [Level 33 classification](certificates/row33/README.md) · [Theta transformation and ray-class argument](notes/2026-12-15-theta-ray.md)
 - [Level 30 classifications and lift counts](certificates/row30/README.md) · [Section 7 for every level above 200](companions/gonality/SectionSeven.lean)
 - [Proof of Remark 9.3](notes/2026-12-13-remark93.md) · [Ogg/CES comparison](notes/2026-12-13-ogg-reuse.md)

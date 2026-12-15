@@ -3,6 +3,10 @@
 
 This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2). The build uses Paper 60’s Lean 4.37.0-rc1 and Mathlib `31ce06eaadf4`. The FLT release uses Lean 4.33.1. The compatibility patches apply to a separate FLT checkout and preserve the statements of the exported theorems below. They also update FLT’s scoped-attribute utility for Lean 4.37’s environment logging API.
 
+## Good reduction and specialization
+
+[Proof map and exact scope](../../notes/2026-12-15-specialization.md). [CheckGoodModels](CheckGoodModels.lean) uses FLT's general abelian scheme and smooth proper models on one two-chart curve. [CheckGoodModelsAction](CheckGoodModelsAction.lean) identifies the generic and special actions on its integral points. [CheckGeometricSpecialization](CheckGeometricSpecialization.lean) gives an injection of function-field automorphism groups over the two algebraic closures at every prime away from the level, in genus at least two. [CheckSpecialPicardFaithful](CheckSpecialPicardFaithful.lean) proves faithfulness on the geometric special Jacobian. [CheckSpecialFrobeniusDescent](CheckSpecialFrobeniusDescent.lean) reduces a count over the fixed Fourier field to Picard commutation and an exhaustive list.
+
 ## Verified on the Paper 60 pin
 
 | Check | Result |
@@ -86,7 +90,7 @@ FLT primitive forms and Tau Ceti newforms at the same level have the same underl
 
 For CM forms, vanishing of the primitive Fourier coefficients at good inert primes gives the quadratic Galois self-twist and character coordinates on its kernel, provided the primitive block is irreducible. The character coordinates for a finite set of such blocks exist over one finite Galois extension. For every primitive packet the projective trace has infinite range. Ordinary irreducibility and exclusion of nontrivial continuous quadratic self-twists together give irreducibility on all open subgroups. The squarefree trivial-nebentypus Fricke argument excludes all such self-twists on the arithmetic primitive block. [Ribet irreducibility](CheckPrimitiveIrreducibilityComplete.lean) supplies the upstream theorem for trivial nebentypus when the Tate prime does not divide the primitive level. [CM characters](CheckPrimitiveNewformRepresentationCMCharacter.lean) · [CM quotient assembly](CheckPrimitiveNewformRepresentationCMAssembly.lean) · [Restriction](CheckPrimitiveIrreducibilityProjectiveTrace.lean) · [Squarefree restriction](CheckSquarefreeTateRestriction.lean) · [Ribet reduction](CheckPrimitiveIrreducibilityRibet.lean)
 
-At squarefree ambient level the geometric comparisons give simultaneous Galois, Hecke and diamond coordinates for the entire Tate module. On the full diamond quotient all the corresponding classical primitive forms have trivial nebentypus and no CM. For a good Tate prime, restriction irreducibility now holds on every open subgroup. The realization with an empty CM quotient follows from [conductor divisibility for primitive quadratic twists between distinct blocks](CheckSquarefreeQuadraticConductor.lean). This divisibility remains open. Independently of squarefreeness, the exact arithmetic Tate rank is twice the analytic genus. A surjective CM projection of rank $2g_{\mathrm{CM}}$ therefore determines the dimension of the non-CM part used by Corollary 3.4 and Proposition 3.5. [Squarefree coordinates and CM vanishing](CheckSquarefreeFullTateDecomposition.lean) · [Non-CM realization](CheckSquarefreeNonCMRealization.lean) · [Exact rank](CheckArithmeticTateGenusRank.lean) · [Rank-nullity in Section 3](CheckSectionThreeCMRank.lean)
+At squarefree ambient level the geometric comparisons give simultaneous Galois, Hecke and diamond coordinates for the entire Tate module. On the full diamond quotient all the corresponding classical primitive forms have trivial nebentypus and no CM. For a good Tate prime, restriction irreducibility now holds on every open subgroup. The [two-form twist obstruction](CheckTwoFormTwistComplete.lean) proves conductor divisibility and supplies the realization with an empty CM quotient. [Rigidity](CheckTwoFormTwistRigidity.lean) gives inequivalence of distinct blocks on every open subgroup. [The Section 3 applications](CheckTwoFormTwistSectionThree.lean) give Corollary 3.4 on the arithmetic Fourier model and the marked and unmarked Proposition 3.5 identities on analytic Picard groups for squarefree X₀ in genus at least two. Independently of squarefreeness, the exact arithmetic Tate rank is twice the analytic genus. A surjective CM projection of rank $2g_{\mathrm{CM}}$ therefore determines the dimension of the non-CM part used by Corollary 3.4 and Proposition 3.5. [Squarefree coordinates and CM vanishing](CheckSquarefreeFullTateDecomposition.lean) · [Non-CM realization](CheckSquarefreeNonCMRealization.lean) · [Exact rank](CheckArithmeticTateGenusRank.lean) · [Rank-nullity in Section 3](CheckSectionThreeCMRank.lean)
 
 ## CM restriction and inertia
 
@@ -101,12 +105,12 @@ At squarefree ambient level the geometric comparisons give simultaneous Galois, 
 Run `bash companions/ogg-port/replay.sh PATH_TO_FLT` from the Lean project. `PATH_TO_FLT`
 should be a dedicated checkout pinned to FLT `6e837e75355538c7f80bab5b956861e86c4eacc2`.
 See the [checkout and command](../../README.md#flt-companion). The runner builds Paper 60 and the
-Tau Ceti modules imported by the companion, applies the seven local FLT patches, and checks
+Tau Ceti modules imported by the companion, applies the eight local FLT patches, and checks
 the companion modules in dependency order. The [arithmetic oldforms patch](flt-arithmetic-oldforms-lean-4.37.patch)
 updates the pinned Chebotarev, Tate continuity and degeneracy dependencies for Lean 4.37. A checked copy of the Paper 63 divisor rigidity lemma
 supplies the Hecke companion input.
 
-The [ordinary-line patch](flt-ordinary-lean-4.37.patch) adapts the additional geometry and Hecke modules for primitive forms of arbitrary nebentypus. The [Ribet patch](flt-ribet-lean-4.37.patch) supplies the weight-two Γ₀ irreducibility dependencies and disambiguates three names shared with Tau Ceti. See the [declarations and remaining conductor input](../../notes/2026-12-15-ribet-irreducibility.md). The compatibility patches adapt source from the pinned FLT repository. [FLT Apache 2.0 license](FLT-LICENSE)
+The [ordinary-line patch](flt-ordinary-lean-4.37.patch) adapts the additional geometry and Hecke modules for primitive forms of arbitrary nebentypus. The [Ribet patch](flt-ribet-lean-4.37.patch) supplies the weight-two Γ₀ irreducibility dependencies and disambiguates three names shared with Tau Ceti. The [specialization patch](flt-specialization-lean-4.37.patch) updates two uses of the Mathlib lemma for an injective map on finitely supported functions. The compatibility patches adapt source from the pinned FLT repository. [FLT Apache 2.0 license](FLT-LICENSE)
 
 The dependency replay uses a larger Lean thread stack. Its module logs are under
 `PATH_TO_FLT/.lake/ogg-port-logs`. The companion audit writes objects and logs in
@@ -114,17 +118,13 @@ The dependency replay uses a larger Lean thread stack. Its module logs are under
 FLT build path `PATH_TO_FLT/.lake/paper60-flt/lib/lean`, followed by the pinned packages on
 `LEAN_PATH`, and run the check through `companions/gonality/verify.sh -- lean` as in `replay.sh`.
 
-The combined 15 December replay checked 6,557 FLT dependency modules with cached objects, and all their sources matched a fresh preparation. The companion audit passed **581 axiom reports across 149 modules**.
+The combined 15 December replay checked 6,589 FLT dependency modules with cached objects, and all their sources matched a fresh preparation. The companion audit passed **642 axiom reports across 163 modules**.
 
 
 Use the [tested import list](../../notes/2026-12-15-ordinary.md#combining-imports) when combining these results with Paper 60. The full umbrella and the full gonality companion each bring in a Tau Ceti definition that conflicts with FLT's `WeierstrassCurve.invar`.
 
-## Remaining native endpoints
+## Remaining comparisons
 
-| Endpoint | Upstream module |
-|---|---|
-| Good-reduction abelian scheme | `Theorems.Thm_ModularCurve_exists_abelianSchemePropertyBundle_model_jH` |
+Beyond squarefree X₀, the construction of `NonCMJacobianRealization` needs ordinary irreducibility beyond the trivial-nebentypus case proved here, exclusion of quadratic self-twists for the general non-CM family, and a conductor bound for twists between the actual arithmetic blocks. Paper 60’s local conductor theorem gives the bound from `HasLocalNewformTwistRealization`, which supplies compatible Weil–Deligne realizations and identifies their conductor exponents with the original and twisted primitive levels. [Local conductor input](../../Paper60/SectionThreeNewformConductors.lean) It also needs the rank and identification of the selected CM quotient to apply condition (CM). [Input structure](CheckCorollary34.lean)
 
-The remaining construction of `NonCMJacobianRealization` needs ordinary irreducibility beyond the trivial-nebentypus case proved here, exclusion of quadratic self-twists for the general non-CM family, and a conductor bound for twists between the actual arithmetic blocks. Paper 60’s local conductor theorem gives the bound from `HasLocalNewformTwistRealization`, which supplies compatible Weil–Deligne realizations and identifies their conductor exponents with the original and twisted primitive levels. [Local conductor input](../../Paper60/SectionThreeNewformConductors.lean) It also needs the rank and identification of the selected CM quotient to apply condition (CM). [Input structure](CheckCorollary34.lean)
-
-A global equivariant comparison of the Fricke-twisted Fourier curve with the marked moduli model, and a global identification of the marked weighted Hecke correspondence, also remain open. Extension to a suitable integral model remains open for reduction arguments.
+A global equivariant comparison of the Fricke-twisted Fourier curve with the marked moduli model, and a global identification of the marked weighted Hecke correspondence, also remain open. The checked specialization acts on the function fields and on valuation-ring points. Extension of automorphisms as morphisms of integral schemes is a separate question.

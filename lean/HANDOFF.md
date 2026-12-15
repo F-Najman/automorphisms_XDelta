@@ -1,14 +1,18 @@
 # Paper 60 handoff for Codex and Claude Code
 
-15 December 2026 · `codex/paper60-ribet-irreducibility` · working manuscript `395e542`
+15 December 2026 · `codex/paper60-specialization` · working manuscript `395e542`
 
 **Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. The five positive cases and their index-two statements are checked on the compact analytic curves. The general exclusion and geometric comparison are open. Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a theorem.
 
 ## Start here
 
-This branch starts at `f525410`, which includes level 33, exact conductors and the ordinary-prime comparison.
+This branch starts at `4133c26`. [The latest proof map and cost table](notes/2026-12-15-specialization.md) cover the work on good reduction and squarefree X₀.
 
-* [Ribet irreducibility](notes/2026-12-15-ribet-irreducibility.md). The good-prime theorem for trivial nebentypus gives strong irreducibility of every primitive constituent of squarefree X₀. Only the quadratic conductor input between distinct blocks remains for that realization.
+* [Good models](companions/ogg-port/CheckGoodModels.lean) and [integral points](companions/ogg-port/CheckGoodModelsAction.lean). One smooth proper model and a compatible abelian scheme work at every prime away from the level.
+* [Specialization](companions/ogg-port/CheckGeometricSpecialization.lean) embeds geometric automorphism groups in genus at least two. [Picard faithfulness](companions/ogg-port/CheckSpecialPicardFaithful.lean) and [finite-field descent](companions/ogg-port/CheckSpecialFrobeniusDescent.lean) isolate the remaining Frobenius and finite enumeration inputs.
+* [Two-form rigidity](companions/ogg-port/CheckTwoFormTwistRigidity.lean) and [Section 3](companions/ogg-port/CheckTwoFormTwistSectionThree.lean). The primitive quadratic conductor problem is closed for squarefree X₀. Corollary 3.4 on the arithmetic Fourier field and both analytic Picard versions of Proposition 3.5 are proved for this family.
+
+* [Ribet irreducibility](notes/2026-12-15-ribet-irreducibility.md). The good-prime theorem for trivial nebentypus gives strong irreducibility of every primitive constituent of squarefree X₀.
 * [Level 32](certificates/row32/README.md) and [level 40](certificates/row40/README.md). Rows 10 and 17 have genus five and full analytic order 32, all modular. The running total is [19 of 42](STATUS.md#table-1-at-levels-32-and-40).
 
 * [CM newforms](notes/2026-12-15-ordinary.md). Propositions 6.1 and 6.3 are proved in the [FLT companion](companions/ogg-port/CheckRibetComplete.lean). The main project independently proves [exact newness](Paper60/CMBridgeWork/ThetaExactLevel.lean) for all primitive characters, including nonsquarefree levels.
@@ -32,13 +36,13 @@ lake build Paper60.Row32.Classification Paper60.Row40.Classification
 
 Check for newer work and create a fresh topic branch from the latest integrated tip. Coordinate ownership before starting. The [build instructions](README.md#build-and-audit) describe the optional Mathlib cache and separate companion replays. Use the pinned Lean 4.37.0-rc1, Mathlib `31ce06eaadf4` and Tau Ceti `0f7badd622bd`. Use the Najman Lean skill when available. The project instructions here also work without that skill.
 
-The [tested import list](notes/2026-12-15-ordinary.md#combining-imports) records a name conflict between FLT and the full Tau Ceti elliptic-curve imports. Use focused imports for this comparison.
+After the [FLT replay](companions/ogg-port/README.md#replay), inspect `CheckGoodModelsAction`, `CheckSpecialFrobeniusDescent`, `CheckTwoFormTwistRigidity` and `CheckTwoFormTwistSectionThree` in the companion audit logs. The [tested import list](notes/2026-12-15-ordinary.md#combining-imports) records a name conflict between FLT and the full Tau Ceti elliptic-curve imports. Use focused imports for this comparison.
 
 ## Suggested first assignment for a new agent
 
-Read the [conductor problem](notes/2026-12-15-ribet-irreducibility.md#next-conductor-problem) and [CheckSquarefreeQuadraticConductor](companions/ogg-port/CheckSquarefreeQuadraticConductor.lean). Prove conductor divisibility for a primitive quadratic twist between distinct blocks at squarefree level. First compare the primitive levels of two possibly different trivial-character forms. Use the existing [self-twist argument](Paper60/CharacterHeckeWork/CMNext/SquarefreeTwist.lean) to identify the steps needing a two-form version.
+Take the [Frobenius commutation input](notes/2026-12-15-specialization.md#counting-over-finite-fields) for the level-63 curve at 127. Read `Paper60.Specialization.geometric_aut_exhaustion_of_frobenius` and [the level-63 spectral calculation](Paper60/Level63FrobeniusDescent.lean). Separate the realization of the Frobenius action, the identification of its polynomial and the actual finite model. Reuse the good-reduction results above.
 
-In parallel, target one unresolved full automorphism order from [NearHurwitzWork](Paper60/NearHurwitzWork). Coordinate general specialization and Jacobian comparisons with the Ogg team.
+In parallel, extend the primitive-block comparison to nontrivial nebentypus, or resolve one of the 23 open Table 1 orders. Keep the smaller-level certificates independent of the shared FLT files.
 
 ## Independent work in priority order
 
@@ -49,16 +53,16 @@ In parallel, target one unresolved full automorphism order from [NearHurwitzWork
 | **Galois and geometric comparisons** | Extend irreducibility to nontrivial nebentypus. Supply general self-twist exclusions and twist conductors for the actual primitive blocks. Complete the marked correspondence and the CM quotient comparison. | [FLT companion](companions/ogg-port/README.md) and [status](STATUS.md) |
 | **Further small levels and assembly** | Resolve ordinary X₀ cases and the remaining 23 full Table 1 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Inventory](notes/2026-12-12-section8-inventory.md) and [current refinements](STATUS.md) |
 
-Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the CM estimate. The 979 of 1,449 checked §8 numerical alternatives and the manuscript's 1,362 full criteria also measure different statements. Check shared results with the Ogg team before starting general integral models or specialization.
+Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the CM estimate. The 979 of 1,449 checked §8 numerical alternatives and the manuscript's 1,362 full criteria also measure different statements. Coordinate any further shared model and Jacobian comparisons with the Ogg team.
 
 ## Remaining effort
 
-The [planning update](notes/2026-12-15-ribet-irreducibility.md#planning-estimate) lowers the estimated remaining cost from $1,545 at `f525410` to $1,450, including $400 for deferred Ogg comparisons.
+The [planning update](notes/2026-12-15-specialization.md#planning-estimate) revises the $1,450 written estimate at `4133c26` to roughly $1,170–1,275, including $220–275 for the remaining Ogg comparisons.
 
 ## Verification and handback
 
-* Rebuilt the 31 new Table 1 modules and the full `Paper60.lean` import against cached dependencies. [The main audit](Audit.lean) passed **1,385** reports. Earlier builds of the entire dependency tree saw memory pressure in `GenusEnumeration.Result`.
-* The [full gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed **135** reports against Paper 63 at `d545bab`. The [FLT companion](companions/ogg-port/README.md#replay) passed **581** reports across 149 modules. All 6,557 FLT dependency sources were compared with a fresh preparation. Cached objects were reused.
+* Rebuilt the full `Paper60.lean` import against cached dependencies. [The main audit](Audit.lean) passed **1,385** reports. Earlier builds of the entire dependency tree saw memory pressure in `GenusEnumeration.Result`.
+* The [full gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed **135** reports against Paper 63 at `d545bab`. The [FLT companion](companions/ogg-port/README.md#replay) passed **642** reports across 163 modules. All 6,589 FLT dependency sources were compared with a fresh preparation. Cached objects were reused.
 * [Earlier verification records](https://github.com/F-Najman/automorphisms_XDelta/blob/8597542e35704c793c98ea96c081711aded9df22/lean/HANDOFF.md#verification-and-handback) include the focused Brandt builds, sign arguments, and previous branch replays.
 * Build each changed module on its own pin. Inspect hypotheses and `#print axioms` for every endpoint. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. A theorem conditional on the target input remains conditional.
 * Send the integrator the branch, commit, file list, named declarations, unresolved hypotheses and replay commands. The integrator owns `Paper60.lean`, `Audit.lean`, shared certificate lists, FLT patches and status. After staging all new files, regenerate the repository checksums from the repository root with `bash code/make_manifest.sh`, stage `MANIFEST.sha256`, and run `sha256sum -c MANIFEST.sha256`.
