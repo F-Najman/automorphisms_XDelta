@@ -254,3 +254,4 @@ import Paper60.SectionEight.ThirtyDescent
 import Paper60.SectionSeven.Brandt.Coverage
 import Paper60.CMBridgeWork.RibetField
 import Paper60.CMBridgeWork.RibetRamification
+import Paper60.Row30.Tower
