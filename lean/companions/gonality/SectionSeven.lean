@@ -1,5 +1,6 @@
 import HeckeApplications
-import Paper60.SectionSeven.ExtraCoverage
+import Paper60.SectionSeven.Brandt.Coverage
+import Paper60.SectionSeven.Ribet
 import Paper60.SectionSeven.CM
 import Paper60.SectionSeven.X1
 
@@ -15,6 +16,7 @@ namespace Paper60.GonalityBridge
 
 open CongruenceSubgroup TauCeti TauCeti.RiemannSurface Levels SectionSeven
 open CharacterHeckeWork.ResidualTraceAssembly CMBridgeWork.DimensionBridge
+open CMBridgeWork.IdealCharacters
 open scoped MatrixGroups
 
 variable {N : ℕ} [NeZero N] (Δ : Subgroup (ZMod N)ˣ)
@@ -30,6 +32,29 @@ theorem strict_gammaDelta_of_pointCount (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
   obtain ⟨hp, hg⟩ := leastMissingPrime_spec (NeZero.ne N)
   let : Fact (leastMissingPrime N).Prime := ⟨hp⟩
   exact strict_of_pointCount hp hb (goodPrime_gammaDelta N _ Δ hs hg)
+
+/-- The strict gonality or trace condition, without an exceptional set. -/
+theorem sectionSeven_complete (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N) :
+    ∃ p, p.Prime ∧ ¬ p ∣ N ∧ gonalityOrTrace Δ p := by
+  rcases numericalAbove200_complete hn Δ.index_pos with h | ⟨p, hp, hg, ht⟩
+  · obtain ⟨hp, hg⟩ := leastMissingPrime_spec (NeZero.ne N)
+    exact ⟨_, hp, hg, Or.inl (strict_gammaDelta_of_pointCount Δ hs h)⟩
+  · exact ⟨p, hp, hg, Or.inr ht⟩
+
+/-- Both numerical inputs for the full diamond quotient at squarefree levels. -/
+theorem squarefree_X0_numerical_complete (hn : 200 < N) (hsq : Squarefree N) :
+    2 * Module.finrank ℂ (cmSubspace N 1) + 1 < Analytic.genus (Gamma0 N) ∧
+      ∃ p, p.Prime ∧ ¬ p ∣ N ∧ gonalityOrTrace (N := N) ⊤ p :=
+  ⟨cm_inequality_gamma0_of_squarefree N hn hsq,
+    sectionSeven_complete (N := N) ⊤ (Subgroup.mem_top _) hn⟩
+
+/-- For the general CM inequality the modulus input is still required. -/
+theorem numerical_complete_of_ribetModulus (hr : RibetModulus)
+    (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N) (hex : N ∉ exactLevels) :
+    2 * Module.finrank ℂ (cmSubspaceDelta N Δ) + 1 < Analytic.genus (gammaDelta N Δ) ∧
+      ∃ p, p.Prime ∧ ¬ p ∣ N ∧ gonalityOrTrace Δ p :=
+  ⟨cm_inequality_gammaDelta_of_ribetModulus hr N hn hex Δ hs,
+    sectionSeven_complete Δ hs hn⟩
 
 /-- The only pairs above 500 where the least-prime estimate needs a supplement
 are the eight index-one pairs and the single index-two pair at 630. -/

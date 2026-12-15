@@ -169,3 +169,7 @@ example : Nat.card (Analytic.projectiveGroup (gammaDelta 630 ExceptionalCusps.de
 #print axioms Paper60.SectionEight.small_levels_gonality
 #print axioms Paper60.SectionEight.level105_either
 #print axioms Paper60.SectionEight.small_levels_either
+
+#print axioms Paper60.GonalityBridge.sectionSeven_complete
+#print axioms Paper60.GonalityBridge.squarefree_X0_numerical_complete
+#print axioms Paper60.GonalityBridge.numerical_complete_of_ribetModulus
