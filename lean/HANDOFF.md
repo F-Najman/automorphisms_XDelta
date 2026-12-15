@@ -1,16 +1,20 @@
 # Paper 60 handoff for Codex and Claude Code
 
-15 December 2026 · `codex/paper60-full-level` · working manuscript `395e542`
+15 December 2026 · `codex/paper60-opus-rows` · working manuscript `395e542`
 
 **Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. [All five positive cases](companions/ogg-port/CheckFiveArithmetic.lean) and [Proposition 9.1](companions/ogg-port/CheckProposition91.lean) hold on the Fourier fields over the algebraic closure of ℚ. The general exclusion is open. The comparison with a marked moduli model remains separate. Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a theorem.
 
 ## Start here
 
+[Six more Table 1 groups and the remaining level-96 bound](notes/2026-12-15-table1-integration.md) · [Updated cost table](notes/2026-12-15-table1-integration.md#planning-estimate)
+
+This branch merges the 14 Opus commits through `7d17f26` into `5226ff2`. [The general comparison](companions/ogg-port/CheckDiamondRealization.lean) supplies the six Tate realizations. It completes [rows 21–23](companions/ogg-port/CheckRows48.lean) and [rows 33–34](companions/ogg-port/CheckRows72.lean). [Row 20](Paper60/Row45/Classification.lean) is unconditional by the canonical net. The [X₀ bases at 48 and 72](companions/ogg-port/CheckX0Bases.lean) are certified separately.
+
 [Full-level curves X(M) for every M ≥ 7 and eight full Table 2 orders](notes/2026-12-15-full-level.md). Start with [the integral action](Paper60/FullLevel/Principal.lean) and [the arithmetic classification](companions/ogg-port/CheckFullLevel.lean). This adds five individual full orders beyond the three overlapping Table 1 cases.
 
-The preceding integration `e8ede3c` includes the seven Opus commits after `2eff455` through `b9d235d` and the level-40 vanishing proof `3a77ed1`. The [proof map](notes/2026-12-15-geometric-hecke.md) includes the [updated estimate](notes/2026-12-15-geometric-hecke.md#planning-estimate).
+The preceding integration `e8ede3c` includes the seven Opus commits after `2eff455` through `b9d235d` and the level-40 vanishing proof `3a77ed1`. The [proof map](notes/2026-12-15-geometric-hecke.md) includes the [previous estimate](notes/2026-12-15-geometric-hecke.md#planning-estimate).
 
-* [Geometric comparison](companions/ogg-port/CheckLevel63HeckeComparison.lean) identifies the two automorphism groups in genus at least two by inverse pullback. [All 20 settled full orders](companions/ogg-port/CheckTableOneGeometric.lean) transfer to the arithmetic fields.
+* [Geometric comparison](companions/ogg-port/CheckLevel63HeckeComparison.lean) identifies the two automorphism groups in genus at least two by inverse pullback. [All 26 settled full orders](companions/ogg-port/CheckTableOneGeometric.lean) transfer to the arithmetic fields.
 * [Frobenius squared at 127](companions/ogg-port/CheckHecke127Special.lean) commutes on functions and on Pic⁰ for both level-63 fibres. [Row 16 at level 40](companions/ogg-port/CheckRow16.lean) has genus 9 and all 64 automorphisms are modular. [The minus-space theorem](Paper60/Row40Hecke/MinusVanishing.lean) completes the Frobenius argument at 7.
 
 * [Good models](companions/ogg-port/CheckGoodModels.lean) and [integral points](companions/ogg-port/CheckGoodModelsAction.lean). One smooth proper model and a compatible abelian scheme work at every prime away from the level.
@@ -18,7 +22,7 @@ The preceding integration `e8ede3c` includes the seven Opus commits after `2eff4
 * [Two-form rigidity](companions/ogg-port/CheckTwoFormTwistRigidity.lean) and [Section 3](companions/ogg-port/CheckTwoFormTwistSectionThree.lean). The primitive quadratic conductor problem is closed for squarefree X₀. Corollary 3.4 on the arithmetic Fourier field and both analytic Picard versions of Proposition 3.5 are proved for this family.
 
 * [Ribet irreducibility](notes/2026-12-15-ribet-irreducibility.md). The good-prime theorem for trivial nebentypus gives strong irreducibility of every primitive constituent of squarefree X₀.
-* [Level 32](certificates/row32/README.md) and [level 40](certificates/row40/README.md). Rows 10 and 17 have genus five and full analytic order 32, all modular. The running total is [20 of 42](STATUS.md#table-1-at-levels-32-and-40).
+* [Level 32](certificates/row32/README.md) and [level 40](certificates/row40/README.md). Rows 10 and 17 have genus five and full analytic order 32, all modular. The running total is [26 of 42](STATUS.md#table-1-at-levels-32-and-40).
 
 * [CM newforms](notes/2026-12-15-ordinary.md). Propositions 6.1 and 6.3 are proved in the [FLT companion](companions/ogg-port/CheckRibetComplete.lean). The main project independently proves [exact newness](Paper60/CMBridgeWork/ThetaExactLevel.lean) for all primitive characters, including nonsquarefree levels.
 * [Level 33](certificates/row33/README.md). Table 1, zero-based row 11, has genus five and exactly eight analytic automorphisms, all modular.
@@ -31,23 +35,24 @@ Use a checkout containing this branch. From its root, verify the integrated tip 
 git log -1 --oneline
 git status --short --branch
 cd lean
-lake build Paper60.Hecke127Descent.Result Paper60.Row40Hecke.Result
+lake build Paper60.Row45.Classification Paper60.X0Aut.Level96 Paper60.Row96Hecke.Assembly
 {
-  echo 'import Paper60.Hecke127Descent.Result'
-  echo 'import Paper60.Row40Hecke.Result'
-  grep -E '^#print axioms Paper60\.(Level63\.(HeckeAt127|Hecke127Diamond|Hecke127Descent)|Row40Hecke)\.' Audit.lean
+  echo 'import Paper60.Row45.Classification'
+  echo 'import Paper60.X0Aut.Level96'
+  echo 'import Paper60.Row96Hecke.Assembly'
+  grep -E '^#print axioms Paper60\.(table1_row20_genus_full_aut|Row45\.field_bound|X0Aut\.L96\.|Row96Hecke\.)' Audit.lean
 } | lake env lean -j2 -s65536 --stdin
 ```
 
 Check for newer work and create a fresh topic branch from the latest integrated tip. Coordinate ownership before starting. The [build instructions](README.md#build-and-audit) describe the optional Mathlib cache and separate companion replays. Use the pinned Lean 4.37.0-rc1, Mathlib `31ce06eaadf4` and Tau Ceti `0f7badd622bd`. Use the Najman Lean skill when available. The project instructions here also work without that skill.
 
-After the [FLT replay](companions/ogg-port/README.md#replay), inspect `CheckProposition91`, `CheckFiveArithmetic`, `CheckTableOneGeometric`, `CheckHecke127Special`, `CheckRow16Realization`, `CheckRow16` and `CheckFullLevel` in the companion audit logs. The [tested import list](notes/2026-12-15-ordinary.md#combining-imports) records a name conflict between FLT and the full Tau Ceti elliptic-curve imports. Use focused imports for this comparison.
+After the [FLT replay](companions/ogg-port/README.md#replay), inspect `CheckProposition91`, `CheckFiveArithmetic`, `CheckTableOneGeometric`, `CheckHecke127Special`, `CheckRow16Realization`, `CheckRow16`, `CheckFullLevel`, `CheckDiamondRealization`, `CheckRows48`, `CheckRows72`, `CheckX0Bases` and `CheckRow96` in the companion audit logs. The [tested import list](notes/2026-12-15-ordinary.md#combining-imports) records a name conflict between FLT and the full Tau Ceti elliptic-curve imports. Use focused imports for this comparison.
 
 ## Suggested first assignment for a new agent
 
-[Level 40](companions/ogg-port/CheckRow16.lean) is complete for rows 16 and 17. See [the proof map](notes/2026-12-15-geometric-hecke.md#level-40-handoff) for how to reuse the combined Hecke and Frobenius argument. Opus committed the level-45 classification (row 20) at `8a63e13` in its separate checkout. Replay and review it before integration. Leave level 96 (row 37) with Opus, who has started it at `ccedb3b`. Neither commit is counted here. The other open rows include levels 28 and 54, where [the refined Hurwitz bounds](Paper60/NearHurwitzWork/RefineHurwitz.lean) already exclude the largest candidate orders.
+Prove **|Aut X₀(96)| < 128** on the compact curve or on its Fourier field. The [base calculation](Paper60/X0Aut/Level96.lean) leaves 64, 128, 192, 320 and 384. Excluding the last four gives the exact order 64, and [the transfer to row 37](companions/ogg-port/CheckRow96.lean) gives 128 upstairs. The Frobenius argument at 5 is complete. Check for newer work before starting and use a separate file for the bound.
 
-In parallel, extend the primitive-block comparison to nontrivial nebentypus, or resolve one of the 22 open Table 1 orders. Keep the smaller-level certificates independent of the shared FLT files.
+For an independent target, see the [16 remaining indices](notes/2026-12-15-table1-integration.md#what-changed) or extend the primitive-block comparison to nontrivial nebentypus. At levels 28 and 54 [the refined Hurwitz bounds](Paper60/NearHurwitzWork/RefineHurwitz.lean) already exclude the largest candidate orders.
 
 ## Independent work in priority order
 
@@ -56,18 +61,18 @@ In parallel, extend the primitive-block comparison to nontrivial nebentypus, or 
 | **CM comparison** | Apply the checked coefficients and dimensions to the remaining §8 cases. Coordinate the identification with the Jacobian before starting that comparison. | [Proposition 6.3](companions/ogg-port/CheckRibetComplete.lean) and [proof map](notes/2026-12-15-ordinary.md) |
 | **Large levels** | Use the two estimates as inputs to the geometric correspondence criterion. The 58 exceptions still require their separate treatment. | [Gonality or trace](companions/gonality/SectionSeven.lean) and [CM inequality](companions/ogg-port/CheckRibetComplete.lean) |
 | **Galois and geometric comparisons** | Extend irreducibility to nontrivial nebentypus. Supply general self-twist exclusions and twist conductors for the actual primitive blocks. Complete the marked correspondence and the CM quotient comparison. | [FLT companion](companions/ogg-port/README.md) and [status](STATUS.md) |
-| **Further small levels and assembly** | Resolve ordinary X₀ cases and the remaining 22 full Table 1 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Inventory](notes/2026-12-12-section8-inventory.md) and [current refinements](STATUS.md) |
+| **Further small levels and assembly** | Resolve ordinary X₀ cases and the remaining 16 full Table 1 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Inventory](notes/2026-12-12-section8-inventory.md) and [current refinements](STATUS.md) |
 
 Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the CM estimate. The 979 of 1,449 checked §8 numerical alternatives and the manuscript's 1,362 full criteria also measure different statements. Coordinate any further shared model and Jacobian comparisons with the Ogg team.
 
 ## Remaining effort
 
-The [updated estimate](notes/2026-12-15-geometric-hecke.md#planning-estimate) revises the $1,170–1,275 estimate at `2eff455` to $1,020–1,160, including $175–235 for the remaining Ogg comparisons.
+The [updated estimate](notes/2026-12-15-table1-integration.md#planning-estimate) is **$915–1,045**, including $175–235 for the remaining Ogg comparisons. The preceding estimate was $1,020–1,160. These are planning allowances on the historical API scale.
 
 ## Verification and handback
 
-* Rebuilt the full `Paper60.lean` import against cached dependencies. [The main audit](Audit.lean) passed **1,591** reports. All five `Paper60.FullLevel` modules passed `leanchecker`. Earlier builds of the entire dependency tree saw memory pressure in `GenusEnumeration.Result`.
-* The [full gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed **135** reports against Paper 63 at `d545bab`. The [FLT companion](companions/ogg-port/README.md#replay) passed **815** reports across 195 modules with unchanged modules cached. All 6,749 FLT dependency sources were compared with a fresh preparation. Cached objects were reused.
+* Rebuilt the full `Paper60.lean` import against cached dependencies. [The main audit](Audit.lean) passed **1,728** reports. The [focused replay](notes/2026-12-15-table1-integration.md#replay) includes the 19 regenerated certificates. Earlier builds of the entire dependency tree saw memory pressure in `GenusEnumeration.Result`.
+* The [full gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed **135** reports against Paper 63 at `d545bab`. The [FLT companion](companions/ogg-port/README.md#replay) passed **834** reports across 201 freshly compiled companion modules. The 6,749 FLT dependency sources were checked against a fresh preparation at the previous checkpoint. This replay reused those dependency objects.
 * [Earlier verification records](https://github.com/F-Najman/automorphisms_XDelta/blob/8597542e35704c793c98ea96c081711aded9df22/lean/HANDOFF.md#verification-and-handback) include the focused Brandt builds, sign arguments, and previous branch replays.
 * Build each changed module on its own pin. Inspect hypotheses and `#print axioms` for every endpoint. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. A theorem conditional on the target input remains conditional.
 * Send the integrator the branch, commit, file list, named declarations, unresolved hypotheses and replay commands. The integrator owns `Paper60.lean`, `Audit.lean`, shared certificate lists, FLT patches and status. After staging all new files, regenerate the repository checksums from the repository root with `bash code/make_manifest.sh`, stage `MANIFEST.sha256`, and run `sha256sum -c MANIFEST.sha256`.

@@ -1889,3 +1889,158 @@ end
 #print axioms Paper60.FullLevel.TableTwo.provedRows
 #print axioms Paper60.FullLevel.TableTwo.card_provedRows
 #print axioms Paper60.FullLevel.TableTwo.full_orders
+
+-- Table 1 row 20 at level 45
+#print axioms Paper60.Row45.rel_jet
+#print axioms Paper60.Row45.secCheck
+#print axioms Paper60.Row45.prodCheck
+#print axioms Paper60.Row45.rotated_relation
+#print axioms Paper60.Row45.det_net
+#print axioms Paper60.Row45.conic_nonsingular
+#print axioms Paper60.Row45.row20_of_field_bound
+#print axioms Paper60.Row45.field_bound
+#print axioms Paper60.table1_row20_genus_full_aut
+
+-- Full groups of X₀(48) and X₀(72)
+#print axioms Paper60.X0Aut.L48.orderOf_eAut
+#print axioms Paper60.X0Aut.L48.eAut_x1
+#print axioms Paper60.X0Aut.L48.genus_H
+#print axioms Paper60.X0Aut.L48.modular_card
+#print axioms Paper60.X0Aut.X0_48_full_aut
+#print axioms Paper60.X0Aut.card_modular_top
+#print axioms Paper60.X0Aut.L72.genus_H
+#print axioms Paper60.X0Aut.L72.modular_card
+#print axioms Paper60.X0Aut.X0_72_full_aut
+
+-- Row 21 at level 48, prime 5
+#print axioms Paper60.Table1Row21.row21_of_frobenius_realization
+#print axioms Paper60.Table1Row21.delta_sq
+#print axioms Paper60.Table1Row21.T5X_plus
+#print axioms Paper60.Table1Row21.T5X_minus
+#print axioms Paper60.Table1Row21.row21_of_commute
+#print axioms Paper60.Table1Row21.descends_of_commute
+#print axioms Paper60.Table1Row21.deck_eq
+#print axioms Paper60.Table1Row21.DimX.finrank_SX_le
+#print axioms Paper60.Table1Row21.L48.cuspGenerator_mem_iff
+#print axioms Paper60.Table1Row21.L48.cusps
+#print axioms Paper60.Table1Row21.L48.genus_H
+#print axioms Paper60.Table1Row21.Normality.commute_of_scalar_side
+#print axioms Paper60.Table1Row21.Normality.commute_of_frobenius_equivariant
+#print axioms Paper60.Table1Row21.Plus.independent_samples
+#print axioms Paper60.Table1Row21.Plus.sample_bound
+#print axioms Paper60.Table1Row21.Plus.hecke_samples
+#print axioms Paper60.Table1Row21.Minus.independent_samples
+#print axioms Paper60.Table1Row21.Minus.sample_bound
+#print axioms Paper60.Table1Row21.Minus.hecke_samples
+
+-- Row 22 at level 48, prime 7
+#print axioms Paper60.Table1Row22.row22_of_frobenius_realization
+#print axioms Paper60.Table1Row22.delta_sq
+#print axioms Paper60.Table1Row22.T7X_plus
+#print axioms Paper60.Table1Row22.T7X_minus
+#print axioms Paper60.Table1Row22.row22_of_commute
+#print axioms Paper60.Table1Row22.descends_of_commute
+#print axioms Paper60.Table1Row22.deck_eq
+#print axioms Paper60.Table1Row22.DimX.finrank_SX_le
+#print axioms Paper60.Table1Row22.L48.cuspGenerator_mem_iff
+#print axioms Paper60.Table1Row22.L48.cusps
+#print axioms Paper60.Table1Row22.L48.genus_H
+#print axioms Paper60.Table1Row22.Plus.independent_samples
+#print axioms Paper60.Table1Row22.Plus.sample_bound
+#print axioms Paper60.Table1Row22.Plus.hecke_samples
+#print axioms Paper60.Table1Row22.Minus.independent_samples
+#print axioms Paper60.Table1Row22.Minus.sample_bound
+#print axioms Paper60.Table1Row22.Minus.hecke_samples
+
+-- Row 23 at level 48, prime 13
+#print axioms Paper60.Row48Hecke.row23_of_frobenius_realization
+#print axioms Paper60.Row48Hecke.delta_sq
+#print axioms Paper60.Row48Hecke.T13X_add_two
+#print axioms Paper60.Row48Hecke.T13X_cube
+#print axioms Paper60.Row48Hecke.T13X_plus
+#print axioms Paper60.Row48Hecke.T13X_minus
+#print axioms Paper60.Row48Hecke.row23_of_commute
+#print axioms Paper60.Row48Hecke.exists_deck_of_forget_eq
+#print axioms Paper60.Row48Hecke.descends_of_commute
+#print axioms Paper60.Row48Hecke.deck_eq
+#print axioms Paper60.Row48Hecke.DimX.finrank_SX_le
+#print axioms Paper60.Row48Hecke.L48a.cuspGenerator_mem_iff
+#print axioms Paper60.Row48Hecke.L48a.cusps
+#print axioms Paper60.Row48Hecke.L48a.genus_H
+#print axioms Paper60.Row48Hecke.mem_Wp_of_delta
+#print axioms Paper60.Row48Hecke.mem_Wm_of_delta
+#print axioms Paper60.Row48Hecke.Normality.commute_delta_of_commute_frobenius_pow
+#print axioms Paper60.Row48Hecke.Normality.commute_of_frobenius_equivariant
+#print axioms Paper60.Row48Hecke.Plus.hecke_scalar
+#print axioms Paper60.Row48Hecke.Plus.independent_samples
+#print axioms Paper60.Row48Hecke.Plus.sample_bound
+#print axioms Paper60.Row48Hecke.Plus.hecke_samples
+#print axioms Paper60.Row48Hecke.Minus.hecke_cube
+#print axioms Paper60.Row48Hecke.Minus.independent_samples
+#print axioms Paper60.Row48Hecke.Minus.sample_bound
+#print axioms Paper60.Row48Hecke.Minus.hecke_samples
+
+-- Row 33 at level 72, prime 37
+#print axioms Paper60.Table1Row33.row33_of_frobenius_realization
+#print axioms Paper60.Table1Row33.delta_sq
+#print axioms Paper60.Table1Row33.T37X_plus
+#print axioms Paper60.Table1Row33.T37X_minus
+#print axioms Paper60.Table1Row33.row33_of_commute
+#print axioms Paper60.Table1Row33.descends_of_commute
+#print axioms Paper60.Table1Row33.deck_eq
+#print axioms Paper60.Table1Row33.DimX.finrank_SX_le
+#print axioms Paper60.Table1Row33.L72b.cuspGenerator_mem_iff
+#print axioms Paper60.Table1Row33.L72b.cusps
+#print axioms Paper60.Table1Row33.L72b.genus_H
+#print axioms Paper60.Table1Row33.Plus.hecke_quadratic
+#print axioms Paper60.Table1Row33.Plus.independent_samples
+#print axioms Paper60.Table1Row33.Plus.sample_bound
+#print axioms Paper60.Table1Row33.Plus.hecke_samples
+#print axioms Paper60.Table1Row33.Minus.independent_samples
+#print axioms Paper60.Table1Row33.Minus.sample_bound
+#print axioms Paper60.Table1Row33.Minus.hecke_samples
+
+-- Row 34 at level 72, prime 37
+#print axioms Paper60.Row72Hecke.row34_of_frobenius_realization
+#print axioms Paper60.Row72Hecke.delta_sq
+#print axioms Paper60.Row72Hecke.T37X_plus
+#print axioms Paper60.Row72Hecke.T37X_minus
+#print axioms Paper60.Row72Hecke.row34_of_commute
+#print axioms Paper60.Row72Hecke.descends_of_commute
+#print axioms Paper60.Row72Hecke.deck_eq
+#print axioms Paper60.Row72Hecke.DimX.finrank_SX_le
+#print axioms Paper60.Row72Hecke.L72a.cuspGenerator_mem_iff
+#print axioms Paper60.Row72Hecke.L72a.cusps
+#print axioms Paper60.Row72Hecke.L72a.genus_H
+#print axioms Paper60.Row72Hecke.Normality.isCoprime_A_S
+#print axioms Paper60.Row72Hecke.Normality.commute_delta_of_commute_frobenius_pow
+#print axioms Paper60.Row72Hecke.Normality.commute_of_frobenius_equivariant
+#print axioms Paper60.Row72Hecke.Plus.hecke_cubic
+#print axioms Paper60.Row72Hecke.Plus.independent_samples
+#print axioms Paper60.Row72Hecke.Plus.sample_bound
+#print axioms Paper60.Row72Hecke.Plus.hecke_samples
+#print axioms Paper60.Row72Hecke.Minus.hecke_cube
+#print axioms Paper60.Row72Hecke.Minus.independent_samples
+#print axioms Paper60.Row72Hecke.Minus.sample_bound
+#print axioms Paper60.Row72Hecke.Minus.hecke_samples
+
+-- Row 37 at level 96, prime 5
+#print axioms Paper60.Row96Hecke.Plus.hecke_square
+#print axioms Paper60.Row96Hecke.Plus.independent_samples
+#print axioms Paper60.Row96Hecke.Plus.sample_bound
+#print axioms Paper60.Row96Hecke.Plus.hecke_samples
+#print axioms Paper60.Row96Hecke.Minus.hecke_zero
+#print axioms Paper60.Row96Hecke.Minus.independent_samples
+#print axioms Paper60.Row96Hecke.Minus.sample_bound
+#print axioms Paper60.Row96Hecke.Minus.hecke_samples
+#print axioms Paper60.Row96Hecke.row37_of_frobenius_realization
+#print axioms Paper60.Row96Hecke.T5X_sq_sub_four
+#print axioms Paper60.Row96Hecke.T5X_plus
+#print axioms Paper60.Row96Hecke.T5X_minus
+#print axioms Paper60.Row96Hecke.DimX.finrank_SX_le
+
+-- The remaining genus-nine base for Table 1 row 37
+#print axioms Paper60.X0Aut.L96.k_genus
+#print axioms Paper60.X0Aut.L96.modular_card
+#print axioms Paper60.X0Aut.L96.card_aut_mem
+#print axioms Paper60.X0Aut.L96.all_modular_iff

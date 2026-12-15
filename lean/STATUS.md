@@ -1,6 +1,6 @@
 # Paper 60 theorem status
 
-[Agent handoff and priorities](HANDOFF.md) · [Geometric proof map and cost table](notes/2026-12-15-geometric-hecke.md) · [Good reduction and squarefree twists](notes/2026-12-15-specialization.md)
+[Agent handoff and priorities](HANDOFF.md) · [Current Table 1 results and cost table](notes/2026-12-15-table1-integration.md) · [Geometric proof map](notes/2026-12-15-geometric-hecke.md) · [Good reduction and squarefree twists](notes/2026-12-15-specialization.md)
 
 This page records the scope of the Lean development. **Proved** refers to the stated Lean result, with its documented model and scope. **Conditional** means that the proof still requires a named mathematical input. The final target is Theorem 1.1 over the algebraic closure of ℚ, together with the corollaries and the numbered supporting results in the working manuscript. [Main analytic target](Paper60/MainStatement.lean) · [Audit](Audit.lean)
 
@@ -17,7 +17,7 @@ This page records the scope of the Lean development. **Proved** refers to the st
 | §8, levels 13–200 | Of the 1,449 signed subgroups of genus at least two, exactly 978 pass the point-count estimate. At least 979 satisfy the strict gonality or trace inequality including the trace at 105. [Subgroup count](Paper60/SectionEight/PointCount.lean) · [Geometric statement](companions/gonality/SectionEight.lean) | The paper counts 1,362 curves satisfying a full criterion. Its count includes CM and other branches. These two counts measure different things. |
 | Corollary 1.2 and small models | **Proved** for the compact analytic curves [X₁(13), X₁(16), X₁(18)](Paper60/ClaudeWork/CorollaryX1Small.lean), [X₁(20)](Paper60/X20ModelWork/Classification.lean), [X₁(21)](Paper60/SectionEight/Central21.lean), [X₁(22)](Paper60/SectionEight/DiamondClassification.lean), [X₁(24)](Paper60/SectionEight/Central48Classification.lean) and [X₁(30)](Paper60/Row30/Classification.lean), with orders 12, 8, 12, 16, 24, 20, 16 and 32. All eight explicit §8(b) cases are settled analytically. | The general corollary assumes the analytic classification. |
 | Full level, `rem:XM` | **Proved** the [full group and modularity for every M ≥ 7](notes/2026-12-15-full-level.md) on the compact analytic curve and the [arithmetic Fourier field](companions/ogg-port/CheckFullLevel.lean). The group is SL₂(ℤ/Mℤ) modulo the two signs. | The general classification outside this family remains open. |
-| §§10–11, normalizers and tables | **Proved** all 42 Table 1 modular orders and all 28 Table 2 normalizer indices on the stated groups. [Eight Table 2 indices](notes/2026-12-15-full-level.md#table-2) are now certified as full orders. [Full analytic and arithmetic Fourier-field orders](companions/ogg-port/CheckTableOneGeometric.lean) are known in 20 of 42 rows, including [row 8](Paper60/Row30/Tower.lean), [row 10](Paper60/Row32/Classification.lean), [row 11](Paper60/Row33/Classification.lean), [row 16](companions/ogg-port/CheckRow16.lean), [row 17](Paper60/Row40/Classification.lean) and rows 36, 39, 40 and 41. The [refined Hurwitz bounds](Paper60/NearHurwitzWork/RefineHurwitz.lean) exclude orders 252 and 756 in rows 6 and 27 respectively. [Table 1](Paper60/AutomorphismTables.lean) · [Table 2](vendor/normalizer-lean/NormalizerDelta/Table2.lean) · [Remaining orders](notes/2026-12-12-section8-inventory.md) | Finish the 22 remaining Table 1 full orders and apply the checked comparison. The new general corollaries still use the stated classification hypotheses. |
+| §§10–11, normalizers and tables | **Proved** all 42 Table 1 modular orders and all 28 Table 2 normalizer indices on the stated groups. [Eight Table 2 indices](notes/2026-12-15-full-level.md#table-2) are now certified as full orders. [Full analytic and arithmetic Fourier-field orders](companions/ogg-port/CheckTableOneGeometric.lean) are known in **26 of 42 rows**, including [the six new classifications](notes/2026-12-15-table1-integration.md), [row 8](Paper60/Row30/Tower.lean), [row 10](Paper60/Row32/Classification.lean), [row 11](Paper60/Row33/Classification.lean), [row 16](companions/ogg-port/CheckRow16.lean), [row 17](Paper60/Row40/Classification.lean) and rows 36, 39, 40 and 41. The [refined Hurwitz bounds](Paper60/NearHurwitzWork/RefineHurwitz.lean) exclude orders 252 and 756 in rows 6 and 27 respectively. [Table 1](Paper60/AutomorphismTables.lean) · [Table 2](vendor/normalizer-lean/NormalizerDelta/Table2.lean) · [Remaining orders](notes/2026-12-12-section8-inventory.md) | Finish the 16 remaining Table 1 full orders and apply the checked comparison. The new general corollaries still use the stated classification hypotheses. |
 
 The main [audit](Audit.lean) and [full gonality audit](companions/gonality/Audit.lean) have separate replay commands. The FLT comparison has its own [audit](companions/ogg-port/audit.py). [Build instructions](README.md#build-and-audit)
 
@@ -27,7 +27,7 @@ The main [audit](Audit.lean) and [full gonality audit](companions/gonality/Audit
 2. **Trace certificates.** Done: [`finalX0`](Paper60/SectionSeven/Brandt/Coverage.lean) is empty. The last four levels use Eichler orders (221, 247, 250) and the order of level 17² (289), with a Gauss-sum cusp criterion at composite level ([note](notes/2026-12-15-brandt-traces.md)). The [arithmetic formula](Paper60/SectionSeven/ResidualTraceFormula.lean) passes all 40 tests. A strict certificate at a divisor gives one at all multiples where its prime remains good.
 3. **CM.** [The two local inputs are proved](notes/2026-12-15-ordinary.md). Reuse the dimension theorem for the §8 analysis and connect CM traces on the cusp spaces to the Jacobian.
 4. **Small models.** The [level-30 proof](certificates/row30/README.md) finishes the explicit X₁ list. Test the canonical approach on other genus-five rows and pursue ordinary X₀ cases independently.
-5. **Table 1.** Resolve the remaining candidate orders for rows 6, 20, 27 and 37 in [NearHurwitzWork](Paper60/NearHurwitzWork).
+5. **Table 1.** Prove the [level-96 base bound](Paper60/X0Aut/Level96.lean) for row 37, or resolve the remaining candidates in rows 6 and 27 in [NearHurwitzWork](Paper60/NearHurwitzWork).
 
 The ready targets can be developed on distinct branches. Cross-project model and reduction work should be coordinated with the Ogg formalization. [Contributor instructions](AGENTS.md)
 
@@ -94,7 +94,13 @@ The [level-32 proof](certificates/row32/README.md) and [level-40 proof](certific
 
 [Row 16](companions/ogg-port/CheckRow16.lean) is the genus-nine curve of level 40 for Δ = ⟨−1, 21⟩. It has exactly 64 automorphisms, all modular, on both the compact analytic curve and its Fourier field over the algebraic closure of ℚ. [Vanishing of T₇](Paper60/Row40Hecke/MinusVanishing.lean) on the four-dimensional minus eigenspace supplies the last input to [Frobenius separation and descent](companions/ogg-port/CheckRow16Realization.lean).
 
-The 20 zero-based indices with full orders are 0, 1, 2, 8, 10, 11, 13, 14, 16, 17, 24, 25, 26, 30, 31, 35, 36, 39, 40 and 41. The 22 remaining indices are 3–7, 9, 12, 15, 18–23, 27–29, 32–34, 37 and 38.
+## Table 1 after the level 45, 48 and 72 proofs
+
+The [combined theorem](companions/ogg-port/CheckTableOneGeometric.lean) proves the orders and Theorem 1.1 criterion for indices 0, 1, 2, 8, 10, 11, 13, 14, 16, 17, 20–26, 30, 31, 33–36 and 39–41. The **16 open indices** are 3–7, 9, 12, 15, 18–19, 27–29, 32, 37 and 38.
+
+[Row 20](Paper60/Row45/Classification.lean) has order 48. [Rows 21–23](companions/ogg-port/CheckRows48.lean) have orders 32, 32 and 64. [Rows 33–34](companions/ogg-port/CheckRows72.lean) have orders 48 and 96. Every automorphism in these six rows is modular. The two ordinary bases [X₀(48) and X₀(72)](companions/ogg-port/CheckX0Bases.lean) have orders 48 and 96.
+
+**Row 37 remains conditional.** The [Tate comparison at 5](companions/ogg-port/CheckRow96.lean) leaves only the [base bound](notes/2026-12-15-table1-integration.md#what-remains-at-level-96). The 128 modular automorphisms upstairs are known.
 
 ## Level 33 classification
 

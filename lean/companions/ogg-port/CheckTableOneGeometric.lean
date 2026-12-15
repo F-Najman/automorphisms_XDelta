@@ -1,6 +1,9 @@
 import CheckFiniteAutComparison
 import CheckFourierLevel63
 import CheckRow16
+import CheckRows48
+import CheckRows72
+import Paper60.Row45.Classification
 import Paper60.NextCountsWork.Level21
 import Paper60.NextCountsWork.Level24A
 import Paper60.NextCountsWork.Level24B
@@ -19,7 +22,7 @@ import Paper60.NearHurwitzWork.Row39Full
 import Paper60.NearHurwitzWork.Level144
 import Paper60.NearHurwitzWork.Level192
 
-/-! Table 1. Transfer the twenty proved full orders to the
+/-! Table 1. Transfer the twenty-six proved full orders to the
 Fourier fields, keeping the modular and total counts separate. -/
 
 set_option autoImplicit false
@@ -28,41 +31,51 @@ namespace Paper60.OggPort.TableOne
 
 open ModularCurve NormalizerLean.Table1
 
-def provedRows : Finset (Fin 42) := {0, 1, 2, 8, 10, 11, 13, 14, 16, 17, 24, 25, 26, 30, 31, 35, 36, 39, 40, 41}
+def provedRows : Finset (Fin 42) := {0, 1, 2, 8, 10, 11, 13, 14, 16, 17, 20, 21, 22, 23, 24, 25, 26, 30, 31, 33, 34, 35, 36, 39, 40, 41}
 
-theorem card_provedRows : provedRows.card = 20 := by decide
+theorem card_provedRows : provedRows.card = 26 := by decide
 
 def fullOrder (i : Fin 42) : ℕ :=
   if i = 14 ∨ i = 30 then 2 * (entries i).modularCount else (entries i).modularCount
 
-private theorem analytic14 :
-    Nat.card (Analytic.Aut (gammaDelta (entries 14).level (entries 14).subgroup)) = 12 := by
+private theorem subgroup14 : (entries 14).subgroup = delta37 := by
   let u := ZMod.unitOfCoprime 1 (by decide : Nat.Coprime 1 37)
   have hu : u = 1 := by decide +revert
   let v := ZMod.unitOfCoprime 8 (by decide : Nat.Coprime 8 37)
   have hv : v = unitEight37 := Units.ext (by decide +revert)
-  change Nat.card (Analytic.Aut (gammaDelta 37 (Subgroup.zpowers (-1) ⊔
-    Subgroup.zpowers v ⊔ Subgroup.zpowers u ⊔ Subgroup.zpowers u))) = 12
+  change (Subgroup.zpowers (-1) ⊔
+    Subgroup.zpowers v ⊔ Subgroup.zpowers u ⊔ Subgroup.zpowers u) = delta37
   rw [hu, hv, Subgroup.zpowers_one_eq_bot, sup_bot_eq, sup_bot_eq,
     sup_eq_right.mpr (show Subgroup.zpowers (-1) ≤ Subgroup.zpowers unitEight37 from
       Subgroup.zpowers_le.mpr neg_one_mem_delta37)]
+  rfl
+
+private theorem analytic14 :
+    Nat.card (Analytic.Aut (gammaDelta (entries 14).level (entries 14).subgroup)) = 12 := by
+  change Nat.card (Analytic.Aut (gammaDelta 37 (entries 14).subgroup)) = _
+  rw [subgroup14]
   exact card_delta37_aut
+
+private theorem subgroup30 : (entries 30).subgroup = delta63 := by
+  let u := ZMod.unitOfCoprime 1 (by decide : Nat.Coprime 1 63)
+  have hu : u = 1 := by decide +revert
+  change (Subgroup.zpowers (-1) ⊔
+    Subgroup.zpowers Paper60.TableOne.unit59 ⊔ Subgroup.zpowers Paper60.TableOne.unit37 ⊔
+    Subgroup.zpowers u) = delta63
+  rw [hu, ← Paper60.TableOne.delta63_eq_table1]
 
 private theorem analytic30 :
     Nat.card (Analytic.Aut (gammaDelta (entries 30).level (entries 30).subgroup)) = 96 := by
-  let u := ZMod.unitOfCoprime 1 (by decide : Nat.Coprime 1 63)
-  have hu : u = 1 := by decide +revert
-  change Nat.card (Analytic.Aut (gammaDelta 63 (Subgroup.zpowers (-1) ⊔
-    Subgroup.zpowers Paper60.TableOne.unit59 ⊔ Subgroup.zpowers Paper60.TableOne.unit37 ⊔
-    Subgroup.zpowers u))) = 96
-  rw [hu, ← Paper60.TableOne.delta63_eq_table1]
+  change Nat.card (Analytic.Aut (gammaDelta 63 (entries 30).subgroup)) = _
+  rw [subgroup30]
   exact Level63.card_coverAut_eq_96
 
 theorem analytic_orders (i : Fin 42) (hi : i ∈ provedRows) :
     Nat.card (Analytic.Aut (gammaDelta (entries i).level (entries i).subgroup)) = fullOrder i := by
   simp only [provedRows, Finset.mem_insert, Finset.mem_singleton] at hi
-  rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact table1_row0_full_aut.1
   · exact table1_row1_full_aut.1
   · exact table1_row2_full_aut.1
@@ -73,11 +86,17 @@ theorem analytic_orders (i : Fin 42) (hi : i ∈ provedRows) :
   · exact analytic14
   · exact table1_row16_genus_full_aut.2.1
   · exact table1_row17_genus_full_aut.2.1
+  · exact table1_row20_genus_full_aut.2.1
+  · exact table1_row21_genus_full_aut.2.1
+  · exact table1_row22_genus_full_aut.2.1
+  · exact table1_row23_genus_full_aut.2.1
   · exact table1_row24_genus_full_aut.2.1
   · exact table1_row25_genus_full_aut.2.1
   · exact table1_row26_genus_full_aut.2.1
   · exact analytic30
   · exact table1_row31_genus_full_aut.2.1
+  · exact table1_row33_genus_full_aut.2.1
+  · exact table1_row34_genus_full_aut.2.1
   · exact table1_row35_genus_full_aut.2.1
   · exact NearHurwitzWork.table1_row36_genus_full_aut.2.1
   · exact NearHurwitzWork.table1_row39_genus_full_aut.2.1
@@ -106,6 +125,34 @@ theorem geometric_orders (ι : AlgebraicClosure ℚ →ₐ[ℚ] ℂ) (i : Fin 42
     (positive_order i) (analytic_orders i hi)
   exact ⟨h.1, h.2.trans (table1_modularAutomorphisms i)⟩
 
+/-- The nonmodular automorphism criterion of Theorem 1.1 on every
+settled Table 1 subgroup, with no external classification assumption. -/
+theorem geometric_classification (ι : AlgebraicClosure ℚ →ₐ[ℚ] ℂ)
+    (i : Fin 42) (hi : i ∈ provedRows) :
+    let r := entries i
+    letI : NeZero r.level := ⟨level_ne_zero i⟩
+    (∃ a, ¬ IsFourierModular r.level r.subgroup ι a) ↔
+      IsExceptionalLevel r.level r.subgroup := by
+  intro r
+  have : NeZero r.level := ⟨level_ne_zero i⟩
+  refine ⟨?_, fun he => (fourier_exceptional _ _ ι he).1⟩
+  rintro ⟨a, ha⟩
+  by_cases he : i = 14 ∨ i = 30
+  · dsimp only [r]
+    rcases he with rfl | rfl
+    · exact isExceptionalLevel_iff.mpr
+        (.inr (.inr (.inr (.inl ⟨rfl, heq_of_eq subgroup14⟩))))
+    · exact isExceptionalLevel_iff.mpr
+        (.inr (.inr (.inr (.inr ⟨rfl, heq_of_eq subgroup30⟩))))
+  obtain ⟨hc, hm⟩ := geometric_orders ι i hi
+  have : Finite (xHFunctionFieldBar r.level r.subgroup ≃ₐ[AlgebraicClosure ℚ]
+      xHFunctionFieldBar r.level r.subgroup) :=
+    Nat.finite_of_card_ne_zero (hc.symm ▸ (positive_order i).ne')
+  have hlt := Finite.card_subtype_lt ha
+  rw [hm, hc, fullOrder, ite_eq_right he] at hlt
+  exact (lt_irrefl _ hlt).elim
+
+#print axioms geometric_classification
 #print axioms card_provedRows
 #print axioms analytic_orders
 #print axioms geometric_orders
