@@ -25,8 +25,9 @@ normalizer come from `SectionEight/DiamondDeck.lean` and `DiamondNormalizer.lean
 `Row40.card_middle`, and modularity uses `Row40.middle_classification`. The lower bound 64 is
 `NearHurwitzWork.L40a.modular_card`.
 
-**Row 16 is not complete.** `row16_of_normal` is conditional on its named hypothesis `hnormal`. Normality of the
-order-two deck group in Aut(X) is open.
+**Status of row 16.** In this project `row16_of_normal` stays conditional on its hypothesis `hnormal`. The cusp-space
+input for removing it is now proved (`Minus.T7X_minus`, below). The companion `Realization.row16_of_vanishing` turns that
+input into the full count; applying it is left to the integrator.
 
 ## Stage 3: the genuine T₇ on the five-dimensional space of Y
 
@@ -69,18 +70,9 @@ certificate. This stage is unconditional.
 | `identity_iff` | 32(I − δ) = (B − 4I)(B − 16I) on SX ⟺ (B − 4)(B − 16) = 64 on the −1 eigenspace of δ (equivalently B(B − 20) = 0 there) |
 | `identity_of_minus (hminus : ∀ f, delta f = -f → T7X f = 0)` | the identity, from vanishing of T₇ on the −1 eigenspace |
 
-**Not proved: T₇ = 0 on the −1 eigenspace.** That eigenspace consists of the forms on Γ₁(40) whose nebentypus is one of
-the two quartic characters trivial on Δ with value −1 at 9. Those characters have conductor 20. The expected proof
-pulls back the CM newforms by ℚ(i) of level 20 through the two degeneracy maps and uses a₇ = 0 (7 is inert in ℚ(i)).
-That needs explicit forms with quartic nebentypus, which eta quotients and their twists cannot provide: their
-characters are quadratic. At this Tau Ceti pin the available constructions do not reach them:
-- Eisenstein series with character exist only for weight ≥ 3, without q-expansions;
-- theta series carry quadratic characters;
-- the weight-one and weight-two Eisenstein modules are not compiled.
-
-Exhaustion also needs dim S₂(Γ_Δ(40)) ≤ 9. No general "dimension = genus" theorem for weight-two cusp forms is
-available, and the level-63 argument uses nine explicit forms. The modular-symbol calculation in the handoff predicts
-T₇ = 0 there. It is not a Lean premise.
+**T₇ = 0 on the −1 eigenspace is now proved** (`Minus.T7X_minus`; see the section below). The assessment made at
+stage 4 was superseded: Tau Ceti's weight-one Eisenstein series with character are compiled at the pin, and Clifford's
+theorem gives the dimension bound.
 
 **From the cusp-space identity to normality.** Even with `hminus`, the identity concerns the complex cusp space. To
 conclude that every automorphism of X normalizes the deck group (the hypothesis `hnormal` of `row16_of_normal`), one
@@ -124,13 +116,45 @@ consistent with ρ(deck) = E².
 
 **Remaining inputs (Codex).** The representation ρ, Frobenius F with equivariance, the Hecke operator H and the diamond
 E on the Tate module of the good reduction at 7, and the two δ-space identities there. The δ = −1 identity is H = 0,
-the open stage-4 statement transferred to the Tate module. **Row 16 is not counted as complete.**
+the stage-4 statement `Minus.T7X_minus` transferred to the Tate module. Codex's companion
+`Realization.row16_of_vanishing` performs that transfer.
+
+## The −1 eigenspace: `T7X_minus`
+
+`Minus.T7X_minus : ∀ f : SX, delta f = -f → T7X f = 0` is exactly the input `hminus` of `identity_of_minus` and of the
+companion's `Realization.row16_of_vanishing`. `Minus.identity` gives 32(I − δ) = (B − 4I)(B − 16I) on S₂(Γ_Δ(40))
+without hypotheses.
+
+| File | Content |
+|---|---|
+| [MinusChars](MinusChars.lean) | (−40/·), (8/·), ψ₅ with ψ₅(2) = i, and ψ̄₅, defined over ℤ[i] and pushed to ℂ, all primitive (Tau Ceti's conductor lemmas) |
+| [MinusForms](MinusForms.lean) | P(ψ) = E₁^{1,(−40/·)} · E₁^{ψ,(8/·)} (Tau Ceti's `normalizedCharE1MF`). `Pmod_mem_cuspFormSubmodule`: P(ψ) is a cusp form. `diamondOpCusp_Pc`: the diamonds act by (−40/·)ψ(8/·). `PX`, `delta_PX`: it lies in S₂(Γ_Δ(40)) with δP = −P |
+| [MinusCoeffs](MinusCoeffs.lean) | `coeff_Pc`: the Fourier coefficients equal Gaussian integers `coeffPZ ψZ n` (twisted divisor sums and B₁((−40/·)) = −2), so `decide` computes them |
+| [MinusHecke](MinusHecke.lean) | aₘ(U₂f) = a₂ₘ(f) and aₘ(T₇f) = a₇ₘ(f) for 7 ∤ m. δ commutes with T_p. The four forms (P(ψ₅), U₂P(ψ₅), P(ψ̄₅), U₂P(ψ̄₅)) have pivot matrix at m = 1, 2, 4, 5 of determinant −32 (`pivotMatrix_mul_adj`) |
+| [DimensionX](DimensionX.lean) | `finrank_SX_le : finrank ℂ SX ≤ 9`, by porting `Row40/Poles*` to X (pole divisor of degree 16) and Clifford's theorem (`Divisor.two_mul_dim_le_degree_add_two`) |
+| [MinusVanishing](MinusVanishing.lean) | `mem_W_of_minus`: the −1 eigenspace is the span of the four forms (dimension 4 + 5 = 9). `T7X_minusBasis`: the pivot coefficients of T₇b are a₇ₘ, a₁₄ₘ = 0. `T7X_minus`, `identity` |
+
+**Cuspidality.** At the cusp with lower-left entry c:
+- the constant term of E₁^{1,(−40/·)} vanishes unless 40 ∣ c or c is a unit mod 40 (`constantTermAt_charE1MF`);
+- in either of those cases, that of E₁^{ψ,(8/·)} vanishes.
+
+Constant terms are multiplicative (`constantTermAt_mul`), and `mem_cuspFormSubmodule_iff_constantTermAt_eq_zero` gives
+cuspidality. No value of an L-function is needed.
+
+[certificates/row40hecke/minus_forms.sage](../../certificates/row40hecke/minus_forms.sage) records the discovery and
+an independent check:
+- each quartic piece of S₂(Γ_Δ(40)) has dimension 2, with T₇ = 0;
+- each product lies in its cusp space;
+- the coefficients at 7, 14, 28, 35, 56 and 70 vanish.
+
+It is not a Lean premise.
 
 ## Verification
 
 From `lean/`: `lake build Paper60.Row40Hecke.Result`.
 - `#print axioms` in a fresh process: `propext`, `Classical.choice` and `Quot.sound` only, for every stage-2–5 endpoint
   listed above.
-- `lake env leanchecker` passes on Cover, Coeff49, Basis, Matrix, Hecke7, Upstairs, Normality, Assembly and Result.
+- `lake env leanchecker` passes on Cover, Coeff49, Basis, Matrix, Hecke7, Upstairs, Normality, Assembly, MinusChars,
+  MinusForms, MinusCoeffs, MinusHecke, DimensionX, MinusVanishing and Result.
 - No `sorry`, `admit`, `native_decide`, axioms or `implemented_by`.
 - `python3 -B certificates/row40hecke/generate.py` reproduces `Coeff49.lean` byte for byte.

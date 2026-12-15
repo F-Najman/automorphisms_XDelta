@@ -3,6 +3,7 @@ import Paper60.Row40Hecke.Hecke7
 import Paper60.Row40Hecke.Upstairs
 import Paper60.Row40Hecke.Normality
 import Paper60.Row40Hecke.Assembly
+import Paper60.Row40Hecke.MinusVanishing
 
 /-! # Level 40: the genus-nine curve of Table 1, row 16, over the genus-five row 17
 
@@ -28,4 +29,7 @@ Endpoints in namespace `Paper60.Row40Hecke` (zero-based Table 1 rows):
   commuting with a positive power of F commutes with δ = E². `Normality.commute_of_frobenius_equivariant`
   covers finite Frobenius-equivariant faithful actions. `row16_of_frobenius_realization` then gives
   64 automorphisms, all modular, from such a realization of Aut(X) with the deck transformation acting
-  as E². The realization is an explicit input. -/
+  as E². The realization is an explicit input. * The −1 eigenspace. `Minus.T7X_minus : ∀ f : SX, delta f = -f → T7X f = 0`: the −1 eigenspace
+  of δ is spanned by two products of weight-one Eisenstein series with quartic nebentypus of
+  conductor 20 and their U₂ images (`Minus.mem_W_of_minus`, using `DimX.finrank_SX_le`), and T₇
+  kills them. `Minus.identity`: 32(I − δ) = (B − 4I)(B − 16I) on S₂(Γ_Δ(40)), unconditionally. -/
