@@ -20,6 +20,9 @@ import Paper60.Level63EtaForms
 import Paper60.Level63ExactOrder
 import Paper60.Level63Specialization
 import Paper60.Level63HeckeAt127Vanishing
+import Paper60.Hecke127Work.Result
+import Paper60.Hecke127Diamond.Result
+import Paper60.Hecke127Descent.Result
 import Paper60.Level63HighEtaCertificate
 import Paper60.Level63FrobeniusDescent
 import Paper60.Level63ModelPermutations
@@ -258,6 +261,7 @@ import Paper60.Row30.Tower
 import Paper60.Row33.Classification
 import Paper60.Row32.Classification
 import Paper60.Row40.Classification
+import Paper60.Row40Hecke.Result
 import Paper60.CMBridgeWork.ThetaTransformation
 import Paper60.CMBridgeWork.RayArtin
 import Paper60.CMBridgeWork.RaySplit

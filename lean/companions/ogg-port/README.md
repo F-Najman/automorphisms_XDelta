@@ -3,6 +3,10 @@
 
 This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2). The build uses Paper 60’s Lean 4.37.0-rc1 and Mathlib `31ce06eaadf4`. The FLT release uses Lean 4.33.1. The compatibility patches apply to a separate FLT checkout and preserve the statements of the exported theorems below. They also update FLT’s scoped-attribute utility for Lean 4.37’s environment logging API.
 
+## Arithmetic automorphisms and Table 1
+
+[Proof map](../../notes/2026-12-15-geometric-hecke.md) · [Group comparison](CheckLevel63HeckeComparison.lean) · [Proposition 9.1](CheckProposition91.lean) · [Five exceptional pairs](CheckFiveArithmetic.lean) · [Nineteen geometric orders](CheckTableOneGeometric.lean) · [Tate realization](CheckFourierTateRealization.lean) · [Conditional row 16](CheckRow16Realization.lean)
+
 ## Good reduction and specialization
 
 [Proof map and exact scope](../../notes/2026-12-15-specialization.md). [CheckGoodModels](CheckGoodModels.lean) uses FLT's general abelian scheme and smooth proper models on one two-chart curve. [CheckGoodModelsAction](CheckGoodModelsAction.lean) identifies the generic and special actions on its integral points. [CheckGeometricSpecialization](CheckGeometricSpecialization.lean) gives an injection of function-field automorphism groups over the two algebraic closures at every prime away from the level, in genus at least two. [CheckSpecialPicardFaithful](CheckSpecialPicardFaithful.lean) proves faithfulness on the geometric special Jacobian. [CheckSpecialFrobeniusDescent](CheckSpecialFrobeniusDescent.lean) reduces a count over the fixed Fourier field to Picard commutation and an exhaustive list.
@@ -105,12 +109,12 @@ At squarefree ambient level the geometric comparisons give simultaneous Galois, 
 Run `bash companions/ogg-port/replay.sh PATH_TO_FLT` from the Lean project. `PATH_TO_FLT`
 should be a dedicated checkout pinned to FLT `6e837e75355538c7f80bab5b956861e86c4eacc2`.
 See the [checkout and command](../../README.md#flt-companion). The runner builds Paper 60 and the
-Tau Ceti modules imported by the companion, applies the eight local FLT patches, and checks
+Tau Ceti modules imported by the companion, applies the nine local FLT patches, and checks
 the companion modules in dependency order. The [arithmetic oldforms patch](flt-arithmetic-oldforms-lean-4.37.patch)
 updates the pinned Chebotarev, Tate continuity and degeneracy dependencies for Lean 4.37. A checked copy of the Paper 63 divisor rigidity lemma
 supplies the Hecke companion input.
 
-The [ordinary-line patch](flt-ordinary-lean-4.37.patch) adapts the additional geometry and Hecke modules for primitive forms of arbitrary nebentypus. The [Ribet patch](flt-ribet-lean-4.37.patch) supplies the weight-two Γ₀ irreducibility dependencies and disambiguates three names shared with Tau Ceti. The [specialization patch](flt-specialization-lean-4.37.patch) updates two uses of the Mathlib lemma for an injective map on finitely supported functions. The compatibility patches adapt source from the pinned FLT repository. [FLT Apache 2.0 license](FLT-LICENSE)
+The [ordinary-line patch](flt-ordinary-lean-4.37.patch) adapts the additional geometry and Hecke modules for primitive forms of arbitrary nebentypus. The [Ribet patch](flt-ribet-lean-4.37.patch) supplies the weight-two Γ₀ irreducibility dependencies and disambiguates three names shared with Tau Ceti. The [specialization patch](flt-specialization-lean-4.37.patch) updates two uses of the Mathlib lemma for an injective map on finitely supported functions. The [special Tate patch](flt-special-tate-lean-4.37.patch) updates 24 solution files for the fixed-space and torsion comparisons. The compatibility patches adapt source from the pinned FLT repository. [FLT Apache 2.0 license](FLT-LICENSE)
 
 The dependency replay uses a larger Lean thread stack. Its module logs are under
 `PATH_TO_FLT/.lake/ogg-port-logs`. The companion audit writes objects and logs in
@@ -118,7 +122,7 @@ The dependency replay uses a larger Lean thread stack. Its module logs are under
 FLT build path `PATH_TO_FLT/.lake/paper60-flt/lib/lean`, followed by the pinned packages on
 `LEAN_PATH`, and run the check through `companions/gonality/verify.sh -- lean` as in `replay.sh`.
 
-The combined 15 December replay checked 6,589 FLT dependency modules with cached objects, and all their sources matched a fresh preparation. The companion audit passed **642 axiom reports across 163 modules**.
+The combined 15 December replay checked 6,749 FLT dependency modules with cached objects, and all their sources matched a fresh preparation. The companion audit passed **807 axiom reports across 193 modules**.
 
 
 Use the [tested import list](../../notes/2026-12-15-ordinary.md#combining-imports) when combining these results with Paper 60. The full umbrella and the full gonality companion each bring in a Tau Ceti definition that conflicts with FLT's `WeierstrassCurve.invar`.

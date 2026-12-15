@@ -7,7 +7,8 @@ For parallel work, take one bounded target in a dedicated branch or worktree. As
 | Assignment | Suggested file scope |
 | --- | --- |
 | Remark 9.3 | The [analytic theorem](Paper60/Yang37Exact.lean) is complete. Coordinate algebraic Jacobian comparisons with the Ogg project. |
-| Good reduction | Reuse [the models, injectivity and Picard faithfulness](notes/2026-12-15-specialization.md). Prove the Frobenius commutation input and certify the fixed-field count for a chosen row. |
+| Geometric comparisons | Start with [the proof map](notes/2026-12-15-geometric-hecke.md). Use `fourierAutEquiv` and `fourierForget_commutes_iff` in the FLT companion. Keep `Paper60/Row40Hecke` with Opus and read the [one remaining input](notes/2026-12-15-geometric-hecke.md#level-40-handoff) before attempting row 16. |
+| Good reduction | Reuse [the models, injectivity and Picard faithfulness](notes/2026-12-15-specialization.md). Frobenius commutation at 127 is proved for both level-63 curves. For another row, isolate its Hecke relations and certify any needed finite enumeration. |
 | Primitive irreducibility and twists | [Squarefree X₀](companions/ogg-port/CheckTwoFormTwistSectionThree.lean) is checked through cyclotomic descent and the analytic Hecke identity. Target other characters or repeated prime powers. |
 | Residual X₀ trace certificates | Done: `finalX0 = []`, `numericalAbove200_complete` and the [geometric gonality or trace alternative](companions/gonality/SectionSeven.lean) ([Brandt coverage](Paper60/SectionSeven/Brandt/Coverage.lean), [generators](scripts/brandt)) |
 | CM newforms | [Propositions 6.1 and 6.3](notes/2026-12-15-ordinary.md) are complete in the FLT companion. Reuse [CheckRibetComplete](companions/ogg-port/CheckRibetComplete.lean) for the general CM estimate outside the 58 levels. Distinguish the remaining Jacobian comparison and the §8 cases. |

@@ -1,0 +1,469 @@
+diff --git a/P2M/Sol/S_Algebra_isIntegral_trace_of_finiteDimensional.lean b/P2M/Sol/S_Algebra_isIntegral_trace_of_finiteDimensional.lean
+--- a/P2M/Sol/S_Algebra_isIntegral_trace_of_finiteDimensional.lean
++++ b/P2M/Sol/S_Algebra_isIntegral_trace_of_finiteDimensional.lean
+@@ -60,5 +60,5 @@
+     rfl
+
+-  rw [htr, ← isIntegral_algebraMap_iff (algebraMap K Kb).injective]
++  rw [htr, ← isIntegral_algebraMap_iff (B := Kb)]
+   have htrmap : algebraMap K Kb M.trace = Mb.trace := by
+     simp [Matrix.trace, hMbdef, map_sum]
+diff --git a/P2M/Sol/S_AlgebraicCurve_Pic0_abelJacobiCard_genusFF_of_frobenius.lean b/P2M/Sol/S_AlgebraicCurve_Pic0_abelJacobiCard_genusFF_of_frobenius.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Pic0_abelJacobiCard_genusFF_of_frobenius.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Pic0_abelJacobiCard_genusFF_of_frobenius.lean
+@@ -186,5 +186,5 @@
+   have hx : x ∈ IntermediateField.adjoin k (s : Set F₀) := by rw [hs]; exact IntermediateField.mem_top
+   refine IntermediateField.adjoin_induction (F := k)
+-    (p := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
++    (motive := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
+     ?_ ?_ ?_ ?_ ?_ hx
+   · intro x hx
+@@ -257,5 +257,5 @@
+     intro z
+     have hz : (z : F₀) ∈ IntermediateField.adjoin k ({x₀} : Set F₀) := z.2
+-    refine IntermediateField.adjoin_induction (F := k) (p := fun y _ => algebraMap F₀ F₁ y ∈ L)
++    refine IntermediateField.adjoin_induction (F := k) (motive := fun y _ => algebraMap F₀ F₁ y ∈ L)
+       ?_ ?_ ?_ ?_ ?_ hz
+     · intro y hy
+@@ -315,5 +315,5 @@
+       have hy : y ∈ IntermediateField.adjoin k (s : Set F₀) := by rw [hs]; exact IntermediateField.mem_top
+       refine IntermediateField.adjoin_induction (F := k)
+-        (p := fun y _ => ι y ∈ IntermediateField.adjoin K₀ (F₁.val '' insert x G)) ?_ ?_ ?_ ?_ ?_ hy
++        (motive := fun y _ => ι y ∈ IntermediateField.adjoin K₀ (F₁.val '' insert x G)) ?_ ?_ ?_ ?_ ?_ hy
+       · intro y hy
+         refine IntermediateField.subset_adjoin _ _ ⟨algebraMap F₀ F₁ y, ?_, rfl⟩
+@@ -365,5 +365,5 @@
+     intro z
+     have hz : (z : F) ∈ IntermediateField.adjoin K₀ (Set.range ι) := hF₁def ▸ z.2
+-    refine IntermediateField.adjoin_induction (F := K₀) (p := fun w _ => φ w ∈ F₁) ?_ ?_ ?_ ?_ ?_ hz
++    refine IntermediateField.adjoin_induction (F := K₀) (motive := fun w _ => φ w ∈ F₁) ?_ ?_ ?_ ?_ ?_ hz
+     · rintro _ ⟨y, rfl⟩
+       rw [hφ]
+diff --git a/P2M/Sol/S_AlgebraicCurve_Pic0_abelJacobiCard_genusFF_of_frobenius_of_isAlgebraic.lean b/P2M/Sol/S_AlgebraicCurve_Pic0_abelJacobiCard_genusFF_of_frobenius_of_isAlgebraic.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Pic0_abelJacobiCard_genusFF_of_frobenius_of_isAlgebraic.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Pic0_abelJacobiCard_genusFF_of_frobenius_of_isAlgebraic.lean
+@@ -94,5 +94,5 @@
+     intro x
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
++      (motive := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+@@ -108,5 +108,5 @@
+     intro y
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
++      (motive := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+@@ -303,5 +303,5 @@
+   have hx : x ∈ IntermediateField.adjoin k (s : Set F₀) := by rw [hs]; exact IntermediateField.mem_top
+   refine IntermediateField.adjoin_induction (F := k)
+-    (p := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
++    (motive := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
+     ?_ ?_ ?_ ?_ ?_ hx
+   · intro x hx
+diff --git a/P2M/Sol/S_AlgebraicCurve_Pic0_exists_iterate_apply_eq_self_of_pushforwardAlong_frobenius_of_isAlgebraic.lean b/P2M/Sol/S_AlgebraicCurve_Pic0_exists_iterate_apply_eq_self_of_pushforwardAlong_frobenius_of_isAlgebraic.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Pic0_exists_iterate_apply_eq_self_of_pushforwardAlong_frobenius_of_isAlgebraic.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Pic0_exists_iterate_apply_eq_self_of_pushforwardAlong_frobenius_of_isAlgebraic.lean
+@@ -76,5 +76,5 @@
+   · intro x
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
++      (motive := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+@@ -89,5 +89,5 @@
+   · intro y
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
++      (motive := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+@@ -340,5 +340,5 @@
+   have hx : x ∈ IntermediateField.adjoin k (s : Set F₀) := by rw [hs]; exact IntermediateField.mem_top
+   refine IntermediateField.adjoin_induction (F := k)
+-    (p := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
++    (motive := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
+     ?_ ?_ ?_ ?_ ?_ hx
+   · intro x hx
+diff --git a/P2M/Sol/S_AlgebraicCurve_Pic0_exists_monic_natCard_fixedPoints_iterate_eq_resultant_of_pushforwardAlong_frobenius.lean b/P2M/Sol/S_AlgebraicCurve_Pic0_exists_monic_natCard_fixedPoints_iterate_eq_resultant_of_pushforwardAlong_frobenius.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Pic0_exists_monic_natCard_fixedPoints_iterate_eq_resultant_of_pushforwardAlong_frobenius.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Pic0_exists_monic_natCard_fixedPoints_iterate_eq_resultant_of_pushforwardAlong_frobenius.lean
+@@ -113,5 +113,5 @@
+     rw [Function.iterate_succ_apply', ← ih (isIntegral_pow hφ n),
+       AlgebraicCurve.Divisor.pushforwardAlong_pushforwardAlong φ (φ ^ n) hφ (isIntegral_pow hφ n)
+-        (by rw [← AlgHom.End_toSemigroup_toMul_mul, ← pow_succ]; exact hφn)]
++        (by rw [pow_succ] at hφn; exact hφn)]
+     exact congrFun (congrArg _ (pushforwardAlong_congr (pow_succ φ n) hφn _)) D
+
+@@ -211,5 +211,5 @@
+ open PowerSeries
+
+-def E (f : ℂ⟦X⟧) : ℂ⟦X⟧ := X * (d⁄dX ℂ) f
++def E (f : ℂ⟦X⟧) : ℂ⟦X⟧ := X * d⁄dX f
+
+ theorem coeff_E (f : ℂ⟦X⟧) (n : ℕ) : coeff n (E f) = (n : ℂ) * coeff n f := by
+@@ -529,5 +529,5 @@
+         (algebraMap K F)).Splits := (IsAlgClosed.splits _).map _
+     rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X] at hsplitK
+-    exact hsplitK.of_dvd (FiniteField.X_pow_card_sub_X_ne_zero F hq1') hdvd'
++    exact hsplitK.of_dvd (Polynomial.X_pow_sub_X_ne_zero hq1') hdvd'
+   obtain ⟨ψ₀⟩ := Polynomial.lift_of_splits S hsplit
+   let e : F' ≃ₐ[F₀] Algebra.adjoin F₀ (S : Set F') :=
+diff --git a/P2M/Sol/S_AlgebraicCurve_Pic0_natCard_fixedPoints_eq_natCard_pic0_of_pushforwardAlong_frobenius.lean b/P2M/Sol/S_AlgebraicCurve_Pic0_natCard_fixedPoints_eq_natCard_pic0_of_pushforwardAlong_frobenius.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Pic0_natCard_fixedPoints_eq_natCard_pic0_of_pushforwardAlong_frobenius.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Pic0_natCard_fixedPoints_eq_natCard_pic0_of_pushforwardAlong_frobenius.lean
+@@ -79,5 +79,5 @@
+   · intro x
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
++      (motive := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+@@ -92,5 +92,5 @@
+   · intro y
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
++      (motive := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+@@ -311,5 +311,5 @@
+   have hsub : Z.val ⊆ (Polynomial.X ^ Nat.card k - Polynomial.X : Polynomial K).roots := by
+     intro z hz
+-    rw [Polynomial.mem_roots (FiniteField.X_pow_card_sub_X_ne_zero _ hq)]
++    rw [Polynomial.mem_roots (Polynomial.X_pow_sub_X_ne_zero hq)]
+     simp only [Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
+       sub_eq_zero]
+@@ -319,5 +319,5 @@
+       rw [← map_pow, Nat.card_eq_fintype_card, FiniteField.pow_card]
+   have hle := Polynomial.card_le_degree_of_subset_roots hsub
+-  rw [FiniteField.X_pow_card_sub_X_natDegree_eq _ hq, hcardZ] at hle
++  rw [Polynomial.natDegree_X_pow_sub_X hq, hcardZ] at hle
+   omega
+
+diff --git a/P2M/Sol/S_AlgebraicCurve_Pic0_natCard_torsion_prime_eq_pow_two_mul_genusFF_of_forall_pow_eq_self.lean b/P2M/Sol/S_AlgebraicCurve_Pic0_natCard_torsion_prime_eq_pow_two_mul_genusFF_of_forall_pow_eq_self.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Pic0_natCard_torsion_prime_eq_pow_two_mul_genusFF_of_forall_pow_eq_self.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Pic0_natCard_torsion_prime_eq_pow_two_mul_genusFF_of_forall_pow_eq_self.lean
+@@ -125,5 +125,5 @@
+       have hp1 : 1 < p ^ n := Nat.one_lt_pow hn.ne' hprime.one_lt
+       refine ⟨Polynomial.X ^ (p ^ n) - Polynomial.X, ?_, ?_⟩
+-      · exact FiniteField.X_pow_card_sub_X_ne_zero k hp1
++      · exact Polynomial.X_pow_sub_X_ne_zero hp1
+       · simp [ha]
+     obtain ⟨φ, hφ⟩ :=
+diff --git a/P2M/Sol/S_AlgebraicCurve_Place_exists_forgetConstants_restrict_eq_of_isConstantFieldExtension.lean b/P2M/Sol/S_AlgebraicCurve_Place_exists_forgetConstants_restrict_eq_of_isConstantFieldExtension.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Place_exists_forgetConstants_restrict_eq_of_isConstantFieldExtension.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Place_exists_forgetConstants_restrict_eq_of_isConstantFieldExtension.lean
+@@ -170,5 +170,5 @@
+     rw [← hdiff]
+     exact pow_sub_one_dvd_differentIdeal_aux v.toValuationSubring F L P.asIdeal
+-      hepos.ne' (Place.maximalIdeal_ne_bot v) (Ideal.dvd_iff_le.mpr hle)
++      (Place.maximalIdeal_ne_bot v) (Ideal.dvd_iff_le.mpr hle)
+   have htop' : P.asIdeal ^ (e - 1) = ⊤ := top_le_iff.mp (Ideal.dvd_iff_le.mp hdvd)
+   by_contra hne
+diff --git a/P2M/Sol/S_AlgebraicCurve_Place_ramificationIndex_forgetConstants_eq_one_of_isConstantFieldExtension.lean b/P2M/Sol/S_AlgebraicCurve_Place_ramificationIndex_forgetConstants_eq_one_of_isConstantFieldExtension.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Place_ramificationIndex_forgetConstants_eq_one_of_isConstantFieldExtension.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Place_ramificationIndex_forgetConstants_eq_one_of_isConstantFieldExtension.lean
+@@ -159,5 +159,5 @@
+     rw [← hdiff]
+     exact pow_sub_one_dvd_differentIdeal_aux v.toValuationSubring F L P.asIdeal
+-      hepos.ne' (Place.maximalIdeal_ne_bot v) (Ideal.dvd_iff_le.mpr hle)
++      (Place.maximalIdeal_ne_bot v) (Ideal.dvd_iff_le.mpr hle)
+   have htop' : P.asIdeal ^ (e - 1) = ⊤ := top_le_iff.mp (Ideal.dvd_iff_le.mp hdvd)
+   by_contra hne
+diff --git a/P2M/Sol/S_AlgebraicCurve_Place_residueField_eq_compositum_of_isConstantFieldExtension.lean b/P2M/Sol/S_AlgebraicCurve_Place_residueField_eq_compositum_of_isConstantFieldExtension.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Place_residueField_eq_compositum_of_isConstantFieldExtension.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Place_residueField_eq_compositum_of_isConstantFieldExtension.lean
+@@ -208,6 +208,5 @@
+   haveI : IsScalarTower K (IntermediateField.adjoin F ({a} : Set F')) F' :=
+     IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+-  exact (isIntegral_algebraMap_iff (R := K) (A := IntermediateField.adjoin F ({a} : Set F')) (B := F')
+-    (algebraMap (IntermediateField.adjoin F ({a} : Set F')) F').injective).mp ha
++  exact (isIntegral_algebraMap_iff (R := K) (A := IntermediateField.adjoin F ({a} : Set F')) (B := F')).mp ha
+
+ end Inside
+@@ -352,5 +351,5 @@
+   set α₁ : F₁ := ⟨a, IntermediateField.mem_adjoin_simple_self F a⟩ with hα₁
+   have hα₁K : IsIntegral K α₁ :=
+-    (isIntegral_algebraMap_iff (algebraMap (↥F₁) F').injective).mp haK
++    (isIntegral_algebraMap_iff (B := F')).mp haK
+   have hgen₁ : IntermediateField.adjoin F ({α₁} : Set F₁) = ⊤ := adjoin_gen_eq_top a
+
+diff --git a/P2M/Sol/S_AlgebraicCurve_Place_sum_deg_fiberConstants_eq_deg_of_isCurveOver.lean b/P2M/Sol/S_AlgebraicCurve_Place_sum_deg_fiberConstants_eq_deg_of_isCurveOver.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Place_sum_deg_fiberConstants_eq_deg_of_isCurveOver.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Place_sum_deg_fiberConstants_eq_deg_of_isCurveOver.lean
+@@ -552,6 +552,6 @@
+     (hint : IsIntegral K (IsLocalRing.residue
+       ((W.forgetConstants (K := K)).restrict F).toValuationSubring ⟨b, hb⟩))
+-    (hgen : Algebra.adjoin K {IsLocalRing.residue
+-      ((W.forgetConstants (K := K)).restrict F).toValuationSubring ⟨b, hb⟩} = ⊤) :
++    (hgen : Algebra.adjoin K {(IsLocalRing.residue
++      ((W.forgetConstants (K := K)).restrict F).toValuationSubring ⟨b, hb⟩)} = ⊤) :
+     IsIntegral L (IsLocalRing.residue W.toValuationSubring ⟨algebraMap F E b, hb⟩) ∧
+     W.deg = (minpoly L (IsLocalRing.residue W.toValuationSubring ⟨algebraMap F E b, hb⟩)).natDegree := by
+diff --git a/P2M/Sol/S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_existsUnique_integers_of_isAlgClosed.lean b/P2M/Sol/S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_existsUnique_integers_of_isAlgClosed.lean
+--- a/P2M/Sol/S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_existsUnique_integers_of_isAlgClosed.lean
++++ b/P2M/Sol/S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_existsUnique_integers_of_isAlgClosed.lean
+@@ -269,8 +269,8 @@
+
+ private noncomputable def constants (c : MvPolynomial σ L) : Finset L := by
+-  classical exact c.support.image fun m => MvPolynomial.coeff m c
+-
+-private theorem coeff_mem_constants (c : MvPolynomial σ L) (m : σ →₀ ℕ) (hm : MvPolynomial.coeff m c ≠ 0) :
+-    MvPolynomial.coeff m c ∈ constants c := by
++  classical exact c.support.image fun m => c.coeff m
++
++private theorem coeff_mem_constants (c : MvPolynomial σ L) (m : σ →₀ ℕ) (hm : c.coeff m ≠ 0) :
++    c.coeff m ∈ constants c := by
+   classical
+   unfold constants
+@@ -280,10 +280,10 @@
+     ∃ c' : MvPolynomial σ A, MvPolynomial.map A.subtype c' = c := by
+   classical
+-  have hmem : ∀ m : σ →₀ ℕ, MvPolynomial.coeff m c ∈ A := by
++  have hmem : ∀ m : σ →₀ ℕ, c.coeff m ∈ A := by
+     intro m
+-    by_cases hm : MvPolynomial.coeff m c = 0
++    by_cases hm : c.coeff m = 0
+     · rw [hm]; exact A.zero_mem
+     · exact hc _ (coeff_mem_constants c m hm)
+-  refine ⟨∑ m ∈ c.support, MvPolynomial.monomial m (⟨MvPolynomial.coeff m c, hmem m⟩ : A), ?_⟩
++  refine ⟨∑ m ∈ c.support, MvPolynomial.monomial m (⟨c.coeff m, hmem m⟩ : A), ?_⟩
+   rw [map_sum]
+   simp only [MvPolynomial.map_monomial]
+diff --git a/P2M/Sol/S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_forall_eq_sum_aeval_residue_mul_residue_of_forall_ord_nonneg.lean b/P2M/Sol/S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_forall_eq_sum_aeval_residue_mul_residue_of_forall_ord_nonneg.lean
+--- a/P2M/Sol/S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_forall_eq_sum_aeval_residue_mul_residue_of_forall_ord_nonneg.lean
++++ b/P2M/Sol/S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_forall_eq_sum_aeval_residue_mul_residue_of_forall_ord_nonneg.lean
+@@ -1057,5 +1057,5 @@
+   haveI : (Q.comap (algebraMap A T)).IsPrime := Ideal.IsPrime.comap _
+   have hcmax : (Q.comap (algebraMap A T)).IsMaximal := IsPrime.to_maximal_ideal hcne
+-  have hQmax : Q.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_comap Q hcmax
++  have hQmax : Q.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := A) Q hcmax
+   have hQ𝔪 : Q = 𝔪 := hQmax.eq_of_le (Ideal.IsMaximal.ne_top ‹𝔪.IsMaximal›) hQle
+   rw [← hPQ, hQ𝔪]
+@@ -1346,5 +1346,5 @@
+         P = IsLocalRing.maximalIdeal (Localization.AtPrime 𝔪)) ↔
+       (IsLocalRing.maximalIdeal (Localization.AtPrime 𝔪)).IsPrincipal :=
+-    (tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (Localization.AtPrime 𝔪)).out 3 4
++    (tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (Localization.AtPrime 𝔪)).out 4 5
+   refine h34.mp ⟨?_, ?_⟩
+   ·
+@@ -2124,5 +2124,5 @@
+   have hval : ValuationRing (Localization.AtPrime 𝔪) := by
+     have h := (tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
+-      (Localization.AtPrime 𝔪)).out 4 1
++      (Localization.AtPrime 𝔪)).out 5 2
+     exact h.mp hprin
+   have hinj : Function.Injective (algebraMap B (Localization.AtPrime 𝔪)) :=
+diff --git a/P2M/Sol/S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_forall_exists_mem_integers_residue_uniqueRepr_and_span.lean b/P2M/Sol/S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_forall_exists_mem_integers_residue_uniqueRepr_and_span.lean
+--- a/P2M/Sol/S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_forall_exists_mem_integers_residue_uniqueRepr_and_span.lean
++++ b/P2M/Sol/S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_forall_exists_mem_integers_residue_uniqueRepr_and_span.lean
+@@ -252,5 +252,5 @@
+   apply rb_aeval_ne_zero htr
+   intro h0
+-  have hc := congrArg (fun q => Polynomial.coeff q n) h0
++  have hc := congrArg (fun q => q.coeff n) h0
+   simp only [coeff_map, coeff_zero] at hc
+   exact (IsLocalRing.residue_ne_zero_iff_isUnit _).mpr hn hc
+@@ -668,5 +668,5 @@
+   have hunit : IsUnit (q₁'.coeff n₀) := by
+     have h1 : ((q₁'.coeff n₀ : A) : L) = 1 := by
+-      have h := congrArg (fun p => Polynomial.coeff p n₀) hq₁'
++      have h := congrArg (fun p => p.coeff n₀) hq₁'
+       simp only [coeff_map] at h
+       rw [hq₁, coeff_C_mul, hc₀eq, inv_mul_cancel₀ hc₀0] at h
+diff --git a/P2M/Sol/S_AlgebraicCurve_card_places_deg_one_eq_sum_divisors_of_constantFieldExtension.lean b/P2M/Sol/S_AlgebraicCurve_card_places_deg_one_eq_sum_divisors_of_constantFieldExtension.lean
+--- a/P2M/Sol/S_AlgebraicCurve_card_places_deg_one_eq_sum_divisors_of_constantFieldExtension.lean
++++ b/P2M/Sol/S_AlgebraicCurve_card_places_deg_one_eq_sum_divisors_of_constantFieldExtension.lean
+@@ -665,6 +665,6 @@
+       (map_minpoly_dvd hconst v α)
+   have hfib : ∀ v : Place k F, Finite (DegOneOver k' (F' := F') v) := fun v =>
+-    ((restrictConstants_fiber_finite k' (K := k) (F := F) v).subset
+-      (fun w (h : restrictConstants F (K := k) w = v ∧ w.deg = 1) => h.1)).to_subtype
++    ((restrictConstants_fiber_finite k' (K := k) (F := F) (F' := F') v).subset (t := {w : Place k' F' | restrictConstants F (K := k) w = v ∧ w.deg = 1})
++      (fun _ h => h.1)).to_subtype
+
+   have hdiv : ∀ w' : Place k' F', w'.deg = 1 → (restrictConstants F (K := k) w').deg ∣ n := by
+diff --git a/P2M/Sol/S_AlgebraicCurve_constantsAreBase_of_apply_algebraMap_eq_pow_card.lean b/P2M/Sol/S_AlgebraicCurve_constantsAreBase_of_apply_algebraMap_eq_pow_card.lean
+--- a/P2M/Sol/S_AlgebraicCurve_constantsAreBase_of_apply_algebraMap_eq_pow_card.lean
++++ b/P2M/Sol/S_AlgebraicCurve_constantsAreBase_of_apply_algebraMap_eq_pow_card.lean
+@@ -260,5 +260,5 @@
+   have hsub : Z.val ⊆ (Polynomial.X ^ Nat.card k - Polynomial.X : Polynomial L).roots := by
+     intro z hz
+-    rw [Polynomial.mem_roots (FiniteField.X_pow_card_sub_X_ne_zero _ hq)]
++    rw [Polynomial.mem_roots (Polynomial.X_pow_sub_X_ne_zero hq)]
+     simp only [Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
+       sub_eq_zero]
+@@ -268,5 +268,5 @@
+       rw [← map_pow, Nat.card_eq_fintype_card, FiniteField.pow_card]
+   have hle := Polynomial.card_le_degree_of_subset_roots hsub
+-  rw [FiniteField.X_pow_card_sub_X_natDegree_eq _ hq, hcardZ] at hle
++  rw [Polynomial.natDegree_X_pow_sub_X hq, hcardZ] at hle
+   omega
+
+diff --git a/P2M/Sol/S_AlgebraicCurve_eval_one_eq_natCard_pic0_of_natCard_fixedPoints_restrictAlong_eq.lean b/P2M/Sol/S_AlgebraicCurve_eval_one_eq_natCard_pic0_of_natCard_fixedPoints_restrictAlong_eq.lean
+--- a/P2M/Sol/S_AlgebraicCurve_eval_one_eq_natCard_pic0_of_natCard_fixedPoints_restrictAlong_eq.lean
++++ b/P2M/Sol/S_AlgebraicCurve_eval_one_eq_natCard_pic0_of_natCard_fixedPoints_restrictAlong_eq.lean
+@@ -23,5 +23,5 @@
+ open PowerSeries
+
+-def E (f : ℂ⟦X⟧) : ℂ⟦X⟧ := X * (d⁄dX ℂ) f
++def E (f : ℂ⟦X⟧) : ℂ⟦X⟧ := X * d⁄dX f
+
+ theorem coeff_E (f : ℂ⟦X⟧) (n : ℕ) : coeff n (E f) = (n : ℂ) * coeff n f := by
+diff --git a/P2M/Sol/S_AlgebraicCurve_exists_divisor_degree_eq_one_of_finite.lean b/P2M/Sol/S_AlgebraicCurve_exists_divisor_degree_eq_one_of_finite.lean
+--- a/P2M/Sol/S_AlgebraicCurve_exists_divisor_degree_eq_one_of_finite.lean
++++ b/P2M/Sol/S_AlgebraicCurve_exists_divisor_degree_eq_one_of_finite.lean
+@@ -415,5 +415,5 @@
+     ring
+
+-noncomputable def Eu (f : ℚ⟦X⟧) : ℚ⟦X⟧ := PowerSeries.X * (d⁄dX ℚ) f
++noncomputable def Eu (f : ℚ⟦X⟧) : ℚ⟦X⟧ := PowerSeries.X * d⁄dX f
+
+ theorem coeff_Eu (f : ℚ⟦X⟧) (n : ℕ) :
+diff --git a/P2M/Sol/S_AlgebraicCurve_exists_monic_natCard_fixedPoints_restrictAlong_eq_of_constantFieldExtension.lean b/P2M/Sol/S_AlgebraicCurve_exists_monic_natCard_fixedPoints_restrictAlong_eq_of_constantFieldExtension.lean
+--- a/P2M/Sol/S_AlgebraicCurve_exists_monic_natCard_fixedPoints_restrictAlong_eq_of_constantFieldExtension.lean
++++ b/P2M/Sol/S_AlgebraicCurve_exists_monic_natCard_fixedPoints_restrictAlong_eq_of_constantFieldExtension.lean
+@@ -268,5 +268,5 @@
+   have hsub : Z.val ⊆ (Polynomial.X ^ Nat.card k - Polynomial.X : Polynomial L).roots := by
+     intro z hz
+-    rw [Polynomial.mem_roots (FiniteField.X_pow_card_sub_X_ne_zero _ hq)]
++    rw [Polynomial.mem_roots (Polynomial.X_pow_sub_X_ne_zero hq)]
+     simp only [Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
+       sub_eq_zero]
+@@ -276,5 +276,5 @@
+       rw [← map_pow, Nat.card_eq_fintype_card, FiniteField.pow_card]
+   have hle := Polynomial.card_le_degree_of_subset_roots hsub
+-  rw [FiniteField.X_pow_card_sub_X_natDegree_eq _ hq, hcardZ] at hle
++  rw [Polynomial.natDegree_X_pow_sub_X hq, hcardZ] at hle
+   omega
+
+@@ -426,5 +426,5 @@
+ open PowerSeries
+
+-noncomputable def E (f : ℂ⟦X⟧) : ℂ⟦X⟧ := X * (d⁄dX ℂ) f
++noncomputable def E (f : ℂ⟦X⟧) : ℂ⟦X⟧ := X * d⁄dX f
+
+ theorem coeff_E (f : ℂ⟦X⟧) (n : ℕ) : coeff n (E f) = (n : ℂ) * coeff n f := by
+diff --git a/P2M/Sol/S_AlgebraicCurve_finite_fixedPoints_restrictAlong_iterate_and_natCard_eq_sum_divisors.lean b/P2M/Sol/S_AlgebraicCurve_finite_fixedPoints_restrictAlong_iterate_and_natCard_eq_sum_divisors.lean
+--- a/P2M/Sol/S_AlgebraicCurve_finite_fixedPoints_restrictAlong_iterate_and_natCard_eq_sum_divisors.lean
++++ b/P2M/Sol/S_AlgebraicCurve_finite_fixedPoints_restrictAlong_iterate_and_natCard_eq_sum_divisors.lean
+@@ -418,5 +418,5 @@
+   have hsub : Z.val ⊆ (Polynomial.X ^ Nat.card k - Polynomial.X : Polynomial K).roots := by
+     intro z hz
+-    rw [Polynomial.mem_roots (FiniteField.X_pow_card_sub_X_ne_zero _ hq)]
++    rw [Polynomial.mem_roots (Polynomial.X_pow_sub_X_ne_zero hq)]
+     simp only [Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
+       sub_eq_zero]
+@@ -426,5 +426,5 @@
+       rw [← map_pow, Nat.card_eq_fintype_card, FiniteField.pow_card]
+   have hle := Polynomial.card_le_degree_of_subset_roots hsub
+-  rw [FiniteField.X_pow_card_sub_X_natDegree_eq _ hq, hcardZ] at hle
++  rw [Polynomial.natDegree_X_pow_sub_X hq, hcardZ] at hle
+   omega
+
+@@ -594,5 +594,5 @@
+
+   set P : Polynomial W.ResidueField := Polynomial.X ^ Q - Polynomial.X with hP
+-  have hP0 : P ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero _ hQ
++  have hP0 : P ≠ 0 := Polynomial.X_pow_sub_X_ne_zero hQ
+   let g : F₀ → {y // y ∈ P.roots.toFinset} := fun f => ⟨ρ f, by
+     rw [Multiset.mem_toFinset, Polynomial.mem_roots hP0]
+diff --git a/P2M/Sol/S_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_finite_of_isAlgClosed.lean b/P2M/Sol/S_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_finite_of_isAlgClosed.lean
+--- a/P2M/Sol/S_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_finite_of_isAlgClosed.lean
++++ b/P2M/Sol/S_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_finite_of_isAlgClosed.lean
+@@ -469,5 +469,5 @@
+   have hsub : Z.val ⊆ (Polynomial.X ^ Nat.card k - Polynomial.X : Polynomial L).roots := by
+     intro z hz
+-    rw [Polynomial.mem_roots (FiniteField.X_pow_card_sub_X_ne_zero _ hq)]
++    rw [Polynomial.mem_roots (Polynomial.X_pow_sub_X_ne_zero hq)]
+     simp only [Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
+       sub_eq_zero]
+@@ -477,5 +477,5 @@
+       rw [← map_pow, Nat.card_eq_fintype_card, FiniteField.pow_card]
+   have hle := Polynomial.card_le_degree_of_subset_roots hsub
+-  rw [FiniteField.X_pow_card_sub_X_natDegree_eq _ hq, hcardZ] at hle
++  rw [Polynomial.natDegree_X_pow_sub_X hq, hcardZ] at hle
+   omega
+
+diff --git a/P2M/Sol/S_ModularCurve_abelJacobiCard_genusFF_qExpFunctionFieldC.lean b/P2M/Sol/S_ModularCurve_abelJacobiCard_genusFF_qExpFunctionFieldC.lean
+--- a/P2M/Sol/S_ModularCurve_abelJacobiCard_genusFF_qExpFunctionFieldC.lean
++++ b/P2M/Sol/S_ModularCurve_abelJacobiCard_genusFF_qExpFunctionFieldC.lean
+@@ -42,5 +42,5 @@
+   have hp : p.Prime := Fact.out
+   set f : K[X] := X ^ p - X with hf
+-  have hf0 : f ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero K hp.one_lt
++  have hf0 : f ≠ 0 := Polynomial.X_pow_sub_X_ne_zero hp.one_lt
+   set T : Finset K := Finset.univ.image (algebraMap (ZMod p) K) with hT
+   have hTcard : T.card = p := by
+@@ -56,5 +56,5 @@
+     rw [hTcard]
+     exact (Multiset.toFinset_card_le _).trans ((card_roots' f).trans
+-      (FiniteField.X_pow_card_sub_X_natDegree_eq K hp.one_lt).le)
++      (Polynomial.natDegree_X_pow_sub_X (R := K) hp.one_lt).le)
+   have hTeq : T = f.roots.toFinset := Finset.eq_of_subset_of_card_le hTroots hcard_le
+   have hc' := hroot c hc
+@@ -117,5 +117,5 @@
+   have hQ₁supp : Q₁.support = Q.support := support_smul_eq (inv_ne_zero hm) Q
+   have hQ₁m : Q₁.coeff m = 1 := by
+-    rw [hQ₁, coeff_smul, smul_eq_mul, ← hc, inv_mul_cancel₀ hm]
++    rw [hQ₁, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, ← hc, inv_mul_cancel₀ hm]
+   have hQ₁w : aeval w Q₁ = 0 := by rw [hQ₁, map_smul, hQw, smul_zero]
+
+@@ -129,5 +129,5 @@
+     refine ⟨?_, ?_⟩
+     · rintro rfl
+-      rw [mem_support_iff, hD, coeff_sub, coeff_map, hQ₁m, map_one, sub_self] at hm'
++      rw [mem_support_iff, hD, AddMonoidAlgebra.coeff_sub_apply, coeff_map, hQ₁m, map_one, sub_self] at hm'
+       exact hm' rfl
+     · have hsub := support_sub (p := Q₁) (q := map (frobenius K p) Q₁)
+@@ -160,6 +160,6 @@
+   have hfix : ∀ m', (Q₁.coeff m') ^ p = Q₁.coeff m' := by
+     intro m'
+-    have h := congrArg (coeff m') hD0
+-    rw [hD, coeff_sub, coeff_map, coeff_zero, sub_eq_zero, frobenius_def] at h
++    have h := congrArg (fun R => R.coeff m') hD0
++    rw [hD, AddMonoidAlgebra.coeff_sub_apply, coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, sub_eq_zero, frobenius_def] at h
+     exact h.symm
+   have hrange : Q₁ ∈ Set.range (map (algebraMap (ZMod p) K)) := by
+@@ -176,5 +176,5 @@
+     rw [map_zero] at hP₀
+     have h := hQ₁m
+-    rw [← hP₀, coeff_zero] at h
++    rw [← hP₀, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at h
+     exact zero_ne_one h
+   · rw [hP₀supp, hQ₁supp]
+@@ -283,5 +283,5 @@
+     intro y
+     have hy : (y : F) ∈ IntermediateField.adjoin (ZMod p) (T : Set F) := y.2
+-    refine adjoin_induction (F := ZMod p) (p := fun w _ => φ w = w ^ p) ?_ ?_ ?_ ?_ ?_ hy
++    refine adjoin_induction (F := ZMod p) (motive := fun w _ => φ w = w ^ p) ?_ ?_ ?_ ?_ ?_ hy
+     · exact hTφ
+     · intro a
+diff --git a/P2M/Sol/S_Polynomial_exists_factorization_resultant_X_pow_sub_one_eq_mul_add_of_not_dvd.lean b/P2M/Sol/S_Polynomial_exists_factorization_resultant_X_pow_sub_one_eq_mul_add_of_not_dvd.lean
+--- a/P2M/Sol/S_Polynomial_exists_factorization_resultant_X_pow_sub_one_eq_mul_add_of_not_dvd.lean
++++ b/P2M/Sol/S_Polynomial_exists_factorization_resultant_X_pow_sub_one_eq_mul_add_of_not_dvd.lean
+@@ -15,10 +15,10 @@
+ def v (z : ℤ) : ℕ := z.natAbs.factorization ℓ
+
+-theorem v_eq (z : ℤ) : v ℓ z = padicValNat ℓ z.natAbs :=
++theorem v_eq (z : ℤ) : v ℓ z = multiplicity ℓ z.natAbs :=
+   Nat.factorization_def _ hℓ.out
+
+ theorem v_mul {a b : ℤ} (ha : a ≠ 0) (hb : b ≠ 0) : v ℓ (a * b) = v ℓ a + v ℓ b := by
+   rw [v_eq, v_eq, v_eq, Int.natAbs_mul,
+-    padicValNat.mul (Int.natAbs_ne_zero.mpr ha) (Int.natAbs_ne_zero.mpr hb)]
++    Nat.multiplicity_mul (Int.natAbs_ne_zero.mpr ha) (Int.natAbs_ne_zero.mpr hb)]
+
+ omit hℓ in
+diff --git a/P2M/Sol/S_Subalgebra_mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime.lean b/P2M/Sol/S_Subalgebra_mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime.lean
+--- a/P2M/Sol/S_Subalgebra_mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime.lean
++++ b/P2M/Sol/S_Subalgebra_mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime.lean
+@@ -30,5 +30,5 @@
+           ∀ P : Ideal (Localization.AtPrime p), P ≠ ⊥ → P.IsPrime →
+             P = IsLocalRing.maximalIdeal (Localization.AtPrime p)) :=
+-      (tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (Localization.AtPrime p)).out 4 3
++      (tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (Localization.AtPrime p)).out 5 4
+     exact (h43.mp (hprin p)).1
+   haveI : IsFractionRing M E := by

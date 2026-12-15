@@ -1647,3 +1647,104 @@ end
 #print axioms Paper60.Row32.card_aut
 #print axioms Paper60.Row32.all_modular
 #print axioms Paper60.table1_row10_genus_full_aut
+
+-- Level 63, the actual weight-two Hecke operator at 127
+#print axioms Paper60.Level63.HeckeAt127.heckeMatrix_cubic
+#print axioms Paper60.Level63.HeckeAt127.eta_samples
+#print axioms Paper60.Level63.HeckeAt127.toMatrix_T_eq
+#print axioms Paper60.Level63.HeckeAt127.charpoly_T
+#print axioms Paper60.Level63.HeckeAt127.T_charpoly
+#print axioms Paper60.Level63.HeckeAt127.cubic_T
+#print axioms Paper60.Level63.HeckeAt127.sextic_separable
+#print axioms Paper60.Level63.HeckeAt127.semisimple_of_hecke127
+
+-- The diamond involution, its eigenspaces and the base curve
+#print axioms Paper60.Level63.Hecke127Diamond.diamond_as_hecke_square
+#print axioms Paper60.Level63.Hecke127Diamond.toMatrix_D
+#print axioms Paper60.Level63.Hecke127Diamond.D_slash
+#print axioms Paper60.Level63.Hecke127Diamond.hecke_square_diamond
+#print axioms Paper60.Level63.Hecke127Diamond.commute_of_commute_frobenius_sq
+#print axioms Paper60.Level63.Hecke127Diamond.commute_diamond_of_commute_frobenius_sq
+#print axioms Paper60.Level63.Hecke127Diamond.commute_frobenius_sq_of_equivariant
+#print axioms Paper60.Level63.Hecke127Diamond.diamond_central_of_frobenius
+#print axioms Paper60.Level63.Hecke127Diamond.T_eigenBasis
+#print axioms Paper60.Level63.Hecke127Diamond.D_eigenBasis
+#print axioms Paper60.Level63.Hecke127Diamond.commute_T_D
+#print axioms Paper60.Level63.Hecke127Diamond.isCompl_plusSpace_minusSpace
+#print axioms Paper60.Level63.Hecke127Diamond.finrank_plusSpace
+#print axioms Paper60.Level63.Hecke127Diamond.finrank_minusSpace
+#print axioms Paper60.Level63.Hecke127Diamond.charpoly_Tplus
+#print axioms Paper60.Level63.Hecke127Diamond.charpoly_Tminus
+#print axioms Paper60.Level63.Hecke127Diamond.plusSpace_eq_range_pullback
+#print axioms Paper60.Level63.Hecke127Diamond.finrank_S0
+#print axioms Paper60.Level63.Hecke127Diamond.pullback_T0
+#print axioms Paper60.Level63.Hecke127Diamond.toMatrix_T0
+#print axioms Paper60.Level63.Hecke127Diamond.charpoly_T0
+
+-- Frobenius squared under the Hecke relations
+#print axioms Paper60.Level63.Hecke127Descent.aeval_sextic_eq_zero
+#print axioms Paper60.Level63.Hecke127Descent.aeval_frobeniusPolynomial_of_hasEigenvalue
+#print axioms Paper60.Level63.Hecke127Descent.injective_of_hecke127
+#print axioms Paper60.Level63.Hecke127Descent.eigenvalueRatioBound_of_hecke127
+#print axioms Paper60.Level63.Hecke127Descent.square_of_hecke127
+#print axioms Paper60.Level63.Hecke127Descent.diamond_central_of_hecke127
+#print axioms Paper60.Level63.Hecke127Descent.square_of_hecke127_quadratic
+#print axioms Paper60.Level63.Hecke127Descent.quadratic_T0
+
+-- Rows 16 and 17, double cover and conditional descent
+#print axioms Paper60.Row40Hecke.Da_le_Db
+#print axioms Paper60.Row40Hecke.relIndex_Da_Db
+#print axioms Paper60.Row40Hecke.nine_mem_Db_not_mem_Da
+#print axioms Paper60.Row40Hecke.cover
+#print axioms Paper60.Row40Hecke.card_deckGroup
+#print axioms Paper60.Row40Hecke.deck_modular
+#print axioms Paper60.Row40Hecke.card_deckNormalizer_le
+#print axioms Paper60.Row40Hecke.deckNormalizer_modular
+#print axioms Paper60.Row40Hecke.row16_of_normal
+#print axioms Paper60.Row40Hecke.deckGroup_normal_of_fibres
+#print axioms Paper60.Row40Hecke.row16_of_fibres
+
+-- Row 17, the level-40 Hecke operator on the genus-five quotient
+#print axioms Paper60.Row40Hecke.samples
+#print axioms Paper60.Row40Hecke.normalized_square
+#print axioms Paper60.Row40Hecke.span_etaCuspForm
+#print axioms Paper60.Row40Hecke.basis40
+#print axioms Paper60.Row40Hecke.finrank_S40
+#print axioms Paper60.Row40Hecke.coeff_etaCuspForm
+#print axioms Paper60.Row40Hecke.repr_eq_pivots
+#print axioms Paper60.Row40Hecke.eq_of_pivots
+#print axioms Paper60.Row40Hecke.coeff_etaSeries_49
+#print axioms Paper60.Row40Hecke.at49_eq
+#print axioms Paper60.Row40Hecke.coeffLM_49
+#print axioms Paper60.Row40Hecke.E7_etaCuspForm
+#print axioms Paper60.Row40Hecke.E7inv_etaCuspForm
+#print axioms Paper60.Row40Hecke.T7_etaCuspForm
+#print axioms Paper60.Row40Hecke.toMatrix_T7
+#print axioms Paper60.Row40Hecke.toMatrix_E7
+#print axioms Paper60.Row40Hecke.toMatrix_E7inv
+#print axioms Paper60.Row40Hecke.toMatrix_B
+#print axioms Paper60.Row40Hecke.charpoly_B
+
+-- Row 16, eigenspaces of the relative diamond and the conditional identity
+#print axioms Paper60.Row40Hecke.delta_sq
+#print axioms Paper60.Row40Hecke.pullbackY_injective
+#print axioms Paper60.Row40Hecke.pullbackY_T7
+#print axioms Paper60.Row40Hecke.pullbackY_diamond
+#print axioms Paper60.Row40Hecke.pullbackY_E7
+#print axioms Paper60.Row40Hecke.pullbackY_B
+#print axioms Paper60.Row40Hecke.delta_pullbackY
+#print axioms Paper60.Row40Hecke.delta_eq_self_iff
+#print axioms Paper60.Row40Hecke.eigenspace_delta_one
+#print axioms Paper60.Row40Hecke.finrank_eigenspace_delta_one
+#print axioms Paper60.Row40Hecke.B_quadratic
+#print axioms Paper60.Row40Hecke.B_quadratic_of_delta
+#print axioms Paper60.Row40Hecke.identity_iff
+#print axioms Paper60.Row40Hecke.identity_of_minus
+
+-- Row 16, conditional Frobenius separation
+#print axioms Paper60.Row40Hecke.Normality.seven_dvd_of_root
+#print axioms Paper60.Row40Hecke.Normality.isCoprime_quartic
+#print axioms Paper60.Row40Hecke.Normality.commute_delta_of_commute_frobenius_pow
+#print axioms Paper60.Row40Hecke.Normality.commute_of_frobenius_equivariant
+#print axioms Paper60.Row40Hecke.deckGroup_normal_of_central
+#print axioms Paper60.Row40Hecke.row16_of_frobenius_realization

@@ -2,6 +2,8 @@
 
 15 December 2026 · base `4133c26` · manuscript `395e542` · [handoff](../HANDOFF.md) · [status](../STATUS.md)
 
+**Later checkpoint.** The [geometric proof map](2026-12-15-geometric-hecke.md) supersedes the proposed level-63 assignment and gives the [updated planning estimate](2026-12-15-geometric-hecke.md#planning-estimate).
+
 ## Specialization and the good model
 
 Let N be positive, Δ any subgroup of the units modulo N and ℓ a prime not dividing N. Work with the Fourier function fields `ModularCurve.xHFunctionFieldBar N Δ` over the algebraic closure of ℚ and `ModularCurve.xHFunctionFieldC K N Δ` in characteristic ℓ. For analytic genus at least two, [`exists_geometric_specialization`](../companions/ogg-port/CheckGeometricSpecialization.lean) gives an injective homomorphism
