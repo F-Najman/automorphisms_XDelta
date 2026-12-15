@@ -1,6 +1,8 @@
 import Paper60.Row40Hecke.Cover
 import Paper60.Row40Hecke.Hecke7
 import Paper60.Row40Hecke.Upstairs
+import Paper60.Row40Hecke.Normality
+import Paper60.Row40Hecke.Assembly
 
 /-! # Level 40: the genus-nine curve of Table 1, row 16, over the genus-five row 17
 
@@ -20,4 +22,10 @@ Endpoints in namespace `Paper60.Row40Hecke` (zero-based Table 1 rows):
   `B_quadratic_of_delta`: (B − 4)(B − 16) = 0 on the +1 eigenspace. `identity_iff`,
   `identity_of_minus`: 32(I − δ) = (B − 4I)(B − 16I) on S₂(Γ_Δ(40)) is equivalent to
   (B − 4)(B − 16) = 64 on the −1 eigenspace, and follows from T₇ = 0 there. That vanishing is
-  not proved. -/
+  not proved.
+* Stage 5 (conditional linear algebra). `Normality.commute_delta_of_commute_frobenius_pow`: for
+  commuting F, H, E with F² − HF + 7E = 0, E⁴ = 1 and the two δ-space identities, anything
+  commuting with a positive power of F commutes with δ = E². `Normality.commute_of_frobenius_equivariant`
+  covers finite Frobenius-equivariant faithful actions. `row16_of_frobenius_realization` then gives
+  64 automorphisms, all modular, from such a realization of Aut(X) with the deck transformation acting
+  as E². The realization is an explicit input. -/

@@ -91,3 +91,46 @@ still needs:
 - the fact that each automorphism commutes with a positive power of Frobenius.
 
 Stage 5 proves the linear algebra of that step conditionally. Nothing here assumes that automorphisms commute with B.
+
+## Stage 5: conditional linear algebra for normality ([Normality](Normality.lean), [Assembly](Assembly.lean))
+
+Normality.lean imports only Mathlib. The setting is a vector space over a field of characteristic zero, with
+commuting F, H, E such that:
+- F² − HF + 7E = 0 and E⁴ = 1;
+- on δ = E² = 1, (B − 4)(B − 16) = 0, where B = E⁻¹H² is written E³H²;
+- on δ = −1, H = 0.
+
+| Declaration | Statement |
+|---|---|
+| `Normality.seven_dvd_of_root` | if t^n = 7^n (n > 0) and t² + ct + 49 = 0 in characteristic zero, then 7 ∣ c (z = t/7 would give an integral rational z + z⁻¹ = −c/7) |
+| `Normality.isCoprime_quartic` | (X² + 10X + 49)(X² − 2X + 49) is coprime to Xⁿ − 7ⁿ |
+| `Normality.commute_delta_of_commute_frobenius_pow` | any u commuting with F^k (k > 0) commutes with δ |
+| `Normality.commute_of_frobenius_equivariant` | in a faithful action of a finite group with F ρ(g) = ρ(σg) F and ρ(δ₀) = E², every g commutes with δ₀ |
+| `deckGroup_normal_of_central` | a central nontrivial deck transformation makes the deck group of X → Y normal |
+| `row16_of_frobenius_realization` | from such a realization of Aut(X) with a nontrivial deck transformation acting as E², X has exactly 64 analytic automorphisms, all modular |
+
+The proof works in the commutative double centralizer of {F, H, E}. With W = F²E³:
+- W satisfies (W² + 10W + 49)(W² − 2W + 49) = W²(B − 4)(B − 16), with ideal-membership coefficients from Sage `lift`;
+- F^(8k) = W^(4k);
+- F⁸ − 7⁴ = (F² − 7E)(F⁴ + 49E²)·FH + 7⁴(E⁴ − 1).
+
+Bézout for the quartic and X^(4k) − 7^(4k) inverts F^(8k) − 7^(4k) on δ = 1, while H = 0 kills it on δ = −1. So
+u preserves both eigenspaces. Neither finite-dimensionality nor an algebraically closed field is needed.
+
+**Convention.** On δ = 1, E² = 1, so E³ = E = E⁻¹. The hypotheses are therefore unchanged if E is replaced by E⁻¹,
+which covers the inversion between the FLT and geometric diamond conventions. The relation F² − HF + 7E = 0 must
+still be checked against the Eichler–Shimura normalization of the chosen Tate module. ⟨7⟩² = ⟨49⟩ = ⟨9⟩ = δ is
+consistent with ρ(deck) = E².
+
+**Remaining inputs (Codex).** The representation ρ, Frobenius F with equivariance, the Hecke operator H and the diamond
+E on the Tate module of the good reduction at 7, and the two δ-space identities there. The δ = −1 identity is H = 0,
+the open stage-4 statement transferred to the Tate module. **Row 16 is not counted as complete.**
+
+## Verification
+
+From `lean/`: `lake build Paper60.Row40Hecke.Result`.
+- `#print axioms` in a fresh process: `propext`, `Classical.choice` and `Quot.sound` only, for every stage-2–5 endpoint
+  listed above.
+- `lake env leanchecker` passes on Cover, Coeff49, Basis, Matrix, Hecke7, Upstairs, Normality, Assembly and Result.
+- No `sorry`, `admit`, `native_decide`, axioms or `implemented_by`.
+- `python3 -B certificates/row40hecke/generate.py` reproduces `Coeff49.lean` byte for byte.
