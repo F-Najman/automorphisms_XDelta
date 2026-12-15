@@ -37,15 +37,15 @@ private theorem Nsum_eq : N₀ + N₁ + N₂ = Nsum := by
 
 private theorem Nsum_T₀ : Nsum * T₀ = (3 : ℂ) • N₀ := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Nsum, T₀, net, mul_apply, Fin.sum_univ_succ]
+  fin_cases i <;> fin_cases j <;> simp [Nsum, T₀, net]
 
 private theorem Nsum_T₁ : Nsum * T₁ = (3 : ℂ) • N₁ := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Nsum, T₁, net, mul_apply, Fin.sum_univ_succ]
+  fin_cases i <;> fin_cases j <;> simp [Nsum, T₁, net]
 
 private theorem Nsum_T₂ : Nsum * T₂ = (3 : ℂ) • N₂ := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Nsum, T₂, net, mul_apply, Fin.sum_univ_succ]
+  fin_cases i <;> fin_cases j <;> simp [Nsum, T₂, net]
 
 private theorem comm {V T W H : M5} {c : ℂ} (hd : H.det ≠ 0)
     (hv : Vᵀ * H * V = H) (ht : Vᵀ * W * V = W)
@@ -113,9 +113,9 @@ private theorem centralizer_shape (V : M5) (h₀ : T₀ * V = V * T₀) (h₁ : 
   have d34 := e _ h₀ 3 4
   have d33' := e _ h₁ 3 3
   simp [T₀, T₁, T₂, Matrix.mul_apply, Fin.sum_univ_succ] at a01 a02 a10 a12 a20 a21
-  simp [T₀, T₁, T₂, Matrix.mul_apply, Fin.sum_univ_succ] at b03 b04 b13 b14 b23 b24
-  simp [T₀, T₁, T₂, Matrix.mul_apply, Fin.sum_univ_succ] at c30 c40 c31 c41 c32 c42
-  simp [T₀, T₁, T₂, Matrix.mul_apply, Fin.sum_univ_succ] at d33 d34 d33'
+  simp [T₀, T₁, Matrix.mul_apply, Fin.sum_univ_succ] at b03 b04 b13 b14 b23 b24
+  simp [T₀, T₁, Matrix.mul_apply, Fin.sum_univ_succ] at c30 c40 c31 c41 c32 c42
+  simp [T₀, T₁, Matrix.mul_apply, Fin.sum_univ_succ] at d33 d34 d33'
   have hω := ω_sq
   have hω3 := ω_cube
   have hv43 : V 4 3 = 0 := by

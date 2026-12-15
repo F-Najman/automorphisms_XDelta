@@ -1,4 +1,5 @@
 import Paper60.Row45.FormsJet
+import Paper60.Row45.QNet
 import TauCeti.NumberTheory.ModularForms.SturmBound
 
 /-! # The three quadratic relations as identities of weight-four forms
@@ -10,12 +11,6 @@ open Matrix.SpecialLinearGroup CongruenceSubgroup ModularForm UpperHalfPlane
 open scoped MatrixGroups ModularForm UpperHalfPlane
 
 noncomputable section
-
-/-- The three quadrics. -/
-def quadrics {K : Type*} [CommRing K] (x : Fin 5 → K) : Prop :=
-  x 0 ^ 2 + 4 * x 1 * x 2 - x 3 ^ 2 = 0 ∧
-  x 0 * x 1 + 2 * x 2 ^ 2 + x 3 * x 4 = 0 ∧
-  x 1 ^ 2 + 4 * x 0 * x 2 - 5 * x 4 ^ 2 = 0
 
 theorem width_one : G45.strictWidthInfty = 1 := by
   apply Subgroup.strictWidthInfty_eq_one_of_T_mem
