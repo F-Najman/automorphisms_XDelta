@@ -53,3 +53,41 @@ byte for byte.
 
 The starter's `samples` and `normalized_square` are kept in [Matrix](Matrix.lean), with `at49` taken from the
 certificate. This stage is unconditional.
+
+## Stage 4: the genus-nine curve X ([Upstairs](Upstairs.lean))
+
+`SX` is S₂(Γ_Δ(40)). `T7X`, `E7X`, `BX` = ⟨7⟩⁻¹T₇² and `delta` = ⟨9⟩ are the operators of
+`IndependentWork.HeckeInclusion` on it. B keeps the inverse diamond, because 7 ≢ 1 mod 40.
+
+| Declaration | Statement |
+|---|---|
+| `delta_sq` | δ² = 1, since 9² ≡ 1 mod 40 |
+| `delta_eq_self_iff`, `eigenspace_delta_one` | the +1 eigenspace of δ is exactly the image of `pullbackY : S40 → SX`. It uses (9 2; 40 9) ∈ Γ_Δ′ and that every class of Δ′ outside Δ is 9 times a class of Δ. |
+| `pullbackYEquiv`, `finrank_eigenspace_delta_one` | that eigenspace is isomorphic to the cusp forms on Y, of dimension 5 |
+| `pullbackY_T7`, `pullbackY_E7`, `pullbackY_B` | **Hecke compatibility on the pullback: proved** |
+| `B_quadratic`, `B_quadratic_of_delta` | (B − 4)(B − 16) = 0 on Y, hence on the +1 eigenspace of δ on X |
+| `identity_iff` | 32(I − δ) = (B − 4I)(B − 16I) on SX ⟺ (B − 4)(B − 16) = 64 on the −1 eigenspace of δ (equivalently B(B − 20) = 0 there) |
+| `identity_of_minus (hminus : ∀ f, delta f = -f → T7X f = 0)` | the identity, from vanishing of T₇ on the −1 eigenspace |
+
+**Not proved: T₇ = 0 on the −1 eigenspace.** That eigenspace consists of the forms on Γ₁(40) whose nebentypus is one of
+the two quartic characters trivial on Δ with value −1 at 9. Those characters have conductor 20. The expected proof
+pulls back the CM newforms by ℚ(i) of level 20 through the two degeneracy maps and uses a₇ = 0 (7 is inert in ℚ(i)).
+That needs explicit forms with quartic nebentypus, which eta quotients and their twists cannot provide: their
+characters are quadratic. At this Tau Ceti pin the available constructions do not reach them:
+- Eisenstein series with character exist only for weight ≥ 3, without q-expansions;
+- theta series carry quadratic characters;
+- the weight-one and weight-two Eisenstein modules are not compiled.
+
+Exhaustion also needs dim S₂(Γ_Δ(40)) ≤ 9. No general "dimension = genus" theorem for weight-two cusp forms is
+available, and the level-63 argument uses nine explicit forms. The modular-symbol calculation in the handoff predicts
+T₇ = 0 there. It is not a Lean premise.
+
+**From the cusp-space identity to normality.** Even with `hminus`, the identity concerns the complex cusp space. To
+conclude that every automorphism of X normalizes the deck group (the hypothesis `hnormal` of `row16_of_normal`), one
+still needs:
+- a representation of Aut(X) on which F² − T₇F + 7⟨7⟩ = 0 holds (Eichler–Shimura at 7 on the Tate module of the
+  good reduction);
+- the identities on the two δ eigenspaces, transferred to that representation;
+- the fact that each automorphism commutes with a positive power of Frobenius.
+
+Stage 5 proves the linear algebra of that step conditionally. Nothing here assumes that automorphisms commute with B.
