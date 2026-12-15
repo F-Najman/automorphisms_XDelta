@@ -1,0 +1,16 @@
+order 64 id 134 sig [ 2, 2, 2, 4 ]: |K|=4 |N(K)|=64 |N(K)/K|=16 |C(j)|=
+64 K normal true M normal true
+order 64 id 135 sig [ 2, 2, 2, 4 ]: |K|=4 |N(K)|=64 |N(K)/K|=16 |C(j)|=
+64 K normal true M normal true
+order 96 id 193 sig [ 2, 2, 2, 3 ]: |K|=4 |N(K)|=32 |N(K)/K|=8 |C(j)|=
+96 K normal false M normal false
+order 128 id 134 sig [ 2, 4, 8 ]: |K|=4 |N(K)|=64 |N(K)/K|=16 |C(j)|=
+128 K normal false M normal false
+order 128 id 136 sig [ 2, 4, 8 ]: |K|=4 |N(K)|=64 |N(K)/K|=16 |C(j)|=
+128 K normal false M normal false
+order 192 id 990 sig [ 2, 4, 6 ]: |K|=4 |N(K)|=64 |N(K)/K|=16 |C(j)|=
+192 K normal false M normal false
+order 192 id 990 sig [ 2, 4, 6 ]: |K|=4 |N(K)|=192 |N(K)/K|=48 |C(j)|=
+192 K normal true M normal false
+order 320 id 1582 sig [ 2, 4, 5 ]: |K|=4 |N(K)|=64 |N(K)/K|=16 |C(j)|=
+320 K normal false M normal false

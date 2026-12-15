@@ -1314,3 +1314,7 @@ end
 #print axioms Paper60.SectionEight.Thirty.six_conjugates
 #print axioms Paper60.SectionEight.ThirtyFour.no_index_four
 #print axioms Paper60.SectionEight.ThirtyFour.dependent
+#print axioms Paper60.SectionEight.ThirtySigns.sq_mem_normalCore
+#print axioms Paper60.SectionEight.Thirty.descent
+#print axioms Paper60.SectionEight.Thirty.descends
+#print axioms Paper60.SectionEight.Thirty.card_eq_two_mul_descend

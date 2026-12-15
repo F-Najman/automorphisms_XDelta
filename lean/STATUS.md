@@ -24,7 +24,7 @@ The main [audit](Audit.lean) and [full gonality audit](companions/gonality/Audit
 1. **Restriction and conductor inputs.** `irreducible_on_open_subgroup_of_primitivePacket` reduces strong irreducibility to ordinary irreducibility and exclusion of continuous quadratic self-twists. Squarefree primitive forms of trivial nebentypus have no such self-twists, and their strong irreducibility follows from ordinary irreducibility. For trivial nebentypus and a Tate prime away from the primitive level, `irreducible_of_trivialPrimitivePacket_of_ribet` constructs the required integral adic model and matches the pinned Ribet theorem. The upstream Ribet replay and the conductor comparison for twists are the next inputs to Corollary 3.4. [Restriction criterion](companions/ogg-port/CheckPrimitiveIrreducibilityProjectiveTrace.lean) · [Squarefree restriction](companions/ogg-port/CheckSquarefreeTateRestriction.lean) · [Ribet reduction](companions/ogg-port/CheckPrimitiveIrreducibilityRibet.lean)
 2. **Trace certificates.** The [arithmetic formula](Paper60/SectionSeven/ResidualTraceFormula.lean) passes all 40 tests. For independent certificates use [`outstandingX0`](Paper60/SectionSeven/ExtraCoverage.lean) and [the new generators](certificates/extra/README.md). A strict certificate at a divisor gives one at all multiples where its prime remains good.
 3. **CM.** Use the [new proof map](notes/2026-12-13-cm-restriction.md). The slash transformation of the ideal sum and the principal-ideal identity with a conductor bound are independent. The upper bound only needs the second.
-4. **Small models.** At level 30, rule out nonmodular lifts from the genus-five curve. The compact analytic classifications at 22 and 24 are complete.
+4. **Small models.** At level 30, descent to the genus-five curve is proved. Rule out the remaining orders 64, 96, 128, 192 and 320; this needs information about the particular curves (see the [note](notes/2026-12-15-x1-30-descent.md)). The compact analytic classifications at 22 and 24 are complete.
 5. **Table 1.** Resolve the remaining candidate orders for rows 6, 10, 16, 17, 20, 27 and 37 in [NearHurwitzWork](Paper60/NearHurwitzWork).
 
 The ready targets can be developed on distinct branches. Cross-project model and reduction work should be coordinated with the Ogg formalization. [Contributor instructions](AGENTS.md)
@@ -87,10 +87,28 @@ rules out this count. Only order twenty remains.
 These results concern the compact complex curves. The comparison with curves
 over the algebraic closure of ℚ remains open.
 
-## In progress on `codex/paper60-x1-30`
+## In progress on `codex/paper60-x1-30` and `claude/paper60-x1-30`
 
 For the compact analytic X₁(30) the target is to prove that all automorphisms
-are modular and that there are 32. The [degree-four cover](Paper60/SectionEight/DiamondCovers.lean)
+are modular and that there are 32.
+
+**Descent is proved.** [Thirty.descent](Paper60/SectionEight/ThirtyDescent.lean)
+shows that the centralizer of the upper deck involution is the whole group.
+Every automorphism therefore descends to the genus-five curve of Table 1, row 8
+(`Thirty.descends`), and `Nat.card G = 2 * Nat.card descend.range`. The
+[sign argument](Paper60/SectionEight/ThirtySigns.lean) puts the square of the
+order-eight generator in the normal core of the diamond normalizer. Its
+conjugates with the same square are normalized by the generator, so they
+commute with it. The free pair obstruction then excludes the index-three
+centralizer at order 384. [Details and the GAP checks below](notes/2026-12-15-x1-30-descent.md)
+
+**Group theory alone cannot finish.** By GAP, for each of the orders 64, 96,
+128, 192 and 320 there is a genus-nine surface with a group of that order
+whose subgroup isomorphic to the modular group acts with the same topological
+type as on X₁(30). The remaining exclusions need information about X₁(30),
+X₀(30) or the genus-five curve as particular curves. If 16 does not divide
+the order of the automorphism group of X₀(30), then 64, 128, 192 and 320 are
+excluded; order 96 needs a separate argument. The [degree-four cover](Paper60/SectionEight/DiamondCovers.lean)
 is unramified, as are both [double covers through Table 1 row 8](Paper60/SectionEight/ThirtyCovers.lean).
 The intermediate genus is five. The [Atkin–Lehner matrix at 2](Paper60/SectionEight/ThirtyMatrices.lean)
 acts with order eight. Its square is a diamond of order four and Fricke
@@ -186,12 +204,11 @@ double cover. Each has exactly two lifts.
 | 128 | 64, 192 | 64 |
 | 192 | 96, 192 | 96 |
 | 320 | 160 | 160 |
-| 384 | 64, 192 | 64 if descent fails, 192 otherwise |
+| 384 | 192 | 192 |
 
-The conjectured pair is (32, 16). The table records bounds only. In
-particular, the pair (384, 192) could have 64 or 192 liftable
-automorphisms on the evidence above. The next descent question is
-whether the exceptional index-three centralizer at order 384 is possible.
+The conjectured pair is (32, 16). The table records bounds only. The last row
+uses [Thirty.descent](Paper60/SectionEight/ThirtyDescent.lean): at order 384
+every automorphism descends, so 192 automorphisms of the genus-five curve lift.
 
 [Thirty.six_conjugates](Paper60/SectionEight/ThirtySixConjugates.lean)
 further shows that failure of descent requires six conjugate cyclic
@@ -199,12 +216,14 @@ groups of order four, two per upper deck involution. Exactly 16 base
 automorphisms would lift all the way to X₁(30). With three conjugate
 diamond groups, their generators would commute and the only nonidentity
 squares in their normal closure would be the three free involutions.
-This contradicts the free pair obstruction. The next step is to control
-the signs of the actions on the three involutions and the six groups.
+This contradicts the free pair obstruction. The signs of the actions on the
+three involutions and the six groups are controlled in
+[ThirtySigns](Paper60/SectionEight/ThirtySigns.lean), which completes the
+proof of descent.
 
 [ThirtyFour.no_index_four and ThirtyFour.dependent](Paper60/SectionEight/ThirtyFour.lean)
 exclude a normal subgroup of index four at order 384. For the signature
 (2,3,8) the ramification indices in a degree-four Galois quotient divide
 2, 1 and 4 respectively, too little ramification for Riemann–Hurwitz.
-Thus the two sign characters cannot be independent. Their actual values
-on the modular generators still need to be checked.
+Thus the two sign characters cannot be independent. This is the input to
+[ThirtySigns](Paper60/SectionEight/ThirtySigns.lean).
