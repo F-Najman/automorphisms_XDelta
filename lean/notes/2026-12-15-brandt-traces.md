@@ -4,11 +4,17 @@
 
 ## Result
 
-[`numericalAbove200_brandt`](../Paper60/SectionSeven/Brandt/Coverage.lean) reduces the residual alternative above
-level 200 from the 40 full diamond quotients in `outstandingX0` to the four levels in `finalX0 = [221, 247, 250, 289]`.
-The other 36 levels get `HasStrictTrace N` (`brandtTrace`): for a good prime ℓ,
-(ℓ+1)² < Re tr(T_ℓ² | S₂(Γ₀(N))), and by Codex's transfer this holds on every intermediate curve.
-`#print axioms` for every endpoint gives only `propext`, `Classical.choice` and `Quot.sound`.
+[`numericalAbove200_complete`](../Paper60/SectionSeven/Brandt/Coverage.lean) closes the residual alternative above
+level 200:
+
+```lean
+theorem numericalAbove200_complete {n i : ℕ} (hn : 200 < n) (hi : 1 ≤ i) :
+    pointCountBound n i ∨ HasStrictTrace n
+```
+
+All 40 full diamond quotients in `outstandingX0` get `HasStrictTrace N` (`brandtTrace`, `finalX0_eq : finalX0 = []`).
+That is, for a good prime ℓ, (ℓ+1)² < Re tr(T_ℓ² | S₂(Γ₀(N))), and by Codex's transfer this holds on every intermediate
+curve. `#print axioms` for every endpoint gives only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Method
 
@@ -32,27 +38,48 @@ weight two, but Lean never uses Eichler's theorem: independence and the Hecke re
 5. Degeneracy maps carry the family to level N with k = d(N/M) copies. Independence there is certified by an integer
    left inverse, as in Codex's eta certificates.
 
-Data and generators are in [scripts/brandt](../scripts/brandt): `gen_data.sage N M ℓ` writes `cert_N.json` (Sage
-`BrandtModule`, LLL-reduced Gram matrices, exact certificates), and `gen_lean.py` and `gen_coverage.py` write the Lean
-files. `coverage.sage`, `plan.sage` and `rest.sage` record how the levels were chosen. The trace values agree with
-modular symbols.
+This settles 36 levels. Generators: `gen_data.sage N M ℓ` writes `cert_N.json` (Sage `BrandtModule`, LLL-reduced Gram
+matrices, exact certificates), and `gen_lean.py` writes `Level<N>.lean`. `coverage.sage`, `plan.sage` and `rest.sage`
+record how the levels were chosen. The trace values agree with modular symbols.
 
-## The four remaining levels
+## Composite and non-squarefree level: 221, 247, 250, 289
 
-- **221 and 247** need forms new at the composite level (13·17, 13·19). The Brandt module of an Eichler order of level
-  13 in the algebra ramified at 17 or 19 supplies them (traces 53 and 59 against (2+1)² = 9). The missing Lean step is
-  the cusp condition at the cusps 1/p and 1/q of Γ₀(pq). Tau Ceti's
-  `thetaSeries_slash_apply_eq_tsum_gaussSumTwisted` reduces it to equality of the Gauss sums G_L(a, c) of lattices in
-  the same genus.
-- **250 and 289** need non-squarefree level (125 or 289). This method does not reach them: Pizer orders, eta quotients,
-  or the trace formula would be needed.
+None of these four has enough forms coming from a prime divisor, so the lattices have level N itself.
+
+| N | Order | Ideal classes / lattices used | ℓ | tr(T_ℓ²) on the span | (ℓ+1)² |
+|---:|---|---|---:|---:|---:|
+| 221 | Eichler order of level 13 in the algebra ramified at 17 | 20 | 2 | 495/9 = 55 | 9 |
+| 247 | Eichler order of level 13 in the algebra ramified at 19 | 22 | 2 | 59 | 9 |
+| 250 | Eichler order of level 125 in the algebra ramified at 2 | 13 | 3 | 42 | 16 |
+| 289 | genus of the norm form of ℤ + 𝔓·O_max, level 17², in the algebra ramified at 17 | 7 | 2 | 14 | 9 |
+
+For 221 and 247 the theta differences span all of S₂(Γ₀(N)) (dimensions 19 and 21); for 250 they span the 12-dimensional
+2-new part, for 289 a 6-dimensional subspace of the 17-dimensional S₂(Γ₀(289)).
+
+The new ingredient is a cusp criterion at arbitrary level ([GaussCusp](../Paper60/SectionSeven/Brandt/GaussCusp.lean)):
+
+- `exists_Gamma0_mul_eq_gcd`: every A ∈ SL₂(ℤ) is γ⁻¹B with γ ∈ Γ₀(N) and B₁₀ = gcd(A₁₀, N).
+- `tendsto_thetaSeries_slash_gaussSum`: by Tau Ceti's coset splitting, Θ_L ∣ B tends at i∞ to
+  (covol L)⁻¹ (−i/c)ᵏ G_L(B₀₀, c), where c = B₁₀ > 0 and G_L is the Gauss sum over L/cL.
+- `isCusp_sub_of_gaussSum`: so Θ_{L₁} − Θ_{L₂} is a cusp form on Γ₀(N) if the covolumes agree and G_{L₁}(a, c) =
+  G_{L₂}(a, c) for every c | N.
+
+[GramLevel](../Paper60/SectionSeven/Brandt/GramLevel.lean) makes this checkable. `LevelGram.gaussSumC_eq` identifies the
+Gauss sum of a Gram-matrix lattice with the explicit sum over (ℤ/c)⁴. An `IsoCert G₀ G₁ N` is an integral U, invertible
+modulo N with inverse V, with UᵀG₀U − G₁ = N(Y + Yᵀ); `IsoCert.gSum_eq` then gives equal Gauss sums at every divisor
+of N. All lattices of one genus have such a certificate. `isocert.sage` (`iso_cert_padic`) computes it from Sage's
+canonical p-adic normal forms at each p^e ∥ N, combined by the Chinese remainder theorem; the kernel checks the three
+matrix identities.
+
+Generators: `gen_eich.sage N P ℓ` (Eichler orders) and `gen_pizer.sage p ℓ` (the order of level p²) write
+`cert_N.json` with the isometry certificates, `gen_lean_eich.py` writes `Level<N>.lean`, and `gen_coverage.py`
+writes `Coverage.lean`.
 
 ## Verification
 
-Each `Level<N>.lean` compiles with `lake env lean` under a 20 GB cap, in 13 to 300 s (the log is
-`scripts/brandt/logs/summary.txt`, which omits 205). `lake build Paper60.SectionSeven.Brandt.Coverage` then built all
-36 levels and the coverage theorem: 22,472 jobs in 36 minutes, log `scripts/brandt/logs/coverage_build.log`. A
-focused `#print axioms` run over 48 endpoints (the shared lemmas, the 36 level certificates, `brandtTrace`,
-`finalX0_eq`, `numericalAbove200_brandt` and the X₁(30) descent results) gave only the three standard axioms. Shared modules: `Brandt.Shell` (Mathlib only), `Brandt.GramTheta`,
-`Brandt.ThetaCusp`, `Brandt.RationalTrace` and `Brandt.Family`. No Tau Ceti module was rebuilt. Only Tau Ceti modules
-with existing `.olean` files are imported.
+Each `Level<N>.lean` compiles with `lake env lean` under a 20–40 GB cap, in 13 to 300 s; the times are in
+`scripts/brandt/logs/summary.txt` (which omits 205). `lake build Paper60.SectionSeven.Brandt.Coverage` built
+everything: first 22,472 jobs in 36 minutes, then the last four levels in 2.5 minutes (Lake times 57, 67, 142 and 19 s
+for 221, 247, 250, 289). The full logs are local and not committed (`*.log` is ignored). Focused `#print axioms` runs
+over 48 + 18 endpoints gave only the three standard axioms. No Tau Ceti module was rebuilt; only Tau Ceti modules with
+existing `.olean` files are imported.

@@ -10,7 +10,7 @@ This branch builds on `codex/paper60-x1-30` at `1a9aa10`, which builds on `codex
 
 The [classification of X₁(22)](Paper60/SectionEight/DiamondClassification.lean) gives exactly 20 automorphisms, all modular. Every automorphism descends to X₀(22). The four modular automorphisms of X₀(22) each have five lifts. No other base automorphism lifts. The [proof outline](STATUS.md#level-22-classification) explains the fixed-point argument.
 
-The [classification of X₁(24)](Paper60/SectionEight/Central48Classification.lean) gives exactly 16 automorphisms, all modular. [Remark 9.3](notes/2026-12-13-remark93.md) is proved on the compact analytic curve at `46eadb8`, with the extension to either standard cusp fibre at `b2cdfcb`. Quaternionic theta series certify 36 of the 40 residual X₀ levels ([note](notes/2026-12-15-brandt-traces.md)); 221, 247, 250 and 289 remain.
+The [classification of X₁(24)](Paper60/SectionEight/Central48Classification.lean) gives exactly 16 automorphisms, all modular. [Remark 9.3](notes/2026-12-13-remark93.md) is proved on the compact analytic curve at `46eadb8`, with the extension to either standard cusp fibre at `b2cdfcb`. Quaternionic theta series certify all 40 residual X₀ levels ([note](notes/2026-12-15-brandt-traces.md)), so the §7 alternative above 200 has no residual case (`numericalAbove200_complete`).
 
 From a new checkout directory run
 
@@ -49,7 +49,7 @@ An independent proof of order 16 for row 8 finishes both steps at once by [Thirt
 |---|---|---|
 | **CM arithmetic, highest impact on §§6–7** | Prove the ray identity for general principal generators with a consistent split-prime labelling and D Norm(𝔣) ∣ N. The rational-generator case is done. `Ribet.Reciprocity` would imply `RibetModulus`, sufficient for the upper bound without theta modularity. Artin reciprocity is already available at the pin: Tau Ceti's `TauCeti.ClassFieldTheory.rayClassArtinMap`, with the splitting law `isArithFrobAt_rayClassArtinMap_idealClass` (module `ClassFieldTheory.Global.AdmissibleModulus.Reciprocity`; compiled, only the three standard axioms, checked 15 Dec). It applies to finite abelian extensions, so the p-adic character must be passed through its finite quotients. What is missing is local algebraicity of the character at p (its infinity type), and the conductor exponents at the primes dividing N. No library we know of has local algebraicity. Porting NYLL ClassFieldTheory would duplicate Tau Ceti (see the shared library index). | [CheckRibetRay](companions/ogg-port/CheckRibetRay.lean), [ray descent](Paper60/CMBridgeWork/RibetRay.lean), [proof map](notes/2026-12-13-cm-restriction.md) |
 | **X₁(30)** | Descent is proved. Bound the liftable group on X₀(30), for instance by an explicit hyperelliptic model, and exclude 48 liftable automorphisms on the middle curve. Both need information about the particular curves. | [Descent](Paper60/SectionEight/ThirtyDescent.lean), [descent images](Paper60/SectionEight/ThirtyImages.lean), [note](notes/2026-12-15-x1-30-descent.md) |
-| **Residual X₀ computations** | 36 of the 40 levels are certified by quaternionic theta series (`numericalAbove200_brandt`). Remaining: 221 and 247 (cusp condition for Eichler-order theta series at Γ₀(pq), via Tau Ceti's Gauss-sum transformation law), 250 and 289 (non-squarefree level). Alternatively prove the comparison in `strictTrace_of_comparison`. | [Brandt certificates](notes/2026-12-15-brandt-traces.md), [coverage](Paper60/SectionSeven/Brandt/Coverage.lean), [formula](Paper60/SectionSeven/ResidualTraceFormula.lean) |
+| **Residual X₀ computations** | Done on `claude/paper60-x1-30`: all 40 levels are certified by quaternionic theta series, and `numericalAbove200_complete` has no residual case. The cusp criterion for composite level (`GaussCusp`, `GramLevel`) applies to any genus of even quaternary lattices. | [Brandt certificates](notes/2026-12-15-brandt-traces.md), [coverage](Paper60/SectionSeven/Brandt/Coverage.lean), [formula](Paper60/SectionSeven/ResidualTraceFormula.lean) |
 | **CM analytic direction** | Prove `ThetaTransformationLaw` for the convergent weight-two ideal series. Start with the lattice sum by ideal classes. The cusp decay, Hecke recurrences and newness reduction are available. | [ThetaForwardCusps](Paper60/CMBridgeWork/ThetaForwardCusps.lean) and [CM count](notes/2026-12-13-ribet-count.md) |
 | **Galois and geometric comparisons** | Supply ordinary irreducibility, general self-twist exclusions and twist conductors for the actual primitive blocks. Complete the marked correspondence and the CM quotient comparison. | [FLT companion](companions/ogg-port/README.md) and [status](STATUS.md) |
 | **Further small levels and assembly** | Resolve ordinary X₀ cases and the remaining 27 full Table 1 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Inventory](notes/2026-12-12-section8-inventory.md) and [current refinements](STATUS.md) |
@@ -65,17 +65,17 @@ The first two columns are Codex's estimates. The last column, added on `claude/p
 | Numerical scans in Propositions 6.8 and 6.9 | $0 | $0 | $0 |
 | Independent models and proofs | $235 | $180 | $195 |
 | Galois, Hecke and modularity in §§3–5 | $450 | $450 | $450 |
-| CM dimensions and Hecke certificates in §§6–8 | $560 | $360 | $315 |
+| CM dimensions and Hecke certificates in §§6–8 | $560 | $360 | $285 |
 | Large-level assembly | $15 | $15 | $15 |
 | Small-level bounds, specialization and descent | $460 | $445 | $445 |
 | Geometric theorem, corollaries and audit | $80 | $80 | $80 |
-| **Subtotal before Ogg comparisons** | **$1,800** | **$1,530** | **$1,500** |
+| **Subtotal before Ogg comparisons** | **$1,800** | **$1,530** | **$1,470** |
 | Deferred Ogg comparisons | $400 | $400 | $400 |
-| **Total** | **$2,200** | **$1,930** | **$1,900** |
+| **Total** | **$2,200** | **$1,930** | **$1,870** |
 
 Changes in the last column:
 
-- **CM dimensions and Hecke certificates, −$45.** Quaternionic theta series certify 36 of the 40 full-diamond levels (`numericalAbove200_brandt`). The remaining four are the harder ones: about $15 is left for 221 and 247 (the Eichler-order cusp condition) and $15–20 for 250 and 289 (non-squarefree level).
+- **CM dimensions and Hecke certificates, −$75.** Quaternionic theta series certify all 40 full-diamond levels (`numericalAbove200_complete`). The first 36 use maximal orders (−$45). The last four use Eichler orders and the order of level 17², with a new Gauss-sum cusp criterion (−$30).
 - **Independent models and proofs, +$15 net.**
   - Descent on X₁(30) is proved: −$10.
   - GAP shows the remaining X₁(30) orders cannot be excluded by group theory. Excluding 64, 128, 192 and 320 needs an explicit model of X₀(30) compared with the analytic curve, and order 96 needs further curve-specific input: +$25.
@@ -93,6 +93,12 @@ See the [full estimate](notes/2026-12-13-costs.md) and [earlier $2,560 to $2,200
   * the three descent endpoints.
 
   The same lines are in `Audit.lean`. The full main audit was not rerun.
+* `claude/paper60-x1-30`, the last four levels: `lake build Paper60.SectionSeven.Brandt.Coverage` rebuilt `Level221` (57 s), `Level247` (67 s), `Level250` (142 s), `Level289` (19 s) and `Coverage`. A focused audit of **18** further endpoints shows only the standard axioms:
+  * the cusp criterion `exists_Gamma0_mul_eq_gcd`, `tendsto_thetaSeries_slash_gaussSum`, `isCusp_sub_of_gaussSum` and `thetaCuspDiffGauss`;
+  * the Gram-matrix lemmas `IsoCert.gSum_eq`, `LevelGram.gaussSumC_eq`, `thetaDiffL` and `coeffLin_thetaDiffL`;
+  * the four `strictTrace<N>`, `finalX0_eq` (now `[]`) and `numericalAbove200_complete`.
+
+  They are appended to `Audit.lean`.
 * The level 30 tower, level 22 and level 24 built with Lake. The additional ThirtyFour module compiled directly with pinned Lean. All **147** focused axiom reports for the level 30 work and the shared genus-five bounds passed the checks in `verify.sh` using the pinned environment. The preceding level 22 branch had **109** focused reports. These proofs are independent of the older genus enumeration.
 * On the [preceding branch](https://github.com/F-Najman/automorphisms_XDelta/blob/becd76d/lean/HANDOFF.md), **126** focused reports covering level 24, Remark 9.3 and the residual trace formula passed. The changed level-37 files and `GeneralizedEta` were compiled directly with the pinned Lean environment. A Lake rebuild of the older `GenusEnumeration.Result` ran out of memory. For that dependency and the level-13 imports we reused compiled files from a checkout with matching source files. The [Sage replay](certificates/extra/verify_trace_formula.py) checked all 40 rows against the outstanding list, PARI cusp forms and cuspidal modular symbols. From `lean/` run `sage -python certificates/extra/verify_trace_formula.py`.
 * The last combined main audit at `47bb097` recorded **797** reports. The level-24 and level-37 proofs can be checked independently of the level-63 scans. The complete umbrella build and expanded main audit still need a replay with `bash verify.sh` from `lean/` on a machine with sufficient memory.

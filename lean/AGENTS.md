@@ -8,7 +8,7 @@ For parallel work, take one bounded target in a dedicated branch or worktree. As
 | --- | --- |
 | Remark 9.3 | The [analytic theorem](Paper60/Yang37Exact.lean) is complete. Coordinate algebraic Jacobian comparisons with the Ogg project. |
 | Primitive irreducibility and twists | `companions/ogg-port/CheckPrimitive*.lean` |
-| Residual X₀ trace certificates | Only `finalX0` = 221, 247, 250, 289 remains ([Brandt coverage](Paper60/SectionSeven/Brandt/Coverage.lean), [generators](scripts/brandt)) |
+| Residual X₀ trace certificates | Done: `finalX0 = []`, `numericalAbove200_complete` ([Brandt coverage](Paper60/SectionSeven/Brandt/Coverage.lean), [generators](scripts/brandt)) |
 | CM newforms | Use the [proof map](notes/2026-12-13-cm-restriction.md). Work independently on `ThetaTransformationLaw` under `Paper60/CMBridgeWork/` or `Ribet.Reciprocity` under `companions/ogg-port/`. |
 | X₁(30) | [Descent](Paper60/SectionEight/ThirtyDescent.lean) is proved. The remaining orders need information about the particular curves ([note](notes/2026-12-15-x1-30-descent.md)). Start with [the two descent images](Paper60/SectionEight/ThirtyImages.lean) and [the compatible orders on both curves](Paper60/SectionEight/ThirtyMiddleOrders.lean). The [level 22](Paper60/SectionEight/DiamondClassification.lean) and [level 24](Paper60/SectionEight/Central48Classification.lean) classifications are complete. |
 
