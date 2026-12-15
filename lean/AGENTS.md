@@ -7,9 +7,10 @@ For parallel work, take one bounded target in a dedicated branch or worktree. As
 | Assignment | Suggested file scope |
 | --- | --- |
 | Remark 9.3 | The [analytic theorem](Paper60/Yang37Exact.lean) is complete. Coordinate algebraic Jacobian comparisons with the Ogg project. |
-| Primitive irreducibility and twists | `companions/ogg-port/CheckPrimitive*.lean` |
+| Primitive irreducibility and twists | [Ribet irreducibility](companions/ogg-port/CheckPrimitiveIrreducibilityComplete.lean) is checked for trivial nebentypus and a prime away from the primitive level. See the [next conductor problem](notes/2026-12-15-ribet-irreducibility.md). |
 | Residual X₀ trace certificates | Done: `finalX0 = []`, `numericalAbove200_complete` and the [geometric gonality or trace alternative](companions/gonality/SectionSeven.lean) ([Brandt coverage](Paper60/SectionSeven/Brandt/Coverage.lean), [generators](scripts/brandt)) |
 | CM newforms | [Propositions 6.1 and 6.3](notes/2026-12-15-ordinary.md) are complete in the FLT companion. Reuse [CheckRibetComplete](companions/ogg-port/CheckRibetComplete.lean) for the general CM estimate outside the 58 levels. Distinguish the remaining Jacobian comparison and the §8 cases. |
+| Levels 32 and 40, rows 10 and 17 | [Level 32](certificates/row32/README.md) and [level 40](certificates/row40/README.md) have full analytic order 32. See the [remaining indices](STATUS.md#table-1-at-levels-32-and-40). |
 | Level 33, row 11 | [Analytic classification](certificates/row33/README.md) is complete. Reuse the canonical action and the level-30 and level-33 net computations for other genus-five rows. |
 | X₁(30) and row 8 | [Analytic classification and lift counts](certificates/row30/README.md) are complete. Reuse [canonical_action](Paper60/Row30/Canonical.lean) when testing other genus-five rows. |
 

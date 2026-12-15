@@ -256,6 +256,8 @@ import Paper60.CMBridgeWork.RibetField
 import Paper60.CMBridgeWork.RibetRamification
 import Paper60.Row30.Tower
 import Paper60.Row33.Classification
+import Paper60.Row32.Classification
+import Paper60.Row40.Classification
 import Paper60.CMBridgeWork.ThetaTransformation
 import Paper60.CMBridgeWork.RayArtin
 import Paper60.CMBridgeWork.RaySplit

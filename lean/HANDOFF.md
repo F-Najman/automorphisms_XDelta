@@ -1,15 +1,18 @@
 # Paper 60 handoff for Codex and Claude Code
 
-15 December 2026 · `codex/paper60-ordinary-conductor` · working manuscript `395e542`
+15 December 2026 · `codex/paper60-ribet-irreducibility` · working manuscript `395e542`
 
 **Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. The five positive cases and their index-two statements are checked on the compact analytic curves. The general exclusion and geometric comparison are open. Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a theorem.
 
 ## Start here
 
-This branch starts at `e245d58`, which includes level 33, the theta transformation and the ray-class argument. The new results are the exact conductor and the ordinary-prime comparison.
+This branch starts at `f525410`, which includes level 33, exact conductors and the ordinary-prime comparison.
+
+* [Ribet irreducibility](notes/2026-12-15-ribet-irreducibility.md). The good-prime theorem for trivial nebentypus gives strong irreducibility of every primitive constituent of squarefree X₀. Only the quadratic conductor input between distinct blocks remains for that realization.
+* [Level 32](certificates/row32/README.md) and [level 40](certificates/row40/README.md). Rows 10 and 17 have genus five and full analytic order 32, all modular. The running total is [19 of 42](STATUS.md#table-1-at-levels-32-and-40).
 
 * [CM newforms](notes/2026-12-15-ordinary.md). Propositions 6.1 and 6.3 are proved in the [FLT companion](companions/ogg-port/CheckRibetComplete.lean). The main project independently proves [exact newness](Paper60/CMBridgeWork/ThetaExactLevel.lean) for all primitive characters, including nonsquarefree levels.
-* [Level 33](certificates/row33/README.md). Table 1, zero-based row 11, has genus five and exactly eight analytic automorphisms, all modular. The running total is 17 of 42 full analytic orders.
+* [Level 33](certificates/row33/README.md). Table 1, zero-based row 11, has genus five and exactly eight analytic automorphisms, all modular.
 * [Section 7](companions/gonality/SectionSeven.lean) gives the strict gonality or trace alternative for every subgroup containing −1 above level 200. The independent FLT companion now proves the general cusp-space CM inequality there outside the 58 exceptions of Proposition 6.9. The 40 trace certificates and the 58 exceptions are different lists.
 * [Level 30](certificates/row30/README.md) at `af23db6` gives all 16 automorphisms of the genus-five intermediate curve and all 32 on X₁(30). Both groups are entirely modular. The two descent images on X₀(30) coincide and have order eight. The earlier [group-theoretic analysis](notes/2026-12-15-x1-30-descent.md) explains why the intermediate curve's canonical system was useful. All eight explicit X₁ cases in §8(b) are now settled analytically.
 
@@ -19,12 +22,11 @@ Use a checkout containing this branch. From its root, verify the integrated tip 
 git log -1 --oneline
 git status --short --branch
 cd lean
-lake build Paper60.Row33.Classification Paper60.CMBridgeWork.ThetaExactLevel Paper60.CMBridgeWork.TraceUnit
+lake build Paper60.Row32.Classification Paper60.Row40.Classification
 {
-  echo 'import Paper60.Row33.Classification'
-  echo 'import Paper60.CMBridgeWork.ThetaExactLevel'
-  echo 'import Paper60.CMBridgeWork.TraceUnit'
-  grep -E '^#print axioms Paper60\.(table1_row11_genus_full_aut|CMBridgeWork\.(IdealCharacters\.(thetaModularity|MatchesAway.exact_of_primitive|heckeRibet_iff_away)|TraceUnit.exists_unit_embedding))$' Audit.lean
+  echo 'import Paper60.Row32.Classification'
+  echo 'import Paper60.Row40.Classification'
+  grep -E '^#print axioms Paper60\.table1_row(10|17)_genus_full_aut$' Audit.lean
 } | lake env lean -j2 -s65536 --stdin
 ```
 
@@ -34,7 +36,7 @@ The [tested import list](notes/2026-12-15-ordinary.md#combining-imports) records
 
 ## Suggested first assignment for a new agent
 
-Read [CheckPrimitiveIrreducibilityRibet](companions/ogg-port/CheckPrimitiveIrreducibilityRibet.lean). Check the additional import closure for the pinned Ribet irreducibility theorem and supply the actual proof to `irreducible_of_trivialPrimitivePacket_of_ribet`. Record the precise character and good-prime hypotheses. This is separate from the ordinary-line argument for CM forms, which is complete.
+Read the [conductor problem](notes/2026-12-15-ribet-irreducibility.md#next-conductor-problem) and [CheckSquarefreeQuadraticConductor](companions/ogg-port/CheckSquarefreeQuadraticConductor.lean). Prove conductor divisibility for a primitive quadratic twist between distinct blocks at squarefree level. First compare the primitive levels of two possibly different trivial-character forms. Use the existing [self-twist argument](Paper60/CharacterHeckeWork/CMNext/SquarefreeTwist.lean) to identify the steps needing a two-form version.
 
 In parallel, target one unresolved full automorphism order from [NearHurwitzWork](Paper60/NearHurwitzWork). Coordinate general specialization and Jacobian comparisons with the Ogg team.
 
@@ -44,19 +46,19 @@ In parallel, target one unresolved full automorphism order from [NearHurwitzWork
 |---|---|---|
 | **CM comparison** | Apply the checked coefficients and dimensions to the remaining §8 cases. Coordinate the identification with the Jacobian before starting that comparison. | [Proposition 6.3](companions/ogg-port/CheckRibetComplete.lean) and [proof map](notes/2026-12-15-ordinary.md) |
 | **Large levels** | Use the two estimates as inputs to the geometric correspondence criterion. The 58 exceptions still require their separate treatment. | [Gonality or trace](companions/gonality/SectionSeven.lean) and [CM inequality](companions/ogg-port/CheckRibetComplete.lean) |
-| **Galois and geometric comparisons** | Supply ordinary irreducibility, general self-twist exclusions and twist conductors for the actual primitive blocks. Complete the marked correspondence and the CM quotient comparison. | [FLT companion](companions/ogg-port/README.md) and [status](STATUS.md) |
-| **Further small levels and assembly** | Resolve ordinary X₀ cases and the remaining 25 full Table 1 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Inventory](notes/2026-12-12-section8-inventory.md) and [current refinements](STATUS.md) |
+| **Galois and geometric comparisons** | Extend irreducibility to nontrivial nebentypus. Supply general self-twist exclusions and twist conductors for the actual primitive blocks. Complete the marked correspondence and the CM quotient comparison. | [FLT companion](companions/ogg-port/README.md) and [status](STATUS.md) |
+| **Further small levels and assembly** | Resolve ordinary X₀ cases and the remaining 23 full Table 1 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Inventory](notes/2026-12-12-section8-inventory.md) and [current refinements](STATUS.md) |
 
 Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the CM estimate. The 979 of 1,449 checked §8 numerical alternatives and the manuscript's 1,362 full criteria also measure different statements. Check shared results with the Ogg team before starting general integral models or specialization.
 
 ## Remaining effort
 
-The [cost table](notes/2026-12-15-ordinary-costs.md) compares $1,750 before level 33 and the theta and ray proofs, $1,660 at `e245d58`, and about $1,545 after the conductor and ordinary-prime work. The latter includes $400 for deferred Ogg comparisons.
+The [planning update](notes/2026-12-15-ribet-irreducibility.md#planning-estimate) lowers the estimated remaining cost from $1,545 at `f525410` to $1,450, including $400 for deferred Ogg comparisons.
 
 ## Verification and handback
 
-* Rebuilt the nine new CM modules and the full `Paper60.lean` import against cached dependencies. [The main audit](Audit.lean) passed **1,303** reports. Earlier builds of the entire dependency tree saw memory pressure in `GenusEnumeration.Result`.
-* The [full gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed **135** reports against Paper 63 at `d545bab`. The [FLT companion](companions/ogg-port/README.md#replay) passed **567** reports across 147 modules. All 5,286 FLT dependency sources were compared with a fresh preparation. Cached objects were reused.
+* Rebuilt the 31 new Table 1 modules and the full `Paper60.lean` import against cached dependencies. [The main audit](Audit.lean) passed **1,385** reports. Earlier builds of the entire dependency tree saw memory pressure in `GenusEnumeration.Result`.
+* The [full gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed **135** reports against Paper 63 at `d545bab`. The [FLT companion](companions/ogg-port/README.md#replay) passed **581** reports across 149 modules. All 6,557 FLT dependency sources were compared with a fresh preparation. Cached objects were reused.
 * [Earlier verification records](https://github.com/F-Najman/automorphisms_XDelta/blob/8597542e35704c793c98ea96c081711aded9df22/lean/HANDOFF.md#verification-and-handback) include the focused Brandt builds, sign arguments, and previous branch replays.
 * Build each changed module on its own pin. Inspect hypotheses and `#print axioms` for every endpoint. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. A theorem conditional on the target input remains conditional.
 * Send the integrator the branch, commit, file list, named declarations, unresolved hypotheses and replay commands. The integrator owns `Paper60.lean`, `Audit.lean`, shared certificate lists, FLT patches and status. After staging all new files, regenerate the repository checksums from the repository root with `bash code/make_manifest.sh`, stage `MANIFEST.sha256`, and run `sha256sum -c MANIFEST.sha256`.

@@ -1,5 +1,7 @@
 # Table 1, rows 10 and 17: full automorphism group — handoff (2026-12-12)
 
+**Historical note.** On 15 December 2026 both analytic classifications were proved in [Row32](../Row32/Classification.lean) and [Row40](../Row40/Classification.lean). The open targets below describe the earlier state.
+
 Paper: F. Najman, "Automorphisms of the modular curves X_Δ(N)", §8, Table 1 (zero-based rows).
 
 * row 10: N = 32, Δ = {1, 15, 17, 31}, genus 5, 32 modular automorphisms;

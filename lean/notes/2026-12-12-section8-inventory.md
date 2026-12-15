@@ -1,6 +1,6 @@
 # §8 inventory: full automorphism groups of the small-level curves (2026-12-12)
 
-**15 December update.** All eight explicit X₁ cases and the full orders in 16 of the 42 rows are now proved analytically. See the [current inventory](2026-12-15-costs.md) and [status](../STATUS.md). The lists below are historical.
+**15 December update.** All eight explicit X₁ cases and the full orders in 19 of the 42 rows are now proved analytically. See the [current inventory](../STATUS.md#table-1-at-levels-32-and-40). The lists below are historical.
 
 Base: Codex's last commit 3ad0551 (branch codex/paper60-arithmetic-oldforms). Proved endpoints found by grep
 (`table1_row*_full_aut`, `card_aut_le`, `result_for_level`). STATUS.md mentions only levels 13, 16, 18 and 63; the

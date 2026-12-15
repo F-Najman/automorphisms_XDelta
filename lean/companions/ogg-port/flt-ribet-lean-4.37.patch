@@ -1,0 +1,1697 @@
+diff --git a/Definitions/Def_FLTPrelim_ModularRep.lean b/Definitions/Def_FLTPrelim_ModularRep.lean
+index a5d3ac5..3739606 100644
+--- a/Definitions/Def_FLTPrelim_ModularRep.lean
++++ b/Definitions/Def_FLTPrelim_ModularRep.lean
+@@ -37,3 +37,3 @@ lemma not_isUnit_natCast_integralClosure {p : ℕ} (hp : p.Prime) :
+   have hintQ : IsIntegral ℤ ((p : ℚ)⁻¹) :=
+-    (isIntegral_algebraMap_iff (algebraMap ℚ ℂ).injective).mp hint
++    isIntegral_algebraMap_iff.mp hint
+
+diff --git a/Definitions/Def_FiniteFlat_ClosureHopf.lean b/Definitions/Def_FiniteFlat_ClosureHopf.lean
+index 1b6c2bd..b0b0f65 100644
+--- a/Definitions/Def_FiniteFlat_ClosureHopf.lean
++++ b/Definitions/Def_FiniteFlat_ClosureHopf.lean
+@@ -37,3 +37,3 @@ lemma range_tensorInclusion (B : Subalgebra F (F ⊗[R] G)) :
+     obtain ⟨z, rfl⟩ := hx
+-    induction z with
++    induction z using TensorProduct.induction_on with
+     | zero => rw [map_zero]; exact (closureTensorSpan B).zero_mem
+@@ -85,3 +85,3 @@ theorem mem_closureTensorSpan_of_smul_mem [IsDomain R] [IsPrincipalIdealRing R]
+     intro z
+-    induction z with
++    induction z using TensorProduct.induction_on with
+     | zero => rw [map_zero]; exact (closureTensorSpan B).zero_mem
+@@ -137,3 +137,3 @@ lemma tensorToGenericFibre_smul (r : R) (x : G ⊗[R] G) :
+     tensorToGenericFibre R F (r • x) = (algebraMap R F r) • tensorToGenericFibre R F x := by
+-  induction x with
++  induction x using TensorProduct.induction_on with
+   | zero => rw [smul_zero, tensorToGenericFibre_zero, smul_zero]
+@@ -323,3 +323,3 @@ theorem genericFibreAlgHom_injective [IsDomain R] [IsFractionRing R F]
+     funext x
+-    induction x with
++    induction x using TensorProduct.induction_on with
+     | zero => rw [map_zero, map_zero]
+@@ -334,3 +334,3 @@ theorem range_genericFibreAlgHom [IsDomain R] [IsFractionRing R F]
+     intro x
+-    induction x with
++    induction x using TensorProduct.induction_on with
+     | zero => rw [map_zero]; exact B.zero_mem
+diff --git a/Definitions/Def_FiniteFlat_SchematicClosure.lean b/Definitions/Def_FiniteFlat_SchematicClosure.lean
+index 2932d3e..a5a121f 100644
+--- a/Definitions/Def_FiniteFlat_SchematicClosure.lean
++++ b/Definitions/Def_FiniteFlat_SchematicClosure.lean
+@@ -78,3 +78,3 @@ theorem exists_nonzero_smul_eq_one_tmul [IsDomain R] [IsFractionRing R F] (x : F
+     ∃ (r : R) (g : G), r ≠ 0 ∧ (algebraMap R F r) • x = (1 : F) ⊗ₜ[R] g := by
+-  induction x with
++  induction x using TensorProduct.induction_on with
+   | zero => exact ⟨1, 0, one_ne_zero, by simp⟩
+diff --git a/Definitions/Def_HopfAlgebra_CartierDual.lean b/Definitions/Def_HopfAlgebra_CartierDual.lean
+index da43789..adebff7 100644
+--- a/Definitions/Def_HopfAlgebra_CartierDual.lean
++++ b/Definitions/Def_HopfAlgebra_CartierDual.lean
+@@ -76,3 +76,3 @@ theorem dualDistribEquiv_apply_eq (w : Module.Dual R A ⊗[R] Module.Dual R A) :
+     TensorProduct.dualDistribEquiv R A A w = TensorProduct.dualDistrib R A A w :=
+-  rfl
++  DFunLike.congr_fun (TensorProduct.toLinearMap_dualDistribEquiv (R := R) (M := A) (N := A)) w
+
+@@ -259,3 +259,3 @@ theorem dualDistribEquiv_apply_eq₂ (w : Module.Dual R A ⊗[R] Module.Dual R (
+       TensorProduct.dualDistrib R A (A ⊗[R] A) w :=
+-  rfl
++  DFunLike.congr_fun (TensorProduct.toLinearMap_dualDistribEquiv (R := R) (M := A) (N := A ⊗[R] A)) w
+
+@@ -1045,4 +1045,5 @@ theorem tmul_eq_of_pairing_eq {x y : CartierDual R A ⊗[R] CartierDual R A}
+   rw [hid] at h
+-  have hinj : Function.Injective (TensorProduct.dualDistrib R A A) :=
+-    (TensorProduct.dualDistribEquiv R A A).injective
++  have hinj : Function.Injective (TensorProduct.dualDistrib R A A) := by
++    rw [← TensorProduct.toLinearMap_dualDistribEquiv]
++    exact (TensorProduct.dualDistribEquiv R A A).injective
+   exact hinj (TensorProduct.ext' fun a b => h a b)
+diff --git a/Definitions/Def_ModularCurve_HeckeSeam.lean b/Definitions/Def_ModularCurve_HeckeSeam.lean
+index 81dd0a7..dbdcc47 100644
+--- a/Definitions/Def_ModularCurve_HeckeSeam.lean
++++ b/Definitions/Def_ModularCurve_HeckeSeam.lean
+@@ -61,3 +61,3 @@ theorem isMulCommutative_adjoin_heckeOmegaRegBar (h : HeckeOmegaCommuteBar N) :
+   Algebra.isMulCommutative_adjoin ℤ (by
+-    rintro _ ⟨ℓ, rfl⟩ _ ⟨ℓ', rfl⟩
++    rintro _ ⟨ℓ, rfl⟩ _ ⟨ℓ', rfl⟩ _
+     exact h ℓ ℓ')
+@@ -191,3 +191,3 @@ theorem isMulCommutative_adjoin_heckeOmegaRegBarQ (h : HeckeOmegaCommuteBarQ N)
+   Algebra.isMulCommutative_adjoin ℤ (by
+-    rintro _ ⟨ℓ, rfl⟩ _ ⟨ℓ', rfl⟩
++    rintro _ ⟨ℓ, rfl⟩ _ ⟨ℓ', rfl⟩ _
+     exact h ℓ ℓ')
+@@ -197,3 +197,3 @@ theorem isMulCommutative_adjoin_heckeOmegaRegBarQT (h : HeckeOmegaCommuteBarQT N
+   Algebra.isMulCommutative_adjoin ℤ (by
+-    rintro _ ⟨ℓ, rfl⟩ _ ⟨ℓ', rfl⟩
++    rintro _ ⟨ℓ, rfl⟩ _ ⟨ℓ', rfl⟩ _
+     exact h ℓ ℓ')
+diff --git a/Definitions/Def_ModularCurve_SpecializationMap.lean b/Definitions/Def_ModularCurve_SpecializationMap.lean
+index 9350722..91877ab 100644
+--- a/Definitions/Def_ModularCurve_SpecializationMap.lean
++++ b/Definitions/Def_ModularCurve_SpecializationMap.lean
+@@ -320,2 +320,8 @@ private theorem rf_finite_residueField (w : AlgebraicCurve.Place K₀ F₀') :
+
++private theorem rf_finite_of_restrict (w : AlgebraicCurve.Place K₀ F₀')
++    (h : Module.Finite K₀ (w.restrict F₀).ResidueField) :
++    Module.Finite K₀ w.ResidueField := by
++  haveI := rf_finite_residueField (F₀ := F₀) w
++  exact Module.Finite.trans (w.restrict F₀).ResidueField w.ResidueField
++
+ end ResidueFieldInline
+@@ -2731,8 +2737,2 @@ private theorem FibreModel.chart_dichotomy (_fm : FibreModel N A ℓ k red)
+     finiteDimensional_lineBar_of_dataAll N dataAll
+-  haveI h1 : Module.Finite
+-      ((w.restrict (IntermediateField.adjoin (AlgebraicClosure ℚ)
+-        ({jBar N} : Set (laurentBaseChange (AlgebraicClosure ℚ)
+-          (modularFunctionFieldFull N))))).ResidueField)
+-      w.ResidueField :=
+-    rf_finite_residueField w
+   haveI h2 : Module.Finite (AlgebraicClosure ℚ)
+@@ -2764,7 +2764,3 @@ private theorem FibreModel.chart_dichotomy (_fm : FibreModel N A ℓ k red)
+   haveI h3 : Module.Finite (AlgebraicClosure ℚ) w.ResidueField :=
+-    Module.Finite.trans
+-      ((w.restrict (IntermediateField.adjoin (AlgebraicClosure ℚ)
+-        ({jBar N} : Set (laurentBaseChange (AlgebraicClosure ℚ)
+-          (modularFunctionFieldFull N))))).ResidueField)
+-      w.ResidueField
++    rf_finite_of_restrict w h2
+   exact w.mem_compSubring_or_inv_mem A
+@@ -3396,7 +3392,2 @@ private theorem FibreModel.exists_sp_eq_fin (fm : FibreModel N A ℓ k red)
+       (modularFunctionFieldC k N) := finiteDimensional_adjoin_jC k N (dataAll N (dvd_refl N))
+-  haveI h1 : Module.Finite
+-      ((v'.restrict (IntermediateField.adjoin k
+-        ({jLine k N} : Set (modularFunctionFieldC k N)))).ResidueField)
+-      v'.ResidueField :=
+-    rf_finite_residueField v'
+   haveI h2 : Module.Finite k
+@@ -3424,6 +3415,3 @@ private theorem FibreModel.exists_sp_eq_fin (fm : FibreModel N A ℓ k red)
+   haveI h3 : Module.Finite k v'.ResidueField :=
+-    Module.Finite.trans
+-      ((v'.restrict (IntermediateField.adjoin k
+-        ({jLine k N} : Set (modularFunctionFieldC k N)))).ResidueField)
+-      v'.ResidueField
++    rf_finite_of_restrict v' h2
+   have hsurj : Function.Surjective (algebraMap k v'.ResidueField) :=
+diff --git a/Definitions/Def_Representation_AbsolutelyIrreducible.lean b/Definitions/Def_Representation_AbsolutelyIrreducible.lean
+index dd58202..3f0b29f 100644
+--- a/Definitions/Def_Representation_AbsolutelyIrreducible.lean
++++ b/Definitions/Def_Representation_AbsolutelyIrreducible.lean
+@@ -16,3 +16,3 @@ variable {R V G : Type*} [CommRing R] [AddCommMonoid V] [Module R V] [Group G]
+
+-noncomputable def baseChange (R' : Type*) [CommRing R'] [Algebra R R'] (ρ : Representation R G V)
++noncomputable def fltBaseChange (R' : Type*) [CommRing R'] [Algebra R R'] (ρ : Representation R G V)
+     : Representation R' G (R' ⊗[R] V) where
+@@ -22,3 +22,3 @@ noncomputable def baseChange (R' : Type*) [CommRing R'] [Algebra R R'] (ρ : Rep
+
+-scoped notation R' "⊗ᵣ'" ρ => baseChange R' ρ
++scoped notation R' "⊗ᵣ'" ρ => fltBaseChange R' ρ
+
+diff --git a/Definitions/Def_ValuationSubring_RatPlaceCenterHelpers.lean b/Definitions/Def_ValuationSubring_RatPlaceCenterHelpers.lean
+index 2656a5a..6a2b330 100644
+--- a/Definitions/Def_ValuationSubring_RatPlaceCenterHelpers.lean
++++ b/Definitions/Def_ValuationSubring_RatPlaceCenterHelpers.lean
+@@ -80,3 +80,3 @@ instance isInvariant_integralClosure
+     obtain ⟨x, rfl⟩ := Algebra.IsInvariant.isInvariant (A := K) x fun g ↦ congr($(hx' g).1)
+-    rw [isIntegral_algebraMap_iff (algebraMap K L).injective] at hx
++    rw [isIntegral_algebraMap_iff] at hx
+     have : IsIntegrallyClosed R := GCDMonoid.toIsIntegrallyClosed
+@@ -392,3 +392,3 @@ set_option maxHeartbeats 400000 in
+
+-theorem algebraMap_integralClosure_mem {q : ℕ} (hq : q.Prime)
++theorem flt_algebraMap_integralClosure_mem {q : ℕ} (hq : q.Prime)
+     {R₀ : ValuationSubring ℚ} (hR₀ : R₀.LiesOverPrime q)
+diff --git a/P2M/Sol/S_ArithmeticFunction_sum_moebius_filter_dvd.lean b/P2M/Sol/S_ArithmeticFunction_sum_moebius_filter_dvd.lean
+index 9b10b26..102241d 100644
+--- a/P2M/Sol/S_ArithmeticFunction_sum_moebius_filter_dvd.lean
++++ b/P2M/Sol/S_ArithmeticFunction_sum_moebius_filter_dvd.lean
+@@ -29,3 +29,3 @@ theorem solution {n m : ℕ} (hn : n ≠ 0) (hm : m ∣ n) :
+       rw [moebius_mul_coe_zeta]
+-    rwa [coe_mul_zeta_apply, one_apply] at h2
++    rwa [coe_mul_zeta_apply, ArithmeticFunction.one_apply] at h2
+   rw [hsum2]
+diff --git a/P2M/Sol/S_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra.lean b/P2M/Sol/S_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra.lean
+index 3ffe223..26058af 100644
+--- a/P2M/Sol/S_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra.lean
++++ b/P2M/Sol/S_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra.lean
+@@ -19,13 +19,3 @@ theorem solution {N : ℕ} [NeZero N] {k : ℤ} (hN : CuspForm.HasIntegralStruct
+   haveI : Module.Finite ℤ L := Module.Finite.iff_fg.mpr (CuspForm.intLattice_fg N k)
+-  haveI hVtf : IsAddTorsionFree V := by
+-    refine ⟨fun n hn a b hab => ?_⟩
+-    have h : (n : ℂ) • a = (n : ℂ) • b := by
+-      simpa only [Nat.cast_smul_eq_nsmul] using hab
+-    exact smul_right_injective V (Nat.cast_ne_zero.mpr hn) h
+-  haveI : IsAddTorsionFree L := by
+-    refine ⟨fun n hn a b hab => ?_⟩
+-    apply Subtype.ext
+-    apply IsAddTorsionFree.nsmul_right_injective hn
+-    have := congrArg Subtype.val hab
+-    simpa using this
++  haveI : Module.IsTorsionFree ℤ V := Module.IsTorsionFree.trans ℂ
+   haveI : Module.Free ℤ L := inferInstance
+diff --git a/P2M/Sol/S_CuspForm_eq_zero_of_mem_span_heckeAlgebra_of_forall_qCoeff_one_eq_zero.lean b/P2M/Sol/S_CuspForm_eq_zero_of_mem_span_heckeAlgebra_of_forall_qCoeff_one_eq_zero.lean
+index 04aa218..39e9507 100644
+--- a/P2M/Sol/S_CuspForm_eq_zero_of_mem_span_heckeAlgebra_of_forall_qCoeff_one_eq_zero.lean
++++ b/P2M/Sol/S_CuspForm_eq_zero_of_mem_span_heckeAlgebra_of_forall_qCoeff_one_eq_zero.lean
+@@ -33,3 +33,3 @@ def fullC (N : ℕ) [NeZero N] : Subalgebra ℂ (Module.End ℂ (S2 N)) :=
+ scoped instance fullC.instIsMulCommutative : IsMulCommutative (fullC N) :=
+-  Algebra.isMulCommutative_adjoin ℂ fun _ hT _ hT' => CuspForm.commute_of_mem_heckeGenerators hT hT'
++  Algebra.isMulCommutative_adjoin ℂ fun _ hT _ hT' _ => CuspForm.commute_of_mem_heckeGenerators hT hT'
+
+diff --git a/P2M/Sol/S_CuspForm_exists_eigenPlane_tateModule_jZero_of_point.lean b/P2M/Sol/S_CuspForm_exists_eigenPlane_tateModule_jZero_of_point.lean
+index 5876df4..73a3235 100644
+--- a/P2M/Sol/S_CuspForm_exists_eigenPlane_tateModule_jZero_of_point.lean
++++ b/P2M/Sol/S_CuspForm_exists_eigenPlane_tateModule_jZero_of_point.lean
+@@ -537,4 +537,4 @@ scoped instance isMulCommutative_rationalHeckeAlgebra : IsMulCommutative (ration
+   Algebra.isMulCommutative_adjoin ℚ_[p] (by
+-    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩
+-    rw [← map_mul, ← map_mul, mul_comm])
++    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩ _
++    rw [Commute, SemiconjBy, ← map_mul, ← map_mul, mul_comm])
+
+diff --git a/P2M/Sol/S_CuspForm_exists_form_of_functional_span_heckeAlgebra.lean b/P2M/Sol/S_CuspForm_exists_form_of_functional_span_heckeAlgebra.lean
+index 5a388a5..f0c2000 100644
+--- a/P2M/Sol/S_CuspForm_exists_form_of_functional_span_heckeAlgebra.lean
++++ b/P2M/Sol/S_CuspForm_exists_form_of_functional_span_heckeAlgebra.lean
+@@ -33,3 +33,3 @@ def fullC (N : ℕ) [NeZero N] : Subalgebra ℂ (Module.End ℂ (S2 N)) :=
+ scoped instance fullC.instIsMulCommutative : IsMulCommutative (fullC N) :=
+-  Algebra.isMulCommutative_adjoin ℂ fun _ hT _ hT' => CuspForm.commute_of_mem_heckeGenerators hT hT'
++  Algebra.isMulCommutative_adjoin ℂ fun _ hT _ hT' _ => CuspForm.commute_of_mem_heckeGenerators hT hT'
+
+diff --git a/P2M/Sol/S_CuspForm_finrank_span_heckeAlgebra_eq_finrank.lean b/P2M/Sol/S_CuspForm_finrank_span_heckeAlgebra_eq_finrank.lean
+index a6553e4..d0c2cc6 100644
+--- a/P2M/Sol/S_CuspForm_finrank_span_heckeAlgebra_eq_finrank.lean
++++ b/P2M/Sol/S_CuspForm_finrank_span_heckeAlgebra_eq_finrank.lean
+@@ -33,3 +33,3 @@ def fullC (N : ℕ) [NeZero N] : Subalgebra ℂ (Module.End ℂ (S2 N)) :=
+ scoped instance fullC.instIsMulCommutative : IsMulCommutative (fullC N) :=
+-  Algebra.isMulCommutative_adjoin ℂ fun _ hT _ hT' => CuspForm.commute_of_mem_heckeGenerators hT hT'
++  Algebra.isMulCommutative_adjoin ℂ fun _ hT _ hT' _ => CuspForm.commute_of_mem_heckeGenerators hT hT'
+
+diff --git a/P2M/Sol/S_CuspForm_genusFormula_le_finrank_gamma0_weight_two.lean b/P2M/Sol/S_CuspForm_genusFormula_le_finrank_gamma0_weight_two.lean
+index 77556e0..08bf44a 100644
+--- a/P2M/Sol/S_CuspForm_genusFormula_le_finrank_gamma0_weight_two.lean
++++ b/P2M/Sol/S_CuspForm_genusFormula_le_finrank_gamma0_weight_two.lean
+@@ -51,3 +51,3 @@ theorem linearIndependent_ringHom_comp_of_linearIndependent {K L : Type*} [Field
+       rw [hx', map_zero, Finsupp.zero_apply]
+-    rw [map_sum, Finsupp.finset_sum_apply] at h2
++    rw [map_sum, Finsupp.finsetSum_apply] at h2
+     rw [← h2]
+diff --git a/P2M/Sol/S_CuspForm_hasIntegralStructure_two.lean b/P2M/Sol/S_CuspForm_hasIntegralStructure_two.lean
+index 73185b8..3c4c807 100644
+--- a/P2M/Sol/S_CuspForm_hasIntegralStructure_two.lean
++++ b/P2M/Sol/S_CuspForm_hasIntegralStructure_two.lean
+@@ -112,2 +112,4 @@ theorem main (N : ℕ) [NeZero N] : CuspForm.HasIntegralStructure N 2 := by
+     CuspForm.moduleFinite_heckeAlgebra_two N ∅
++  haveI : Module.IsTorsionFree ℤ (Module.End ℂ (CuspForm (Gamma0 N) 2)) :=
++    Module.IsTorsionFree.trans ℂ
+   haveI : Module.Free ℤ (CuspForm.heckeAlgebra N 2 (∅ : Set ℕ)) :=
+diff --git a/P2M/Sol/S_CuspForm_moduleFinite_heckeAlgebra_two.lean b/P2M/Sol/S_CuspForm_moduleFinite_heckeAlgebra_two.lean
+index 90e67a4..cbf9c0a 100644
+--- a/P2M/Sol/S_CuspForm_moduleFinite_heckeAlgebra_two.lean
++++ b/P2M/Sol/S_CuspForm_moduleFinite_heckeAlgebra_two.lean
+@@ -3700,3 +3700,3 @@ theorem addGroup_fg_charModule [Group.FG G] : AddGroup.FG (CharModule G) := by
+   obtain ⟨S, hS, hSfin⟩ := Group.fg_iff.mp ‹Group.FG G›
+-  refine AddGroup.fg_def.mpr ⟨hSfin.toFinset.image (charGen G), ?_⟩
++  refine AddGroup.fg_iff'.mpr ⟨_, hSfin.toFinset.image (charGen G), rfl, ?_⟩
+   rw [eq_top_iff, ← addSubgroup_closure_range_charGen]
+diff --git a/P2M/Sol/S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic.lean b/P2M/Sol/S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic.lean
+index 2eec630..0880b8d 100644
+--- a/P2M/Sol/S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic.lean
++++ b/P2M/Sol/S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic.lean
+@@ -79,3 +79,3 @@ theorem FinFlatHopf.isLocalRing_subalgebra_of_isIntegral
+     ⟨(IsLocalRing.maximalIdeal A).comap (algebraMap (↥C) A),
+-     Ideal.isMaximal_comap_of_isIntegral_of_isMaximal _, fun P hP => ?_⟩
++     Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := ↥C) (IsLocalRing.maximalIdeal A), fun P hP => ?_⟩
+   haveI : P.IsMaximal := hP
+diff --git a/P2M/Sol/S_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection.lean b/P2M/Sol/S_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection.lean
+index 9319272..4e124c6 100644
+--- a/P2M/Sol/S_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection.lean
++++ b/P2M/Sol/S_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection.lean
+@@ -61,6 +61,6 @@ theorem tensorInclusion3_assoc_apply {B : Subalgebra F (F ⊗[R] G)}
+       = TensorProduct.assoc R G G G (tensorInclusion3' B w) := by
+-  induction w with
++  induction w using TensorProduct.induction_on with
+   | zero => simp
+   | tmul a z =>
+-      induction a with
++      induction a using TensorProduct.induction_on with
+       | zero => simp
+@@ -74,6 +74,6 @@ theorem tensorInclusion_mul {B : Subalgebra F (F ⊗[R] G)}
+     tensorInclusion B (z * w) = tensorInclusion B z * tensorInclusion B w := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => simp
+   | tmul x y =>
+-      induction w with
++      induction w using TensorProduct.induction_on with
+       | zero => simp
+@@ -93,3 +93,3 @@ theorem val_mul'_tensorInclusion {B : Subalgebra F (F ⊗[R] G)}
+       = LinearMap.mul' R G (tensorInclusion B z) := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => simp
+@@ -110,3 +110,3 @@ theorem tensorInclusion3'_rTensor_closureComul [IsDomain R] [IsPrincipalIdealRin
+       = (Coalgebra.comul (R := R) (A := G)).rTensor G (tensorInclusion B z) := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => simp
+@@ -121,3 +121,3 @@ theorem tensorInclusion3_lTensor_closureComul [IsDomain R] [IsPrincipalIdealRing
+       = (Coalgebra.comul (R := R) (A := G)).lTensor G (tensorInclusion B z) := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => simp
+@@ -131,3 +131,3 @@ theorem lTensor_val_rTensor_closureCounit {B : Subalgebra F (F ⊗[R] G)}
+       = (Coalgebra.counit (R := R) (A := G)).rTensor G (tensorInclusion B z) := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => simp
+@@ -141,3 +141,3 @@ theorem rTensor_val_lTensor_closureCounit {B : Subalgebra F (F ⊗[R] G)}
+       = (Coalgebra.counit (R := R) (A := G)).lTensor G (tensorInclusion B z) := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => simp
+@@ -253,3 +253,3 @@ theorem tensorInclusion_rTensor_closureAntipode {B : Subalgebra F (F ⊗[R] G)}
+       = (HopfAlgebra.antipode R (A := G)).rTensor G (tensorInclusion B z) := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => simp
+@@ -262,3 +262,3 @@ theorem tensorInclusion_lTensor_closureAntipode {B : Subalgebra F (F ⊗[R] G)}
+       = (HopfAlgebra.antipode R (A := G)).lTensor G (tensorInclusion B z) := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => simp
+@@ -317,3 +317,3 @@ theorem tensorInclusion_comm_apply {B : Subalgebra F (F ⊗[R] G)}
+       = TensorProduct.comm R G G (tensorInclusion B w) := by
+-  induction w with
++  induction w using TensorProduct.induction_on with
+   | zero => simp
+@@ -1735,3 +1735,3 @@ theorem G3.ratAlgClosure_fixed (c : AlgebraicClosure ℚ)
+       exact hc σ
+-  exact ⟨q, by rw [← hq]; exact (eq_ratCast _ q).trans (eq_ratCast _ q).symm⟩
++  exact ⟨q, by rw [← hq]⟩
+
+diff --git a/P2M/Sol/S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.lean b/P2M/Sol/S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.lean
+index 6c264c5..4e1b3dd 100644
+--- a/P2M/Sol/S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.lean
++++ b/P2M/Sol/S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.lean
+@@ -78,3 +78,3 @@ lemma repr_gact {ι : Type} (b : Module.Basis ι k V) (σ : K ≃ₐ[k] K) (x :
+     (b.baseChange K).repr (gact σ x) i = σ ((b.baseChange K).repr x i) := by
+-  induction x with
++  induction x using TensorProduct.induction_on with
+   | zero => simp
+@@ -119,3 +119,3 @@ def gactA (σ : K ≃ₐ[k] K) : K ⊗[k] W →ₐ[k] K ⊗[k] W :=
+ lemma gactA_eq_gact (σ : K ≃ₐ[k] K) (x : K ⊗[k] W) : gactA σ x = gact σ x := by
+-  induction x with
++  induction x using TensorProduct.induction_on with
+   | zero => simp
+@@ -126,3 +126,3 @@ lemma gactA_comp (σ τ : K ≃ₐ[k] K) (x : K ⊗[k] W) :
+     gactA σ (gactA τ x) = gactA (σ * τ) x := by
+-  induction x with
++  induction x using TensorProduct.induction_on with
+   | zero => simp
+@@ -132,3 +132,3 @@ lemma gactA_comp (σ τ : K ≃ₐ[k] K) (x : K ⊗[k] W) :
+ lemma gactA_one (x : K ⊗[k] W) : gactA (1 : K ≃ₐ[k] K) x = x := by
+-  induction x with
++  induction x using TensorProduct.induction_on with
+   | zero => simp
+@@ -449,3 +449,3 @@ theorem map_mk_mk_comul_eq_zero (S : Finset (A →ₐ[K] K))
+     intro z t s
+-    induction z with
++    induction z using TensorProduct.induction_on with
+     | zero => simp
+@@ -505,3 +505,3 @@ lemma ttComm_one_one_tmul (z : B ⊗[R] B) :
+       (((1 : S) ⊗ₜ[S] (1 : S)) ⊗ₜ[R] z) = mixer (S := S) z := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => rw [TensorProduct.tmul_zero, map_zero, map_zero]
+@@ -551,3 +551,3 @@ lemma conv_value_one_tmul {T : Type} [CommRing T] [Algebra R T] [Algebra S T]
+   rw [comul_one_tmul]
+-  induction (Coalgebra.comul (R := R) b) with
++  induction (Coalgebra.comul (R := R) b) using TensorProduct.induction_on with
+   | zero => rw [map_zero, map_zero, map_zero, map_zero, map_zero]
+@@ -1278,3 +1278,3 @@ theorem Spts_mul :
+     generalize (Coalgebra.comul (R := K) a) = z
+-    induction z with
++    induction z using TensorProduct.induction_on with
+     | zero => simp
+@@ -1366,3 +1366,3 @@ lemma lift_eq_mul'_map {S C T : Type} [CommRing S] [CommRing C] [CommRing T]
+       = LinearMap.mul' S T (TensorProduct.map f.toLinearMap g.toLinearMap z) := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => rw [map_zero, map_zero, map_zero]
+@@ -1417,3 +1417,3 @@ theorem ptEquivW_convMul (φ ψ : WithConv (G →ₐ[R] K)) :
+
+-  induction v with
++  induction v using TensorProduct.induction_on with
+   | zero =>
+@@ -1683,3 +1683,3 @@ lemma tsq_algmap_mk (z : G ⊗[R] G) :
+             (B1HI.mixer (R := R) (S := k) z)) := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => rw [map_zero, map_zero, map_zero, map_zero, map_zero]
+@@ -1740,3 +1740,3 @@ lemma exists_smul_eq_one_tmul (v : k ⊗[R] G) :
+     ∃ (s : R) (g₀ : G), s ≠ 0 ∧ s • v = (1 : k) ⊗ₜ[R] g₀ := by
+-  induction v with
++  induction v using TensorProduct.induction_on with
+   | zero => exact ⟨1, 0, one_ne_zero, by rw [smul_zero, TensorProduct.tmul_zero]⟩
+@@ -1884,3 +1884,3 @@ theorem ratAlgClosure_fixed (c : AlgebraicClosure ℚ)
+       exact hc σ
+-  exact ⟨q, by rw [← hq]; exact (eq_ratCast _ q).trans (eq_ratCast _ q).symm⟩
++  exact ⟨q, by rw [← hq]⟩
+
+diff --git a/P2M/Sol/S_LaurentSeries_exists_algHom_comp_map_eq_single.lean b/P2M/Sol/S_LaurentSeries_exists_algHom_comp_map_eq_single.lean
+index 775fa31..d12e266 100644
+--- a/P2M/Sol/S_LaurentSeries_exists_algHom_comp_map_eq_single.lean
++++ b/P2M/Sol/S_LaurentSeries_exists_algHom_comp_map_eq_single.lean
+@@ -41,3 +41,3 @@ theorem exists_isRoot_and_constantCoeff_eq {K : Type*} [Field K]
+   have tfae := HenselianLocalRing.TFAE (PowerSeries K)
+-  have h3 := tfae.out 0 2
++  have h3 := tfae.out 1 3
+   have H := h3.mp inferInstance PowerSeries.constantCoeff surjective_constantCoeff f hf a₀
+diff --git a/P2M/Sol/S_Matrix_SpecialLinearGroup_finrank_addMonoidHom_add_card_orbitRelQuotient_S_ST_le_index_add_one.lean b/P2M/Sol/S_Matrix_SpecialLinearGroup_finrank_addMonoidHom_add_card_orbitRelQuotient_S_ST_le_index_add_one.lean
+index 585d69a..0d2b89b 100644
+--- a/P2M/Sol/S_Matrix_SpecialLinearGroup_finrank_addMonoidHom_add_card_orbitRelQuotient_S_ST_le_index_add_one.lean
++++ b/P2M/Sol/S_Matrix_SpecialLinearGroup_finrank_addMonoidHom_add_card_orbitRelQuotient_S_ST_le_index_add_one.lean
+@@ -44,3 +44,3 @@ theorem fg_Gp : Group.FG Gp := by
+   classical
+-  exact ⟨⟨{σ, υ}, by rw [Finset.coe_insert, Finset.coe_singleton]; exact closure_σ_υ⟩⟩
++  exact Group.isMulFG_iff.mpr ⟨{σ, υ}, by rw [Finset.coe_insert, Finset.coe_singleton]; exact closure_σ_υ⟩
+
+@@ -291,3 +291,3 @@ theorem moduleFinite_hom [(Hm Γ).FiniteIndex] : Module.Finite K (Additive (Hm
+   haveI hΓ : Group.FG (Hm Γ) := Subgroup.fg_of_index_ne_zero _
+-  obtain ⟨s, hs⟩ := hΓ.out
++  obtain ⟨s, hs⟩ := Group.exists_of_isMulFG (Hm Γ)
+   let ev : (Additive (Hm Γ) →+ K) →ₗ[K] (s → K) :=
+diff --git a/P2M/Sol/S_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero.lean b/P2M/Sol/S_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero.lean
+index ddefdca..05432c5 100644
+--- a/P2M/Sol/S_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero.lean
++++ b/P2M/Sol/S_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero.lean
+@@ -602,3 +602,3 @@ theorem mem_map_ker_iff (x : B) :
+       have hp'' : ∀ i, red' (p.coeff i) = 0 := fun i => by
+-        have := congrArg (fun q => Polynomial.coeff q i) (RingHom.mem_ker.1 (show p ∈ RingHom.ker (mapRingHom red') from hp))
++        have := congrArg (fun q => q.coeff i) (RingHom.mem_ker.1 (show p ∈ RingHom.ker (mapRingHom red') from hp))
+         simpa [coeff_map] using this
+@@ -738,8 +738,8 @@ theorem exists_eq_const_mul_of_mem_redKer (r : modularRing N A.toSubring)
+     (by
+-      show (IntermediateField.adjoin k {redRes A.toSubring (redS A red) (modularRing N A.toSubring)
+-          (modularRing_le_integralCoeffs N A.toSubring) (jR N A)}).relfinrank
+-        (IntermediateField.adjoin k {redRes A.toSubring (redS A red) (modularRing N A.toSubring)
+-          (modularRing_le_integralCoeffs N A.toSubring) (jR N A),
+-          redRes A.toSubring (redS A red) (modularRing N A.toSubring)
+-          (modularRing_le_integralCoeffs N A.toSubring) (jNR N A)}) = _
++      show (IntermediateField.adjoin k {(redRes A.toSubring (redS A red) (modularRing N A.toSubring)
++          (modularRing_le_integralCoeffs N A.toSubring) (jR N A))}).relfinrank
++        (IntermediateField.adjoin k {(redRes A.toSubring (redS A red) (modularRing N A.toSubring)
++          (modularRing_le_integralCoeffs N A.toSubring) (jR N A)),
++          (redRes A.toSubring (redS A red) (modularRing N A.toSubring)
++            (modularRing_le_integralCoeffs N A.toSubring) (jNR N A))}) = _
+       rw [redRes_jR, redRes_jNR, natDegree_map_phi]
+diff --git a/P2M/Sol/S_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero_inv.lean b/P2M/Sol/S_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero_inv.lean
+index ce6becb..6dbb4eb 100644
+--- a/P2M/Sol/S_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero_inv.lean
++++ b/P2M/Sol/S_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero_inv.lean
+@@ -650,3 +650,3 @@ theorem mem_map_ker_iff (x : B) :
+       have hp'' : ∀ i, red' (p.coeff i) = 0 := fun i => by
+-        have := congrArg (fun q => Polynomial.coeff q i) (RingHom.mem_ker.1 (show p ∈ RingHom.ker (mapRingHom red') from hp))
++        have := congrArg (fun q => q.coeff i) (RingHom.mem_ker.1 (show p ∈ RingHom.ker (mapRingHom red') from hp))
+         simpa [coeff_map] using this
+diff --git a/P2M/Sol/S_ModularCurve_CharPModel_exists_eq_const_mul_of_redHom_eq_zero.lean b/P2M/Sol/S_ModularCurve_CharPModel_exists_eq_const_mul_of_redHom_eq_zero.lean
+index 64de435..660ce6c 100644
+--- a/P2M/Sol/S_ModularCurve_CharPModel_exists_eq_const_mul_of_redHom_eq_zero.lean
++++ b/P2M/Sol/S_ModularCurve_CharPModel_exists_eq_const_mul_of_redHom_eq_zero.lean
+@@ -152,3 +152,3 @@ theorem linearIndependent_pow_of_transcendental {x : E} (hx : Transcendental k x
+     rw [hp, Polynomial.finsetSum_coeff]
+-    simp only [Polynomial.coeff_monomial]
++    simp only [Polynomial.coeff_monomial, Finsupp.single_apply]
+     rw [Finset.sum_ite_eq' s i g, if_pos hi]
+diff --git a/P2M/Sol/S_ModularCurve_CharPModel_ker_eq_map_of_hasGoingDown.lean b/P2M/Sol/S_ModularCurve_CharPModel_ker_eq_map_of_hasGoingDown.lean
+index 6f41e41..caee1f6 100644
+--- a/P2M/Sol/S_ModularCurve_CharPModel_ker_eq_map_of_hasGoingDown.lean
++++ b/P2M/Sol/S_ModularCurve_CharPModel_ker_eq_map_of_hasGoingDown.lean
+@@ -76,3 +76,3 @@ theorem prime_over_eq_ker [Algebra.IsIntegral P₀ B] (π : B →+* κ) (𝔭₀
+       ((Set.mem_diff _).2 ⟨hr, hrK⟩) (hintR r)
+-    rw [hcomapKR, hcomapPR] at hlt
++    rw [Ideal.under_def, Ideal.under_def, hcomapKR, hcomapPR] at hlt
+     exact lt_irrefl _ hlt
+@@ -92,3 +92,3 @@ theorem prime_over_eq_ker [Algebra.IsIntegral P₀ B] (π : B →+* κ) (𝔭₀
+     (Algebra.IsIntegral.isIntegral (R := P₀) b)
+-  rw [hP, hK] at hlt
++  rw [Ideal.under_def, Ideal.under_def, hP, hK] at hlt
+   exact lt_irrefl _ hlt
+diff --git a/P2M/Sol/S_ModularCurve_CharPReduction_mem_modularLocalized_of_eval2_monic.lean b/P2M/Sol/S_ModularCurve_CharPReduction_mem_modularLocalized_of_eval2_monic.lean
+index f33847d..3b6f3c0 100644
+--- a/P2M/Sol/S_ModularCurve_CharPReduction_mem_modularLocalized_of_eval2_monic.lean
++++ b/P2M/Sol/S_ModularCurve_CharPReduction_mem_modularLocalized_of_eval2_monic.lean
+@@ -395,3 +395,3 @@ private theorem linearIndependent_pow_of_transcendental {x : E} (hx : Transcende
+     rw [hp, Polynomial.finsetSum_coeff]
+-    simp only [Polynomial.coeff_monomial]
++    simp only [Polynomial.coeff_monomial, Finsupp.single_apply]
+     rw [Finset.sum_ite_eq' s i g, if_pos hi]
+@@ -826,3 +826,2 @@ private theorem hrel_modular (data : ModularPolynomialData N) :
+   convert h using 2
+-  · rfl
+   apply Polynomial.ringHom_ext
+diff --git a/P2M/Sol/S_ModularCurve_IgusaScheme_exists_eq_algebraMap_of_mem_chartAlgFin_of_mem_chartAlgInf.lean b/P2M/Sol/S_ModularCurve_IgusaScheme_exists_eq_algebraMap_of_mem_chartAlgFin_of_mem_chartAlgInf.lean
+index 667f0f2..6dd8903 100644
+--- a/P2M/Sol/S_ModularCurve_IgusaScheme_exists_eq_algebraMap_of_mem_chartAlgFin_of_mem_chartAlgInf.lean
++++ b/P2M/Sol/S_ModularCurve_IgusaScheme_exists_eq_algebraMap_of_mem_chartAlgFin_of_mem_chartAlgInf.lean
+@@ -43,3 +43,2 @@ theorem mem_valuationSubring_of_mem_chartAlg {S : Set F} {x : F} (hx : x ∈ cha
+     rfl
+-    rfl
+   haveI : IsIntegrallyClosedIn V F := inferInstanceAs (IsIntegrallyClosedIn V F)
+@@ -102,3 +101,3 @@ theorem exists_eq_algebraMap {x : F} (hx0 : x ∈ chartAlgFin N ℓ) (hx1 : x
+     rw [hxc] at hint
+-    exact (isIntegral_algebraMap_iff (algebraMap ℚ F).injective).mp hint
++    exact isIntegral_algebraMap_iff.mp hint
+   haveI := GaloisRep.isFractionRing_ratLocalizedAt ℓ
+diff --git a/P2M/Sol/S_ModularCurve_IgusaScheme_exists_fibreModel_cuspChart_of_chartAlg.lean b/P2M/Sol/S_ModularCurve_IgusaScheme_exists_fibreModel_cuspChart_of_chartAlg.lean
+index 888966b..d7a1258 100644
+--- a/P2M/Sol/S_ModularCurve_IgusaScheme_exists_fibreModel_cuspChart_of_chartAlg.lean
++++ b/P2M/Sol/S_ModularCurve_IgusaScheme_exists_fibreModel_cuspChart_of_chartAlg.lean
+@@ -590,3 +590,3 @@ private theorem aeval_cast_coeff_eq (N : ℕ) [NeZero N] (data : ModularPolynomi
+     have hcoeff : incRK ((minpoly (Algebra.adjoin ℚ ({jq} : Set (LaurentSeries ℚ))) (jqN N)).coeff i) = evalAtJGen (data.Φ.coeff i) := by
+-      have := congrArg (fun p => Polynomial.coeff p i) (map_incRK_minpoly_eq N data hirr)
++      have := congrArg (fun p => p.coeff i) (map_incRK_minpoly_eq N data hirr)
+       simpa [Polynomial.coeff_map, ModularPolynomialData.toAdjoin] using this
+diff --git a/P2M/Sol/S_ModularCurve_IgusaScheme_exists_fibreModel_cuspChart_of_chartAlg_of_lift.lean b/P2M/Sol/S_ModularCurve_IgusaScheme_exists_fibreModel_cuspChart_of_chartAlg_of_lift.lean
+index f1d4c46..99fa271 100644
+--- a/P2M/Sol/S_ModularCurve_IgusaScheme_exists_fibreModel_cuspChart_of_chartAlg_of_lift.lean
++++ b/P2M/Sol/S_ModularCurve_IgusaScheme_exists_fibreModel_cuspChart_of_chartAlg_of_lift.lean
+@@ -590,3 +590,3 @@ private theorem aeval_cast_coeff_eq (N : ℕ) [NeZero N] (data : ModularPolynomi
+     have hcoeff : incRK ((minpoly (Algebra.adjoin ℚ ({jq} : Set (LaurentSeries ℚ))) (jqN N)).coeff i) = evalAtJGen (data.Φ.coeff i) := by
+-      have := congrArg (fun p => Polynomial.coeff p i) (map_incRK_minpoly_eq N data hirr)
++      have := congrArg (fun p => p.coeff i) (map_incRK_minpoly_eq N data hirr)
+       simpa [Polynomial.coeff_map, ModularPolynomialData.toAdjoin] using this
+diff --git a/P2M/Sol/S_ModularCurve_IgusaScheme_exists_genericFibreIso_chartPin_and_galoisCompat.lean b/P2M/Sol/S_ModularCurve_IgusaScheme_exists_genericFibreIso_chartPin_and_galoisCompat.lean
+index 479b956..e6e4c9e 100644
+--- a/P2M/Sol/S_ModularCurve_IgusaScheme_exists_genericFibreIso_chartPin_and_galoisCompat.lean
++++ b/P2M/Sol/S_ModularCurve_IgusaScheme_exists_genericFibreIso_chartPin_and_galoisCompat.lean
+@@ -959,3 +959,3 @@ private theorem ofHeightOneSpectrum_eq_smul (hs : arithmeticRingAut F₀ g s = s
+     (primeEquivChartPlaces L s).symm_apply_apply 𝔭
+-  have key := prime_smul F₀ g hs (mem_ofHeightOneSpectrum L s 𝔭)
++  have key := prime_smul F₀ g hs (v := Place.ofHeightOneSpectrum (K := L) 𝔭) (mem_ofHeightOneSpectrum L s 𝔭)
+   rw [h𝔭, ← h] at key
+diff --git a/P2M/Sol/S_ModularCurve_IgusaScheme_exists_genericFibreIso_galoisCompat_of_algEquiv_chartAlg_chartRing.lean b/P2M/Sol/S_ModularCurve_IgusaScheme_exists_genericFibreIso_galoisCompat_of_algEquiv_chartAlg_chartRing.lean
+index a85afe6..426dd38 100644
+--- a/P2M/Sol/S_ModularCurve_IgusaScheme_exists_genericFibreIso_galoisCompat_of_algEquiv_chartAlg_chartRing.lean
++++ b/P2M/Sol/S_ModularCurve_IgusaScheme_exists_genericFibreIso_galoisCompat_of_algEquiv_chartAlg_chartRing.lean
+@@ -959,3 +959,3 @@ private theorem ofHeightOneSpectrum_eq_smul (hs : arithmeticRingAut F₀ g s = s
+     (primeEquivChartPlaces L s).symm_apply_apply 𝔭
+-  have key := prime_smul F₀ g hs (mem_ofHeightOneSpectrum L s 𝔭)
++  have key := prime_smul F₀ g hs (v := Place.ofHeightOneSpectrum (K := L) 𝔭) (mem_ofHeightOneSpectrum L s 𝔭)
+   rw [h𝔭, ← h] at key
+diff --git a/P2M/Sol/S_ModularCurve_IgusaScheme_exists_spBase_and_cuspChart_centrePin_of_genericFibre_iso_ofGenerator.lean b/P2M/Sol/S_ModularCurve_IgusaScheme_exists_spBase_and_cuspChart_centrePin_of_genericFibre_iso_ofGenerator.lean
+index 482f5a0..4ec9f03 100644
+--- a/P2M/Sol/S_ModularCurve_IgusaScheme_exists_spBase_and_cuspChart_centrePin_of_genericFibre_iso_ofGenerator.lean
++++ b/P2M/Sol/S_ModularCurve_IgusaScheme_exists_spBase_and_cuspChart_centrePin_of_genericFibre_iso_ofGenerator.lean
+@@ -349,5 +349,10 @@ scoped instance fact_jt_ne_zero : Fact (jt p A ≠ 0) := ⟨jt_ne_zero p A⟩
+
+-theorem transcendental_jt : Transcendental (ResidueField ↥A) (jt p A) := fun h =>
+-  transcendental_jqModC (ResidueField ↥A)
+-    ((isAlgebraic_algHom_iff (modularFunctionFieldFullC (ResidueField ↥A) p).val Subtype.val_injective).mpr h)
++private theorem transcendental_subtype {K F : Type*} [Field K] [Field F] [Algebra K F]
++    (E : IntermediateField K F) {x : F} (hx : x ∈ E) (ht : Transcendental K x) :
++    Transcendental K (⟨x, hx⟩ : E) :=
++  fun h => ht (IsAlgebraic.algHom E.val h)
++
++theorem transcendental_jt : Transcendental (ResidueField ↥A) (jt p A) :=
++  transcendental_subtype _ (jqModC_mem_full (ResidueField ↥A) p)
++    (transcendental_jqModC (ResidueField ↥A))
+
+diff --git a/P2M/Sol/S_ModularCurve_IgusaScheme_isReduced_chartAlgFin_tensor.lean b/P2M/Sol/S_ModularCurve_IgusaScheme_isReduced_chartAlgFin_tensor.lean
+index 8bfa9a6..a5f5ece 100644
+--- a/P2M/Sol/S_ModularCurve_IgusaScheme_isReduced_chartAlgFin_tensor.lean
++++ b/P2M/Sol/S_ModularCurve_IgusaScheme_isReduced_chartAlgFin_tensor.lean
+@@ -367,3 +367,3 @@ theorem psiR_ne_zero_of_not_mem {s : jRing N ℓ} (hs : s ∉ gaussPrime N ℓ)
+     have hn : psiZL ℓ (p.coeff n) = 0 := by
+-      have := congrArg (fun q => Polynomial.coeff q n) h
++      have := congrArg (fun q => q.coeff n) h
+       simpa [Polynomial.coeff_map] using this
+@@ -602,18 +602,2 @@ scoped instance isNoetherianRing_chartAlgFin : IsNoetherianRing (chartAlgFin N
+
+-theorem isReduced_chartAlgFin_quotient_span_natCast (hℓN : ¬ ℓ ∣ N) :
+-    IsReduced (↥(chartAlgFin N ℓ) ⧸ Ideal.span {((ℓ : ℕ) : ↥(chartAlgFin N ℓ))}) := by
+-  haveI : IsIntegrallyClosed (chartAlgFin N ℓ) := isIntegrallyClosed_chartAlgFin N ℓ
+-  have h1 : (1 : jRing N ℓ) ∉ Ideal.span {(ℓ : jRing N ℓ)} :=
+-    (Ideal.ne_top_iff_one _).mp (isPrime_gaussPrime N ℓ).ne_top
+-  have key := IsIntegrallyClosed.isReduced_quotient_span_singleton_of_squarefree_minpoly
+-    (R := jRing N ℓ) (A := chartAlgFin N ℓ) (O := GaussRing N ℓ) (F := FN)
+-    (p := (ℓ : jRing N ℓ)) (isPrime_gaussPrime N ℓ) (natCast_ell_ne_zero_jRing N ℓ)
+-    (irreducible_algebraMap_natCast_gaussRing N ℓ) (exists_mul_mem_of_gaussRing N ℓ)
+-    (α := jNFull N) (isIntegral_gaussRing_jNFull N ℓ)
+-    ⟨1, h1, ⟨jNFull N, jNFull_mem_chartAlgFin N ℓ⟩, by simp⟩
+-    (Polynomial.squarefree_map_mk_of_squarefree_map (isMaximal_span_algebraMap_ell N ℓ)
+-      (psi N ℓ) (psi_mem_ker N ℓ) (squarefree_minpoly_map_psi N ℓ hℓN))
+-    (exists_pow_ell_mul_mem_adjoin_gaussRing N ℓ)
+-  first | exact key | simpa [map_natCast] using key
+-
+ end IgusaScheme
+@@ -943,26 +927,2 @@ theorem jInvElt_pow_notMem (M : ℕ) : jInvElt N ℓ ^ M ∉ Ideal.span {(ℓ :
+
+-theorem isReduced_chartAlgInf_quotient_span_natCast (hℓN : ¬ ℓ ∣ N) :
+-    IsReduced (↥(chartAlgInf N ℓ) ⧸ Ideal.span {((ℓ : ℕ) : ↥(chartAlgInf N ℓ))}) := by
+-  haveI : IsIntegrallyClosed (chartAlgInf N ℓ) := isIntegrallyClosed_chartAlgInf N ℓ
+-  obtain ⟨data⟩ := nonempty_modularPolynomialData N
+-  have e : algebraMap (jInvRing N ℓ) (GaussRing N ℓ) (ℓ : jInvRing N ℓ) =
+-      algebraMap (jRing N ℓ) (GaussRing N ℓ) (ℓ : jRing N ℓ) := by rw [map_natCast, map_natCast]
+-  have hpO := irreducible_algebraMap_natCast_gaussRing N ℓ
+-  rw [← e] at hpO
+-  have hsq := Polynomial.squarefree_map_mk_of_squarefree_map (O := GaussRing N ℓ) (L := RatFunc 𝔽)
+-    (f := minpoly (GaussRing N ℓ) (jNFull N)) (isMaximal_span_algebraMap_ell N ℓ)
+-    (psi N ℓ) (psi_mem_ker N ℓ) (squarefree_minpoly_map_psi N ℓ hℓN)
+-  rw [← e] at hsq
+-  have hgen := exists_pow_ell_mul_mem_adjoin_gaussRing N ℓ
+-  rw [← e] at hgen
+-  have key := IsIntegrallyClosed.isReduced_quotient_span_singleton_of_squarefree_minpoly
+-    (R := jInvRing N ℓ) (A := chartAlgInf N ℓ) (O := GaussRing N ℓ) (F := FN)
+-    (p := (ℓ : jInvRing N ℓ)) (isPrime_span_natCast_jInvRing N ℓ) (natCast_ell_ne_zero_jInvRing N ℓ)
+-    hpO (exists_mul_mem_of_gaussRing_inv N ℓ)
+-    (α := jNFull N) (isIntegral_gaussRing_jNFull N ℓ)
+-    ⟨jInvElt N ℓ ^ coeffDegBound N data, jInvElt_pow_notMem N ℓ _,
+-      ⟨_, jInv_pow_mul_jNFull_mem_chartAlgInf N ℓ data⟩, by simp [jInvElt]⟩
+-    hsq hgen
+-  first | exact key | simpa [map_natCast] using key
+-
+ end IgusaScheme
+@@ -1117,4 +1077,3 @@ theorem isReduced_chartAlgInf_tensor (hℓN : ¬ ℓ ∣ N)
+     simpa [jInvElt] using jInv_pow_mul_jNFull_mem_chartAlgInf N ℓ data
+-  have hmax : (Ideal.span {algebraMap (jInvRing N ℓ) (GaussRing N ℓ)
+-      (algebraMap ℤℓ (jInvRing N ℓ) ℓ)}).IsMaximal := by
++  have hmax : (Ideal.span {algebraMap (jInvRing N ℓ) (GaussRing N ℓ) (algebraMap ℤℓ (jInvRing N ℓ) ℓ)}).IsMaximal := by
+     rw [e]
+@@ -1139,2 +1098,35 @@ theorem isReduced_chartAlgInf_tensor (hℓN : ¬ ℓ ∣ N)
+
++private theorem reduced_natCast_of_tensor {R A : Type} [CommRing R] [CommRing A] [Algebra R A]
++    (f : R →+* ZMod ℓ) (hs : Function.Surjective f)
++    (hk : RingHom.ker f = Ideal.span {(ℓ : R)})
++    (hr : letI : Algebra R (ZMod ℓ) := f.toAlgebra
++          IsReduced ((ZMod ℓ) ⊗[R] A)) : IsReduced (A ⧸ Ideal.span {(ℓ : A)}) := by
++  letI : Algebra R (ZMod ℓ) := f.toAlgebra
++  let I := Ideal.span {(ℓ : R)}
++  let e : (R ⧸ I) ≃ₐ[R] ZMod ℓ :=
++    AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq hk.symm).trans
++      (RingHom.quotientKerEquivOfSurjective hs)) (fun _ => rfl)
++  let e' : ZMod ℓ ⊗[R] A ≃ₐ[R] A ⧸ I.map (algebraMap R A) :=
++    (Algebra.TensorProduct.congr e.symm AlgEquiv.refl).trans
++      ((Algebra.TensorProduct.comm R _ A).trans
++        ((Algebra.TensorProduct.quotIdealMapEquivTensorQuot A I).symm.restrictScalars R))
++  have hI : I.map (algebraMap R A) = Ideal.span {(ℓ : A)} := by
++    rw [Ideal.map_span, Set.image_singleton, map_natCast]
++  rw [← hI]
++  letI : IsReduced (ZMod ℓ ⊗[R] A) := hr
++  exact isReduced_of_injective e'.symm e'.symm.injective
++
++
++theorem isReduced_chartAlgFin_quotient_span_natCast (hℓN : ¬ ℓ ∣ N) :
++    IsReduced (↥(chartAlgFin N ℓ) ⧸ Ideal.span {((ℓ : ℕ) : ↥(chartAlgFin N ℓ))}) := by
++  letI : Algebra ℤℓ (ZMod ℓ) := (zlToZMod ℓ).toAlgebra
++  exact reduced_natCast_of_tensor ℓ (zlToZMod ℓ) (zlToZMod_surjective ℓ)
++    (ker_zlToZMod ℓ) (isReduced_chartAlgFin_tensor N ℓ hℓN (ZMod ℓ))
++
++theorem isReduced_chartAlgInf_quotient_span_natCast (hℓN : ¬ ℓ ∣ N) :
++    IsReduced (↥(chartAlgInf N ℓ) ⧸ Ideal.span {((ℓ : ℕ) : ↥(chartAlgInf N ℓ))}) := by
++  letI : Algebra ℤℓ (ZMod ℓ) := (zlToZMod ℓ).toAlgebra
++  exact reduced_natCast_of_tensor ℓ (zlToZMod ℓ) (zlToZMod_surjective ℓ)
++    (ker_zlToZMod ℓ) (isReduced_chartAlgInf_tensor N ℓ hℓN (ZMod ℓ))
++
+ end IgusaScheme
+diff --git a/P2M/Sol/S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.lean b/P2M/Sol/S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.lean
+index 0fb5041..0dd5147 100644
+--- a/P2M/Sol/S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.lean
++++ b/P2M/Sol/S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.lean
+@@ -367,3 +367,3 @@ theorem psiR_ne_zero_of_not_mem {s : jRing N ℓ} (hs : s ∉ gaussPrime N ℓ)
+     have hn : psiZL ℓ (p.coeff n) = 0 := by
+-      have := congrArg (fun q => Polynomial.coeff q n) h
++      have := congrArg (fun q => q.coeff n) h
+       simpa [Polynomial.coeff_map] using this
+@@ -602,18 +602,2 @@ scoped instance isNoetherianRing_chartAlgFin : IsNoetherianRing (chartAlgFin N
+
+-theorem isReduced_chartAlgFin_quotient_span_natCast (hℓN : ¬ ℓ ∣ N) :
+-    IsReduced (↥(chartAlgFin N ℓ) ⧸ Ideal.span {((ℓ : ℕ) : ↥(chartAlgFin N ℓ))}) := by
+-  haveI : IsIntegrallyClosed (chartAlgFin N ℓ) := isIntegrallyClosed_chartAlgFin N ℓ
+-  have h1 : (1 : jRing N ℓ) ∉ Ideal.span {(ℓ : jRing N ℓ)} :=
+-    (Ideal.ne_top_iff_one _).mp (isPrime_gaussPrime N ℓ).ne_top
+-  have key := IsIntegrallyClosed.isReduced_quotient_span_singleton_of_squarefree_minpoly
+-    (R := jRing N ℓ) (A := chartAlgFin N ℓ) (O := GaussRing N ℓ) (F := FN)
+-    (p := (ℓ : jRing N ℓ)) (isPrime_gaussPrime N ℓ) (natCast_ell_ne_zero_jRing N ℓ)
+-    (irreducible_algebraMap_natCast_gaussRing N ℓ) (exists_mul_mem_of_gaussRing N ℓ)
+-    (α := jNFull N) (isIntegral_gaussRing_jNFull N ℓ)
+-    ⟨1, h1, ⟨jNFull N, jNFull_mem_chartAlgFin N ℓ⟩, by simp⟩
+-    (Polynomial.squarefree_map_mk_of_squarefree_map (isMaximal_span_algebraMap_ell N ℓ)
+-      (psi N ℓ) (psi_mem_ker N ℓ) (squarefree_minpoly_map_psi N ℓ hℓN))
+-    (exists_pow_ell_mul_mem_adjoin_gaussRing N ℓ)
+-  first | exact key | simpa [map_natCast] using key
+-
+ end IgusaScheme
+@@ -943,26 +927,2 @@ theorem jInvElt_pow_notMem (M : ℕ) : jInvElt N ℓ ^ M ∉ Ideal.span {(ℓ :
+
+-theorem isReduced_chartAlgInf_quotient_span_natCast (hℓN : ¬ ℓ ∣ N) :
+-    IsReduced (↥(chartAlgInf N ℓ) ⧸ Ideal.span {((ℓ : ℕ) : ↥(chartAlgInf N ℓ))}) := by
+-  haveI : IsIntegrallyClosed (chartAlgInf N ℓ) := isIntegrallyClosed_chartAlgInf N ℓ
+-  obtain ⟨data⟩ := nonempty_modularPolynomialData N
+-  have e : algebraMap (jInvRing N ℓ) (GaussRing N ℓ) (ℓ : jInvRing N ℓ) =
+-      algebraMap (jRing N ℓ) (GaussRing N ℓ) (ℓ : jRing N ℓ) := by rw [map_natCast, map_natCast]
+-  have hpO := irreducible_algebraMap_natCast_gaussRing N ℓ
+-  rw [← e] at hpO
+-  have hsq := Polynomial.squarefree_map_mk_of_squarefree_map (O := GaussRing N ℓ) (L := RatFunc 𝔽)
+-    (f := minpoly (GaussRing N ℓ) (jNFull N)) (isMaximal_span_algebraMap_ell N ℓ)
+-    (psi N ℓ) (psi_mem_ker N ℓ) (squarefree_minpoly_map_psi N ℓ hℓN)
+-  rw [← e] at hsq
+-  have hgen := exists_pow_ell_mul_mem_adjoin_gaussRing N ℓ
+-  rw [← e] at hgen
+-  have key := IsIntegrallyClosed.isReduced_quotient_span_singleton_of_squarefree_minpoly
+-    (R := jInvRing N ℓ) (A := chartAlgInf N ℓ) (O := GaussRing N ℓ) (F := FN)
+-    (p := (ℓ : jInvRing N ℓ)) (isPrime_span_natCast_jInvRing N ℓ) (natCast_ell_ne_zero_jInvRing N ℓ)
+-    hpO (exists_mul_mem_of_gaussRing_inv N ℓ)
+-    (α := jNFull N) (isIntegral_gaussRing_jNFull N ℓ)
+-    ⟨jInvElt N ℓ ^ coeffDegBound N data, jInvElt_pow_notMem N ℓ _,
+-      ⟨_, jInv_pow_mul_jNFull_mem_chartAlgInf N ℓ data⟩, by simp [jInvElt]⟩
+-    hsq hgen
+-  first | exact key | simpa [map_natCast] using key
+-
+ end IgusaScheme
+@@ -1117,4 +1077,3 @@ theorem isReduced_chartAlgInf_tensor (hℓN : ¬ ℓ ∣ N)
+     simpa [jInvElt] using jInv_pow_mul_jNFull_mem_chartAlgInf N ℓ data
+-  have hmax : (Ideal.span {algebraMap (jInvRing N ℓ) (GaussRing N ℓ)
+-      (algebraMap ℤℓ (jInvRing N ℓ) ℓ)}).IsMaximal := by
++  have hmax : (Ideal.span {algebraMap (jInvRing N ℓ) (GaussRing N ℓ) (algebraMap ℤℓ (jInvRing N ℓ) ℓ)}).IsMaximal := by
+     rw [e]
+@@ -1139,2 +1098,35 @@ theorem isReduced_chartAlgInf_tensor (hℓN : ¬ ℓ ∣ N)
+
++private theorem reduced_natCast_of_tensor {R A : Type} [CommRing R] [CommRing A] [Algebra R A]
++    (f : R →+* ZMod ℓ) (hs : Function.Surjective f)
++    (hk : RingHom.ker f = Ideal.span {(ℓ : R)})
++    (hr : letI : Algebra R (ZMod ℓ) := f.toAlgebra
++          IsReduced ((ZMod ℓ) ⊗[R] A)) : IsReduced (A ⧸ Ideal.span {(ℓ : A)}) := by
++  letI : Algebra R (ZMod ℓ) := f.toAlgebra
++  let I := Ideal.span {(ℓ : R)}
++  let e : (R ⧸ I) ≃ₐ[R] ZMod ℓ :=
++    AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq hk.symm).trans
++      (RingHom.quotientKerEquivOfSurjective hs)) (fun _ => rfl)
++  let e' : ZMod ℓ ⊗[R] A ≃ₐ[R] A ⧸ I.map (algebraMap R A) :=
++    (Algebra.TensorProduct.congr e.symm AlgEquiv.refl).trans
++      ((Algebra.TensorProduct.comm R _ A).trans
++        ((Algebra.TensorProduct.quotIdealMapEquivTensorQuot A I).symm.restrictScalars R))
++  have hI : I.map (algebraMap R A) = Ideal.span {(ℓ : A)} := by
++    rw [Ideal.map_span, Set.image_singleton, map_natCast]
++  rw [← hI]
++  letI : IsReduced (ZMod ℓ ⊗[R] A) := hr
++  exact isReduced_of_injective e'.symm e'.symm.injective
++
++
++theorem isReduced_chartAlgFin_quotient_span_natCast (hℓN : ¬ ℓ ∣ N) :
++    IsReduced (↥(chartAlgFin N ℓ) ⧸ Ideal.span {((ℓ : ℕ) : ↥(chartAlgFin N ℓ))}) := by
++  letI : Algebra ℤℓ (ZMod ℓ) := (zlToZMod ℓ).toAlgebra
++  exact reduced_natCast_of_tensor ℓ (zlToZMod ℓ) (zlToZMod_surjective ℓ)
++    (ker_zlToZMod ℓ) (isReduced_chartAlgFin_tensor N ℓ hℓN (ZMod ℓ))
++
++theorem isReduced_chartAlgInf_quotient_span_natCast (hℓN : ¬ ℓ ∣ N) :
++    IsReduced (↥(chartAlgInf N ℓ) ⧸ Ideal.span {((ℓ : ℕ) : ↥(chartAlgInf N ℓ))}) := by
++  letI : Algebra ℤℓ (ZMod ℓ) := (zlToZMod ℓ).toAlgebra
++  exact reduced_natCast_of_tensor ℓ (zlToZMod ℓ) (zlToZMod_surjective ℓ)
++    (ker_zlToZMod ℓ) (isReduced_chartAlgInf_tensor N ℓ hℓN (ZMod ℓ))
++
+ end IgusaScheme
+diff --git a/P2M/Sol/S_ModularCurve_JZero_divisible.lean b/P2M/Sol/S_ModularCurve_JZero_divisible.lean
+index f9f8576..d738537 100644
+--- a/P2M/Sol/S_ModularCurve_JZero_divisible.lean
++++ b/P2M/Sol/S_ModularCurve_JZero_divisible.lean
+@@ -249,3 +249,3 @@ theorem conorm_apply (D : Divisor Qb (FQ M)) : conorm M D = Finsupp.mapDomain (l
+   rw [conorm_apply]
+-  exact Finsupp.mapDomain_apply (liftPlace_injective M) D v
++  exact Finsupp.mapDomain_apply_of_injective (liftPlace_injective M) D v
+
+diff --git a/P2M/Sol/S_ModularCurve_JZero_isOpen_stabilizer.lean b/P2M/Sol/S_ModularCurve_JZero_isOpen_stabilizer.lean
+index d6c3d08..a961f14 100644
+--- a/P2M/Sol/S_ModularCurve_JZero_isOpen_stabilizer.lean
++++ b/P2M/Sol/S_ModularCurve_JZero_isOpen_stabilizer.lean
+@@ -337,4 +337,2 @@ noncomputable local instance instIsAlgebraicQbarCuspidalLiftModular :
+   convert h using 2
+-  rfl
+-  rfl
+
+@@ -481,4 +479,2 @@ noncomputable local instance instIsAlgebraicQbarModularPicardDescent :
+   convert h using 2
+-  rfl
+-  rfl
+
+@@ -627,3 +623,3 @@ theorem semilinear_smul_divisor_eq_self_of_forall_support {g : SemilinearAut K F
+   have hcongr : Finsupp.mapDomain (g • ·) D = Finsupp.mapDomain id D :=
+-    Finsupp.mapDomain_congr h
++    Finsupp.mapDomain_congr rfl h
+   rw [hcongr, Finsupp.mapDomain_id]
+@@ -699,4 +695,2 @@ noncomputable local instance instIsAlgebraicQbarPlaceFodFibre :
+   convert h using 2
+-  rfl
+-  rfl
+
+diff --git a/P2M/Sol/S_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0.lean b/P2M/Sol/S_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0.lean
+index 04e3125..54078ca 100644
+--- a/P2M/Sol/S_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0.lean
++++ b/P2M/Sol/S_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0.lean
+@@ -4,2 +4,3 @@ import Mathlib.Analysis.Complex.HasPrimitives
+ import Mathlib.NumberTheory.ModularForms.QExpansion
++import Mathlib.NumberTheory.ModularForms.NormTrace
+ import P2M.Util
+diff --git a/P2M/Sol/S_ModularCurve_Period_moduleFinite_addMonoidHom_gamma0_complex.lean b/P2M/Sol/S_ModularCurve_Period_moduleFinite_addMonoidHom_gamma0_complex.lean
+index 5c6e8a0..fbd9723 100644
+--- a/P2M/Sol/S_ModularCurve_Period_moduleFinite_addMonoidHom_gamma0_complex.lean
++++ b/P2M/Sol/S_ModularCurve_Period_moduleFinite_addMonoidHom_gamma0_complex.lean
+@@ -10,5 +10,4 @@ theorem ModularCurve.Period.fg_gamma0 (N : ℕ) [NeZero N] : Group.FG (Gamma0 N)
+   classical
+-  haveI : Group.FG SL(2, ℤ) := ⟨⟨{ModularGroup.S, ModularGroup.T}, by
+-    rw [Finset.coe_insert, Finset.coe_singleton]
+-    exact SpecialLinearGroup.SL2Z_generators⟩⟩
++  haveI : Group.FG SL(2, ℤ) := Group.fg_iff.mpr
++    ⟨{ModularGroup.S, ModularGroup.T}, SpecialLinearGroup.SL2Z_generators, by simp⟩
+   exact Subgroup.fg_of_index_ne_zero _
+@@ -18,3 +17,3 @@ theorem solution (N : ℕ) [NeZero N] :
+   classical
+-  obtain ⟨s, hs⟩ := (ModularCurve.Period.fg_gamma0 N).out
++  obtain ⟨_, s, _, hs⟩ := Group.fg_iff'.mp (ModularCurve.Period.fg_gamma0 N)
+   let ev : (Additive (Gamma0 N) →+ ℂ) →ₗ[ℂ] (s → ℂ) :=
+diff --git a/P2M/Sol/S_ModularCurve_diffQExpBar_injective_of_neZero.lean b/P2M/Sol/S_ModularCurve_diffQExpBar_injective_of_neZero.lean
+index 70942aa..167a74e 100644
+--- a/P2M/Sol/S_ModularCurve_diffQExpBar_injective_of_neZero.lean
++++ b/P2M/Sol/S_ModularCurve_diffQExpBar_injective_of_neZero.lean
+@@ -37,4 +37,4 @@ private theorem exists_smul_D_jBar_aux (N : ℕ) [NeZero N]
+   have hmem : ω ∈ Submodule.span (modularFunctionFieldBar N)
+-      ({D (AlgebraicClosure ℚ) (modularFunctionFieldBar N)
+-        ⟨coeffEmb (AlgebraicClosure ℚ) jq, coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jq_mem_full N)⟩} :
++      ({(D (AlgebraicClosure ℚ) (modularFunctionFieldBar N)
++        ⟨coeffEmb (AlgebraicClosure ℚ) jq, coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jq_mem_full N)⟩)} :
+         Set (KaehlerDifferential (AlgebraicClosure ℚ) (modularFunctionFieldBar N))) := by
+diff --git a/P2M/Sol/S_ModularCurve_eq_zero_of_reductionModL_eq_zero_of_nsmul_eq_zero.lean b/P2M/Sol/S_ModularCurve_eq_zero_of_reductionModL_eq_zero_of_nsmul_eq_zero.lean
+index cc71c80..f59874c 100644
+--- a/P2M/Sol/S_ModularCurve_eq_zero_of_reductionModL_eq_zero_of_nsmul_eq_zero.lean
++++ b/P2M/Sol/S_ModularCurve_eq_zero_of_reductionModL_eq_zero_of_nsmul_eq_zero.lean
+@@ -70,3 +70,3 @@ theorem not_valuation_jqModC_le_one : ¬ Valued.v (jqModC K : LaurentSeries K)
+
+-scoped instance : Nontrivial (MonoidWithZeroHom.valueGroup (MonoidWithZeroHom.ofClass (qadicValuation K N))) := by
++scoped instance : Nontrivial ((qadicValuation K N).toMonoidWithZeroHom.valueGroup) := by
+   have hj : (qadicValuation K N) ⟨jqModC K, jqModC_mem_full K N⟩ ≠ 0 := by
+@@ -75,3 +75,3 @@ scoped instance : Nontrivial (MonoidWithZeroHom.valueGroup (MonoidWithZeroHom.of
+   intro h
+-  have h2 := congrArg (fun u : (MonoidWithZeroHom.valueGroup (MonoidWithZeroHom.ofClass (qadicValuation K N))) =>
++  have h2 := congrArg (fun u : ((qadicValuation K N).toMonoidWithZeroHom.valueGroup) =>
+     ((u : (ℤᵐ⁰)ˣ) : ℤᵐ⁰)) h
+@@ -474,6 +474,10 @@ theorem natCast_residueField_ne_zero {L : Type*} [Field L] (A : ValuationSubring
+
++private theorem transcendental_subtype {K F : Type*} [Field K] [Field F] [Algebra K F]
++    (E : IntermediateField K F) {x : F} (hx : x ∈ E) (ht : Transcendental K x) :
++    Transcendental K (⟨x, hx⟩ : E) :=
++  fun h => ht (IsAlgebraic.algHom E.val h)
++
+ theorem transcendental_jbar (K : Type*) [Field K] (N : ℕ) [NeZero N] :
+     Transcendental K (⟨jqModC K, jqModC_mem_full K N⟩ : modularFunctionFieldFullC K N) :=
+-  fun h => transcendental_jqModC K
+-    ((isAlgebraic_algHom_iff (modularFunctionFieldFullC K N).val Subtype.val_injective).mpr h)
++  transcendental_subtype _ (jqModC_mem_full K N) (transcendental_jqModC K)
+
+diff --git a/P2M/Sol/S_ModularCurve_essFiniteType_modularFunctionFieldFullC.lean b/P2M/Sol/S_ModularCurve_essFiniteType_modularFunctionFieldFullC.lean
+index 454834c..d7e9a0e 100644
+--- a/P2M/Sol/S_ModularCurve_essFiniteType_modularFunctionFieldFullC.lean
++++ b/P2M/Sol/S_ModularCurve_essFiniteType_modularFunctionFieldFullC.lean
+@@ -125,3 +125,3 @@ theorem isSeparable_of_forall_pow_ne {x : L} (hx : ∀ u : L, u ^ p ≠ x)
+           natDegree_le_of_dvd hdvd (X_pow_sub_C_ne_zero hp.pos _)
+-      _ = p := natDegree_X_pow_sub_C
++      _ = p := natDegree_X_pow_sub_C _
+   have h4' : 0 < SE'.relfinrank SE := by
+diff --git a/P2M/Sol/S_ModularCurve_eventually_abelFibreSum_sub_mem_periodLattice.lean b/P2M/Sol/S_ModularCurve_eventually_abelFibreSum_sub_mem_periodLattice.lean
+index ba2c46f..6edad67 100644
+--- a/P2M/Sol/S_ModularCurve_eventually_abelFibreSum_sub_mem_periodLattice.lean
++++ b/P2M/Sol/S_ModularCurve_eventually_abelFibreSum_sub_mem_periodLattice.lean
+@@ -382,4 +382,2 @@ theorem periodAlong_eq_sub (f : CuspForm (CongruenceSubgroup.Gamma0 N) 2)
+     convert h2.add h3 using 1
+-    · rfl
+-    · rfl
+     ring
+diff --git a/P2M/Sol/S_ModularCurve_eventually_norm_slash_le_of_isIntegral_adjoin_coeffEmb_jq_inv.lean b/P2M/Sol/S_ModularCurve_eventually_norm_slash_le_of_isIntegral_adjoin_coeffEmb_jq_inv.lean
+index 2b6dba4..f2ebcfd 100644
+--- a/P2M/Sol/S_ModularCurve_eventually_norm_slash_le_of_isIntegral_adjoin_coeffEmb_jq_inv.lean
++++ b/P2M/Sol/S_ModularCurve_eventually_norm_slash_le_of_isIntegral_adjoin_coeffEmb_jq_inv.lean
+@@ -631,3 +631,3 @@ theorem solution (N : ℕ) {k : ℤ}
+     rw [← hid, add_mul, Finset.sum_mul]
+-    congr 1
++    refine congrArg₂ (· + ·) ?_ ?_
+     · rw [huv, mul_pow]; ring
+diff --git a/P2M/Sol/S_ModularCurve_exists_abelianSchemePropertyBundle_model_jZero.lean b/P2M/Sol/S_ModularCurve_exists_abelianSchemePropertyBundle_model_jZero.lean
+index 30860e5..24cbc66 100644
+--- a/P2M/Sol/S_ModularCurve_exists_abelianSchemePropertyBundle_model_jZero.lean
++++ b/P2M/Sol/S_ModularCurve_exists_abelianSchemePropertyBundle_model_jZero.lean
+@@ -136,3 +136,3 @@ theorem pic0_closure_eq_top {K F : Type*} [Field K] [Field F] [Algebra K F] [IsA
+     apply Subtype.ext
+-    rw [AddSubmonoidClass.coe_finset_sum]
++    rw [AddSubmonoidClass.coe_finsetSum]
+     simp only [AddSubgroupClass.coe_zsmul, hΔ]
+@@ -313,3 +313,3 @@ theorem gal_equivariance (p : ℕ) [NeZero p] (ℓ : ℕ) [Fact ℓ.Prime]
+       apply Subtype.ext
+-      rw [AddSubmonoidClass.coe_finset_sum]
++      rw [AddSubmonoidClass.coe_finsetSum]
+       simp only [AddSubgroupClass.coe_zsmul]
+diff --git a/P2M/Sol/S_ModularCurve_exists_addMonoidHom_exp_eq_of_norm_eq_one_of_trace_sq_le_four.lean b/P2M/Sol/S_ModularCurve_exists_addMonoidHom_exp_eq_of_norm_eq_one_of_trace_sq_le_four.lean
+index 17afa5f..f621541 100644
+--- a/P2M/Sol/S_ModularCurve_exists_addMonoidHom_exp_eq_of_norm_eq_one_of_trace_sq_le_four.lean
++++ b/P2M/Sol/S_ModularCurve_exists_addMonoidHom_exp_eq_of_norm_eq_one_of_trace_sq_le_four.lean
+@@ -71,6 +71,6 @@ def Ell : Set (Gamma0 N) := {γ | ((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2)
+
+-def Msub : Subgroup (Abelianization (Gamma0 N)) :=
+-  Subgroup.closure (Abelianization.of '' Ell N)
++def Msub : Subgroup (Group.Abelianization (Gamma0 N)) :=
++  Subgroup.closure (Group.Abelianization.of '' Ell N)
+
+-abbrev Qm := Abelianization (Gamma0 N) ⧸ Msub N
++abbrev Qm := Group.Abelianization (Gamma0 N) ⧸ Msub N
+
+@@ -78,3 +78,3 @@ abbrev Q := Additive (Qm N)
+
+-def piM : Gamma0 N →* Qm N := (QuotientGroup.mk' (Msub N)).comp Abelianization.of
++def piM : Gamma0 N →* Qm N := (QuotientGroup.mk' (Msub N)).comp Group.Abelianization.of
+
+@@ -103,5 +103,5 @@ variable {N} in
+ def desc {A : Type*} [CommGroup A] (f : Gamma0 N →* A) (hf : ∀ γ ∈ Ell N, f γ = 1) : Qm N →* A :=
+-  QuotientGroup.lift (Msub N) (Abelianization.lift f) ((Subgroup.closure_le _).mpr (by
++  QuotientGroup.lift (Msub N) (Group.Abelianization.lift f) ((Subgroup.closure_le _).mpr (by
+     rintro _ ⟨γ, hγ, rfl⟩
+-    rw [SetLike.mem_coe, MonoidHom.mem_ker, Abelianization.lift_apply_of, hf γ hγ]))
++    rw [SetLike.mem_coe, MonoidHom.mem_ker, Group.Abelianization.lift_apply_of, hf γ hγ]))
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_basis_periodLattice_linearIndependent_real_span_eq_top.lean b/P2M/Sol/S_ModularCurve_exists_basis_periodLattice_linearIndependent_real_span_eq_top.lean
+index 11e9dd5..8bb904a 100644
+--- a/P2M/Sol/S_ModularCurve_exists_basis_periodLattice_linearIndependent_real_span_eq_top.lean
++++ b/P2M/Sol/S_ModularCurve_exists_basis_periodLattice_linearIndependent_real_span_eq_top.lean
+@@ -141,3 +141,3 @@ theorem main :
+   haveI : Module.Finite ℤ Λ := Module.Finite.iff_fg.mpr hΛfg
+-  haveI : IsAddTorsionFree D := IsAddTorsionFree.of_isTorsionFree ℂ D
++  haveI : Module.IsTorsionFree ℤ D := Module.IsTorsionFree.trans ℂ
+   haveI : Module.Free ℤ Λ := Module.free_of_finite_type_torsion_free'
+diff --git a/P2M/Sol/S_ModularCurve_exists_constantReduction_isGood_isPlaceReductionModL.lean b/P2M/Sol/S_ModularCurve_exists_constantReduction_isGood_isPlaceReductionModL.lean
+index 7bf94db..4bef109 100644
+--- a/P2M/Sol/S_ModularCurve_exists_constantReduction_isGood_isPlaceReductionModL.lean
++++ b/P2M/Sol/S_ModularCurve_exists_constantReduction_isGood_isPlaceReductionModL.lean
+@@ -889,5 +889,9 @@ theorem resF_jF (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionF
+
++private theorem transcendental_subtype {K F : Type*} [Field K] [Field F] [Algebra K F]
++    (E : IntermediateField K F) {x : F} (hx : x ∈ E) (ht : Transcendental K x) :
++    Transcendental K (⟨x, hx⟩ : E) :=
++  fun h => ht (IsAlgebraic.algHom E.val h)
++
+ theorem transcendental_jbar (K : Type*) [Field K] : Transcendental K (jbar N K : modularFunctionFieldFullC K N) :=
+-  fun h => transcendental_jqModC K
+-    ((isAlgebraic_algHom_iff (modularFunctionFieldFullC K N).val Subtype.val_injective).mpr h)
++  transcendental_subtype _ (jqModC_mem_full K N) (transcendental_jqModC K)
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_cuspForm_petersson_eq.lean b/P2M/Sol/S_ModularCurve_exists_cuspForm_petersson_eq.lean
+index 8d93167..6e9c45c 100644
+--- a/P2M/Sol/S_ModularCurve_exists_cuspForm_petersson_eq.lean
++++ b/P2M/Sol/S_ModularCurve_exists_cuspForm_petersson_eq.lean
+@@ -13,3 +13,3 @@ abbrev S2 (N : ℕ) : Type := CuspForm (CongruenceSubgroup.Gamma0 N) 2
+
+-abbrev FS (N : ℕ) : Set ℍ :=
++noncomputable abbrev FS (N : ℕ) : Set ℍ :=
+   FLT.Gamma0FundamentalSet.gammaFundamentalSet (CongruenceSubgroup.Gamma0 N)
+diff --git a/P2M/Sol/S_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg.lean b/P2M/Sol/S_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg.lean
+index 8b4310c..e53854a 100644
+--- a/P2M/Sol/S_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg.lean
++++ b/P2M/Sol/S_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg.lean
+@@ -9,3 +9,2 @@ import P2M.Util
+ attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
+-attribute [-ext] NumberField.InfinitePlace.Completion.ext
+ namespace P2MW.S_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg
+@@ -56,6 +55,3 @@ theorem qExpand_ofPowerSeries (d : ℕ) [NeZero d] (P : R⟦X⟧) :
+     · have hdm : ¬ 0 ≤ (d : ℤ) * m := by
+-        intro h; exact hm (nonneg_of_mul_nonneg_right (by rwa [mul_comm] at h) hd0 |> fun h' => by
+-          rcases lt_or_ge m 0 with h1 | h1
+-          · exact absurd (mul_neg_of_pos_of_neg hd0 h1) (not_lt.mpr h)
+-          · exact h1)
++        exact fun h => hm (nonneg_of_mul_nonneg_right h hd0)
+       rw [if_neg hm, if_neg hdm]
+diff --git a/P2M/Sol/S_ModularCurve_exists_heckeEquivariant_addEquiv_pic0_complex_quotient_periodLattice.lean b/P2M/Sol/S_ModularCurve_exists_heckeEquivariant_addEquiv_pic0_complex_quotient_periodLattice.lean
+index ecb9087..8edd242 100644
+--- a/P2M/Sol/S_ModularCurve_exists_heckeEquivariant_addEquiv_pic0_complex_quotient_periodLattice.lean
++++ b/P2M/Sol/S_ModularCurve_exists_heckeEquivariant_addEquiv_pic0_complex_quotient_periodLattice.lean
+@@ -207,3 +207,3 @@ theorem exists_decomp (D : ModularCurve.ComplexPlaceDictionary N) (E : Divisor
+     rw [← Finsupp.mapDomain_comp]
+-    rw [Finsupp.mapDomain_congr (g := id) (fun v hv => by simp [Function.comp, hlift v hv]),
++    rw [Finsupp.mapDomain_congr (f := D.pt ∘ lift) (g := id) rfl hlift,
+       Finsupp.mapDomain_id]
+diff --git a/P2M/Sol/S_ModularCurve_exists_heckeEquivariant_linearEquiv_rationalTateModule_jZero_fun_two.lean b/P2M/Sol/S_ModularCurve_exists_heckeEquivariant_linearEquiv_rationalTateModule_jZero_fun_two.lean
+index a3a3c8f..5366fc1 100644
+--- a/P2M/Sol/S_ModularCurve_exists_heckeEquivariant_linearEquiv_rationalTateModule_jZero_fun_two.lean
++++ b/P2M/Sol/S_ModularCurve_exists_heckeEquivariant_linearEquiv_rationalTateModule_jZero_fun_two.lean
+@@ -648,4 +648,4 @@ scoped instance : IsMulCommutative (Tp Mℤ p) :=
+   Algebra.isMulCommutative_adjoin ℚ_[p] (by
+-    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩
+-    rw [← map_mul, ← map_mul, mul_comm])
++    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩ _
++    rw [Commute, SemiconjBy, ← map_mul, ← map_mul, mul_comm])
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_jZero_pic0_complex.lean b/P2M/Sol/S_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_jZero_pic0_complex.lean
+index b2a5dcf..7d3a4df 100644
+--- a/P2M/Sol/S_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_jZero_pic0_complex.lean
++++ b/P2M/Sol/S_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_jZero_pic0_complex.lean
+@@ -294,3 +294,3 @@ theorem conorm_apply (D : Divisor Qb (FQ M)) : conorm M D = Finsupp.mapDomain (l
+   rw [conorm_apply]
+-  exact Finsupp.mapDomain_apply (liftPlace_injective M) D v
++  exact Finsupp.mapDomain_apply_of_injective (liftPlace_injective M) D v
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_pic0_complex_quotient_periodLattice.lean b/P2M/Sol/S_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_pic0_complex_quotient_periodLattice.lean
+index 8412143..adc3345 100644
+--- a/P2M/Sol/S_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_pic0_complex_quotient_periodLattice.lean
++++ b/P2M/Sol/S_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_pic0_complex_quotient_periodLattice.lean
+@@ -207,3 +207,3 @@ theorem exists_decomp (D : ModularCurve.ComplexPlaceDictionary N) (E : Divisor
+     rw [← Finsupp.mapDomain_comp]
+-    rw [Finsupp.mapDomain_congr (g := id) (fun v hv => by simp [Function.comp, hlift v hv]),
++    rw [Finsupp.mapDomain_congr (f := D.pt ∘ lift) (g := id) rfl hlift,
+       Finsupp.mapDomain_id]
+diff --git a/P2M/Sol/S_ModularCurve_exists_invariant_localModel_dbarLogDeriv_eq_sum_finsum_translate.lean b/P2M/Sol/S_ModularCurve_exists_invariant_localModel_dbarLogDeriv_eq_sum_finsum_translate.lean
+index 77be0c5..98a2a6b 100644
+--- a/P2M/Sol/S_ModularCurve_exists_invariant_localModel_dbarLogDeriv_eq_sum_finsum_translate.lean
++++ b/P2M/Sol/S_ModularCurve_exists_invariant_localModel_dbarLogDeriv_eq_sum_finsum_translate.lean
+@@ -936,3 +936,3 @@ theorem tendsto_sm_nhdsNE (γ : SL(2, ℤ)) {τ : ℂ} (hτ : 0 < τ.im) :
+     ((continuousAt_sm γ hτ).tendsto.mono_left nhdsWithin_le_nhds) ?_
+-  have hU : ∀ᶠ z in 𝓝 τ, 0 < z.im := (Complex.continuous_im.isOpen_preimage _ isOpen_Ioi).mem_nhds hτ
++  have hU : ∀ᶠ z in 𝓝 τ, 0 < z.im := Complex.continuous_im.continuousAt.eventually (lt_mem_nhds hτ)
+   filter_upwards [mem_nhdsWithin_of_mem_nhds hU, self_mem_nhdsWithin] with z hz hzτ
+@@ -994,3 +994,3 @@ theorem V_cusp (σ : SL(2, ℤ)) : ∃ Y : ℝ, ∀ z : ℂ, Y < z.im → D.V (s
+     have hU : ∀ᶠ w in 𝓝 (sm σ z), 0 < w.im :=
+-      (Complex.continuous_im.isOpen_preimage _ isOpen_Ioi).mem_nhds hw
++      Complex.continuous_im.continuousAt.eventually (lt_mem_nhds hw)
+     have hc : ContinuousAt (fun w => (sm σ⁻¹ w).im) (sm σ z) :=
+diff --git a/P2M/Sol/S_ModularCurve_exists_invariant_localModel_tendsto_integral_dbarLogDeriv_smoothedFundamental.lean b/P2M/Sol/S_ModularCurve_exists_invariant_localModel_tendsto_integral_dbarLogDeriv_smoothedFundamental.lean
+index d782f4b..907846d 100644
+--- a/P2M/Sol/S_ModularCurve_exists_invariant_localModel_tendsto_integral_dbarLogDeriv_smoothedFundamental.lean
++++ b/P2M/Sol/S_ModularCurve_exists_invariant_localModel_tendsto_integral_dbarLogDeriv_smoothedFundamental.lean
+@@ -43,3 +43,4 @@ theorem hasDerivAt_affine (a b : ℂ) (t : ℝ) :
+   have := ((h1.const_sub 1).mul_const a).add (h1.mul_const b)
+-  convert this using 1; rfl; rfl; ring
++  convert this using 1
++  ring
+
+@@ -218,3 +219,3 @@ theorem main {N : ℕ} [NeZero N] (S : Finset ℍ) (n : ℍ → ℤ)
+     simp_rw [heq]
+-    exact (tendsto_finset_sum _ fun s hs => ((hunf g s hs).2).const_mul _).const_mul _
++    exact (tendsto_finsetSum _ fun s hs => ((hunf g s hs).2).const_mul _).const_mul _
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_invariant_untwist_of_multiplier_eq_exp.lean b/P2M/Sol/S_ModularCurve_exists_invariant_untwist_of_multiplier_eq_exp.lean
+index 21d6372..b4c4687 100644
+--- a/P2M/Sol/S_ModularCurve_exists_invariant_untwist_of_multiplier_eq_exp.lean
++++ b/P2M/Sol/S_ModularCurve_exists_invariant_untwist_of_multiplier_eq_exp.lean
+@@ -237,3 +237,4 @@ theorem hasDerivAt_affine (a b : ℂ) (t : ℝ) :
+   have := ((h1.const_sub 1).mul_const a).add (h1.mul_const b)
+-  convert this using 1; rfl; rfl; ring
++  convert this using 1
++  ring
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd.lean b/P2M/Sol/S_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd.lean
+index 9440713..b4b8fcd 100644
+--- a/P2M/Sol/S_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd.lean
++++ b/P2M/Sol/S_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd.lean
+@@ -182,3 +182,4 @@ private theorem isIntegral_jp (hpN₀ : ¬ p ∣ N₀) : IsIntegral (KN N₀) (j
+   have h : IsIntegral (KN N₀) (AdjoinSimple.gen (KN N₀) (jqN p)) := IsIntegral.of_finite (KN N₀) _
+-  exact isIntegral_iff.mp h
++  exact (IntermediateField.isIntegral_iff (S := MNp N₀ p)
++    (x := AdjoinSimple.gen (KN N₀) (jqN p))).mp h
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_isBigO_slash_realize_mul_deriv_realize_of_forall_ordDifferential_nonneg.lean b/P2M/Sol/S_ModularCurve_exists_isBigO_slash_realize_mul_deriv_realize_of_forall_ordDifferential_nonneg.lean
+index 0509558..33c5bdc 100644
+--- a/P2M/Sol/S_ModularCurve_exists_isBigO_slash_realize_mul_deriv_realize_of_forall_ordDifferential_nonneg.lean
++++ b/P2M/Sol/S_ModularCurve_exists_isBigO_slash_realize_mul_deriv_realize_of_forall_ordDifferential_nonneg.lean
+@@ -173,3 +173,3 @@ theorem translateSL_ne_zero (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) (h
+   rw [SlashAction.slash_eq_zero_iff] at h1
+-  exact (ModularForm.coe_eq_zero_iff f).mp h1
++  exact ModularForm.coe_eq_zero_iff.mp h1
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_isFrickeAutFull_of_neZero.lean b/P2M/Sol/S_ModularCurve_exists_isFrickeAutFull_of_neZero.lean
+index 42cc0e0..35f4d1a 100644
+--- a/P2M/Sol/S_ModularCurve_exists_isFrickeAutFull_of_neZero.lean
++++ b/P2M/Sol/S_ModularCurve_exists_isFrickeAutFull_of_neZero.lean
+@@ -112,3 +112,2 @@ theorem phi_map_eq_prod_slots (M : ℕ) [NeZero M] (ζ : Kˣ) (hζ : IsPrimitive
+   convert h using 2
+-  case e'_4 => rfl
+   rw [RingHom.comp_assoc, algebraMap_comp_evalAtJGen, evalAtJ_def, aeval_toRingHom_eq_evX,
+diff --git a/P2M/Sol/S_ModularCurve_exists_isParabolicHom_sum_intCast_mul_edgeIntegral_eq_period.lean b/P2M/Sol/S_ModularCurve_exists_isParabolicHom_sum_intCast_mul_edgeIntegral_eq_period.lean
+index b24ed0c..d8454e9 100644
+--- a/P2M/Sol/S_ModularCurve_exists_isParabolicHom_sum_intCast_mul_edgeIntegral_eq_period.lean
++++ b/P2M/Sol/S_ModularCurve_exists_isParabolicHom_sum_intCast_mul_edgeIntegral_eq_period.lean
+@@ -39,5 +39,3 @@ def gam (M : SL(2, ℤ)) (q : Q) : Γ := ⟨_, gam_mem M q⟩
+ theorem S_pow_two : ModularGroup.S ^ 2 = -1 := by
+-  ext1
+-  rw [Matrix.SpecialLinearGroup.coe_pow, pow_two, ModularGroup.S_mul_S_eq]
+-  simp
++  rw [pow_two, ModularGroup.S_mul_S_eq]
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_linearEquiv_tensor_regularDifferentialsBar_cuspForm.lean b/P2M/Sol/S_ModularCurve_exists_linearEquiv_tensor_regularDifferentialsBar_cuspForm.lean
+index 8f6e6ec..24d86e9 100644
+--- a/P2M/Sol/S_ModularCurve_exists_linearEquiv_tensor_regularDifferentialsBar_cuspForm.lean
++++ b/P2M/Sol/S_ModularCurve_exists_linearEquiv_tensor_regularDifferentialsBar_cuspForm.lean
+@@ -121,3 +121,3 @@ theorem modularFunctionFieldBar_eq_adjoin :
+       (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ divisorExpansions N) at hy
+-    refine Subfield.closure_induction (p := fun y _ =>
++    refine Subfield.closure_induction (motive := fun y _ =>
+       coeffEmb ℚ̄ y ∈ (IntermediateField.adjoin ℚ̄ (coeffEmb ℚ̄ '' divisorExpansions N)))
+diff --git a/P2M/Sol/S_ModularCurve_exists_mem_periodLattice_eq_sum_intCast_mul_edgeIntegral_of_isParabolicHom.lean b/P2M/Sol/S_ModularCurve_exists_mem_periodLattice_eq_sum_intCast_mul_edgeIntegral_of_isParabolicHom.lean
+index cfe748e..ac49599 100644
+--- a/P2M/Sol/S_ModularCurve_exists_mem_periodLattice_eq_sum_intCast_mul_edgeIntegral_of_isParabolicHom.lean
++++ b/P2M/Sol/S_ModularCurve_exists_mem_periodLattice_eq_sum_intCast_mul_edgeIntegral_of_isParabolicHom.lean
+@@ -177,5 +177,3 @@ theorem W_pow_three : W ^ 3 = 1 := by
+ theorem S_pow_two : ModularGroup.S ^ 2 = -1 := by
+-  ext1
+-  rw [Matrix.SpecialLinearGroup.coe_pow, pow_two, ModularGroup.S_mul_S_eq]
+-  simp
++  rw [pow_two, ModularGroup.S_mul_S_eq]
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_mem_periodLattice_tendsto_windingPairing_smoothedFundamental.lean b/P2M/Sol/S_ModularCurve_exists_mem_periodLattice_tendsto_windingPairing_smoothedFundamental.lean
+index 6675b32..90ec255 100644
+--- a/P2M/Sol/S_ModularCurve_exists_mem_periodLattice_tendsto_windingPairing_smoothedFundamental.lean
++++ b/P2M/Sol/S_ModularCurve_exists_mem_periodLattice_tendsto_windingPairing_smoothedFundamental.lean
+@@ -135,3 +135,4 @@ theorem hasDerivAt_affine (a b : ℂ) (t : ℝ) :
+   have := ((h1.const_sub 1).mul_const a).add (h1.mul_const b)
+-  convert this using 1; rfl; rfl; ring
++  convert this using 1
++  ring
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_regularProlongation_modularFunctionFieldBar.lean b/P2M/Sol/S_ModularCurve_exists_regularProlongation_modularFunctionFieldBar.lean
+index 213ef48..9405807 100644
+--- a/P2M/Sol/S_ModularCurve_exists_regularProlongation_modularFunctionFieldBar.lean
++++ b/P2M/Sol/S_ModularCurve_exists_regularProlongation_modularFunctionFieldBar.lean
+@@ -876,5 +876,9 @@ theorem resF_jF (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionF
+
++private theorem transcendental_subtype {K F : Type*} [Field K] [Field F] [Algebra K F]
++    (E : IntermediateField K F) {x : F} (hx : x ∈ E) (ht : Transcendental K x) :
++    Transcendental K (⟨x, hx⟩ : E) :=
++  fun h => ht (IsAlgebraic.algHom E.val h)
++
+ theorem transcendental_jbar (K : Type*) [Field K] : Transcendental K (jbar N K : modularFunctionFieldFullC K N) :=
+-  fun h => transcendental_jqModC K
+-    ((isAlgebraic_algHom_iff (modularFunctionFieldFullC K N).val Subtype.val_injective).mpr h)
++  transcendental_subtype _ (jqModC_mem_full K N) (transcendental_jqModC K)
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_ringHom_rationalHeckeAlgebra_extends_heckeChar.lean b/P2M/Sol/S_ModularCurve_exists_ringHom_rationalHeckeAlgebra_extends_heckeChar.lean
+index f192191..6b7ad22 100644
+--- a/P2M/Sol/S_ModularCurve_exists_ringHom_rationalHeckeAlgebra_extends_heckeChar.lean
++++ b/P2M/Sol/S_ModularCurve_exists_ringHom_rationalHeckeAlgebra_extends_heckeChar.lean
+@@ -94,3 +94,3 @@ theorem aeval_eq_sum_coeff_smul {I F C : Type} [Field F] [CommRing C] [Algebra F
+     e f = ∑ m ∈ f.support,
+-      MvPolynomial.coeff m f • e (MvPolynomial.map (Int.castRingHom F) (MvPolynomial.monomial m 1)) := by
++      f.coeff m • e (MvPolynomial.map (Int.castRingHom F) (MvPolynomial.monomial m 1)) := by
+   conv_lhs => rw [f.as_sum, map_sum]
+@@ -112,4 +112,4 @@ scoped instance isMulCommutative_A : IsMulCommutative A :=
+   Algebra.isMulCommutative_adjoin ℚ_[p] (by
+-    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩
+-    rw [← map_mul, ← map_mul, mul_comm])
++    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩ _
++    rw [Commute, SemiconjBy, ← map_mul, ← map_mul, mul_comm])
+
+@@ -213,3 +213,3 @@ theorem engine {I : Type} (v : I → Nat.Primes) (TS : Type) [CommRing TS] (g :
+       (fun m : ↥f.support => (MvPolynomial.monomial (m : I →₀ ℕ) (1 : ℤ) : MvPolynomial I ℤ))
+-      (fun m => MvPolynomial.coeff (m : I →₀ ℕ) f)
++      (fun m => f.coeff (m : I →₀ ℕ))
+       (by
+@@ -223,3 +223,3 @@ theorem engine {I : Type} (v : I → Nat.Primes) (TS : Type) [CommRing TS] (g :
+         simp_rw [h1]
+-        rw [Finset.sum_coe_sort f.support (fun m => MvPolynomial.coeff m f •
++        rw [Finset.sum_coe_sort f.support (fun m => f.coeff m •
+           ((eV (MvPolynomial.map (Int.castRingHom ℚ_[p]) (MvPolynomial.monomial m 1)) : A) : EndV))]
+diff --git a/P2M/Sol/S_ModularCurve_frobeniusInputsModL.lean b/P2M/Sol/S_ModularCurve_frobeniusInputsModL.lean
+index 3507398..1b15e01 100644
+--- a/P2M/Sol/S_ModularCurve_frobeniusInputsModL.lean
++++ b/P2M/Sol/S_ModularCurve_frobeniusInputsModL.lean
+@@ -129,3 +129,3 @@ theorem isSeparable_of_forall_pow_ne {x : L} (hx : ∀ u : L, u ^ p ≠ x)
+           natDegree_le_of_dvd hdvd (X_pow_sub_C_ne_zero hp.pos _)
+-      _ = p := natDegree_X_pow_sub_C
++      _ = p := natDegree_X_pow_sub_C _
+   have h4' : 0 < SE'.relfinrank SE := by
+diff --git a/P2M/Sol/S_ModularCurve_frobenius_coordDet_eq_of_basis_rationalTateModule_jZero_of_ne.lean b/P2M/Sol/S_ModularCurve_frobenius_coordDet_eq_of_basis_rationalTateModule_jZero_of_ne.lean
+index 9ab5290..86abffe 100644
+--- a/P2M/Sol/S_ModularCurve_frobenius_coordDet_eq_of_basis_rationalTateModule_jZero_of_ne.lean
++++ b/P2M/Sol/S_ModularCurve_frobenius_coordDet_eq_of_basis_rationalTateModule_jZero_of_ne.lean
+@@ -413,4 +413,4 @@ theorem smul_left_eq_smul_right_of_heckeGen
+     Algebra.isMulCommutative_adjoin ℚ_[p] (by
+-      rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩
+-      rw [← map_mul, ← map_mul, mul_comm])
++      rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩ _
++      rw [Commute, SemiconjBy, ← map_mul, ← map_mul, mul_comm])
+   induction hf using Algebra.adjoin_induction generalizing v w with
+@@ -1434,4 +1434,4 @@ theorem isMulCommutative_rationalHeckeAlgebra : IsMulCommutative (rationalHeckeA
+   Algebra.isMulCommutative_adjoin ℚ_[p] (by
+-    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩
+-    rw [← map_mul, ← map_mul, mul_comm])
++    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩ _
++    rw [Commute, SemiconjBy, ← map_mul, ← map_mul, mul_comm])
+
+diff --git a/P2M/Sol/S_ModularCurve_frobenius_frobenius_sub_heckeOperatorModL_frobenius_add_smul_eq_zero.lean b/P2M/Sol/S_ModularCurve_frobenius_frobenius_sub_heckeOperatorModL_frobenius_add_smul_eq_zero.lean
+index 54772a8..13d393c 100644
+--- a/P2M/Sol/S_ModularCurve_frobenius_frobenius_sub_heckeOperatorModL_frobenius_add_smul_eq_zero.lean
++++ b/P2M/Sol/S_ModularCurve_frobenius_frobenius_sub_heckeOperatorModL_frobenius_add_smul_eq_zero.lean
+@@ -129,3 +129,3 @@ theorem isSeparable_of_forall_pow_ne {x : L} (hx : ∀ u : L, u ^ p ≠ x)
+           natDegree_le_of_dvd hdvd (X_pow_sub_C_ne_zero hp.pos _)
+-      _ = p := natDegree_X_pow_sub_C
++      _ = p := natDegree_X_pow_sub_C _
+   have h4' : 0 < SE'.relfinrank SE := by
+diff --git a/P2M/Sol/S_ModularCurve_hasPrincipalDivisors_modularFunctionFieldC_of_perfectField.lean b/P2M/Sol/S_ModularCurve_hasPrincipalDivisors_modularFunctionFieldC_of_perfectField.lean
+index ef75e12..aa433bd 100644
+--- a/P2M/Sol/S_ModularCurve_hasPrincipalDivisors_modularFunctionFieldC_of_perfectField.lean
++++ b/P2M/Sol/S_ModularCurve_hasPrincipalDivisors_modularFunctionFieldC_of_perfectField.lean
+@@ -277,3 +277,3 @@ private theorem hasPrincipalDivisors_adjoin (x : LF) (hx : Transcendental K x) (
+       IsSeparable.of_equiv_equiv (e.symm : K⟮x⟯ ≃+* A) (RingEquiv.refl LF) hcomp' (hsep _ hzLF)
+-    exact IsSeparable.of_algHom (IsScalarTower.toAlgHom A F LF) h2⟩
++    exact IsSeparable.of_algHom A (IsScalarTower.toAlgHom A F LF) h2⟩
+   exact hasPrincipalDivisors_of_transcendental_of_isSeparable hx't inferInstance inferInstance
+diff --git a/P2M/Sol/S_ModularCurve_integral_petersson_gammaFundamentalSet_eq_sum_conj_period_mul_edgeIntegral.lean b/P2M/Sol/S_ModularCurve_integral_petersson_gammaFundamentalSet_eq_sum_conj_period_mul_edgeIntegral.lean
+index 4c7c289..bcc64ba 100644
+--- a/P2M/Sol/S_ModularCurve_integral_petersson_gammaFundamentalSet_eq_sum_conj_period_mul_edgeIntegral.lean
++++ b/P2M/Sol/S_ModularCurve_integral_petersson_gammaFundamentalSet_eq_sum_conj_period_mul_edgeIntegral.lean
+@@ -308,9 +308,10 @@ def Ubox : Set ℂ := {z : ℂ | 1 / 2 < z.im ∧ |z.re| < 1}
+ theorem measurableSet_fdC : MeasurableSet fdC :=
+-  (measurableSet_le (continuous_abs.comp Complex.continuous_re).measurable measurable_const).inter
+-    ((measurableSet_le measurable_const continuous_norm.measurable).inter
+-      (measurableSet_lt measurable_const Complex.continuous_im.measurable))
++  (measurableSet_le (continuous_abs.comp Complex.continuous_re).measurable
++    (measurable_const (a := (1 / 2 : ℝ)))).inter
++    ((measurableSet_le (measurable_const (a := (1 : ℝ))) continuous_norm.measurable).inter
++      (measurableSet_lt (measurable_const (a := (0 : ℝ))) Complex.continuous_im.measurable))
+
+ theorem isOpen_Ubox : IsOpen Ubox :=
+-  (isOpen_lt continuous_const Complex.continuous_im).inter
+-    (isOpen_lt (continuous_abs.comp Complex.continuous_re) continuous_const)
++  (isOpen_lt (continuous_const (y := (1 / 2 : ℝ))) Complex.continuous_im).inter
++    (isOpen_lt (continuous_abs.comp Complex.continuous_re) (continuous_const (y := (1 : ℝ))))
+
+diff --git a/P2M/Sol/S_ModularCurve_isCurveOver_laurentBaseChange_modularFunctionFieldFull.lean b/P2M/Sol/S_ModularCurve_isCurveOver_laurentBaseChange_modularFunctionFieldFull.lean
+index d3120f1..d9330ee 100644
+--- a/P2M/Sol/S_ModularCurve_isCurveOver_laurentBaseChange_modularFunctionFieldFull.lean
++++ b/P2M/Sol/S_ModularCurve_isCurveOver_laurentBaseChange_modularFunctionFieldFull.lean
+@@ -109,3 +109,3 @@ private theorem kaehler_free_rank_one_adjoin (x : LF) (hx : Transcendental K x)
+       IsSeparable.of_equiv_equiv (e.symm : K⟮x⟯ ≃+* A) (RingEquiv.refl LF) hcomp' (hsep _ hzLF)
+-    exact IsSeparable.of_algHom (IsScalarTower.toAlgHom A F LF) h2⟩
++    exact IsSeparable.of_algHom A (IsScalarTower.toAlgHom A F LF) h2⟩
+   exact kaehler_free_rank_one K x' hx't
+diff --git a/P2M/Sol/S_ModularCurve_isCurveOver_modularFunctionFieldBar.lean b/P2M/Sol/S_ModularCurve_isCurveOver_modularFunctionFieldBar.lean
+index 7022a58..4cc6707 100644
+--- a/P2M/Sol/S_ModularCurve_isCurveOver_modularFunctionFieldBar.lean
++++ b/P2M/Sol/S_ModularCurve_isCurveOver_modularFunctionFieldBar.lean
+@@ -107,3 +107,3 @@ private theorem kaehler_free_rank_one_adjoin (x : LF) (hx : Transcendental K x)
+       IsSeparable.of_equiv_equiv (e.symm : K⟮x⟯ ≃+* A) (RingEquiv.refl LF) hcomp' (hsep _ hzLF)
+-    exact IsSeparable.of_algHom (IsScalarTower.toAlgHom A F LF) h2⟩
++    exact IsSeparable.of_algHom A (IsScalarTower.toAlgHom A F LF) h2⟩
+   exact kaehler_free_rank_one K x' hx't
+diff --git a/P2M/Sol/S_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField.lean b/P2M/Sol/S_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField.lean
+index d9debcf..4011c8a 100644
+--- a/P2M/Sol/S_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField.lean
++++ b/P2M/Sol/S_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField.lean
+@@ -349,3 +349,3 @@ private theorem kaehler_free_rank_one_adjoin (x : LF) (hx : Transcendental K x)
+       IsSeparable.of_equiv_equiv (e.symm : K⟮x⟯ ≃+* A) (RingEquiv.refl LF) hcomp' (hsep _ hzLF)
+-    exact IsSeparable.of_algHom (IsScalarTower.toAlgHom A F LF) h2⟩
++    exact IsSeparable.of_algHom A (IsScalarTower.toAlgHom A F LF) h2⟩
+   exact kaehler_free_rank_one K x' hx't
+diff --git a/P2M/Sol/S_ModularCurve_isCurveOver_modularFunctionFieldFullC.lean b/P2M/Sol/S_ModularCurve_isCurveOver_modularFunctionFieldFullC.lean
+index b07f980..88baf11 100644
+--- a/P2M/Sol/S_ModularCurve_isCurveOver_modularFunctionFieldFullC.lean
++++ b/P2M/Sol/S_ModularCurve_isCurveOver_modularFunctionFieldFullC.lean
+@@ -129,3 +129,3 @@ theorem isSeparable_of_forall_pow_ne {x : L} (hx : ∀ u : L, u ^ p ≠ x)
+           natDegree_le_of_dvd hdvd (X_pow_sub_C_ne_zero hp.pos _)
+-      _ = p := natDegree_X_pow_sub_C
++      _ = p := natDegree_X_pow_sub_C _
+   have h4' : 0 < SE'.relfinrank SE := by
+diff --git a/P2M/Sol/S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_of_mul_thetaL_eq_qExpansion.lean b/P2M/Sol/S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_of_mul_thetaL_eq_qExpansion.lean
+index f2f4e58..5cf124a 100644
+--- a/P2M/Sol/S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_of_mul_thetaL_eq_qExpansion.lean
++++ b/P2M/Sol/S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_of_mul_thetaL_eq_qExpansion.lean
+@@ -515,3 +515,4 @@ def Gform (f : CuspForm (Gamma0 N) 2) :
+     rw [hΔ, IsBoundedAtImInfty, Filter.BoundedAtFilter]
+-    refine (Asymptotics.div_isBoundedUnder_of_isBigO ?_).isBigO_one ℝ
++    refine (Asymptotics.div_isBoundedUnder_of_isBigO (l := atImInfty) (g := Δ)
++      (f := fun τ ↦ ((f : ℍ → ℂ) ∣[(2 : ℤ)] γ) τ ^ (2 * N) * E₄ τ ^ 3) ?_).isBigO_one ℝ
+
+@@ -579,4 +580,4 @@ theorem qL_Gform_mul (f : CuspForm (Gamma0 N) 2) :
+     simp only [Pi.mul_apply, Pi.pow_apply]
+-    show f τ ^ (2 * N) * E₄ τ ^ 3 / Δ τ * Δ τ = _
+-    exact div_mul_cancel₀ _ (discriminant_ne_zero τ)
++    have hτ : Gform N f τ = f τ ^ (2 * N) * E₄ τ ^ 3 / Δ τ := rfl
++    rw [hτ, div_mul_cancel₀ _ (discriminant_ne_zero τ)]
+   have hG : An ⇑(Gform N f) := An.of_mf (Gform N f) (one_mem_strictPeriods_Gamma0 N)
+diff --git a/P2M/Sol/S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_of_forall_isBoundedUnder_realize.lean b/P2M/Sol/S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_of_forall_isBoundedUnder_realize.lean
+index 69a8c63..7e9bfc6 100644
+--- a/P2M/Sol/S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_of_forall_isBoundedUnder_realize.lean
++++ b/P2M/Sol/S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_of_forall_isBoundedUnder_realize.lean
+@@ -272,3 +272,3 @@ theorem exists_qParam_pow_le_slash [NeZero N] (h : ModularForm (CongruenceSubgro
+     rw [SlashAction.slash_eq_zero_iff] at h1
+-    exact (ModularForm.coe_eq_zero_iff h).mp h1
++    exact ModularForm.coe_eq_zero_iff.mp h1
+   exact exists_qParam_pow_le (natCast_pos N) (natCast_mem_strictPeriods_Gamma N)
+@@ -369,3 +369,3 @@ omit [NeZero N] in
+ theorem coe_ne_zero {k : ℤ} (h : ModularForm (CongruenceSubgroup.Gamma0 N) k) (hh : h ≠ 0) :
+-    (h : ℍ → ℂ) ≠ 0 := fun e => hh ((ModularForm.coe_eq_zero_iff h).mp e)
++    (h : ℍ → ℂ) ≠ 0 := fun e => hh (ModularForm.coe_eq_zero_iff.mp e)
+
+diff --git a/P2M/Sol/S_ModularCurve_multiplier_eq_exp_of_periodAlong_add_petersson_mem_periodLattice.lean b/P2M/Sol/S_ModularCurve_multiplier_eq_exp_of_periodAlong_add_petersson_mem_periodLattice.lean
+index 6dfecbb..c8f9f4d 100644
+--- a/P2M/Sol/S_ModularCurve_multiplier_eq_exp_of_periodAlong_add_petersson_mem_periodLattice.lean
++++ b/P2M/Sol/S_ModularCurve_multiplier_eq_exp_of_periodAlong_add_petersson_mem_periodLattice.lean
+@@ -26,3 +26,3 @@ namespace ReciprocityThirdFirstAssembly
+
+-abbrev FS (N : ℕ) : Set ℍ :=
++noncomputable abbrev FS (N : ℕ) : Set ℍ :=
+   FLT.Gamma0FundamentalSet.gammaFundamentalSet (CongruenceSubgroup.Gamma0 N)
+diff --git a/P2M/Sol/S_ModularCurve_periodHomPair_injective.lean b/P2M/Sol/S_ModularCurve_periodHomPair_injective.lean
+index bd1cee2..8affc0a 100644
+--- a/P2M/Sol/S_ModularCurve_periodHomPair_injective.lean
++++ b/P2M/Sol/S_ModularCurve_periodHomPair_injective.lean
+@@ -176,2 +176,7 @@ variable {Φ : ℂ → ℂ} {Φ' : ℍ → ℂ} {p : ℝ} {A : ℂ}
+
++private theorem continuousAt_of_im_pos (hΦ : ∀ τ : ℍ, HasDerivAt Φ (Φ' τ) ↑τ)
++    {g : ℝ → ℂ} (hg : Continuous g) {x : ℝ} (hx : 0 < (g x).im) :
++    ContinuousAt (fun t => Φ (g t)) x :=
++  (hΦ ⟨g x, hx⟩).continuousAt.comp (f := g) (x := x) hg.continuousAt
++
+ theorem continuous_horizontal (hΦ : ∀ τ : ℍ, HasDerivAt Φ (Φ' τ) ↑τ) {y : ℝ} (hy : 0 < y) :
+@@ -182,10 +187,3 @@ theorem continuous_horizontal (hΦ : ∀ τ : ℍ, HasDerivAt Φ (Φ' τ) ↑τ)
+   intro x₀
+-  have hpt : ((↑x₀ + ↑y * Complex.I : ℂ)).im = y := by simp
+-  have hmem : (0:ℝ) < ((↑x₀ + ↑y * Complex.I : ℂ)).im := by rw [hpt]; exact hy
+-  have hΦc : ContinuousAt Φ (↑x₀ + ↑y * Complex.I) := by
+-    have := (hΦ ⟨_, hmem⟩).differentiableAt.continuousAt
+-    simpa using this
+-  have hcomp : ContinuousAt (Φ ∘ fun x : ℝ => (↑x + ↑y * Complex.I : ℂ)) x₀ :=
+-    ContinuousAt.comp (f := fun x : ℝ => (↑x + ↑y * Complex.I : ℂ)) hΦc hmap.continuousAt
+-  exact hcomp
++  exact continuousAt_of_im_pos hΦ hmap (x := x₀) (by simpa using hy)
+
+@@ -199,10 +197,3 @@ theorem continuousOn_vertical (hΦ : ∀ τ : ℍ, HasDerivAt Φ (Φ' τ) ↑τ)
+   have hspos : 0 < s := lt_of_lt_of_le hy₁ hs.1
+-  have hpt : ((↑c + ↑s * Complex.I : ℂ)).im = s := by simp
+-  have hmem : (0:ℝ) < ((↑c + ↑s * Complex.I : ℂ)).im := by rw [hpt]; exact hspos
+-  have hΦc : ContinuousAt Φ (↑c + ↑s * Complex.I) := by
+-    have := (hΦ ⟨_, hmem⟩).differentiableAt.continuousAt
+-    simpa using this
+-  have hcomp : ContinuousAt (Φ ∘ fun s : ℝ => (↑c + ↑s * Complex.I : ℂ)) s :=
+-    ContinuousAt.comp (f := fun s : ℝ => (↑c + ↑s * Complex.I : ℂ)) hΦc hmap.continuousAt
+-  exact hcomp.continuousWithinAt
++  exact (continuousAt_of_im_pos hΦ hmap (x := s) (by simpa using hspos)).continuousWithinAt
+
+diff --git a/P2M/Sol/S_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive.lean b/P2M/Sol/S_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive.lean
+index a0dc3c6..1a3912e 100644
+--- a/P2M/Sol/S_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive.lean
++++ b/P2M/Sol/S_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive.lean
+@@ -22,4 +22,2 @@ theorem hasDerivAt_affine (a b : ℂ) (t : ℝ) :
+   convert this using 1
+-  · rfl
+-  · rfl
+   ring
+diff --git a/P2M/Sol/S_ModularCurve_reductionModL_smul_eq_self_of_mem_inertiaSubgroupIn.lean b/P2M/Sol/S_ModularCurve_reductionModL_smul_eq_self_of_mem_inertiaSubgroupIn.lean
+index da4b604..e6a889e 100644
+--- a/P2M/Sol/S_ModularCurve_reductionModL_smul_eq_self_of_mem_inertiaSubgroupIn.lean
++++ b/P2M/Sol/S_ModularCurve_reductionModL_smul_eq_self_of_mem_inertiaSubgroupIn.lean
+@@ -110,3 +110,3 @@ theorem reductionAlong_smul_eq (h : ReductionInputsAlong A π N)
+     SemilinearAut.divisor_smul_def, ← Finsupp.mapDomain_comp]
+-  exact Finsupp.mapDomain_congr fun P _ => key P
++  exact Finsupp.mapDomain_congr rfl fun P _ => key P
+
+diff --git a/P2M/Sol/S_ModularCurve_reductionModL_smul_of_isFrobeniusAt.lean b/P2M/Sol/S_ModularCurve_reductionModL_smul_of_isFrobeniusAt.lean
+index 8309cbf..c742340 100644
+--- a/P2M/Sol/S_ModularCurve_reductionModL_smul_of_isFrobeniusAt.lean
++++ b/P2M/Sol/S_ModularCurve_reductionModL_smul_of_isFrobeniusAt.lean
+@@ -60,3 +60,3 @@ theorem not_valuation_jqModC_le_one : ¬ Valued.v (jqModC K : LaurentSeries K)
+
+-scoped instance : Nontrivial (MonoidWithZeroHom.valueGroup (MonoidWithZeroHom.ofClass (qadicValuation K N))) := by
++scoped instance : Nontrivial ((qadicValuation K N).toMonoidWithZeroHom.valueGroup) := by
+   have hj : (qadicValuation K N) ⟨jqModC K, jqModC_mem_full K N⟩ ≠ 0 := by
+@@ -65,3 +65,3 @@ scoped instance : Nontrivial (MonoidWithZeroHom.valueGroup (MonoidWithZeroHom.of
+   intro h
+-  have h2 := congrArg (fun u : (MonoidWithZeroHom.valueGroup (MonoidWithZeroHom.ofClass (qadicValuation K N))) =>
++  have h2 := congrArg (fun u : ((qadicValuation K N).toMonoidWithZeroHom.valueGroup) =>
+     ((u : (ℤᵐ⁰)ˣ) : ℤᵐ⁰)) h
+diff --git a/P2M/Sol/S_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar.lean b/P2M/Sol/S_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar.lean
+index fcc0d79..25e9952 100644
+--- a/P2M/Sol/S_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar.lean
++++ b/P2M/Sol/S_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar.lean
+@@ -14,3 +14,3 @@ theorem solution (N : ℕ) [NeZero N] (hcomm : ModularCurve.HeckeOperatorsCommut
+   refine ⟨fun σ T x => ?_⟩
+-  let sp : JZero N →+ JZero N := DistribMulAction.toAddMonoidHom (JZero N) σ
++  let sp : JZero N →+ JZero N := DistribSMul.toAddMonoidHom (JZero N) σ
+   show sp (T • x) = T • sp x
+diff --git a/P2M/Sol/S_ModularCurve_sum_periodAlong_mem_periodLattice_of_boundary_eq_zero.lean b/P2M/Sol/S_ModularCurve_sum_periodAlong_mem_periodLattice_of_boundary_eq_zero.lean
+index dab1461..c19ea3e 100644
+--- a/P2M/Sol/S_ModularCurve_sum_periodAlong_mem_periodLattice_of_boundary_eq_zero.lean
++++ b/P2M/Sol/S_ModularCurve_sum_periodAlong_mem_periodLattice_of_boundary_eq_zero.lean
+@@ -29,4 +29,2 @@ theorem hasDerivAt_affine (a b : ℂ) (t : ℝ) :
+   convert this using 1
+-  · rfl
+-  · rfl
+   ring
+diff --git a/P2M/Sol/S_ModularCurve_sum_period_mul_edgeIntegral_eq_zero.lean b/P2M/Sol/S_ModularCurve_sum_period_mul_edgeIntegral_eq_zero.lean
+index a7da200..3f82b9a 100644
+--- a/P2M/Sol/S_ModularCurve_sum_period_mul_edgeIntegral_eq_zero.lean
++++ b/P2M/Sol/S_ModularCurve_sum_period_mul_edgeIntegral_eq_zero.lean
+@@ -305,9 +305,10 @@ def Ubox : Set ℂ := {z : ℂ | 1 / 2 < z.im ∧ |z.re| < 1}
+ theorem measurableSet_fdC : MeasurableSet fdC :=
+-  (measurableSet_le (continuous_abs.comp Complex.continuous_re).measurable measurable_const).inter
+-    ((measurableSet_le measurable_const continuous_norm.measurable).inter
+-      (measurableSet_lt measurable_const Complex.continuous_im.measurable))
++  (measurableSet_le (continuous_abs.comp Complex.continuous_re).measurable
++    (measurable_const (a := (1 / 2 : ℝ)))).inter
++    ((measurableSet_le (measurable_const (a := (1 : ℝ))) continuous_norm.measurable).inter
++      (measurableSet_lt (measurable_const (a := (0 : ℝ))) Complex.continuous_im.measurable))
+
+ theorem isOpen_Ubox : IsOpen Ubox :=
+-  (isOpen_lt continuous_const Complex.continuous_im).inter
+-    (isOpen_lt (continuous_abs.comp Complex.continuous_re) continuous_const)
++  (isOpen_lt (continuous_const (y := (1 / 2 : ℝ))) Complex.continuous_im).inter
++    (isOpen_lt (continuous_abs.comp Complex.continuous_re) (continuous_const (y := (1 : ℝ))))
+
+diff --git a/P2M/Sol/S_ModularCurve_towerInclBar_isIntegral.lean b/P2M/Sol/S_ModularCurve_towerInclBar_isIntegral.lean
+index 8512f3f..6b6ed8a 100644
+--- a/P2M/Sol/S_ModularCurve_towerInclBar_isIntegral.lean
++++ b/P2M/Sol/S_ModularCurve_towerInclBar_isIntegral.lean
+@@ -41,2 +41,3 @@ theorem solution (L : Type*) [Field L] [Algebra ℚ L] {N M : ℕ} [NeZero N] [N
+       rw [e]
+-      exact RingHom.IsIntegral.trans _ _ (RingHom.IsIntegral.trans _ _ i₁ i₂) i₃
++      exact RingHom.IsIntegral.trans _ _ (RingHom.IsIntegral.trans (towerInclBar L h₁).toRingHom
++        (heckeAlphaBar L (N * k') p).toRingHom i₁ i₂) i₃
+diff --git a/P2M/Sol/S_ModularFormClass_qCoeff_heckeT.lean b/P2M/Sol/S_ModularFormClass_qCoeff_heckeT.lean
+index ca4a753..2dc81a7 100644
+--- a/P2M/Sol/S_ModularFormClass_qCoeff_heckeT.lean
++++ b/P2M/Sol/S_ModularFormClass_qCoeff_heckeT.lean
+@@ -289,3 +289,2 @@ theorem hasSum_diag (k : ℤ) (τ : ℍ) :
+   convert hD using 1
+-  · rfl
+   funext l
+diff --git a/P2M/Sol/S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_ringHom.lean b/P2M/Sol/S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_ringHom.lean
+index 5e364df..f41443e 100644
+--- a/P2M/Sol/S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_ringHom.lean
++++ b/P2M/Sol/S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_ringHom.lean
+@@ -145,3 +145,3 @@ theorem solution {K V T : Type*} [Field K] [CharZero K] [AddCommGroup V] [Module
+
+-  haveI hVtf : IsAddTorsionFree V := by
++  haveI hVtf : HasUniqueDiv V := by
+     refine ⟨fun n hn a b hab => ?_⟩
+@@ -150,6 +150,6 @@ theorem solution {K V T : Type*} [Field K] [CharZero K] [AddCommGroup V] [Module
+     exact smul_right_injective V (Nat.cast_ne_zero.mpr hn) h
+-  haveI hLTtf : IsAddTorsionFree LT := by
++  haveI hLTtf : HasUniqueDiv LT := by
+     refine ⟨fun n hn a b hab => ?_⟩
+     apply Subtype.ext
+-    apply IsAddTorsionFree.nsmul_right_injective hn
++    apply HasUniqueDiv.nsmul_right_injective hn
+     have := congrArg Subtype.val hab
+@@ -231,5 +231,5 @@ theorem solution {K V T : Type*} [Field K] [CharZero K] [AddCommGroup V] [Module
+       (Ideal.Quotient.mkₐ_surjective ℤ 𝔓)
+-  haveI : IsAddTorsionFree (T ⧸ 𝔓) := by
++  haveI : HasUniqueDiv (T ⧸ 𝔓) := by
+     refine ⟨fun n hn a b hab => he_inj ?_⟩
+-    apply IsAddTorsionFree.nsmul_right_injective hn
++    apply HasUniqueDiv.nsmul_right_injective hn
+     simp only [← map_nsmul]
+diff --git a/P2M/Sol/S_NumberField_exists_lift_mem_inertia_integralClosure.lean b/P2M/Sol/S_NumberField_exists_lift_mem_inertia_integralClosure.lean
+index 8bcd2f8..0a48a0a 100644
+--- a/P2M/Sol/S_NumberField_exists_lift_mem_inertia_integralClosure.lean
++++ b/P2M/Sol/S_NumberField_exists_lift_mem_inertia_integralClosure.lean
+@@ -127,3 +127,2 @@ theorem solution
+       rfl
+-      rfl
+     refine ⟨⟨y, hyint⟩, Subtype.ext ?_⟩
+@@ -142,5 +141,5 @@ theorem solution
+   haveI h𝔔prime : 𝔔.IsPrime := h𝔔max.isPrime
+-  haveI h𝔔lies : 𝔔.LiesOver Q := ⟨by rw [Ideal.under_def, h𝔔Q]⟩
++  haveI h𝔔lies : 𝔔.LiesOver Q := ⟨h𝔔Q.symm⟩
+   have hmemQ : ∀ x : 𝓞 L, algebraMap (𝓞 L) 𝔅 x ∈ 𝔔 ↔ x ∈ Q := fun x => by
+-    rw [← Ideal.mem_comap, h𝔔Q]
++    rw [← Ideal.mem_comap, ← Ideal.under_def, h𝔔Q]
+
+diff --git a/P2M/Sol/S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton.lean b/P2M/Sol/S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton.lean
+index fc633e2..cc602d8 100644
+--- a/P2M/Sol/S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton.lean
++++ b/P2M/Sol/S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton.lean
+@@ -34,3 +34,3 @@ theorem Polynomial.nonempty_ringEquiv_tensor_quotient_span_singleton
+         rw [RingHom.comp_apply, coe_mapRingHom, Polynomial.map_C, AlgHom.toRingHom_eq_coe,
+-          AlgHom.coe_toRingHom, AlgEquiv.toAlgHom_eq_coe, AlgEquiv.coe_algHom,
++          AlgHom.coe_toRingHom, AlgEquiv.coe_algHom,
+           ← Polynomial.algebraMap_apply, AlgEquiv.commutes, AlgHom.toRingHom_eq_coe,
+@@ -38,3 +38,3 @@ theorem Polynomial.nonempty_ringEquiv_tensor_quotient_span_singleton
+       · rw [RingHom.comp_apply, coe_mapRingHom, Polynomial.map_X, AlgHom.toRingHom_eq_coe,
+-          AlgHom.coe_toRingHom, AlgEquiv.toAlgHom_eq_coe, AlgEquiv.coe_algHom, polyEquivTensor_apply,
++          AlgHom.coe_toRingHom, AlgEquiv.coe_algHom, polyEquivTensor_apply,
+           eval₂_X]
+diff --git a/P2M/Sol/S_Representation_isAbsolutelyIrreducible_iff_isIrreducible_and_surjective_algebraMap_end.lean b/P2M/Sol/S_Representation_isAbsolutelyIrreducible_iff_isIrreducible_and_surjective_algebraMap_end.lean
+index 1ec7688..7c417b0 100644
+--- a/P2M/Sol/S_Representation_isAbsolutelyIrreducible_iff_isIrreducible_and_surjective_algebraMap_end.lean
++++ b/P2M/Sol/S_Representation_isAbsolutelyIrreducible_iff_isIrreducible_and_surjective_algebraMap_end.lean
+@@ -15,3 +15,3 @@ open LinearMap
+ namespace Representation
+-p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv baseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
++p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv fltBaseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
+ p2m_open "Representation"
+@@ -186,3 +186,3 @@ noncomputable def matrixRepresentationBaseChangeEquiv {K : Type u} [Field K] [Al
+     (ρ : G →* GL n k) :
+-    (Representation.baseChange K (matrixRepresentation ρ)).Equiv
++    (Representation.fltBaseChange K (matrixRepresentation ρ)).Equiv
+       (matrixRepresentation ((Matrix.GeneralLinearGroup.map (n := n) (algebraMap k K)).comp ρ)) :=
+@@ -196,3 +196,3 @@ noncomputable def matrixRepresentationBaseChangeEquiv {K : Type u} [Field K] [Al
+
+-    have l1 : Representation.baseChange K (matrixRepresentation ρ) g (x ⊗ₜ[k] v) =
++    have l1 : Representation.fltBaseChange K (matrixRepresentation ρ) g (x ⊗ₜ[k] v) =
+         x ⊗ₜ[k] ((ρ g).val *ᵥ v) := by
+@@ -314,3 +314,3 @@ p2m_reactivate "P2MW.S_Representation_isAbsolutelyIrreducible_iff_isIrreducible_
+ namespace Representation
+-p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv baseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
++p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv fltBaseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
+ p2m_open "Representation"
+@@ -348,3 +348,3 @@ p2m_reactivate "P2MW.S_Representation_isAbsolutelyIrreducible_iff_isIrreducible_
+ namespace Representation
+-p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv baseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
++p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv fltBaseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
+ p2m_open "Representation"
+@@ -545,3 +545,3 @@ p2m_reactivate "P2MW.S_Representation_isAbsolutelyIrreducible_iff_isIrreducible_
+ namespace Representation
+-p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv baseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
++p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv fltBaseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
+ p2m_open "Representation"
+@@ -600,3 +600,3 @@ variable [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
+ private noncomputable def _root_.Representation.baseChangeSelfEquiv (ρ : Representation k G V) :
+-    (Representation.baseChange k ρ).Equiv ρ :=
++    (Representation.fltBaseChange k ρ).Equiv ρ :=
+   Representation.Equiv.mk (_root_.TensorProduct.lid k V) <| fun g => by
+@@ -616,3 +616,3 @@ private noncomputable def _root_.Representation.Equiv.baseChange (K : Type*) [Fi
+     {ρ : Representation k G V} {σ : Representation k G W} (Φ : ρ.Equiv σ) :
+-    (Representation.baseChange K ρ).Equiv (Representation.baseChange K σ) :=
++    (Representation.fltBaseChange K ρ).Equiv (Representation.fltBaseChange K σ) :=
+   Representation.Equiv.mk (Φ.toLinearEquiv.baseChange k K V W) <| fun g => by
+@@ -625,3 +625,3 @@ private noncomputable def _root_.Representation.Equiv.baseChange (K : Type*) [Fi
+ end Equiv
+-p2m_export "Representation" "Equiv.baseChange"
++p2m_export "Representation" "Equiv.fltBaseChange"
+ end BaseChangeEquiv
+@@ -633,3 +633,3 @@ p2m_reactivate "P2MW.S_Representation_isAbsolutelyIrreducible_iff_isIrreducible_
+ namespace Representation
+-p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv baseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
++p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv fltBaseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
+ p2m_open "Representation"
+@@ -649,3 +649,3 @@ private theorem _root_.Representation.IsAbsolutelyIrreducible.of_equiv {ρ : Rep
+   refine ⟨fun K fK aK => ?_⟩
+-  haveI : Representation.IsIrreducible (Representation.baseChange K ρ) :=
++  haveI : Representation.IsIrreducible (Representation.fltBaseChange K ρ) :=
+     Representation.IsAbsolutelyIrreducible.absolutelyIrreducible K fK aK
+@@ -711,3 +711,3 @@ p2m_reactivate "P2MW.S_Representation_isAbsolutelyIrreducible_iff_isIrreducible_
+ namespace Representation
+-p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv baseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
++p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv fltBaseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
+ p2m_open "Representation"
+@@ -739,3 +739,3 @@ p2m_reactivate "P2MW.S_Representation_isAbsolutelyIrreducible_iff_isIrreducible_
+ namespace Representation
+-p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv baseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
++p2m_export "Representation" "free asModule asModuleEquiv irreducible_iff_isSimpleModule_asModule asAlgebraHom IsIrreducible asAlgebraHom_single IntertwiningMap.equivLinearMapAsModule asAlgebraHom_single_one Equiv.conj_apply_self subrepresentation TensorProduct.lid asAlgebraHom_of Equiv.mk IntertwiningMap asModuleEquiv_map_smul asModuleEquiv_symm_map_rho Equiv fltBaseChange IsAbsolutelyIrreducible IsAbsolutelyIrreducible.absolutelyIrreducible span_range_eq_top_of_isAbsolutelyIrreducible_matrix IsIrreducible.of_equiv"
+ p2m_open "Representation"
+@@ -756,3 +756,3 @@ private theorem _root_.Representation.port_isAbsolutelyIrreducible_iff_isIrreduc
+
+-    haveI : Representation.IsIrreducible (Representation.baseChange k ρ) :=
++    haveI : Representation.IsIrreducible (Representation.fltBaseChange k ρ) :=
+       Representation.IsAbsolutelyIrreducible.absolutelyIrreducible k _ _
+diff --git a/P2M/Sol/S_Representation_span_range_eq_top_of_isAbsolutelyIrreducible.lean b/P2M/Sol/S_Representation_span_range_eq_top_of_isAbsolutelyIrreducible.lean
+index abbf84e..c2821a3 100644
+--- a/P2M/Sol/S_Representation_span_range_eq_top_of_isAbsolutelyIrreducible.lean
++++ b/P2M/Sol/S_Representation_span_range_eq_top_of_isAbsolutelyIrreducible.lean
+@@ -15,6 +15,6 @@ theorem solution {k G V : Type u} [Field k] [Group G] [AddCommGroup V]
+   let K := AlgebraicClosure k
+-  haveI : (Representation.baseChange K ρ).IsIrreducible :=
++  haveI : (Representation.fltBaseChange K ρ).IsIrreducible :=
+     Representation.IsAbsolutelyIrreducible.absolutelyIrreducible K inferInstance inferInstance
+   have hK : Submodule.span K (Set.range fun g => (ρ g).baseChange K) = ⊤ :=
+-    Representation.span_range_eq_top_of_isIrreducible (Representation.baseChange K ρ)
++    Representation.flt_span_range_eq_top_of_isIrreducible (Representation.fltBaseChange K ρ)
+   exact (Representation.span_range_baseChange_eq_top_iff (K := K) ρ).mp hK
+diff --git a/P2M/Sol/S_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix.lean b/P2M/Sol/S_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix.lean
+index 3f23760..1c3e8a9 100644
+--- a/P2M/Sol/S_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix.lean
++++ b/P2M/Sol/S_Representation_span_range_eq_top_of_isAbsolutelyIrreducible_matrix.lean
+@@ -20,3 +20,3 @@ theorem solution
+
+-  haveI : (Representation.baseChange K σ).IsIrreducible :=
++  haveI : (Representation.fltBaseChange K σ).IsIrreducible :=
+     Representation.IsAbsolutelyIrreducible.absolutelyIrreducible K inferInstance inferInstance
+@@ -24,3 +24,3 @@ theorem solution
+   have hK : Submodule.span K (Set.range fun g => (σ g).baseChange K) = ⊤ := by
+-    have := Representation.span_range_eq_top_of_isIrreducible (Representation.baseChange K σ)
++    have := Representation.flt_span_range_eq_top_of_isIrreducible (Representation.fltBaseChange K σ)
+     exact this
+diff --git a/P2M/Sol/S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.lean b/P2M/Sol/S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.lean
+index c0a1964..632599a 100644
+--- a/P2M/Sol/S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.lean
++++ b/P2M/Sol/S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.lean
+@@ -462,3 +462,3 @@ variable (hη : ∀ σ : Gal, ρ.ρ σ (b 0) = (η σ : 𝒪') • b 0)
+
+-abbrev L₀ : Submodule 𝒪' ρ.V := Submodule.span 𝒪' {b 0}
++noncomputable abbrev L₀ : Submodule 𝒪' ρ.V := Submodule.span 𝒪' {b 0}
+
+diff --git a/P2M/Sol/S_RibetIrr_span_range_baseChange_eq_top_of_companion.lean b/P2M/Sol/S_RibetIrr_span_range_baseChange_eq_top_of_companion.lean
+index 7a20664..60b7044 100644
+--- a/P2M/Sol/S_RibetIrr_span_range_baseChange_eq_top_of_companion.lean
++++ b/P2M/Sol/S_RibetIrr_span_range_baseChange_eq_top_of_companion.lean
+@@ -190,3 +190,3 @@ lemma sum_one_div_primes_le_of_window_bound (C : ℕ)
+     rw [hdiv]
+-    exact Nat.pow_pred_clog_lt_self h3 hpg
++    exact Nat.pow_pred_clog_lt_self 3 hpg
+
+@@ -194,3 +194,3 @@ lemma sum_one_div_primes_le_of_window_bound (C : ℕ)
+     intro p _
+-    have hlt : (3 : ℕ) ^ (kOf p - 1) < (p : ℕ) := Nat.pow_pred_clog_lt_self h3 p.2.one_lt
++    have hlt : (3 : ℕ) ^ (kOf p - 1) < (p : ℕ) := Nat.pow_pred_clog_lt_self 3 p.2.one_lt
+     apply one_div_le_one_div_of_le
+@@ -401,3 +401,3 @@ private theorem isIrreducible_baseChange_of_charpoly_eq
+     (k' : Type) [Field k'] [Algebra K k'] :
+-    (Representation.baseChange k' ρ).IsIrreducible := by
++    (Representation.fltBaseChange k' ρ).IsIrreducible := by
+   have hfrV' : Module.finrank k' (k' ⊗[K] V) = 2 := by
+@@ -413,10 +413,10 @@ private theorem isIrreducible_baseChange_of_charpoly_eq
+   have hχ' : Submodule.span k'
+-      (Set.range ⇑(Representation.baseChange k' ρχ)) = ⊤ := by
++      (Set.range ⇑(Representation.fltBaseChange k' ρχ)) = ⊤ := by
+     have h := (Representation.span_range_baseChange_eq_top_iff (K := k') ρχ).mpr hχ
+     exact h
+-  have hirrχ : (Representation.baseChange k' ρχ).IsIrreducible :=
++  have hirrχ : (Representation.fltBaseChange k' ρχ).IsIrreducible :=
+     Representation.isIrreducible_of_span_range_eq_top _ hχ'
+   have hstχ := forall_stable_eq_bot_or_top_of_isIrreducible _ hirrχ
+-  have hch' : ∀ g, LinearMap.charpoly ((Representation.baseChange k' ρ) g) =
+-      LinearMap.charpoly ((Representation.baseChange k' ρχ) g) := by
++  have hch' : ∀ g, LinearMap.charpoly ((Representation.fltBaseChange k' ρ) g) =
++      LinearMap.charpoly ((Representation.fltBaseChange k' ρχ) g) := by
+     intro g
+@@ -425,10 +425,10 @@ private theorem isIrreducible_baseChange_of_charpoly_eq
+     rw [LinearMap.charpoly_baseChange, LinearMap.charpoly_baseChange, hch g]
+-  have htd : ∀ g, LinearMap.trace k' (k' ⊗[K] V) ((Representation.baseChange k' ρ) g) =
+-        LinearMap.trace k' (k' ⊗[K] W) ((Representation.baseChange k' ρχ) g) ∧
+-      LinearMap.det ((Representation.baseChange k' ρ) g) =
+-        LinearMap.det ((Representation.baseChange k' ρχ) g) :=
++  have htd : ∀ g, LinearMap.trace k' (k' ⊗[K] V) ((Representation.fltBaseChange k' ρ) g) =
++        LinearMap.trace k' (k' ⊗[K] W) ((Representation.fltBaseChange k' ρχ) g) ∧
++      LinearMap.det ((Representation.fltBaseChange k' ρ) g) =
++        LinearMap.det ((Representation.fltBaseChange k' ρχ) g) :=
+     fun g => trace_eq_and_det_eq_of_charpoly_eq _ _ hfrV' hfrW' (hch' g)
+   have hst₂ := Representation.stable_eq_bot_or_top_of_trace_eq_of_det_eq_of_irreducible
+-    (Representation.baseChange k' ρχ)
+-    (Representation.baseChange k' ρ) hfrW' hfrV' hstχ
++    (Representation.fltBaseChange k' ρχ)
++    (Representation.fltBaseChange k' ρ) hfrW' hfrV' hstχ
+     (fun g => ((htd g).1).symm) (fun g => ((htd g).2).symm)
+diff --git a/P2M/Sol/S_ValuationSubring_exists_dvr_subring_of_forall_mem_inertiaSubgroupIn.lean b/P2M/Sol/S_ValuationSubring_exists_dvr_subring_of_forall_mem_inertiaSubgroupIn.lean
+index 148996b..23aa8a8 100644
+--- a/P2M/Sol/S_ValuationSubring_exists_dvr_subring_of_forall_mem_inertiaSubgroupIn.lean
++++ b/P2M/Sol/S_ValuationSubring_exists_dvr_subring_of_forall_mem_inertiaSubgroupIn.lean
+@@ -231,3 +231,3 @@ theorem isDiscreteValuationRing_comap (ℓ : ℕ) [Fact ℓ.Prime] (A : Valuatio
+     rw [this]; exact y.2
+-  exact ((IsDiscreteValuationRing.TFAE W hnf).out 0 2).mpr (inferInstance : IsDedekindDomain W)
++  exact ((IsDiscreteValuationRing.TFAE W hnf).out 1 3).mpr (inferInstance : IsDedekindDomain W)
+
+@@ -238,4 +238,2 @@ scoped instance qbAlgClosure : IsAlgClosure ℚ (AlgebraicClosure ℚ) := by
+   convert AlgebraicClosure.isAlgebraic ℚ
+-  rfl
+-  rfl
+ scoped instance qbNormal : Normal ℚ (AlgebraicClosure ℚ) := IsAlgClosure.normal ℚ _
+@@ -534,3 +532,3 @@ theorem B3_inertia (N : IntermediateField ℚ Qb) [FiniteDimensional ℚ N] [IsG
+     have hdd : IsDedekindDomain W := by rw [hWv]; infer_instance
+-    exact ((IsDiscreteValuationRing.TFAE W hnf).out 0 2).mpr hdd
++    exact ((IsDiscreteValuationRing.TFAE W hnf).out 1 3).mpr hdd
+   rw [hℓcoe, IsDiscreteValuationRing.irreducible_iff_uniformizer]
+@@ -626,4 +624,2 @@ theorem solution
+     convert AlgebraicClosure.isAlgebraic ℚ
+-    rfl
+-    rfl
+   haveI : FiniteDimensional ℚ F :=
+diff --git a/P2M/Sol/S_ValuationSubring_exists_isFrobeniusAt_rat.lean b/P2M/Sol/S_ValuationSubring_exists_isFrobeniusAt_rat.lean
+index e2eb96b..f62cab6 100644
+--- a/P2M/Sol/S_ValuationSubring_exists_isFrobeniusAt_rat.lean
++++ b/P2M/Sol/S_ValuationSubring_exists_isFrobeniusAt_rat.lean
+@@ -19,3 +19,3 @@ theorem solution (ℓ : ℕ) (hℓ : ℓ.Prime) : ∃ A : ValuationSubring (Alge
+     have h : (ℓ : ℤ) ∈ Ideal.comap (algebraMap ℤ O) 𝔔 := by
+-      rw [h𝔔]; exact Ideal.mem_span_singleton_self _
++      rw [← Ideal.under_def, h𝔔]; exact Ideal.mem_span_singleton_self _
+     simpa [Ideal.mem_comap] using h
+diff --git a/P2M/Sol/S_WeierstrassCurve_Affine_ker_pointMapOfPushforward_eq_of_j_eq_of_forall_pointEnd_eq_zsmul.lean b/P2M/Sol/S_WeierstrassCurve_Affine_ker_pointMapOfPushforward_eq_of_j_eq_of_forall_pointEnd_eq_zsmul.lean
+index b905132..ddec347 100644
+--- a/P2M/Sol/S_WeierstrassCurve_Affine_ker_pointMapOfPushforward_eq_of_j_eq_of_forall_pointEnd_eq_zsmul.lean
++++ b/P2M/Sol/S_WeierstrassCurve_Affine_ker_pointMapOfPushforward_eq_of_j_eq_of_forall_pointEnd_eq_zsmul.lean
+@@ -236,4 +236,3 @@ theorem Pic0_pushforwardAlongHom_comp
+   rw [Pic0.pushforwardAlongHom_mk, Pic0.pushforwardAlongHom_mk, Pic0.pushforwardAlongHom_mk]
+-  congr 1
+-  refine Subtype.ext ?_
++  refine congrArg Pic0.mk (Subtype.ext ?_)
+   rw [Pic0.coe_pushforwardAlongDegZero, Pic0.coe_pushforwardAlongDegZero,
+diff --git a/P2M/Sol/S_WeierstrassCurve_exists_velu2FunctionFieldHom_restrictAlong_placeOfPoint_veluPointMap2.lean b/P2M/Sol/S_WeierstrassCurve_exists_velu2FunctionFieldHom_restrictAlong_placeOfPoint_veluPointMap2.lean
+index 3a9d6de..de90d42 100644
+--- a/P2M/Sol/S_WeierstrassCurve_exists_velu2FunctionFieldHom_restrictAlong_placeOfPoint_veluPointMap2.lean
++++ b/P2M/Sol/S_WeierstrassCurve_exists_velu2FunctionFieldHom_restrictAlong_placeOfPoint_veluPointMap2.lean
+@@ -286,3 +286,3 @@ theorem coordHom_injective : Function.Injective (coordHom hQ hgy) := by
+     refine Ideal.eq_bot_of_comap_eq_bot (R := F[X]) ?_
+-    rw [RingHom.comap_ker, coordHom_comp_algebraMap, ← RingHom.injective_iff_ker_eq_bot]
++    rw [Ideal.under_def, RingHom.comap_ker, coordHom_comp_algebraMap, ← RingHom.injective_iff_ker_eq_bot]
+     exact aeval_ξ_injective (W := W) x₀ y₀
+diff --git a/Theorems/Thm_Representation_span_range_eq_top_of_isIrreducible.lean b/Theorems/Thm_Representation_span_range_eq_top_of_isIrreducible.lean
+index eb1d522..2df30a5 100644
+--- a/Theorems/Thm_Representation_span_range_eq_top_of_isIrreducible.lean
++++ b/Theorems/Thm_Representation_span_range_eq_top_of_isIrreducible.lean
+@@ -5,3 +5,3 @@ import P2M.Sol.S_Representation_span_range_eq_top_of_isIrreducible
+ open Module LinearMap
+-theorem Representation.span_range_eq_top_of_isIrreducible
++theorem Representation.flt_span_range_eq_top_of_isIrreducible
+     {k G V : Type*} [Field k] [IsAlgClosed k] [Monoid G] [AddCommGroup V] [Module k V]
