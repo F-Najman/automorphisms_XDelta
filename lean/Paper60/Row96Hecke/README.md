@@ -43,9 +43,9 @@ for m in Samples96 FormsData FormsEuler Cover FormsModular DimensionX Hecke5 Nor
   lake env leanchecker Paper60.Row96Hecke.$m; done
 ```
 
-- `#print axioms` gives `propext`, `Classical.choice` and `Quot.sound` for every endpoint
-  ([axioms.log](../../certificates/row96hecke/axioms.log)).
-- `leanchecker` passes on all nine modules ([leanchecker.log](../../certificates/row96hecke/leanchecker.log)).
+- `#print axioms` gives `propext`, `Classical.choice` and `Quot.sound` for every endpoint.
+- `leanchecker` passes on all nine modules. The logs are kept locally in `certificates/row96hecke/*.log`,
+  which are git-ignored.
 - No `sorry`, `admit`, `native_decide`, axioms or `implemented_by`.
 
 [level96.py](../../certificates/row96hecke/level96.py) and [Samples96](Samples96.lean) are Codex's packet

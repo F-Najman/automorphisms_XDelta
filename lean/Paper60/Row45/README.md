@@ -10,7 +10,7 @@ theorem Paper60.Row45.field_bound : Nat.card (K45 ≃ₐ[ℂ] K45) ≤ 48
 ```
 
 There are no hypotheses. `#print axioms` gives `propext`, `Classical.choice` and `Quot.sound` for both
-endpoints ([axioms.log](../../certificates/row45/axioms.log)).
+endpoints.
 
 ## The cusp forms ([FormsModular](FormsModular.lean), [Translation](Translation.lean), [FormsJet](FormsJet.lean))
 
@@ -78,7 +78,8 @@ for m in FormsData JetData FormsEuler FormsModular Translation FormsJet QNet Jet
   lake env leanchecker Paper60.Row45.$m; done
 ```
 
-- `lake env leanchecker` passes on all eighteen modules ([leanchecker.log](../../certificates/row45/leanchecker.log)).
+- `lake env leanchecker` passes on all eighteen modules. The build, axiom and replay logs are kept locally
+  in `certificates/row45/*.log`, which are git-ignored.
 - No `sorry`, `admit`, `native_decide`, axioms or `implemented_by`.
 
 [verify.py](../../certificates/row45/verify.py) and [Starter](Starter.lean) are Codex's packet files, copied
