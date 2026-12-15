@@ -3,6 +3,7 @@
 This is the Lean development for Filip Najman's *Automorphisms of the modular curves X_Δ(N)*. It includes the checked Paper 60 source package and the FLT comparison developed on the same Mathlib pin. The working manuscript revision is `395e542`, which adds Remark 7.3 to the public preprint. [Preprint](https://hexagonmath.org/2611.00443v1)
 
 - [Start here for the next assignment, costs and replay checks](HANDOFF.md)
+- [Full-level curves X(M) for every M ≥ 7 and eight full Table 2 orders](notes/2026-12-15-full-level.md)
 - [Geometric automorphisms, all five exceptional cases and the level-40 classification](notes/2026-12-15-geometric-hecke.md) · [Revised estimate](notes/2026-12-15-geometric-hecke.md#planning-estimate)
 - [Specialization, finite-field descent and squarefree X₀](notes/2026-12-15-specialization.md)
 - [Ribet irreducibility](notes/2026-12-15-ribet-irreducibility.md) · [Level 32](certificates/row32/README.md) · [Level 40, genus five](certificates/row40/README.md) · [Level 40, genus nine](companions/ogg-port/CheckRow16.lean)

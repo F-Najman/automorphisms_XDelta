@@ -1828,3 +1828,64 @@ end
 #print axioms Paper60.Row40Hecke.Minus.T7X_minusBasis
 #print axioms Paper60.Row40Hecke.Minus.T7X_minus
 #print axioms Paper60.Row40Hecke.Minus.identity
+
+-- An automorphism fixing a point bounds the entire group
+#print axioms Paper60.FullLevel.deficit_bound
+#print axioms Paper60.FullLevel.fixed_point_bound
+
+-- The full-level modular group, its exact kernel and its image
+#print axioms Paper60.FullLevel.action
+#print axioms Paper60.FullLevel.ker_action
+#print axioms Paper60.FullLevel.card_range
+#print axioms Paper60.FullLevel.T_pow
+#print axioms Paper60.FullLevel.order_T
+#print axioms Paper60.FullLevel.T_fixes_infinity
+#print axioms Paper60.FullLevel.genus_field
+#print axioms Paper60.FullLevel.genus_formula
+#print axioms Paper60.FullLevel.genus_ge_two
+#print axioms Paper60.FullLevel.finite_field_aut
+#print axioms Paper60.FullLevel.finite_aut
+#print axioms Paper60.FullLevel.card_aut_le
+#print axioms Paper60.FullLevel.card_aut
+#print axioms Paper60.FullLevel.action_surjective
+#print axioms Paper60.FullLevel.all_modular
+#print axioms Paper60.FullLevel.twice_card_aut
+#print axioms Paper60.FullLevel.reduction
+#print axioms Paper60.FullLevel.ker_reduction
+#print axioms Paper60.FullLevel.autEquiv
+#print axioms Paper60.FullLevel.autEquiv_action
+
+-- The diagonal change of level and the index formula
+#print axioms Paper60.FullLevel.genus_congr
+#print axioms Paper60.FullLevel.autCongr
+#print axioms Paper60.FullLevel.isModular_transport
+#print axioms Paper60.FullLevel.project_conjugate
+#print axioms Paper60.FullLevel.square_conjugate
+#print axioms Paper60.FullLevel.squareIso
+#print axioms Paper60.FullLevel.mixedIso
+#print axioms Paper60.FullLevel.square_genus
+#print axioms Paper60.FullLevel.square_genus_ge_two
+#print axioms Paper60.FullLevel.squareAutEquiv
+#print axioms Paper60.FullLevel.square_all_modular
+#print axioms Paper60.FullLevel.square_twice_card_aut
+#print axioms Paper60.FullLevel.nStar_eq_one
+#print axioms Paper60.FullLevel.wStar_eq_one
+#print axioms Paper60.FullLevel.square_card_formula
+
+-- The two changes of level at 49 and 50
+#print axioms Paper60.FullLevel.delta49
+#print axioms Paper60.FullLevel.delta50_mod10
+#print axioms Paper60.FullLevel.delta50
+#print axioms Paper60.FullLevel.gamma1_two
+#print axioms Paper60.FullLevel.mixed_five
+#print axioms Paper60.FullLevel.iso49
+#print axioms Paper60.FullLevel.iso50
+#print axioms Paper60.FullLevel.table2_delta49
+#print axioms Paper60.FullLevel.table2_delta50
+#print axioms Paper60.FullLevel.level49
+#print axioms Paper60.FullLevel.level50
+
+-- Eight full automorphism orders in Table 2
+#print axioms Paper60.FullLevel.TableTwo.provedRows
+#print axioms Paper60.FullLevel.TableTwo.card_provedRows
+#print axioms Paper60.FullLevel.TableTwo.full_orders

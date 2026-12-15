@@ -43,6 +43,7 @@ import Paper60.AutomorphismLiftingWork.Level36
 import Paper60.AutomorphismLiftingWork.Level48
 import Paper60.AutomorphismLiftingWork.Level49
 import Paper60.AutomorphismLiftingWork.Level50
+import Paper60.FullLevel.TableTwo
 import Paper60.AutomorphismLiftingWork.Level64
 import Paper60.AutomorphismLiftingWork.Level72
 import Paper60.AutomorphismLiftingWork.FreeLift

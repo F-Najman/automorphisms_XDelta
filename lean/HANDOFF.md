@@ -1,12 +1,14 @@
 # Paper 60 handoff for Codex and Claude Code
 
-15 December 2026 · `codex/paper60-geometric-hecke` · working manuscript `395e542`
+15 December 2026 · `codex/paper60-full-level` · working manuscript `395e542`
 
 **Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. [All five positive cases](companions/ogg-port/CheckFiveArithmetic.lean) and [Proposition 9.1](companions/ogg-port/CheckProposition91.lean) hold on the Fourier fields over the algebraic closure of ℚ. The general exclusion is open. The comparison with a marked moduli model remains separate. Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a theorem.
 
 ## Start here
 
-This branch integrates the seven Opus commits after `2eff455` through `b9d235d` and the level-40 vanishing proof `3a77ed1`. The [proof map](notes/2026-12-15-geometric-hecke.md) includes the [updated estimate](notes/2026-12-15-geometric-hecke.md#planning-estimate).
+[Full-level curves X(M) for every M ≥ 7 and eight full Table 2 orders](notes/2026-12-15-full-level.md). Start with [the integral action](Paper60/FullLevel/Principal.lean) and [the arithmetic classification](companions/ogg-port/CheckFullLevel.lean). This adds five individual full orders beyond the three overlapping Table 1 cases.
+
+The preceding integration `e8ede3c` includes the seven Opus commits after `2eff455` through `b9d235d` and the level-40 vanishing proof `3a77ed1`. The [proof map](notes/2026-12-15-geometric-hecke.md) includes the [updated estimate](notes/2026-12-15-geometric-hecke.md#planning-estimate).
 
 * [Geometric comparison](companions/ogg-port/CheckLevel63HeckeComparison.lean) identifies the two automorphism groups in genus at least two by inverse pullback. [All 20 settled full orders](companions/ogg-port/CheckTableOneGeometric.lean) transfer to the arithmetic fields.
 * [Frobenius squared at 127](companions/ogg-port/CheckHecke127Special.lean) commutes on functions and on Pic⁰ for both level-63 fibres. [Row 16 at level 40](companions/ogg-port/CheckRow16.lean) has genus 9 and all 64 automorphisms are modular. [The minus-space theorem](Paper60/Row40Hecke/MinusVanishing.lean) completes the Frobenius argument at 7.
@@ -39,11 +41,11 @@ lake build Paper60.Hecke127Descent.Result Paper60.Row40Hecke.Result
 
 Check for newer work and create a fresh topic branch from the latest integrated tip. Coordinate ownership before starting. The [build instructions](README.md#build-and-audit) describe the optional Mathlib cache and separate companion replays. Use the pinned Lean 4.37.0-rc1, Mathlib `31ce06eaadf4` and Tau Ceti `0f7badd622bd`. Use the Najman Lean skill when available. The project instructions here also work without that skill.
 
-After the [FLT replay](companions/ogg-port/README.md#replay), inspect `CheckProposition91`, `CheckFiveArithmetic`, `CheckTableOneGeometric`, `CheckHecke127Special`, `CheckRow16Realization` and `CheckRow16` in the companion audit logs. The [tested import list](notes/2026-12-15-ordinary.md#combining-imports) records a name conflict between FLT and the full Tau Ceti elliptic-curve imports. Use focused imports for this comparison.
+After the [FLT replay](companions/ogg-port/README.md#replay), inspect `CheckProposition91`, `CheckFiveArithmetic`, `CheckTableOneGeometric`, `CheckHecke127Special`, `CheckRow16Realization`, `CheckRow16` and `CheckFullLevel` in the companion audit logs. The [tested import list](notes/2026-12-15-ordinary.md#combining-imports) records a name conflict between FLT and the full Tau Ceti elliptic-curve imports. Use focused imports for this comparison.
 
 ## Suggested first assignment for a new agent
 
-[Level 40](companions/ogg-port/CheckRow16.lean) is complete for rows 16 and 17. See [the proof map](notes/2026-12-15-geometric-hecke.md#level-40-handoff) for how to reuse the combined Hecke and Frobenius argument. Coordinate with Opus before working on level 45 (row 20) or level 96 (row 37). The other open rows include levels 28 and 54, where [the refined Hurwitz bounds](Paper60/NearHurwitzWork/RefineHurwitz.lean) already exclude the largest candidate orders.
+[Level 40](companions/ogg-port/CheckRow16.lean) is complete for rows 16 and 17. See [the proof map](notes/2026-12-15-geometric-hecke.md#level-40-handoff) for how to reuse the combined Hecke and Frobenius argument. Opus committed the level-45 classification (row 20) at `8a63e13` in its separate checkout. Replay and review it before integration. Leave level 96 (row 37) with Opus, who has started it at `ccedb3b`. Neither commit is counted here. The other open rows include levels 28 and 54, where [the refined Hurwitz bounds](Paper60/NearHurwitzWork/RefineHurwitz.lean) already exclude the largest candidate orders.
 
 In parallel, extend the primitive-block comparison to nontrivial nebentypus, or resolve one of the 22 open Table 1 orders. Keep the smaller-level certificates independent of the shared FLT files.
 
@@ -64,8 +66,8 @@ The [updated estimate](notes/2026-12-15-geometric-hecke.md#planning-estimate) re
 
 ## Verification and handback
 
-* Rebuilt the full `Paper60.lean` import against cached dependencies. [The main audit](Audit.lean) passed **1,540** reports. Earlier builds of the entire dependency tree saw memory pressure in `GenusEnumeration.Result`.
-* The [full gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed **135** reports against Paper 63 at `d545bab`. The [FLT companion](companions/ogg-port/README.md#replay) passed **809** reports across 194 modules with unchanged modules cached. All 6,749 FLT dependency sources were compared with a fresh preparation. Cached objects were reused.
+* Rebuilt the full `Paper60.lean` import against cached dependencies. [The main audit](Audit.lean) passed **1,591** reports. All five `Paper60.FullLevel` modules passed `leanchecker`. Earlier builds of the entire dependency tree saw memory pressure in `GenusEnumeration.Result`.
+* The [full gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed **135** reports against Paper 63 at `d545bab`. The [FLT companion](companions/ogg-port/README.md#replay) passed **815** reports across 195 modules with unchanged modules cached. All 6,749 FLT dependency sources were compared with a fresh preparation. Cached objects were reused.
 * [Earlier verification records](https://github.com/F-Najman/automorphisms_XDelta/blob/8597542e35704c793c98ea96c081711aded9df22/lean/HANDOFF.md#verification-and-handback) include the focused Brandt builds, sign arguments, and previous branch replays.
 * Build each changed module on its own pin. Inspect hypotheses and `#print axioms` for every endpoint. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. A theorem conditional on the target input remains conditional.
 * Send the integrator the branch, commit, file list, named declarations, unresolved hypotheses and replay commands. The integrator owns `Paper60.lean`, `Audit.lean`, shared certificate lists, FLT patches and status. After staging all new files, regenerate the repository checksums from the repository root with `bash code/make_manifest.sh`, stage `MANIFEST.sha256`, and run `sha256sum -c MANIFEST.sha256`.
