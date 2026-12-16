@@ -32,9 +32,17 @@ CONFIG2 = {
     13: (150, (11, 1), (10, 1), [3, 5]),
     24: (200, (9, 11), (10, 10), [5]),
 }
+# Table 1 rows at a level with two rows of Table 1 are selected by `t1:ROW`.
+CONFIG1 = {
+    1: (24, (17, 7), (2, 2), [3]),
+    2: (24, (23, 5), (2, 2), [3]),
+}
 if TABLE == 2:
     ROW2 = int(sys.argv[1][3:])
     N = CONFIG2[ROW2][0]
+elif sys.argv[1].startswith("t1:"):
+    ROW1 = int(sys.argv[1][3:])
+    N = CONFIG1[ROW1][0]
 else:
     N = int(sys.argv[1])
 CONFIG = {
@@ -48,7 +56,12 @@ CONFIG = {
     26: (4, (17, 1), (6, 1), [13]),
     42: (18, (5, 1), (6, 1), [3, 7]),
 }
-ROW, GS, BS, ODD = CONFIG[N] if TABLE == 1 else (ROW2,) + CONFIG2[ROW2][1:]
+if TABLE == 2:
+    ROW, GS, BS, ODD = (ROW2,) + CONFIG2[ROW2][1:]
+elif sys.argv[1].startswith("t1:"):
+    ROW, GS, BS, ODD = (ROW1,) + CONFIG1[ROW1][1:]
+else:
+    ROW, GS, BS, ODD = CONFIG[N]
 V, W = GS[0], GS[1]
 JB, KB = BS[0], BS[1]
 assert ODD == sorted({p for p in range(3, N + 1) if N % p == 0 and all(p % r for r in range(2, p))})
@@ -125,7 +138,9 @@ def rep(old, new, count=1):
 
 Sstr = "{" + ", ".join(map(str, S)) + "}"
 RAMstr = "{" + ", ".join(map(str, RAM)) + "}"
-NAME = ("Ramified" if ramdeg else "Unramified") + str(N) if TABLE == 1 else f"Table2Row{ROW}"
+NAME = (("Ramified" if ramdeg else "Unramified") + str(N) if TABLE == 1 else f"Table2Row{ROW}")
+if sys.argv[1].startswith("t1:"):
+    NAME = f"Table1Row{ROW}Genus"
 if RAM:
     TITLE = "the ramified double cover"
     STAB = f"""By a finite check this lies in `Δ` unless `gcd({Z(N)}, c) ∈ {Z(RAMstr)}`; its square
@@ -233,7 +248,7 @@ if Q != 3:
     simp at h3''', '''    rw [ha, hc] at h3
     simp only [zero_mul, mul_zero, sub_zero] at h3
     exact absurd h3 (by decide)''')
-else:
+elif Q2 is not None:
     # keep the 3-adic condition and add the q-adic one for the second odd prime q, as in
     # `X0Batch/ramified60.py`
     rep('''    ¬ ((ZMod.castHom (by norm_num : 3 ∣ 48) (ZMod 3) a = 0) ∧
