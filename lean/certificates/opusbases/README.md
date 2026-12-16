@@ -20,6 +20,7 @@ modular. The axioms of every endpoint are `propext`, `Classical.choice` and `Quo
 | `O33.X0_33_full_aut` ([O33Full](../../Paper60/OpusBases/O33Full.lean)) | `Full 33 3 4` | Octic, eta quotients with `fh = g²` |
 | `O35.X0_35_full_aut` ([O35Full](../../Paper60/OpusBases/O35Full.lean)) | `Full 35 3 4` | Octic, eta quotients with `fh = g²` |
 | `H23.X0_23_full_aut` ([H23Full](../../Paper60/OpusBases/H23Full.lean)) | `Full 23 2 2` | Sextic, `f = η₁²η₂₃²`, `g = T₂ f` |
+| `T2Row2.table2_row2_full` ([T2Row2](../../Paper60/OpusBases/T2Row2.lean)) | Table 2 row 2, `X_Δ(75)`, `Δ = ⟨−1, 4⟩`: genus 9, exactly 120 automorphisms, all modular | `g = (1/√3)[[3, −1/5], [15, 0]]` normalizes `Γ_Δ(75)`, has order 6 and fixes `(3 + i√3)/30`; at 240 the only signature is `(2, 3, 10)` |
 | `Deck96Conj.fricke_conj_deck` ([Deck96Conj](../../Paper60/OpusBases/Deck96Conj.lean)) | Fricke conjugate of `deck96` is `half` (`τ ↦ τ + 1/2`) | `W M W⁻¹ = T⁻¹` in `SL₂(ℝ)`, `T² ∈ Γ₀(96)` |
 | `Deck96Conj.deck96_ne_half`, `Deck96Conj.not_normal` | `deck96 ≠ half`; `{1, deck96}` is not normal in the modular group | `M⁻¹T` has the entry `1/2` |
 | `Descent96.over_eq`, `Descent96.descends_of_commute` ([Descent96](../../Paper60/OpusBases/Descent96.lean)) | Automorphisms over X₀(48) are `1`, `deck96`; commuting ones descend | Port of `Row48Hecke/Cover` and `Row38/Cover` |
@@ -70,6 +71,7 @@ For a hyperelliptic `X₀(N)` of genus `g ≥ 2`:
 ## Files
 
 * General: `Branch`, `Lift`, `Hyper`, `Octic40` (supplied, unchanged), `All` (imports and axiom checks).
+* Table 2 row 2: `T2Row2`.
 * X₀(96): `Deck96Conj` (queue items N9602, N9603), `Descent96` (N9601, N9606, N9607, N9610), `Sig96` (N9614).
 * Level 40: `Euler40`, `Rel40Data`, `Rel40Checks`, `Forms40`, `Curve40`, generated in part by
   `level40.py`.
@@ -94,7 +96,7 @@ python3 -B certificates/opusbases/hecke2.py 23
 git diff --stat -- Paper60/OpusBases   # the generators reproduce the checked-in files
 lake build Paper60.OpusBases.All
 for m in Octic40 Branch Lift Euler40 Rel40Data Rel40Checks Forms40 Curve40 Hyper L22Data L22Full \
-  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 Sig96 All; do
+  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 Sig96 T2Row2 All; do
   lake env leanchecker -v Paper60.OpusBases.$m
 done
 ```
