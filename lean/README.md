@@ -3,7 +3,8 @@
 This is the Lean development for Filip Najman's *Automorphisms of the modular curves X_Δ(N)*. It includes the checked Paper 60 source package and the FLT comparison developed on the same Mathlib pin. The working manuscript revision is `395e542`, which adds Remark 7.3 to the public preprint. [Preprint](https://hexagonmath.org/2611.00443v1)
 
 - [Start here for the next assignment and replay checks](HANDOFF.md)
-- [Modularity and the full order for every signed subgroup above 200, and the reduction to at most 771 small pairs](notes/2026-12-16-all-large-levels.md)
+- [Section 8 and the 210 specified pairs remaining for Theorem 1.1](notes/2026-12-16-section-eight-cm.md) · [Subgroups and next tests](certificates/eightpairs/pairs.csv)
+- [Modularity and the full order for every signed subgroup above 200](notes/2026-12-16-all-large-levels.md)
 - [Earlier CM scan, §8 coverage and historical estimate](notes/2026-12-16-cm-scan.md)
 - [Proposition 4.1, the common positive pairing and the §5 modularity criterion](notes/2026-12-16-positive-adjoints.md)
 - [Levels 42, 56 and 96 and 54 of 87 exact orders in the three §8 lists](notes/2026-12-16-x0-42-56-integration.md)

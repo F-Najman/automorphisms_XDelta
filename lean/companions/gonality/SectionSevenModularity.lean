@@ -1,5 +1,5 @@
 import SectionSeven
-import SectionEightResidual
+import SectionEightTraceJobs
 import CheckDeltaMargin
 import SectionScanOrdinary
 import CheckScanInertTransfer
@@ -13,7 +13,8 @@ import CheckSquarefreeGonality
 
 The strict trace branch uses the finite-intersection theorem. The imported
 subgroup estimates cover all 31 levels left by the preliminary sieve,
-so every signed subgroup is covered above 200 in both models.
+so every signed subgroup is covered above 200 in both models. Section 8
+reduces the remaining exclusion to 210 specified subgroups.
 -/
 
 set_option autoImplicit false
@@ -309,6 +310,31 @@ theorem modular_above1440 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 1440 < N) : Scan
 #print axioms Paper60.OggPort.Scan.small_test_count
 #print axioms Paper60.OggPort.Scan.small_positive_count
 #print axioms Paper60.OggPort.Scan.residual_count_le
+#print axioms Paper60.OggPort.Scan.small_point_cm
+#print axioms Paper60.OggPort.Scan.base_full_count
+#print axioms Paper60.OggPort.Scan.trace_accounting
+#print axioms Paper60.OggPort.Scan.full_quota
+#print axioms Paper60.OggPort.Scan.small_full_count
+#print axioms Paper60.OggPort.Scan.small_both_count
+#print axioms Paper60.OggPort.Scan.remaining_count_le
+#print axioms Paper60.OggPort.Scan.leftLevels_spec
+#print axioms Paper60.OggPort.Scan.residual_mem
+#print axioms Paper60.OggPort.theorem11_iff_remaining
+#print axioms Paper60.OggPort.Scan.remainingPairs_eq
+#print axioms Paper60.OggPort.Scan.remainingPairs_spec
+#print axioms Paper60.OggPort.Scan.eligible_remaining
+#print axioms Paper60.OggPort.Scan.residual_listed
+#print axioms Paper60.OggPort.theorem11_iff_list
+#print axioms Paper60.OggPort.Scan.cm_96_of_type
+#print axioms Paper60.OggPort.Scan.cm_192_of_type
+#print axioms Paper60.OggPort.Scan.withCM_spec
+#print axioms Paper60.OggPort.Scan.cm_remaining
+#print axioms Paper60.OggPort.Scan.traceJobs_spec
+#print axioms Paper60.OggPort.Scan.partition_remaining
+#print axioms Paper60.OggPort.Scan.trace_cm
+#print axioms Paper60.OggPort.Scan.both_of_trace_job
+#print axioms Paper60.OggPort.Scan.both_of_difference_job
+#print axioms Paper60.OggPort.theorem11_iff_other_of_scans
 #print axioms Paper60.OggPort.modular_above1440
 #print axioms Paper60.OggPort.xZero_modular_above200
 #print axioms Paper60.OggPort.remainingIntermediate_spec
