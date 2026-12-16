@@ -60,6 +60,8 @@ import Paper60.OpusBases.T2Row17T
 import Paper60.OpusBases.T2Row18T
 import Paper60.OpusBases.T2Row19T
 import Paper60.OpusBases.T2Row20T
+import Paper60.OpusBases.X42.Classification
+import Paper60.OpusBases.X42.Row18
 
 /-! # Opus bases shift, 16 December 2026
 

@@ -2600,3 +2600,11 @@ end
 #print axioms Paper60.OpusBases.X96T.tAut_x0
 #print axioms Paper60.OpusBases.card_table2ProvedRows
 #print axioms Paper60.OpusBases.table2_analytic_orders
+#print axioms Paper60.OpusBases.X42.full42
+#print axioms Paper60.OpusBases.X42.card_aut
+#print axioms Paper60.OpusBases.X42.field_bound
+#print axioms Paper60.OpusBases.X42.discLabel_eq
+#print axioms Paper60.OpusBases.X42.scalar_of_kernelLabel_eq
+#print axioms Paper60.OpusBases.X42.ratio_mem
+#print axioms Paper60.OpusBases.X42.y_quadrics
+#print axioms Paper60.OpusBases.X42.table1_row18_of_commute
