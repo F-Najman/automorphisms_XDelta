@@ -110,6 +110,8 @@ The [combined theorem](companions/ogg-port/CheckTableOneGeometric.lean) proves t
 
 **At level 96 the only possible full orders are 64, 192 and 320.** On the compact analytic curve the [stabilizer of infinity](Paper60/OpusBases/X96Inf.lean) has modular order four. Its orbit contains all sixteen cusps. A modular element of order four fixing an interior point would give an elliptic lift of squared trace two by [freeness of the projective action](Paper60/X0Aut/Elliptic96.lean). The [normalizer congruences](Paper60/X0Aut/Trace96.lean) exclude that trace. Thus normalizing the modular group preserves the cusps, so Theorem 5.7 gives [self-normalization](Paper60/X0Aut/Cusps96.lean). Sylow's congruence excludes 128 and 384.
 
+**One cusp suffices at level 96.** [`modular_of_cusp_image`](Paper60/X0Aut/Core96.lean) proves that an automorphism sending any cusp to a cusp is modular. For either remaining larger order, `core_card` gives an order-32 normal core. In degree five the [quotient obstruction](Paper60/SectionEight/ThirtyFour.lean) for signature (2,4,5) rules out permutation images of order 20 and 40. The translation by 1/4 is outside the core, since otherwise the entire group would preserve cusps. It therefore generates the modular group together with the core. The cyclic stabilizer of infinity centralizes the translation, so lies in the modular group by self-normalization. Transitivity gives the result at all cusps.
+
 **Row 37 remains conditional.** The [Tate comparison at 5](companions/ogg-port/CheckRow96.lean) leaves only the [base bound](notes/2026-12-15-table1-integration.md#what-remains-at-level-96). The 128 modular automorphisms upstairs are known.
 
 ## Level 33 classification

@@ -2052,6 +2052,12 @@ end
 #print axioms Paper60.X0Aut.L96.cusp_iff_fixed_four
 #print axioms Paper60.X0Aut.L96.self_normalizing
 #print axioms Paper60.X0Aut.L96.refined_orders
+#print axioms Paper60.SectionEight.ThirtyFour.no_index_four_320
+#print axioms Paper60.X0Aut.L96.core_card
+#print axioms Paper60.X0Aut.L96.core_index
+#print axioms Paper60.X0Aut.L96.translation_not_in_core
+#print axioms Paper60.X0Aut.L96.fix_infinity
+#print axioms Paper60.X0Aut.L96.modular_of_cusp_image
 
 -- Section 8(a), bounds for the compact curves X₀(N)
 #print axioms Paper60.X0Batch.genus_of_checks

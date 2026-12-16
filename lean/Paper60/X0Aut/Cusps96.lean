@@ -26,7 +26,7 @@ theorem card_cusps : cusps.ncard = 16 := by
   rw [gammaDelta_top]
   exact NearHurwitzWork.L96.gamma0_cusps
 
-private theorem cusp_orbit (x : X) (hx : x ∈ cusps) :
+theorem cusp_orbit (x : X) (hx : x ∈ cusps) :
     ∃ a : Analytic.Aut H, a ∈ M ∧ a x0 = x := by
   let : MulAction M X := {
     smul := fun a x => a.val x
@@ -52,7 +52,7 @@ private theorem cusp_orbit (x : X) (hx : x ∈ cusps) :
   obtain ⟨a,ha⟩ := hx
   exact ⟨a.val,a.2,ha⟩
 
-private theorem conj_fix (a b : Analytic.Aut H) {x : X} (h : b x = x) :
+theorem conj_fix (a b : Analytic.Aut H) {x : X} (h : b x = x) :
     (a*b*a⁻¹) (a x) = a x := by
   change a (b (a.symm (a x))) = a x
   rw [a.symm_apply_apply, h]
@@ -83,20 +83,25 @@ private theorem trivial_stab (z : ℍ) :
   intro g hg
   exact mem_bot.mpr (Subtype.ext (Trace96.free g.2 (z := z) hg))
 
-theorem self_normalizing : normalizer (M : Set (Analytic.Aut H)) = M := by
-  refine le_antisymm ?_ le_normalizer
-  intro a ha
+theorem modular_of_cusp_invariance {a : Analytic.Aut H}
+    (hf : Set.MapsTo a cusps cusps) (hi : Set.MapsTo a.symm cusps cusps) : a ∈ M := by
   apply modular_of_preserves_cusps_and_orders 96 ⊤ (Subgroup.mem_top _) a
   · intro x
     have he (y : X) : (∃ c, y = Subgroup.CompactifiedQuotient.ofCusp c) ↔ y ∈ cusps :=
       exists_congr fun _ => eq_comm
     rw [he, he]
-    refine ⟨fun h => ?_, maps_cusps ha⟩
-    have h' := maps_cusps (Subgroup.inv_mem _ ha) h
+    refine ⟨fun h => ?_, fun h => hf h⟩
+    have h' := hi h
     change a.symm (a x) ∈ cusps at h'
     rwa [a.symm_apply_apply] at h'
   · intro z w _
     rw [trivial_stab, trivial_stab]
+
+theorem self_normalizing : normalizer (M : Set (Analytic.Aut H)) = M := by
+  refine le_antisymm ?_ le_normalizer
+  intro a ha
+  exact modular_of_cusp_invariance (fun _ hx => maps_cusps ha hx)
+    (fun _ hx => maps_cusps (Subgroup.inv_mem _ ha) hx)
 
 theorem refined_orders : Nat.card (Analytic.Aut H) ∈ ({64, 192, 320} : Finset ℕ) := by
   have h := Sylow.card_normalizer_modEq_card (H := M) (p := 2) (n := 6)
