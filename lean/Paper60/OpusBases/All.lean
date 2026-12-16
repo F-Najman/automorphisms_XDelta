@@ -20,6 +20,7 @@ import Paper60.OpusBases.O35Full
 import Paper60.OpusBases.H23Data
 import Paper60.OpusBases.H23Full
 import Paper60.OpusBases.Deck96Conj
+import Paper60.OpusBases.Descent96
 
 /-! # Opus bases shift, 16 December 2026
 
@@ -31,7 +32,9 @@ the Table 1 row 15 companion theorem), `L22.X0_22_full_aut : Full 22 2 4`,
 `H23.X0_23_full_aut : Full 23 2 2` (second form `T₂(η₁²η₂₃²)`).
 
 X₀(96): `Deck96Conj.fricke_conj_deck` and `Deck96Conj.deck96_ne_half` (the Fricke conjugate of the
-deck involution over X₀(48) is translation by 1/2, a different modular involution).
+deck involution over X₀(48) is translation by 1/2, a different modular involution);
+`Descent96.over_eq` (the automorphisms over X₀(48) are 1 and `deck96`), `Descent96.descends_of_commute`
+and `Descent96.card_centralizer_le` (the centralizer of `deck96` has at most 96 elements).
 
 General tools: `Branch.card_algEquiv_le` (branch preservation and the bound by twice the Möbius
 permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split reduction),
@@ -48,6 +51,9 @@ permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split red
 #print axioms Paper60.OpusBases.Deck96Conj.fricke_conj_deck
 #print axioms Paper60.OpusBases.Deck96Conj.deck96_ne_half
 #print axioms Paper60.OpusBases.Deck96Conj.not_normal
+#print axioms Paper60.OpusBases.Descent96.over_eq
+#print axioms Paper60.OpusBases.Descent96.descends_of_commute
+#print axioms Paper60.OpusBases.Descent96.card_centralizer_le
 #print axioms Paper60.OpusBases.Branch.card_algEquiv_le
 #print axioms Paper60.OpusBases.Lift.ncard_images_le_of_split
 #print axioms Paper60.OpusBases.Hyper.full_of_model
