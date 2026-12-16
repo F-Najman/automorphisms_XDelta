@@ -19,6 +19,7 @@ import Paper60.OpusBases.O35Data
 import Paper60.OpusBases.O35Full
 import Paper60.OpusBases.H23Data
 import Paper60.OpusBases.H23Full
+import Paper60.OpusBases.Deck96Conj
 
 /-! # Opus bases shift, 16 December 2026
 
@@ -28,6 +29,9 @@ the Table 1 row 15 companion theorem), `L22.X0_22_full_aut : Full 22 2 4`,
 `L28.X0_28_full_aut : Full 28 2 12` (base hypothesis of row 7), `O30.X0_30_full_aut : Full 30 3 8`,
 `O33.X0_33_full_aut : Full 33 3 4`, `O35.X0_35_full_aut : Full 35 3 4`,
 `H23.X0_23_full_aut : Full 23 2 2` (second form `T₂(η₁²η₂₃²)`).
+
+X₀(96): `Deck96Conj.fricke_conj_deck` and `Deck96Conj.deck96_ne_half` (the Fricke conjugate of the
+deck involution over X₀(48) is translation by 1/2, a different modular involution).
 
 General tools: `Branch.card_algEquiv_le` (branch preservation and the bound by twice the Möbius
 permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split reduction),
@@ -41,6 +45,9 @@ permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split red
 #print axioms Paper60.OpusBases.O33.X0_33_full_aut
 #print axioms Paper60.OpusBases.O35.X0_35_full_aut
 #print axioms Paper60.OpusBases.H23.X0_23_full_aut
+#print axioms Paper60.OpusBases.Deck96Conj.fricke_conj_deck
+#print axioms Paper60.OpusBases.Deck96Conj.deck96_ne_half
+#print axioms Paper60.OpusBases.Deck96Conj.not_normal
 #print axioms Paper60.OpusBases.Branch.card_algEquiv_le
 #print axioms Paper60.OpusBases.Lift.ncard_images_le_of_split
 #print axioms Paper60.OpusBases.Hyper.full_of_model
