@@ -23,6 +23,9 @@ import Paper60.OpusBases.Deck96Conj
 import Paper60.OpusBases.Descent96
 import Paper60.OpusBases.Sig96
 import Paper60.OpusBases.X96T
+import Paper60.OpusBases.X56T
+import Paper60.OpusBases.X60T
+import Paper60.OpusBases.X120T
 import Paper60.OpusBases.T2Row2
 import Paper60.OpusBases.T2Row24
 import Paper60.OpusBases.T2Row26
@@ -126,6 +129,12 @@ permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split red
 #print axioms Paper60.OpusBases.StabIndex.card_ne
 #print axioms Paper60.OpusBases.X96T.orderOf_tAut
 #print axioms Paper60.OpusBases.X96T.tAut_x0
+#print axioms Paper60.OpusBases.X56T.orderOf_tAut
+#print axioms Paper60.OpusBases.X56T.tAut_x0
+#print axioms Paper60.OpusBases.X60T.orderOf_tAut
+#print axioms Paper60.OpusBases.X60T.tAut_x0
+#print axioms Paper60.OpusBases.X120T.orderOf_tAut
+#print axioms Paper60.OpusBases.X120T.tAut_x0
 #print axioms Paper60.OpusBases.T2Row17Inf.candidates'
 #print axioms Paper60.OpusBases.T2Row18Inf.candidates'
 #print axioms Paper60.OpusBases.T2Row19Inf.candidates'

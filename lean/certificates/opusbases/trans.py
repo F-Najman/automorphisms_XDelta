@@ -24,6 +24,15 @@ CONFIG = {
     96: dict(N=96, k=4, genus=9, mod=64, top=None, name="X96T", mod_ns="Paper60.OpusBases.G96",
              title="`X₀(96)`: the translation by `1/4`",
              used="Queue item N9612; `Sig96` lists the signature filters it is meant to be combined with."),
+    56: dict(N=56, k=2, genus=5, mod=16, top=None, name="X56T", mod_ns="Paper60.OpusBases.G56",
+             title="`X₀(56)`: the translation by `1/2`",
+             used="Queue item B5602: an explicit parabolic normalizer element with certified coset order and fixed point."),
+    60: dict(N=60, k=2, genus=7, mod=24, top=None, name="X60T", mod_ns="Paper60.OpusBases.G60",
+             title="`X₀(60)`: the translation by `1/2`",
+             used="Queue item B6002: an explicit parabolic normalizer element with certified coset order and fixed point."),
+    120: dict(N=120, k=2, genus=17, mod=32, top=None, name="X120T", mod_ns="Paper60.OpusBases.G120",
+             title="`X₀(120)`: the translation by `1/2`",
+             used="Queue item B12002: an explicit parabolic normalizer element with certified coset order and fixed point."),
 }
 ROW = int(sys.argv[1])
 C = CONFIG[ROW]
