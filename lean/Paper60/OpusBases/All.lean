@@ -28,6 +28,10 @@ import Paper60.OpusBases.T2Row26
 import Paper60.OpusBases.T2Row11
 import Paper60.OpusBases.T2Row12
 import Paper60.OpusBases.T2Row7
+import Paper60.OpusBases.S26Model
+import Paper60.OpusBases.S29Model
+import Paper60.OpusBases.S31Model
+import Paper60.OpusBases.S50Model
 import Paper60.OpusBases.T2Row22Cusp
 import Paper60.OpusBases.T2Row23Cusp
 import Paper60.OpusBases.T2Row25Cusp
@@ -58,6 +62,10 @@ excludes 1440 and 2880; `T2Row11.table2_row11_full` (336) and `T2Row12.table2_ro
 (`T2Row<r>Cusp.candidates'`): row 22 `[672, 1344]`, rows 23 and 25 `[240, 480, 720, 960, 1440]`,
 row 27 `[480, 960, 1440, 1920, 2880]`, by cusp-fixing automorphisms of orders 28 and 10.
 
+Genus-two models without forms: `S26.full_of_relation`, `S29`, `S31`, `S50` give `X0Batch.Full N 2 m`
+from any model `y² = F*(x)` with `x` transcendental (the bound `card_fieldAut_le` is unconditional
+on the forms).
+
 Table 1 reductions: `Bases.table1_row15_of_commute`, `Bases.table1_row6_of_normal` (base hypotheses discharged).
 
 General tools: `Branch.card_algEquiv_le` (branch preservation and the bound by twice the Möbius
@@ -85,6 +93,10 @@ permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split red
 #print axioms Paper60.OpusBases.T2Row11.table2_row11_full
 #print axioms Paper60.OpusBases.T2Row12.table2_row12_full
 #print axioms Paper60.OpusBases.T2Row7.table2_row7_full
+#print axioms Paper60.OpusBases.S26.full_of_relation
+#print axioms Paper60.OpusBases.S29.full_of_relation
+#print axioms Paper60.OpusBases.S31.full_of_relation
+#print axioms Paper60.OpusBases.S50.full_of_relation
 #print axioms Paper60.OpusBases.T2Row22Cusp.candidates'
 #print axioms Paper60.OpusBases.T2Row23Cusp.candidates'
 #print axioms Paper60.OpusBases.T2Row25Cusp.candidates'
