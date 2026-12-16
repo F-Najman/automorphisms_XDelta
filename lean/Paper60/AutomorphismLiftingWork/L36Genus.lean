@@ -1,6 +1,6 @@
 import Paper60.NextCountsWork.L21Genus
 import Paper60.AutomorphismTables
-import Paper60.Level63ModularIndex
+import Paper60.ModularSubgroup
 
 /-! # Table 1, row 13 (zero based): the genus of `X_Δ(36)`, `Δ = ⟨-1, 23⟩`
 

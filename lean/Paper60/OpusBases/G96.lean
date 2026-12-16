@@ -1,5 +1,4 @@
-import Paper60.OpusFour.Table2Mask
-import Paper60.Row96Hecke.Assembly
+import Paper60.Row96Hecke.Cover
 
 /-! # `Γ₀(96)` in the residue-set interface of the Table 2 row modules
 

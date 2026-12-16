@@ -1,3 +1,4 @@
+import Paper60.X0Aut.ModularCount
 import NormalizerDelta.IndexComputation
 import Paper60.NormalizerOrder
 import Paper60.Level63ExactOrder
@@ -12,10 +13,6 @@ non-modular automorphism (Elkies). -/
 namespace Paper60
 
 open NormalizerLean.IndexComputation
-
-/-- For `Δ = ⊤` the group `Γ_Δ(N)` is `Γ₀(N)`. -/
-theorem gammaDelta_top (N : ℕ) : gammaDelta N ⊤ = CongruenceSubgroup.Gamma0 N := by
-  rw [gammaDelta, Subgroup.comap_top, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
 
 private theorem mem_unitResidues_residue {N : ℕ} [NeZero N] (u : (ZMod N)ˣ) :
     residue u ∈ unitResidues N :=

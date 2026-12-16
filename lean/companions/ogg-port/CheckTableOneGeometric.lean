@@ -1,3 +1,5 @@
+import Paper60.OpusBases.X42.Row18
+import Paper60.OpusBases.X56.Row28
 import CheckOpusFourHecke
 import Paper60.OpusBases.Curve40
 import CheckFiniteAutComparison
@@ -24,7 +26,7 @@ import Paper60.NearHurwitzWork.Row39Full
 import Paper60.NearHurwitzWork.Level144
 import Paper60.NearHurwitzWork.Level192
 
-/-! Table 1. Transfer the twenty-seven proved full orders to the
+/-! Table 1. Transfer the twenty-nine proved full orders to the
 Fourier fields, keeping the modular and total counts separate. -/
 
 set_option autoImplicit false
@@ -43,15 +45,37 @@ theorem table1_row15_genus_full_aut :
 
 #print axioms table1_row15_genus_full_aut
 
+/-- The level-42 base and centrality of the deck involution settle index 18. -/
+theorem table1_row18_genus_full_aut :
+    let r := NormalizerLean.Table1.entries (18 : Fin 42)
+    letI : NeZero r.level := ⟨r.level_ne_zero⟩
+    Analytic.genus (gammaDelta r.level r.subgroup) = 9 ∧
+      Nat.card (Analytic.Aut (gammaDelta r.level r.subgroup)) = 16 ∧
+      ∀ a : Analytic.Aut (gammaDelta r.level r.subgroup), Analytic.IsModular a :=
+  OpusBases.X42.table1_row18_of_commute table1_row18_central
+
+#print axioms table1_row18_genus_full_aut
+
+/-- The level-56 base and centrality of the deck involution settle index 28. -/
+theorem table1_row28_genus_full_aut :
+    let r := NormalizerLean.Table1.entries (28 : Fin 42)
+    letI : NeZero r.level := ⟨r.level_ne_zero⟩
+    Analytic.genus (gammaDelta r.level r.subgroup) = 9 ∧
+      Nat.card (Analytic.Aut (gammaDelta r.level r.subgroup)) = 32 ∧
+      ∀ a : Analytic.Aut (gammaDelta r.level r.subgroup), Analytic.IsModular a :=
+  OpusBases.X56.table1_row28_of_commute table1_row28_central
+
+#print axioms table1_row28_genus_full_aut
+
 end Paper60
 
 namespace Paper60.OggPort.TableOne
 
 open ModularCurve NormalizerLean.Table1
 
-def provedRows : Finset (Fin 42) := {0, 1, 2, 8, 10, 11, 13, 14, 15, 16, 17, 20, 21, 22, 23, 24, 25, 26, 30, 31, 33, 34, 35, 36, 39, 40, 41}
+def provedRows : Finset (Fin 42) := {0, 1, 2, 8, 10, 11, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 28, 30, 31, 33, 34, 35, 36, 39, 40, 41}
 
-theorem card_provedRows : provedRows.card = 27 := by decide
+theorem card_provedRows : provedRows.card = 29 := by decide
 
 def fullOrder (i : Fin 42) : ℕ :=
   if i = 14 ∨ i = 30 then 2 * (entries i).modularCount else (entries i).modularCount
@@ -93,7 +117,7 @@ theorem analytic_orders (i : Fin 42) (hi : i ∈ provedRows) :
   simp only [provedRows, Finset.mem_insert, Finset.mem_singleton] at hi
   rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact table1_row0_full_aut.1
   · exact table1_row1_full_aut.1
   · exact table1_row2_full_aut.1
@@ -105,6 +129,7 @@ theorem analytic_orders (i : Fin 42) (hi : i ∈ provedRows) :
   · exact table1_row15_genus_full_aut.2.1
   · exact table1_row16_genus_full_aut.2.1
   · exact table1_row17_genus_full_aut.2.1
+  · exact table1_row18_genus_full_aut.2.1
   · exact table1_row20_genus_full_aut.2.1
   · exact table1_row21_genus_full_aut.2.1
   · exact table1_row22_genus_full_aut.2.1
@@ -112,6 +137,7 @@ theorem analytic_orders (i : Fin 42) (hi : i ∈ provedRows) :
   · exact table1_row24_genus_full_aut.2.1
   · exact table1_row25_genus_full_aut.2.1
   · exact table1_row26_genus_full_aut.2.1
+  · exact table1_row28_genus_full_aut.2.1
   · exact analytic30
   · exact table1_row31_genus_full_aut.2.1
   · exact table1_row33_genus_full_aut.2.1

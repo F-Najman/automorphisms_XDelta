@@ -52,9 +52,9 @@ theorem section8b_fourier (ι : Qb →ₐ[ℚ] ℂ) {N m : ℕ} [NeZero N] (h : 
   exact ⟨u, hu, hm u⟩
 
 /-- The three indexing sets for section8a_full_order, section8b_fourier and
-TableOne.geometric_orders together account for 50 entries of the 87. -/
+TableOne.geometric_orders together account for 54 entries of the 87. -/
 theorem section8_checked_count :
-    X0Batch.fullIndices.card + section8b.card + OggPort.TableOne.provedRows.card = 50 := by
+    X0Batch.fullIndices.card + section8b.card + OggPort.TableOne.provedRows.card = 54 := by
   rw [X0Batch.card_fullIndices, OggPort.TableOne.card_provedRows]
   decide +kernel
 

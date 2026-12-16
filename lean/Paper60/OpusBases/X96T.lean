@@ -1,5 +1,3 @@
-import Paper60.OpusFour.Table2Tgap
-import Paper60.OpusFour.Table2Degree
 import Paper60.OpusBases.G96
 import Paper60.AutomorphismLiftingWork.L36Six
 import Paper60.NearHurwitzWork.Exclude
