@@ -25,6 +25,7 @@ modular. The axioms of every endpoint are `propext`, `Classical.choice` and `Quo
 | `T2Row24.table2_row24_full`, `T2Row26.table2_row26_full` ([T2Row24](../../Paper60/OpusBases/T2Row24.lean), [T2Row26](../../Paper60/OpusBases/T2Row26.lean)) | Table 2 rows 24 and 26 (`X_Δ(200)`, genus 37 and 73): exactly 480 and 960 automorphisms, all modular | Translation by `1/10` normalizes `Γ_Δ(200)`, has order 10 and fixes `∞`; at 1440 and 2880 the only signature is `(2, 4, 5)`. Generator `trans.py ROW` |
 | `S26.full_of_relation`, `S29.…`, `S31.…`, `S50.…` ([S26Model](../../Paper60/OpusBases/S26Model.lean) etc.) | For `N = 26, 29, 31, 50`: if `x` is transcendental in the function field of `X₀(N)` and `y² = F*(x)` (the monic reversal of the supplied sextic; `x = f/g`, `y = W/g³` for the relation `W² = f⁶F(g/f)`), then `X0Batch.Full N 2 m` with `m = 4, 2, 2, 4`. Also `squarefree`, `stab` (counts 2, 1, 1, 2 at `p = 107, 173, 47, 59`) and `card_fieldAut_le` | `Hyper.full_of_model`; only the forms and the relation are missing (no eta-quotient forms in `M₂(Γ₀(N))`). Generator `sexmodel.py N` |
 | `T2Row7.table2_row7_full` ([T2Row7](../../Paper60/OpusBases/T2Row7.lean)) | Table 2 row 7 (`X_Δ(100)`, `Δ = ±1 mod 20`, genus 31): exactly 240 automorphisms, all modular | `G = [[4, 3/10], [−30, −2]]`, conjugate by `A = [[−1, 0], [10, −1]]` to `τ ↦ τ + 3/10`, normalizes `Γ_Δ(100)`, induces an automorphism of order 20 and fixes the cusp `−1/10`; the signatures at 480, 720, 1200, 1440 have no period divisible by 20. Generator `row7.py` |
+| `T2Row17Inf.candidates'` … `T2Row20Inf.candidates'` (with `T2Row17T` … `T2Row20T`) | Table 2 rows 17–20 (`X_Δ(175)`): `[120, 240, 480, 840]`, `[360, 720, 1440, 2520]`, `[240, 480, 960, 1680]`, `[720, 1440, 2880, 5040]` (360, 1080, 720, 2160 excluded) | `trans.py ROW` (translation by `1/5`, order 5, fixing `∞`); `stabinf.py ROW`: `fix_inf` (normalizer elements fixing `∞` are `±[[1, i/5], [0, 1]]`), `hstab`, and `StabIndex.card_ne` with `e = 90`, `5·n < m·90` |
 | `StabIndex.card_ne`, `StabIndex.card_stab` ([StabIndex](../../Paper60/OpusBases/StabIndex.lean)) | For any `X_Δ(N)`: `#Stab(x) = e(x)`; and if the modular stabilizer of `x` is `⟨u⟩` (`hstab`, `1 < ord u`) and `ord u · n < m·e` for every `e ∈ S` divisible by `ord u`, then `#Aut ≠ n` (no normality needed: `relIndex ≤ index`) | Generalizes `T2Row22Stab.card_ne_1344`; re-derived for row 22 as `T2Row22Hstab.card_ne_1344'` |
 | `T2Row22Hstab.table2_row22_full` ([T2Row22Hstab](../../Paper60/OpusBases/T2Row22Hstab.lean)) | **Table 2 row 22 (`X_Δ(196)`, genus 109): exactly 672 automorphisms, all modular** | `hstab` proved: a modular automorphism fixing `x0 = 1/14` is `normalizerAut g` with `g·(1/14) = γ·(1/14)` (`cuspOrbitMk_eq_iff`); the lift `γ̂⁻¹ĝ` is `±M(j)` by `T2Row22Core.fix_eq`, and `M(j) = G^r·M(28q)` with `M(28q) ∈ Γ_Δ(196)`, so the automorphism is `uAut^r`. Then `T2Row22Stab.table2_row22_full_of_stab`. Hand-written |
 | `T2Row22Stab.table2_row22_full_of_stab` ([T2Row22Stab](../../Paper60/OpusBases/T2Row22Stab.lean)) | Table 2 row 22: genus 109, exactly 672 automorphisms, all modular, **assuming `hstab`**: every modular automorphism fixing the cusp `x0 = 1/14` is a power of `uAut` | At 1344 the signature is `(2,3,168)`; `28 ∣ e(x0)` gives `e(x0) = 168 = #Stab(x0)` (`card_S`, via `PlaceStab.card_stabilizer_eq_ramificationIdx`); the modular subgroup is normal of index 2, so it meets `Stab(x0)` in ≥ 84 elements, but `#⟨uAut⟩ = 28`. Hand-written |
@@ -108,12 +109,13 @@ python3 -B certificates/opusbases/row7.py
 for R in 22 23 25 27; do python3 -B certificates/opusbases/cusp.py $R; done
 python3 -B certificates/opusbases/cusp.py 12 T1
 for N in 26 29 31 50; do python3 -B certificates/opusbases/sexmodel.py $N; done
-for R in 24 26; do python3 -B certificates/opusbases/trans.py $R; done
+for R in 24 26 17 18 19 20; do python3 -B certificates/opusbases/trans.py $R; done
+for R in 17 18 19 20; do python3 -B certificates/opusbases/stabinf.py $R; done
 python3 -B certificates/opusbases/hecke2.py 23
 git diff --stat -- Paper60/OpusBases   # the generators reproduce the checked-in files
 lake build Paper60.OpusBases.All
 for m in Octic40 Branch Lift Euler40 Rel40Data Rel40Checks Forms40 Curve40 Hyper L22Data L22Full \
-  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 Sig96 S26Model S29Model S31Model S50Model T2Row2 T2Row7 T2Row22Cusp T2Row23Cusp T2Row25Cusp T2Row27Cusp T1Row12Cusp T2Row22Stab T2Row22Core T2Row22Hstab StabIndex T2Row11 T2Row12 T2Row24 T2Row26 Bases All; do
+  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 Sig96 S26Model S29Model S31Model S50Model T2Row2 T2Row7 T2Row22Cusp T2Row23Cusp T2Row25Cusp T2Row27Cusp T1Row12Cusp T2Row22Stab T2Row22Core T2Row22Hstab StabIndex T2Row17T T2Row17Inf T2Row18T T2Row18Inf T2Row19T T2Row19Inf T2Row20T T2Row20Inf T2Row11 T2Row12 T2Row24 T2Row26 Bases All; do
   lake env leanchecker -v Paper60.OpusBases.$m
 done
 ```
@@ -157,12 +159,8 @@ weight-16 tables at Sturm length 97). The kernel replay of `Rel40Checks` peaks a
   10 at rows 23, 25, 27. Elliptic image orders are at most 3. The remaining candidates have a
   signature with a period divisible by these orders: rows 9, 10 (`(2,4,10)`), 13, 14 (`(2,4,10)`,
   `(2,3,60)`), 17–20 (`(2,3,20)`, `(2,3,10)`). Candidates with `6K ≥ n` are outside `branch_mem`.
-  **Next exact goals:** the stabilizer-index argument at the cusp `∞` (translation by `1/5`, order
-  5) excludes 360, 1080, 720, 2160 in rows 17, 18, 19, 20 (`e = 90`, `5·n < m·90`). It needs, per
-  row: a `trans.py`-style module for `Γ_Δ(175)` with `k = 5`, the analogue of `fix_eq` at `∞`
-  (`h = [[a, b], [0, a⁻¹]]`; conjugating `[[1, 1], [0, 1]]` and its inverse gives `a² = 1`, and
-  conjugating `[[1, 0], [175, 1]]` gives `175b, 175b² ∈ ℤ`, so `b ∈ (1/5)ℤ`), the transport as in
-  `T2Row22Hstab` with `A = 1`, and `StabIndex.card_ne`. On Table 1 only row 12 narrows (cusp `1/6`,
+  Done for rows 17–20 at the cusp `∞` (`T2Row17Inf` … `T2Row20Inf`: 360, 1080, 720, 2160 excluded);
+  no other candidate of the open rows satisfies `ord u · n < m·e` for the stabilizers found. On Table 1 only row 12 narrows (cusp `1/6`,
   order 6: `[36, 72, 108, 144]`); rows 3–7, 9, 15, 18, 19, 27–29, 32, 37, 38 have cusp stabilizers of
   order at most 4 or none that help. At the bases 42, 56, 60, 120 every modular stabilizer found has
   order 2, and every candidate above `6K` has a period-2 branch point; at 96 the cusp stabilizers
