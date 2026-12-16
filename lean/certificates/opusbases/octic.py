@@ -20,6 +20,9 @@ sys.path.insert(0, str(root / "certificates/residual"))
 from generate import packed_jet, euler_step, vec  # noqa: E402
 
 CONFIG = {
+    30: dict(divs=[1, 2, 3, 5, 6, 10, 15, 30],
+             eta=[[-1, 1, 3, 3, -1, -1, -1, 1], [-1, 2, 2, 2, -1, -1, -1, 2]], index=72, p=19,
+             rootsstar=[5, 8, 9, 11, 14, 15, 17, 18], stab=4, mod=8),
     33: dict(divs=[1, 3, 11, 33], eta=[[2, 0, 2, 0], [1, 1, 1, 1]], index=48, p=53,
              rootsstar=[12, 25, 29, 31, 33, 36, 40, 51], stab=2, mod=4),
     35: dict(divs=[1, 5, 7, 35], eta=[[0, 2, 2, 0], [1, 1, 1, 1]], index=48, p=71,
