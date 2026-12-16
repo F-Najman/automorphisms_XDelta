@@ -16,6 +16,7 @@ No existing module, import, audit, manifest, companion or the manuscript was cha
 | `W50.X0_50_full_aut` ([W50Full](../Paper60/OpusBases/After56/W50Full.lean)) | `X0Batch.Full 50 2 4` | the same at level 50, Sturm bound 181; `S50.full_of_relation` |
 | `W39.X0_39_full_aut` ([W39Full](../Paper60/OpusBases/After56/W39Full.lean)) | `X0Batch.Full 39 3 4` | new octic model `y² = P(x)` from weight-six eta quotients, weight-48 identity by the Sturm bound 225; `P` splits mod 43 with Möbius stabilizer count 2; `Hyper.full_of_model` |
 | `table1_row4_of_frobenius_realization` ([Row4](../Paper60/OpusBases/After56/Row4.lean)) | Table 1 row 4 (genus 4, order 8, all modular) from the Frobenius realization and the two Hecke tests at 11 alone | `OpusFour.Row4.row4_of_frobenius_realization` with `hbase := W26.X0_26_full_aut.2.2` |
+| `table1_row5_of_normal` ([Row5](../Paper60/OpusBases/After56/Row5.lean)) | Table 1 row 5 (`X_Δ(26)`, order 12, all modular) from normality of the deck group of the unramified triple cover alone | `OpusFour.UnramifiedDecks.row5_of_normal` with `hbase := W26.X0_26_full_aut.2.2` |
 | `table1_row29_of_full60` ([Row29](../Paper60/OpusBases/After56/Row29.lean)) | Table 1 row 29 (genus 15, order 16, all modular) from `Full 60 7 24` and centrality of `⟨13⟩` | `OpusFour.Row29.row29_of_commute` |
 | `full60_of_lt`, `full60_of_field_lt`, `fullN_of_field_lt` (N = 34, 39, 43, 45, 57) ([Reduce](../Paper60/OpusBases/After56/Reduce.lean)) | `Full N g m` from a bound below `2m` on the analytic or the function-field group | `X0Batch.full_of_le` with the checked genus and modular count |
 
@@ -43,6 +44,7 @@ combination `U` of two eta quotients. Lean needs no weight-two form at all. The 
 * Table 1 index 4: in `CheckOpusFourRemaining`, `row4_of_cusp_tests` now takes
   `hbase := OpusBases.After56.W26.X0_26_full_aut.2.2`; only `CuspTests 26 Ramified26.Da Row4.u11 11
   ((X - 6) * (X + 2)) X` remains.
+* Table 1 index 5: `table1_row5_of_normal` leaves only normality of the order-3 deck group.
 * Table 1 index 29: `table1_row29_of_full60 h60 table1_row29_central` once level 60 is done.
 
 ## Open
@@ -86,7 +88,7 @@ python3 -B certificates/opusbases/after56/w4model.py 50
 python3 -B certificates/opusbases/after56/w6octic.py 39
 git diff --exit-code -- Paper60/OpusBases/After56     # generators reproduce the files
 lake build Paper60.OpusBases.After56.All
-for m in Reduce Row29 Row4 W26Data W26Full W50Data W50Full W39Data W39Full All; do
+for m in Reduce Row29 Row4 Row5 W26Data W26Full W50Data W50Full W39Data W39Full All; do
   lake env leanchecker -v Paper60.OpusBases.After56.$m
 done
 sage certificates/opusbases/after56/w4search.sage 26   # also 50, 39
