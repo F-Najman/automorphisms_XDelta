@@ -49,9 +49,15 @@ be an eta quotient (the only candidates `(η₁/η_N)^r` have degree `5r/4`).
   minors), with `dim I₂(v) = 9`. So `v` is intrinsic: every automorphism fixes the vertex of the
   cone over E ⊂ P⁵, `w₁₅` is central, and the canonical action is block-diagonal `diag(A', λ)`
   with kernel `{1, w₁₅}`.
-* **Obstruction.** It remains to show that the image of Aut in Aut(E) preserving the twelve branch
-  points `B = E ∩ {Q = 0}` has order 12 and not 24. The rank loci of the nine quadrics of E are
-  positive-dimensional (four Veronese surfaces of rank-three quadrics), so they give no finite
-  invariant. A Lean proof needs either the automorphisms of a genus-one curve (`x ↦ ±x + t`) or
-  explicit coordinates of the twelve CM points in a number field with an incidence computation.
-  Neither is available in this project.
+* **A finite bound (Sage, [`x60_branch.sage`](x60_branch.sage)).** Every automorphism therefore
+  preserves the `w₁₅`-fixed hyperplane `H = {xᵀMv = 0}` and permutes the twelve points
+  `B = C ∩ H` (three Galois orbits of four over ℚ, coordinates in ℚ(√−3, √5)), which span `H ≅ P⁵`. Of the 6-subsets of `B`,
+  68 lie in a hyperplane of `H`; the permutations of `B` preserving this hypergraph form a group of
+  order 72, and exactly 12 of them are induced by projectivities of `H`. A projectivity fixing `B`
+  pointwise is the identity, so the image of Aut in PGL(H) has order at most 12 and
+  `#Aut ≤ 2 · 12 = 24`, the modular count.
+* **What a Lean proof needs.** (1) The vertex step: from the canonical action and the completeness
+  of the ten quadrics, a Gröbner certificate that `dim I₂(p) ≥ 6` forces `p ∝ v`, giving the block
+  form and the kernel `{1, w₁₅}`. (2) `C ∩ H = B` with the twelve points over ℚ(√−3, √5). (3) The 72 hypergraph automorphisms (a certificate over Sym(12)) and,
+  for 60 of them, a witness that no projectivity realizes them. All steps are finite but large;
+  none is formalized.

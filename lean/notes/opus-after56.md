@@ -49,12 +49,15 @@ combination `U` of two eta quotients. Lean needs no weight-two form at all. The 
 
 ## Open
 
-* **Level 60 (A02–A08).** Route tested in Sage ([x60_vertex.sage](../certificates/opusbases/after56/x60_vertex.sage)):
-  X₀(60) is bielliptic (`w₁₅`), and the vertex `v` of the cone over E = X₀(60)/w₁₅ is the unique
-  point where at least six canonical quadrics are singular, so `w₁₅` is central and the canonical
-  action is block-diagonal with kernel `{1, w₁₅}`. Not formalized. The remaining step is to show
-  that the image in Aut(E) preserving the twelve branch points has order 12, not 24. No finite rank
-  locus is available (the rank-three quadrics of E form four Veronese surfaces). See the README.
+* **Level 60 (A02–A08).** Sage only ([x60_vertex.sage](../certificates/opusbases/after56/x60_vertex.sage),
+  [x60_branch.sage](../certificates/opusbases/after56/x60_branch.sage)). X₀(60) is bielliptic
+  (`w₁₅`); the vertex `v` of the cone over E = X₀(60)/w₁₅ is the unique point where at least six
+  canonical quadrics are singular, so `w₁₅` is central and the canonical action is block-diagonal
+  with kernel `{1, w₁₅}`. Automorphisms permute the twelve branch points in the `w₁₅`-fixed
+  hyperplane `H ≅ P⁵` (coordinates in ℚ(√−3, √5)); of the 72 permutations preserving their hyperplane 6-subsets exactly 12 are
+  projective, so `#Aut ≤ 24` numerically. A Lean proof needs the Gröbner vertex certificate, the
+  twelve points over ℚ(√−3, √5) and the finite permutation checks (see the README). Not
+  formalized.
 * **29, 31 (G29, G31).** Prime level: a degree-two function cannot be an eta quotient
   (`(η₁/η_N)^r` has degree `5r/4`). Needs Hecke translates or weight-one Eisenstein products.
 * **57 (B01–B04).** S₂(Γ₀(57)) has three quadrics (a net, not trigonal), but no weight-two or
