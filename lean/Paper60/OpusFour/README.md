@@ -87,6 +87,8 @@ products of integer plus roots, minus trace zero; instances `row29/15/28/38_comm
 | [Table2Decks](Table2Decks.lean) | Deck groups of the 11 unramified Table 2 covers (rows 2, 13, 17, 24 of degree 2; rows 5, 14, 15, 18, 19, 20, 26 of degree 3–12): covering maps, deck order equal to the degree, deck elements modular |
 | [Cover96](Cover96.lean), [Deck96](Deck96.lean) | `X₀(96) → X₀(48)` has degree 2 and ramification degree 8 (`X₀(48)` has genus 3), so it is not a covering map; the handoff's remark that the genera force no ramification assumed genus 5 for the base. `Γ₀(48)` normalizes `Γ₀(96)`, and `[[1, 0], [48, 1]]` gives the deck involution `deck96` (over `X₀(48)`, modular, nontrivial, `deck96_sq`) |
 | [TgapBases](TgapBases.lean) | `X₀(69)`: 4 modular automorphisms, `#Aut` in a 30-element list; `X₀(120)`: 32 modular, a 15-element list. Not new upper bounds (`84(g − 1)` remains) |
+| [MobiusReduction](MobiusReduction.lean) | `ncard_images_le_reduction`: for an injective `ι : A → K` into a field and any `φ : A → F`, if `R ⊆ A` has distinct reductions then the Möbius permutations of `ι(R)` over `K` number at most `stabCountF (φ(R))`. No Möbius matrix is reduced: the cleared cross-ratio identities lie in `A`. This is the transfer of item G3; its instantiation for the seven sextics (integral roots in a splitting field, a prime above `p`) is not done |
+| [All](All.lean) | Imports all 95 modules of the batch (no name clashes) and prints the axioms of 36 main endpoints |
 | [Mobius](Mobius.lean), [MobiusCount](MobiusCount.lean) | Over any field: Möbius maps preserve cross ratios (`cross_mob`), a point is determined by its cross ratio with three distinct points (`eq_of_cross_eq`), and the number of Möbius permutations of a finite set is at most the cross-ratio triple count (`ncard_images_le`). For the seven sextics: at most 2, 1, 2, 6, 1, 1, 2 Möbius permutations of the six roots modulo p (`images22` … `images50`). Modulo p only |
 | [Sextics](Sextics.lean) | The seven genus-two sextics of the packet (N = 22, 23, 26, 28, 29, 31, 50): six distinct roots mod p, unit leading coefficient, and cross-ratio stabilizer counts 2, 1, 2, 6, 1, 1, 2, by kernel evaluation. Modulo p only: no identification of the sextic with `X₀(N)` and no transfer to characteristic zero |
 
@@ -96,11 +98,12 @@ The candidate lists are possible orders, not full orders.
 
 * Rows 7, 4 and 19 Hecke identities: no eta basis of the minus space at 28 or 26 (searched
   exponents −3..4); at 44 only three plus forms.
-* Row 32 Hecke identities and basis at 69.
+* Row 32 Hecke identities and basis at 69. Holomorphic eta quotients of weight 2 and trivial
+  character at level 69 (exponents up to 10) span only 3 of the 7 dimensions of `S₂(Γ₀(69))`.
 * X₀(96) base bound; new bounds for X₀(40), X₀(42), X₀(56), X₀(60), X₀(69), X₀(120) beyond the
   Tgap lists.
 * Genus-two models: the identification of each sextic with `X₀(N)` (Wronskian identity, G4 and
-  G22–G50) and the transfer of the mod-p bounds of `MobiusCount` to characteristic zero (G3).
+  G22–G50), and the instantiation of `MobiusReduction` for the sextics (G3).
 * X₀(96): the lifting subgroup of `Deck96`, normality of the deck involution, and any exclusion among
   128, 192, 320, 384 (Tgap gives the same five orders as `X0Aut.L96.card_aut_mem`).
 * Deck normality and base modularity for the conditional `*_of_normal` and
@@ -132,7 +135,11 @@ lake build Paper60.OpusFour.X128Full Paper60.OpusFour.HurwitzRemark Paper60.Opus
   Paper60.OpusFour.IndexTwoDescent Paper60.OpusFour.Sextics Paper60.OpusFour.Separation3 \
   Paper60.OpusFour.Row4Assembly Paper60.OpusFour.Row7Assembly Paper60.OpusFour.Row19Assembly \
   Paper60.OpusFour.Table2Decks Paper60.OpusFour.Cover96 Paper60.OpusFour.TgapBases \
-  Paper60.OpusFour.MobiusCount Paper60.OpusFour.Deck96 Paper60.OpusFour.Table1Status
+  Paper60.OpusFour.MobiusCount Paper60.OpusFour.Deck96 Paper60.OpusFour.Table1Status \
+  Paper60.OpusFour.MobiusReduction Paper60.OpusFour.All
 ```
+
+`Paper60.OpusFour.All` alone rebuilds everything. Each module was also replayed with
+`lake env leanchecker -v Paper60.OpusFour.<Module>` (all exit 0).
 
 `certificates/opusfour/data/eta.json` is the packet's eta data (same SHA-256).
