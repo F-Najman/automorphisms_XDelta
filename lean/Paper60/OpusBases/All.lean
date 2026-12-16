@@ -39,6 +39,7 @@ import Paper60.OpusBases.T2Row27Cusp
 import Paper60.OpusBases.T1Row12Cusp
 import Paper60.OpusBases.T2Row22Stab
 import Paper60.OpusBases.T2Row22Core
+import Paper60.OpusBases.T2Row22Hstab
 import Paper60.OpusBases.Bases
 
 /-! # Opus bases shift, 16 December 2026
@@ -64,8 +65,8 @@ excludes 1440 and 2880; `T2Row11.table2_row11_full` (336) and `T2Row12.table2_ro
 240), by an automorphism of order 20 fixing the cusp `−1/10`. Narrowed candidate lists
 (`T2Row<r>Cusp.candidates'`): row 22 `[672, 1344]`, rows 23 and 25 `[240, 480, 720, 960, 1440]`,
 row 27 `[480, 960, 1440, 1920, 2880]`, by cusp-fixing automorphisms of orders 28 and 10; Table 1 row 12 (`X_Δ(36)`) to
-`[36, 72, 108, 144]` (`T1Row12Cusp.candidates'`, order 6 at the cusp `1/6`). Row 22 is complete up to one
-statement about the modular stabilizer of the cusp `1/14` (`T2Row22Stab.table2_row22_full_of_stab`).
+`[36, 72, 108, 144]` (`T1Row12Cusp.candidates'`, order 6 at the cusp `1/6`). Row 22 is complete:
+`T2Row22Hstab.table2_row22_full` (`X_Δ(196)`, 672), by the stabilizer of the cusp `1/14`.
 
 Genus-two models without forms: `S26.full_of_relation`, `S29`, `S31`, `S50` give `X0Batch.Full N 2 m`
 from any model `y² = F*(x)` with `x` transcendental (the bound `card_fieldAut_le` is unconditional
@@ -109,6 +110,7 @@ permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split red
 #print axioms Paper60.OpusBases.T1Row12Cusp.candidates'
 #print axioms Paper60.OpusBases.T2Row22Stab.table2_row22_full_of_stab
 #print axioms Paper60.OpusBases.T2Row22Core.fix_eq
+#print axioms Paper60.OpusBases.T2Row22Hstab.table2_row22_full
 #print axioms Paper60.OpusBases.Bases.table1_row15_of_commute
 #print axioms Paper60.OpusBases.Bases.table1_row6_of_normal
 #print axioms Paper60.OpusBases.Branch.card_algEquiv_le
