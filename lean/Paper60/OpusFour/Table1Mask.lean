@@ -120,6 +120,11 @@ theorem candidates : Nat.card (Aut H) ∈ ([10, 20, 30, 40, 60, 90, 120] : List 
   have h := Tgap.card_aut_mem_candidates H genus_H (by norm_num) hm
   rwa [show Tgap.candidates 4 10 = [10, 20, 30, 40, 60, 90, 120] by decide +kernel] at h
 
+set_option maxHeartbeats 2000000 in
+/-- The candidate list is strictly shorter than the one from divisibility and Hurwitz's bound. -/
+theorem strict : (Tgap.candidates 4 10).length < (Tgap.naive 4 10).length := by
+  decide +kernel
+
 end T1Row3
 
 /-! ### Table 1, row 5: `Δ = ⟨−1, 21⟩ ≤ (ℤ/26)ˣ`
@@ -221,6 +226,11 @@ theorem candidates : Nat.card (Aut H) ∈ ([12, 24, 36, 48, 60, 72, 108, 120, 14
     exact h
   have h := Tgap.card_aut_mem_candidates H genus_H (by norm_num) hm
   rwa [show Tgap.candidates 4 12 = [12, 24, 36, 48, 60, 72, 108, 120, 144, 252] by decide +kernel] at h
+
+set_option maxHeartbeats 2000000 in
+/-- The candidate list is strictly shorter than the one from divisibility and Hurwitz's bound. -/
+theorem strict : (Tgap.candidates 4 12).length < (Tgap.naive 4 12).length := by
+  decide +kernel
 
 end T1Row5
 
@@ -324,6 +334,11 @@ theorem candidates : Nat.card (Aut H) ∈ ([10, 20, 30, 40, 50, 60, 80, 90, 100,
   have h := Tgap.card_aut_mem_candidates H genus_H (by norm_num) hm
   rwa [show Tgap.candidates 6 10 = [10, 20, 30, 40, 50, 60, 80, 90, 100, 120, 150, 180, 200, 240, 420] by decide +kernel] at h
 
+set_option maxHeartbeats 2000000 in
+/-- The candidate list is strictly shorter than the one from divisibility and Hurwitz's bound. -/
+theorem strict : (Tgap.candidates 6 10).length < (Tgap.naive 6 10).length := by
+  decide +kernel
+
 end T1Row9
 
 /-! ### Table 1, row 12: `Δ = ⟨−1, 17, 19⟩ ≤ (ℤ/36)ˣ`
@@ -425,6 +440,11 @@ theorem candidates : Nat.card (Aut H) ∈ ([36, 72, 108, 144, 180, 216, 288, 504
     exact h
   have h := Tgap.card_aut_mem_candidates H genus_H (by norm_num) hm
   rwa [show Tgap.candidates 7 36 = [36, 72, 108, 144, 180, 216, 288, 504] by decide +kernel] at h
+
+set_option maxHeartbeats 2000000 in
+/-- The candidate list is strictly shorter than the one from divisibility and Hurwitz's bound. -/
+theorem strict : (Tgap.candidates 7 36).length < (Tgap.naive 7 36).length := by
+  decide +kernel
 
 end T1Row12
 
@@ -528,6 +548,11 @@ theorem candidates : Nat.card (Aut H) ∈ ([6, 12, 18, 24, 30, 36, 42, 48, 54, 6
   have h := Tgap.card_aut_mem_candidates H genus_H (by norm_num) hm
   rwa [show Tgap.candidates 4 6 = [6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 72, 90, 108, 120, 144, 252] by decide +kernel] at h
 
+set_option maxHeartbeats 2000000 in
+/-- The candidate list is strictly shorter than the one from divisibility and Hurwitz's bound. -/
+theorem strict : (Tgap.candidates 4 6).length < (Tgap.naive 4 6).length := by
+  decide +kernel
+
 end T1Row14
 
 /-! ### Table 1, row 30: `Δ = ⟨−1, 59, 37⟩ ≤ (ℤ/63)ˣ`
@@ -630,6 +655,11 @@ theorem candidates : Nat.card (Aut H) ∈ ([48, 96, 144, 192, 240, 288, 384, 672
   have h := Tgap.card_aut_mem_candidates H genus_H (by norm_num) hm
   rwa [show Tgap.candidates 9 48 = [48, 96, 144, 192, 240, 288, 384, 672] by decide +kernel] at h
 
+set_option maxHeartbeats 2000000 in
+/-- The candidate list is strictly shorter than the one from divisibility and Hurwitz's bound. -/
+theorem strict : (Tgap.candidates 9 48).length < (Tgap.naive 9 48).length := by
+  decide +kernel
+
 end T1Row30
 
 end Paper60.OpusFour.Table1Mask
@@ -639,28 +669,34 @@ end Paper60.OpusFour.Table1Mask
 #print axioms Paper60.OpusFour.Table1Mask.T1Row3.base_genus
 #print axioms Paper60.OpusFour.Table1Mask.T1Row3.cover
 #print axioms Paper60.OpusFour.Table1Mask.T1Row3.candidates
+#print axioms Paper60.OpusFour.Table1Mask.T1Row3.strict
 #print axioms Paper60.OpusFour.Table1Mask.T1Row5.Da_eq
 #print axioms Paper60.OpusFour.Table1Mask.T1Row5.genus_H
 #print axioms Paper60.OpusFour.Table1Mask.T1Row5.base_genus
 #print axioms Paper60.OpusFour.Table1Mask.T1Row5.cover
 #print axioms Paper60.OpusFour.Table1Mask.T1Row5.candidates
+#print axioms Paper60.OpusFour.Table1Mask.T1Row5.strict
 #print axioms Paper60.OpusFour.Table1Mask.T1Row9.Da_eq
 #print axioms Paper60.OpusFour.Table1Mask.T1Row9.genus_H
 #print axioms Paper60.OpusFour.Table1Mask.T1Row9.base_genus
 #print axioms Paper60.OpusFour.Table1Mask.T1Row9.cover
 #print axioms Paper60.OpusFour.Table1Mask.T1Row9.candidates
+#print axioms Paper60.OpusFour.Table1Mask.T1Row9.strict
 #print axioms Paper60.OpusFour.Table1Mask.T1Row12.Da_eq
 #print axioms Paper60.OpusFour.Table1Mask.T1Row12.genus_H
 #print axioms Paper60.OpusFour.Table1Mask.T1Row12.base_genus
 #print axioms Paper60.OpusFour.Table1Mask.T1Row12.cover
 #print axioms Paper60.OpusFour.Table1Mask.T1Row12.candidates
+#print axioms Paper60.OpusFour.Table1Mask.T1Row12.strict
 #print axioms Paper60.OpusFour.Table1Mask.T1Row14.Da_eq
 #print axioms Paper60.OpusFour.Table1Mask.T1Row14.genus_H
 #print axioms Paper60.OpusFour.Table1Mask.T1Row14.base_genus
 #print axioms Paper60.OpusFour.Table1Mask.T1Row14.cover
 #print axioms Paper60.OpusFour.Table1Mask.T1Row14.candidates
+#print axioms Paper60.OpusFour.Table1Mask.T1Row14.strict
 #print axioms Paper60.OpusFour.Table1Mask.T1Row30.Da_eq
 #print axioms Paper60.OpusFour.Table1Mask.T1Row30.genus_H
 #print axioms Paper60.OpusFour.Table1Mask.T1Row30.base_genus
 #print axioms Paper60.OpusFour.Table1Mask.T1Row30.cover
 #print axioms Paper60.OpusFour.Table1Mask.T1Row30.candidates
+#print axioms Paper60.OpusFour.Table1Mask.T1Row30.strict

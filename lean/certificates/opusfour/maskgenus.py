@@ -192,6 +192,11 @@ theorem candidates : Nat.card (Aut H) ∈ ({lst} : List ℕ) := by
     exact h
   have h := Tgap.card_aut_mem_candidates H genus_H (by norm_num) hm
   rwa [show Tgap.candidates {D['g']} {mod} = {lst} by decide +kernel] at h
+
+set_option maxHeartbeats 2000000 in
+/-- The candidate list is strictly shorter than the one from divisibility and Hurwitz's bound. -/
+theorem strict : (Tgap.candidates {D['g']} {mod}).length < (Tgap.naive {D['g']} {mod}).length := by
+  decide +kernel
 """
     if full:
         out += f"""
@@ -216,7 +221,7 @@ for T in (1, 2):
             continue
         b, full = row_block(t, I, N, gens, dIndex, mod)
         body += b
-        for name in ["Da_eq", "genus_H", "base_genus", "cover", "candidates"] + (["full"] if full else []):
+        for name in ["Da_eq", "genus_H", "base_genus", "cover", "candidates", "strict"] + (["full"] if full else []):
             axioms.append(f"#print axioms Paper60.OpusFour.Table{T}Mask.T{T}Row{I}.{name}")
     rows = [str(I) for (t, I, *_) in ROWS if t == T]
     imports = ["Paper60.IndependentWork.GenusEnumeration.Result", "Paper60.X0Batch.Starter",
