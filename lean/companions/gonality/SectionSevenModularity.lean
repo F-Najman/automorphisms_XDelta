@@ -1,5 +1,5 @@
 import SectionSeven
-import SectionEightTraceFinal
+import SectionEightEtaResults
 import CheckDeltaMargin
 import SectionScanOrdinary
 import CheckScanInertTransfer
@@ -353,6 +353,18 @@ theorem modular_above1440 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 1440 < N) : Scan
 #print axioms Paper60.OggPort.theorem11_iff_pending
 #print axioms Paper60.OggPort.pendingTraces_iff_basic
 #print axioms Paper60.OggPort.theorem11_iff_other_of_basic
+#print axioms Paper60.OggPort.Scan.Eta.certificate
+#print axioms Paper60.OggPort.Scan.Eta.Level45.lower
+#print axioms Paper60.OggPort.Scan.Eta.Level56.lower
+#print axioms Paper60.OggPort.Scan.Eta.Level80A.lower
+#print axioms Paper60.OggPort.Scan.Eta.Level80B.lower
+#print axioms Paper60.OggPort.Scan.eta_partition
+#print axioms Paper60.OggPort.Scan.eta_both
+#print axioms Paper60.OggPort.Scan.basic_iff_open
+#print axioms Paper60.OggPort.Scan.listed_of_not_both
+#print axioms Paper60.OggPort.Scan.eta_both_count
+#print axioms Paper60.OggPort.theorem11_iff_open
+#print axioms Paper60.OggPort.theorem11_iff_other_after_eta
 #print axioms Paper60.OggPort.modular_above1440
 #print axioms Paper60.OggPort.xZero_modular_above200
 #print axioms Paper60.OggPort.remainingIntermediate_spec

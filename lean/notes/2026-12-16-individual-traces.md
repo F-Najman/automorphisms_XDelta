@@ -4,6 +4,8 @@
 
 [Trace jobs and dependencies](../certificates/eighttrace/trace-jobs.csv) · [Lean witnesses](../companions/gonality/SectionEightTraceResults.lean) · [Reduction to 61 tests](../companions/gonality/SectionEightTraceFinal.lean) · [Previous 210-pair list](2026-12-16-section-eight-cm.md)
 
+The [subsequent signed eta calculation](2026-12-16-signed-eta.md) proves four more individual jobs. The linked CSV includes those results. The counts below record the earlier uniform step.
+
 ## Result
 
 Import [SectionSevenModularity](../companions/gonality/SectionSevenModularity.lean) in the joint FLT and gonality environment. For $13\le N\le200$, at least **1,274 of 1,449** signed subgroups of genus at least two pass a complete good-prime test. `Paper60.OggPort.Scan.family_full_count` gives the lower bound. `family_both_count` gives modularity on the compact complex analytic curves and their arithmetic Fourier fields over the algebraic closure of ℚ for every embedding into ℂ.

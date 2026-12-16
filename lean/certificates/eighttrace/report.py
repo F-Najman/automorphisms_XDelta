@@ -40,6 +40,13 @@ def trace_report():
     assert (len(pending), len(maximal), len(basic)) == (87, 65, 61)
     assert Counter(p for _, _, p in basic) == {2: 29, 3: 16, 5: 14, 7: 2}
 
+    source = (PROJECT / 'companions/gonality/SectionEightEtaResults.lean').read_text()
+    table = source.split('def etaJobs :', 1)[1].split(']', 1)[0]
+    eta = {(int(n), int(m), int(p)) for n, m, p in
+           re.findall(r'\(\((\d+),(\d+),\d+\),(\d+)\)', table)}
+    assert len(eta) == 4 and eta.issubset(basic)
+    assert Counter(p for _, _, p in set(basic) - eta) == {2: 28, 3: 13, 5: 14, 7: 2}
+
     out = io.StringIO()
     w = csv.writer(out, lineterminator='\n')
     w.writerow(['N', 'mask_hex', 'generators', 'index', 'genus', 'paper_prime',
@@ -48,6 +55,8 @@ def trace_report():
         n, m, p = job
         if n in solved:
             result = ['proved for every subgroup', n, '', '', solved[n]]
+        elif job in eta:
+            result = ['proved by eta quotients', n, hex(m), row['generators'], p]
         else:
             top = next(x for x in maximal if covers(x, job))
             source = next(x for x in basic if lifts(x, top))

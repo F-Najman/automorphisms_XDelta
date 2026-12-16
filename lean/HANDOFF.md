@@ -6,9 +6,9 @@
 
 ## Start here
 
-[Every signed subgroup above 200](notes/2026-12-16-all-large-levels.md) is settled. Import `SectionSevenModularity` in the joint environment. [The Section 8 calculation](notes/2026-12-16-individual-traces.md) proves at least **1,274 complete tests** and removes the five known positive cases. Use `Paper60.OggPort.theorem11_iff_pending` to reduce Theorem 1.1 to 170 specified pairs on 54 levels.
+[Every signed subgroup above 200](notes/2026-12-16-all-large-levels.md) is settled. Import `SectionSevenModularity` in the joint environment. [The Section 8 calculation](notes/2026-12-16-signed-eta.md) proves both modularity conclusions for at least **1,278 of 1,449 pairs**. Removing the five positive cases leaves 166 candidates on 54 levels. Use `Paper60.OggPort.theorem11_iff_open` for the reduction.
 
-For independent numerical work start with [SectionEightTraceFinal](companions/gonality/SectionEightTraceFinal.lean). Of 127 individual trace jobs, 40 are proved. The remaining 87 are equivalent to 61 inequalities by `pendingTraces_iff_basic`. Filter the [trace table](certificates/eighttrace/trace-jobs.csv) to `status = prove`. The good primes and CM inequalities are checked. The conditional reduction `theorem11_iff_other_of_basic` needs `Scan.BasicTraces` and one norm difference at 144 to leave the 82 cases for separate arguments.
+For numerical work start with [SectionEightEtaResults](companions/gonality/SectionEightEtaResults.lean). Of 127 trace jobs, 44 are proved. The remaining 83 reduce to 57 inequalities by `pendingTraces_iff_basic` and `Scan.basic_iff_open`. Filter the [trace table](certificates/eighttrace/trace-jobs.csv) to `status = prove`. The good primes and CM inequalities are checked. The conditional reduction `theorem11_iff_other_after_eta` needs `Scan.OpenTraces` and one norm difference at 144 to leave the 82 cases for separate arguments.
 
 Keep the Opus work on small models and ordinary levels separate. This checkout includes the integration through `1709afb`. Check the Opus branch `claude/paper60-x0-42` and `Paper60/OpusBases/After56/` for later work before assigning any of those cases.
 
@@ -105,7 +105,7 @@ For an independent target use the [remaining indices](notes/2026-12-16-x0-42-56-
 | **Galois and geometric comparisons** | Apply the combined criterion to the §8 certificates. Both parts of Lemma 3.1 and all of Proposition 4.1 are proved. | [Next proofs](notes/2026-12-16-positive-adjoints.md#next-work) and [status](STATUS.md) |
 | **Further small levels and assembly** | Resolve 20 ordinary cases, 13 Table 1 orders and 11 Table 2 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Current inventory](notes/2026-12-16-x0-42-56-integration.md#remaining-cases) and [theorem status](STATUS.md) |
 
-Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the uniform CM estimate. All 58 are covered by 17 original character bounds, 13 sharper bounds and 28 common inert-prime arguments. The §8 lower bound is 1,274 complete tests. The manuscript reports 1,362. Coordinate shared model and Jacobian comparisons with the Ogg team.
+Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the uniform CM estimate. All 58 are covered by 17 original character bounds, 13 sharper bounds and 28 common inert-prime arguments. The §8 lower bound is 1,278 pairs satisfying both criteria. The manuscript reports 1,362. Coordinate shared model and Jacobian comparisons with the Ogg team.
 
 ## Remaining effort
 
