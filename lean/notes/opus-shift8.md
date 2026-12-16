@@ -90,6 +90,34 @@ done
   `Paper60.OpusBases.X81.All`. I have not written or replayed these companion lines, nor touched
   `Paper60.lean`, `Audit.lean` or the manifest.
 
+## Generic genus-four tools (after X₀(54))
+
+All in [`Paper60/OpusBases/Genus4/`](../Paper60/OpusBases/Genus4/), namespace `Paper60.OpusBases.Genus4`:
+
+* `Segre.segre`: on any curve on the quadric `y₀y₃ = y₁y₂` (with `1, t, t²` independent over
+  `ℂ(w)`), an automorphism acting projectively on `(1, t, w, tw)` exchanges the rulings or acts by
+  Möbius maps with constant coefficients on both.
+* `Bicyclic.ruling`, `Bicyclic.mobAct_of`: the X₀(54) argument for every curve
+  `t³(w³ − α) + β(w³ − γ) = 0` (`β ≠ 0`, `γ ≠ 0`, `α ≠ γ`).
+* `Cone7.action7`, `Cone7.card_le_eight`: the cone curve `y³ + 5t²y = t(7t⁴ − 1)` (Table 1
+  row 7). Irreducibility over `ℂ(t)` is elementary (a root would be a polynomial vanishing at 0);
+  the vertex is fixed; the cubic forces `σ(t) = ct` (`c⁴ = 1`) or `c/t` (`49c⁴ = 1`); an
+  automorphism fixing `t` is the identity. So `#Aut ≤ 8` with no reduction modulo a prime.
+* `Classify.card_le_cone7`, `Classify.card_le_bicyclic`: the bounds `8` and `2·3·s` for any
+  genus-four function field with four independent sections of a degree-six divisor, nine
+  independent products, one constant coordinate and the model relations. A new level only has to
+  supply these data.
+* `Disc.root_of_transform`: covariance of the discriminant of a binary cubic; a pair of Möbius
+  maps transforming a `(3, 3)` polynomial into a multiple of itself permutes the roots of
+  `disc_W F(T, ·)` (degree twelve). For non-cyclic trigonal curves.
+
+## Data for the next cases
+
+* `X38/{Data,RankData,Forms,Poles,Sections}` (Opus 5.5 subagent): S₂(Γ₀(38)) from the two eta
+  quotients `η₂³η₁₉³/(η₁η₃₈)`, `η₁³η₃₈³/(η₂η₁₉)`, the Hecke translate `T₃` and `U₂` (good-prime
+  translates span only three dimensions), with the quadric, the cubic, and independence of the
+  four forms, nine products and fifteen cubic products.
+
 ## Open
 
 * Genus four with irrational rulings: 38 (ℚ(√−3)), 44 (ℚ(√−2)), 61 (ℚ(i), no eta quotients).
