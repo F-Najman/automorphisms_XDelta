@@ -272,6 +272,7 @@ import Paper60.X0Aut.Level96
 import Paper60.X0Aut.Cusps96
 import Paper60.X0Aut.Core96
 import Paper60.X0Aut.Exclude320
+import Paper60.X0Aut.Signature96
 import Paper60.X0Batch.Level64
 import Paper60.X0Batch.Level144
 import Paper60.X0Batch.Level128

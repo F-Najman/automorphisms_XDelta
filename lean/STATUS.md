@@ -114,6 +114,8 @@ The [combined theorem](companions/ogg-port/CheckTableOneGeometric.lean) proves t
 
 **At level 96 only 64 and 192 remain.** [The half translation fixes only cusps](Paper60/X0Aut/Exclude320.lean), so its entire centralizer is modular. In the larger cases the [Fricke and translation matrices](Paper60/X0Aut/Fricke96.lean) give commuting involutions independent modulo the centre if the core admits an automorphism of order five. Such an automorphism forces [a two-element centre and central squares](Paper60/X0Aut/Five32.lean). [Counting square roots of unity](Paper60/X0Aut/FiveCount.lean) gives 20, incompatible with two fixed elements modulo five. An element of order five in the full group would therefore centralize the core and in particular the half translation. This contradicts the modular order 64. The proof uses the compact analytic model.
 
+**If the order is 192**, the quotient has [genus zero and signature (2,4,6)](Paper60/X0Aut/Signature96.lean). The stabilizer of infinity has order four, and the degree-two quotient coming from the coset action rules out (3,3,4) by Riemann–Hurwitz. An order-six automorphism fixes a noncusp and its cube belongs to the order-32 core. Excluding this case remains open.
+
 **Row 37 remains conditional.** The [Tate comparison at 5](companions/ogg-port/CheckRow96.lean) leaves only the [base bound](notes/2026-12-15-table1-integration.md#what-remains-at-level-96). The 128 modular automorphisms upstairs are known.
 
 ## Level 33 classification

@@ -2074,6 +2074,11 @@ end
 #print axioms Paper60.X0Aut.L96.core_no_five
 #print axioms Paper60.X0Aut.L96.exclude_320
 #print axioms Paper60.X0Aut.L96.final_pair
+#print axioms Paper60.X0Aut.L96.infinity_index
+#print axioms Paper60.X0Aut.L96.core_quotient_card
+#print axioms Paper60.X0Aut.L96.signature_192
+#print axioms Paper60.X0Aut.L96.cube_in_core
+#print axioms Paper60.X0Aut.L96.six_fixed
 
 -- Section 8(a), bounds for the compact curves X₀(N)
 #print axioms Paper60.X0Batch.genus_of_checks
