@@ -38,6 +38,7 @@ import Paper60.OpusBases.T2Row25Cusp
 import Paper60.OpusBases.T2Row27Cusp
 import Paper60.OpusBases.T1Row12Cusp
 import Paper60.OpusBases.T2Row22Stab
+import Paper60.OpusBases.T2Row22Core
 import Paper60.OpusBases.Bases
 
 /-! # Opus bases shift, 16 December 2026
@@ -107,6 +108,7 @@ permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split red
 #print axioms Paper60.OpusBases.T2Row27Cusp.candidates'
 #print axioms Paper60.OpusBases.T1Row12Cusp.candidates'
 #print axioms Paper60.OpusBases.T2Row22Stab.table2_row22_full_of_stab
+#print axioms Paper60.OpusBases.T2Row22Core.fix_eq
 #print axioms Paper60.OpusBases.Bases.table1_row15_of_commute
 #print axioms Paper60.OpusBases.Bases.table1_row6_of_normal
 #print axioms Paper60.OpusBases.Branch.card_algEquiv_le
