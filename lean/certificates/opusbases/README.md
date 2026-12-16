@@ -25,6 +25,7 @@ modular. The axioms of every endpoint are `propext`, `Classical.choice` and `Quo
 | `T2Row24.table2_row24_full`, `T2Row26.table2_row26_full` ([T2Row24](../../Paper60/OpusBases/T2Row24.lean), [T2Row26](../../Paper60/OpusBases/T2Row26.lean)) | Table 2 rows 24 and 26 (`X_Δ(200)`, genus 37 and 73): exactly 480 and 960 automorphisms, all modular | Translation by `1/10` normalizes `Γ_Δ(200)`, has order 10 and fixes `∞`; at 1440 and 2880 the only signature is `(2, 4, 5)`. Generator `trans.py ROW` |
 | `S26.full_of_relation`, `S29.…`, `S31.…`, `S50.…` ([S26Model](../../Paper60/OpusBases/S26Model.lean) etc.) | For `N = 26, 29, 31, 50`: if `x` is transcendental in the function field of `X₀(N)` and `y² = F*(x)` (the monic reversal of the supplied sextic; `x = f/g`, `y = W/g³` for the relation `W² = f⁶F(g/f)`), then `X0Batch.Full N 2 m` with `m = 4, 2, 2, 4`. Also `squarefree`, `stab` (counts 2, 1, 1, 2 at `p = 107, 173, 47, 59`) and `card_fieldAut_le` | `Hyper.full_of_model`; only the forms and the relation are missing (no eta-quotient forms in `M₂(Γ₀(N))`). Generator `sexmodel.py N` |
 | `T2Row7.table2_row7_full` ([T2Row7](../../Paper60/OpusBases/T2Row7.lean)) | Table 2 row 7 (`X_Δ(100)`, `Δ = ±1 mod 20`, genus 31): exactly 240 automorphisms, all modular | `G = [[4, 3/10], [−30, −2]]`, conjugate by `A = [[−1, 0], [10, −1]]` to `τ ↦ τ + 3/10`, normalizes `Γ_Δ(100)`, induces an automorphism of order 20 and fixes the cusp `−1/10`; the signatures at 480, 720, 1200, 1440 have no period divisible by 20. Generator `row7.py` |
+| `T2Row22Stab.table2_row22_full_of_stab` ([T2Row22Stab](../../Paper60/OpusBases/T2Row22Stab.lean)) | Table 2 row 22: genus 109, exactly 672 automorphisms, all modular, **assuming `hstab`**: every modular automorphism fixing the cusp `x0 = 1/14` is a power of `uAut` | At 1344 the signature is `(2,3,168)`; `28 ∣ e(x0)` gives `e(x0) = 168 = #Stab(x0)` (`card_S`, via `PlaceStab.card_stabilizer_eq_ramificationIdx`); the modular subgroup is normal of index 2, so it meets `Stab(x0)` in ≥ 84 elements, but `#⟨uAut⟩ = 28`. Hand-written |
 | `T1Row12Cusp.candidates'` ([T1Row12Cusp](../../Paper60/OpusBases/T1Row12Cusp.lean)) | Table 1 row 12 (`X_Δ(36)`, genus 7): `#Aut ∈ [36, 72, 108, 144]` (180, 216, 288, 504 excluded) | `G = [[-2, 1/2], [-18, 4]]` fixes the cusp `1/6`, order 6; the excluded orders have signatures `(2,3,10)`, `(2,3,9)`, `(2,3,8)`, `(2,3,7)`. `cusp.py 12 T1` |
 | `T2Row22Cusp.candidates'`, `T2Row23Cusp.candidates'`, `T2Row25Cusp.candidates'`, `T2Row27Cusp.candidates'` | Table 2 candidate lists narrowed: row 22 (`X_Δ(196)`) to `[672, 1344]` (2016 excluded); rows 23, 25 (`X_Δ(200)`) to `[240, 480, 720, 960, 1440]` (1680, 3360 excluded); row 27 to `[480, 960, 1440, 1920, 2880]` (3360, 6720 excluded) | Parabolic `G = A·[[1, s], [0, 1]]·A⁻¹` fixing the cusp `1/14` (`s = 1/14`, order 28) or `1/10` (`s = 2/5`, order 10). Generator `cusp.py ROW` |
 | `T2Row11.table2_row11_full`, `T2Row12.table2_row12_full` ([T2Row11](../../Paper60/OpusBases/T2Row11.lean), [T2Row12](../../Paper60/OpusBases/T2Row12.lean)) | Table 2 rows 11 and 12 (`X_Δ(147)`, genus 33 and 65): exactly 336 and 672 automorphisms, all modular | As for row 2 with `p = 7`: `g = (1/√3)[[3, −1/7], [21, 0]]` of order 6 fixes `(3 + i√3)/42`; the larger candidates have signatures `(2,3,14)` and `(2,3,7)`. Generator `ell6.py ROW` |
@@ -109,7 +110,7 @@ python3 -B certificates/opusbases/hecke2.py 23
 git diff --stat -- Paper60/OpusBases   # the generators reproduce the checked-in files
 lake build Paper60.OpusBases.All
 for m in Octic40 Branch Lift Euler40 Rel40Data Rel40Checks Forms40 Curve40 Hyper L22Data L22Full \
-  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 Sig96 S26Model S29Model S31Model S50Model T2Row2 T2Row7 T2Row22Cusp T2Row23Cusp T2Row25Cusp T2Row27Cusp T1Row12Cusp T2Row11 T2Row12 T2Row24 T2Row26 Bases All; do
+  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 Sig96 S26Model S29Model S31Model S50Model T2Row2 T2Row7 T2Row22Cusp T2Row23Cusp T2Row25Cusp T2Row27Cusp T1Row12Cusp T2Row22Stab T2Row11 T2Row12 T2Row24 T2Row26 Bases All; do
   lake env leanchecker -v Paper60.OpusBases.$m
 done
 ```
@@ -150,7 +151,12 @@ weight-16 tables at Sturm length 97). The kernel replay of `Rel40Checks` peaks a
   bases 42, 56, 60, 120 every modular fixed-point stabilizer found has order 2 (cusps and elliptic
   points), and every candidate above `6K` has a period-2 branch point; at 96 the cusp stabilizers have
   order dividing 4. On Table 1 the same search narrows only row 12 (cusp `1/6`, order 6); rows 3–7, 9, 15, 18, 19, 27–29, 32,
-  37, 38 have cusp stabilizers of order at most 4 or none that help. The remaining exclusions need a different argument (normal core, coset action,
+  37, 38 have cusp stabilizers of order at most 4 or none that help. **Stabilizer-index argument** (`T2Row22Stab`): if the modular stabilizer of a cusp `x0` is exactly
+  `⟨u⟩` of order `o`, a candidate `n` is excluded whenever every period `e` divisible by `o` has
+  `e·m/n > o`. Beyond row 22 (1344) this would exclude 360, 1080, 720, 2160 in rows 17, 18, 19, 20
+  (`o = 5`, `e = 90`). It needs `hstab` for the relevant cusp: the elements of the normalizer fixing
+  `a/c` are `±A·T_s·A⁻¹`, and normalizing `Γ_Δ(N)` forces `s` into the lattice found by the search.
+  The remaining exclusions need a different argument (normal core, coset action,
   or explicit models).
 * The bases at 42, 56, 60 and 120 are not hyperelliptic. A canonical-net argument as for rows 8
   and 11 (`Row30`, `Row33`) is the natural route.
