@@ -19,6 +19,8 @@ handoff and are copied below. Python only generates data; Lean checks every clai
 """
 from math import gcd
 from pathlib import Path
+import json
+import re
 import sys
 import sympy as s
 
@@ -37,7 +39,26 @@ CONFIGS = {
         minus=[[2, 1, -1, 0, 1, 0, 0, 1], [1, -1, 1, 1, 2, 0, 0, 0], [1, 0, 0, 1, 0, -1, 1, 2],
                [0, 0, 0, 2, 1, 1, -1, 1]],
         sq=4, sep="row15_commute"),
+    28: dict(
+        N=56, gens=(31, 29, 1), D=5, p=19, genus=9, g0=5, modcount=32, disc=28,
+        gns="Paper60.OpusFour.Unramified56", gshort="Unramified56",
+        gmod="Paper60.OpusFour.Unramified56", ram=(), den=2,
+        layers=[(1, 2, 4, 7, 8, 14, 28, 56)],
+        ann=[32, -4, -8, 1], annop="(T - 8) * (T ^ 2 - 4)", sep="row28_commute"),
+    38: dict(
+        N=120, gens=(7, 71, 61), D=13, p=13, genus=33, g0=17, modcount=64, disc=60,
+        gns="Paper60.OpusFour.Unramified120", gshort="Unramified120",
+        gmod="Paper60.OpusFour.Unramified120", ram=(), den=12,
+        layers=[(1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60, 120),
+                (4, 8, 12, 20, 24, 40, 60, 120), (4, 8, 12, 20, 24, 40, 60, 120)],
+        ann=[144, 0, -40, 0, 1], annop="(T ^ 2 - 4) * (T ^ 2 - 36)", sep="row38_commute"),
 }
+ETA = json.loads((root / "certificates/opusfour/data/eta.json").read_text(encoding="utf-8"))
+for row, cfg in CONFIGS.items():
+    if "plus" not in cfg:
+        cfg["plus"], cfg["minus"] = ETA[str(cfg["N"])]
+    else:
+        assert [cfg["plus"], cfg["minus"]] == ETA[str(cfg["N"])]
 C = CONFIGS[ROW]
 N, p, D, GENS = C["N"], C["p"], C["D"], C["gens"]
 DIVS = [d for d in range(1, N + 1) if N % d == 0]
@@ -128,8 +149,10 @@ for f in fams:
     T = s.Matrix(P // p + 1, m, lambda n, j: J[p * n, j] + (sign * p * J[n // p, j] if n % p == 0 else 0))
     M = Cm.inv() * T.extract(sample, list(range(m)))
     assert J[:T.rows, :] * M == T and all(v.q == 1 for v in M)
-    if name == "plus":
+    if name == "plus" and "sq" in C:
         assert M ** 2 == C["sq"] * s.eye(m)
+    elif name == "plus":
+        assert sum((c * M ** k for k, c in enumerate(C["ann"])), s.zeros(m)) == s.zeros(m)
     else:
         assert M == s.zeros(m)
     f[3] = J
@@ -270,7 +293,43 @@ def atP (i k : Fin {n}) : ℤ :=
 
 theorem sample_bound : ∀ k, {p} * (sample k).val < {P + 1} := by decide +kernel
 """
-    if name == "plus":
+    if name == "plus" and "ann" in C:
+        d = len(C["ann"]) - 1
+        pows = [M ** k for k in range(d + 1)]
+        samples += f"""
+/-- The matrix of T_{p} on the plus forms: `T_{p} fᵢ = ∑ⱼ heckeMat j i • fⱼ`. -/
+def heckeMat : Fin {n} → Fin {n} → ℤ :=
+  {mat(M)}
+
+/-- The powers `heckeMat ^ k`, `k ≤ {d}`. -/
+def heckePow : Fin {d + 1} → Fin {n} → Fin {n} → ℤ :=
+  {vec(mat(X) for X in pows)}
+
+theorem heckePow_zero : ∀ i j, heckePow 0 i j = if i = j then 1 else 0 := by
+  decide +kernel
+
+theorem heckePow_succ : ∀ (k : Fin {d}) i j,
+    heckePow k.succ i j = ∑ l, heckePow k.castSucc i l * heckeMat l j := by
+  decide +kernel
+
+/-- The coefficients of the plus annihilator `{C["annop"]}`, in ascending order. -/
+def annCoeff : Fin {d + 1} → ℤ := {vec(C["ann"])}
+
+theorem annihilator : ∀ i j, ∑ k, annCoeff k * heckePow k i j = 0 := by
+  decide +kernel
+
+/-- T_{p} acts on the plus forms through `heckeMat`, on the sample coefficients. -/
+theorem hecke_samples : ∀ i k, ∑ j, heckeMat j i * jet j (sample k) = atP i k := by
+  decide +kernel
+
+#print axioms independent_samples
+#print axioms sample_bound
+#print axioms heckePow_succ
+#print axioms annihilator
+#print axioms hecke_samples
+end {Name}
+"""
+    elif name == "plus":
         samples += f"""
 /-- The matrix of T_{p} on the plus forms: `T_{p} fᵢ = ∑ⱼ heckeMat j i • fⱼ`. -/
 def heckeMat : Fin {n} → Fin {n} → ℤ :=
@@ -448,6 +507,11 @@ theorem layer{k}_card : (layerPoints ({Ls} : Finset ℕ)).card = {layer_cards[C[
   decide +kernel
 """
 deg_rw = ", ".join(f"layer{k}_card" for k in range(len(distinct)))
+NORMNUM = "\n  norm_num"
+if len(C["layers"]) > 1:
+    NONNEG = "  unfold poles\n  repeat' apply add_nonneg\n  all_goals exact layerDiv_nonneg _"
+else:
+    NONNEG = "  exact layerDiv_nonneg _"
 dx = dx[:a] + f"""/-! ### The pole divisor -/
 
 private theorem card_upstairs (P : Finset ℕ) (k : ℕ)
@@ -564,13 +628,10 @@ def poles : Divisor ℂ (MeromorphicFunction XX) :=
   {pole_terms}
 
 theorem poles_degree : Divisor.degree poles = {sum(layer_cards)} := by
-  simp only [poles, map_add, layerDiv_degree, {deg_rw}]
-  norm_num
+  simp only [poles, {"map_add, " if len(C["layers"]) > 1 else ""}layerDiv_degree, {deg_rw}]{NORMNUM}
 
 theorem poles_nonneg : 0 ≤ poles := by
-  unfold poles
-  repeat' apply add_nonneg
-  all_goals exact layerDiv_nonneg _
+{NONNEG}
 
 /-- At every point the order is bounded below by the negative pole coefficient. -/
 theorem ratio_order_ge (f : SX) (x : XX) :
@@ -590,7 +651,7 @@ theorem ratio_order_ge (f : SX) (x : XX) :
     have ho := ratio_order_cuspOrbitOfSL2Z f s
     have hc : -poles.coeff (MeromorphicFunction.place (ofCusp (H.cuspOrbitOfSL2Z s))) =
         1 - (etaDenominatorOrder (s 1 0) : ℤ) := by
-      simp only [poles, WeilDivisor.coeff_add, layerDiv_coeff, mem_layerPoints,
+      simp only [poles, {"WeilDivisor.coeff_add, " if len(C["layers"]) > 1 else ""}layerDiv_coeff, mem_layerPoints,
         etaDenominatorOrder, layerCount]
       push_cast
       ring
@@ -633,6 +694,13 @@ if p_in:
     rule = f"Since {p} ∈ Δ, ⟨{p}⟩ = 1 on SX and aₙ(T_{p}f) = a_{{{p}n}}(f) + {p}·[{p} ∣ n]·a_{{n/{p}}}(f)."
 else:
     rule = f"Since {p} ∉ Δ, ⟨{p}⟩ = δ on SX and aₙ(T_{p}f) = a_{{{p}n}}(f) + {p}·[{p} ∣ n]·a_{{n/{p}}}(δf)."
+if "sq" in C:
+    PLUSDOC = f"""* `T{p}X_plusPiece`: T_{p} acts on the plus basis by the integer matrix `Plus.heckeMat`, whose
+  square is {C["sq"]}, so `T{p}X_plus`: T_{p}² = {C["sq"]} on δ = 1;"""
+else:
+    PLUSDOC = f"""* `T{p}X_plusPiece`: T_{p} acts on the plus basis by the integer matrix `Plus.heckeMat`, which
+  satisfies `{C["annop"].replace("T", "M")} = 0` (`Plus.annihilator`), so `T{p}X_plus`:
+  `{C["annop"].replace("T", "T_" + str(p))} = 0` on δ = 1;"""
 hk = hk[:i] + f"""/-! # T_{p} on the two diamond eigenspaces, Table 1 row {ROW}
 
 Generated by `certificates/opusfour/heckerow.py` from `Row29/Hecke.lean`. `SX` is the space of
@@ -643,8 +711,7 @@ The {WORDS[NP]} plus and {WORDS[NM]} minus eta quotients are independent on thei
 since dim S₂(Γ_Δ({N})) ≤ {C["genus"]} (`DimX.finrank_SX_le`) they span the δ = 1 and δ = −1
 eigenspaces. Comparing sample coefficients (up to q^{P}) with `Samples` gives
 
-* `T{p}X_plusPiece`: T_{p} acts on the plus basis by the integer matrix `Plus.heckeMat`, whose
-  square is {C["sq"]}, so `T{p}X_plus`: T_{p}² = {C["sq"]} on δ = 1;
+{PLUSDOC}
 * `T{p}X_minus`: T_{p} = 0 on δ = −1. -/
 
 """ + hk[j:]
@@ -659,16 +726,76 @@ steps = [
     ("/-- The span of the eight minus forms. -/", f"/-- The span of the {WORDS[NM]} minus forms. -/", 1),
     ("spanned by the seven plus eta quotients", f"spanned by the {WORDS[NP]} plus eta quotients", 1),
     ("spanned by the eight minus eta quotients", f"spanned by the {WORDS[NM]} minus eta quotients", 1),
-    ("Fin 7", f"Fin {NP}", 5),
     ("Fin 8", f"Fin {NM}", 3),
-    ("T13X (T13X (plusPiece i)) = (4 : ℂ) • plusPiece i",
-     f"T13X (T13X (plusPiece i)) = ({C['sq']} : ℂ) • plusPiece i", 1),
-    ("((if l = i then 4 else 0 : ℤ) : ℂ) • plusPiece l", f"((if l = i then {C['sq']} else 0 : ℤ) : ℂ) • plusPiece l", 1),
-    ("/-- T₁₃² = 4 on the plus basis. -/", f"/-- T_{p}² = {C['sq']} on the plus basis. -/", 1),
-    ("/-- **T₁₃² = 4 on the δ = 1 eigenspace of S₂(Γ_Δ(60)).** -/",
-     f"/-- **T_{p}² = {C['sq']} on the δ = 1 eigenspace of S₂(Γ_Δ(60)).** -/", 1),
-    ("delta f = f → T13X (T13X f) = (4 : ℂ) • f", f"delta f = f → T13X (T13X f) = ({C['sq']} : ℂ) • f", 1),
 ]
+if "sq" in C:
+    steps += [
+        ("Fin 7", f"Fin {NP}", 5),
+        ("T13X (T13X (plusPiece i)) = (4 : ℂ) • plusPiece i",
+         f"T13X (T13X (plusPiece i)) = ({C['sq']} : ℂ) • plusPiece i", 1),
+        ("((if l = i then 4 else 0 : ℤ) : ℂ) • plusPiece l", f"((if l = i then {C['sq']} else 0 : ℤ) : ℂ) • plusPiece l", 1),
+        ("/-- T₁₃² = 4 on the plus basis. -/", f"/-- T_{p}² = {C['sq']} on the plus basis. -/", 1),
+        ("/-- **T₁₃² = 4 on the δ = 1 eigenspace of S₂(Γ_Δ(60)).** -/",
+         f"/-- **T_{p}² = {C['sq']} on the δ = 1 eigenspace of S₂(Γ_Δ(60)).** -/", 1),
+        ("delta f = f → T13X (T13X f) = (4 : ℂ) • f", f"delta f = f → T13X (T13X f) = ({C['sq']} : ℂ) • f", 1),
+    ]
+else:
+    dd = len(C["ann"]) - 1
+    OP = C["annop"].replace("T", "T13X")
+    a = hk.index("/-- T₁₃² = 4 on the plus basis. -/")
+    b = hk.index("/-- **T₁₃ = 0 on the δ = −1 eigenspace")
+    hk = hk[:a] + f"""/-- Powers of T₁₃ on the plus basis. -/
+theorem T13X_pow_plusPiece (k : Fin {dd + 1}) :
+    ∀ i : Fin 7, (T13X ^ (k : ℕ)) (plusPiece i) =
+      ∑ j, (Plus.heckePow k j i : ℂ) • plusPiece j := by
+  induction k using Fin.induction with
+  | zero =>
+    intro i
+    rw [Fin.val_zero, pow_zero, one_apply_eq_self]
+    rw [Finset.sum_eq_single i (fun j _ hj ↦ by simp [Plus.heckePow_zero j i, hj]) (by simp)]
+    simp [Plus.heckePow_zero i i]
+  | succ k ih =>
+    intro i
+    simp only [Fin.val_castSucc] at ih
+    rw [Fin.val_succ, pow_succ, mul_apply_eq_comp, T13X_plusPiece, map_sum]
+    simp only [map_smul, ih, Finset.smul_sum, smul_smul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    rw [← Finset.sum_smul, Plus.heckePow_succ k j i]
+    push_cast
+    congr 1
+    exact Finset.sum_congr rfl fun l _ ↦ mul_comm _ _
+
+/-- The plus annihilator `{C["annop"]}` as a sum of powers of T₁₃. -/
+theorem annop_eq : ({OP} : Module.End ℂ SX) =
+    ∑ k : Fin {dd + 1}, (Plus.annCoeff k : ℂ) • T13X ^ (k : ℕ) := by
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Algebra.smul_def, map_intCast]
+  simp [Plus.annCoeff]
+  noncomm_ring
+  simp only [zsmul_eq_mul]
+  norm_num
+
+/-- The plus annihilator kills the plus basis. -/
+theorem T13X_ann_plusPiece (i : Fin 7) : ({OP} : Module.End ℂ SX) (plusPiece i) = 0 := by
+  rw [annop_eq, LinearMap.sum_apply]
+  simp only [LinearMap.smul_apply, T13X_pow_plusPiece, Finset.smul_sum, smul_smul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_eq_zero fun j _ ↦ ?_
+  rw [← Finset.sum_smul]
+  have h : (∑ k, (Plus.annCoeff k : ℂ) * (Plus.heckePow k j i : ℂ)) = 0 := by
+    exact_mod_cast Plus.annihilator j i
+  rw [h, zero_smul]
+
+/-- **`{C["annop"].replace("T", "T₁₃")} = 0` on the δ = 1 eigenspace of S₂(Γ_Δ(60)).** -/
+theorem T13X_plus : ∀ f : SX, delta f = f → ({OP} : Module.End ℂ SX) f = 0 := by
+  intro f hf
+  obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).mp (mem_Wp_of_delta hf)
+  rw [map_sum]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  rw [map_smul, T13X_ann_plusPiece, smul_zero]
+
+""" + hk[b:]
+    steps += [("Fin 7", f"Fin {NP}", 5)]
 if p_in:
     a = hk.index("/-- ⟨13⟩ is the relative diamond δ on S₂(Γ_Δ(60)). -/")
     b = hk.index("/-- Diamond operators commute with the Hecke operators")
@@ -722,7 +849,7 @@ theorem coeffX_T13X (f : SX) (m : ℕ) :
     ]
 hk = port(hk, steps)
 hk = hk.replace("118", str(P + 1))
-hk = hk.replace("13", str(p)) if p != 13 else hk
+hk = re.sub(r"(?<!\d)13(?!\d)", str(p), hk) if p != 13 else hk
 hk = level(common(hk))
 (out / "Hecke.lean").write_text(hk, encoding="utf-8")
 
@@ -761,6 +888,14 @@ cv = level(common(cv))
 E = "1" if p_in else "δ"
 hq = f"G ^ 2 - H * G + {p} = 0" if p_in else f"G ^ 2 - H * G + {p} * δ = 0"
 dsq = D * D % N
+if "sq" in C:
+    HPLUS = f"H ^ 2 - {C['sq']}"
+    HPLUSDOC = f"H² = {C['sq']}"
+    HECKEPLUS = f"(∀ f : SX, delta f = f → T{p}X (T{p}X f) = ({C['sq']} : ℂ) • f)"
+else:
+    HPLUS = C["annop"].replace("T", "H")
+    HPLUSDOC = HPLUS + " = 0"
+    HECKEPLUS = f"(∀ f : SX, delta f = f → ({C['annop'].replace('T', f'T{p}X')} : Module.End ℂ SX) f = 0)"
 assembly = f"""import Paper60.OpusFour.Row{ROW}.Cover
 import Paper60.OpusFour.Row{ROW}.Hecke
 import Paper60.OpusFour.Separation
@@ -775,7 +910,7 @@ The remaining inputs are
 * a faithful representation ρ of Aut(X) with a Frobenius-type operator G at {p} (for instance
   Frobenius on a rational Tate module), equivariant up to an automorphism σ of Aut(X), and
   commuting operators H and δ with `{hq.replace(" = 0", "")} = 0` (Eichler–Shimura;
-  ⟨{p}⟩ = {E} since {p} {"∈" if p_in else "∉"} Δ), `δ² = 1`, `H² = {C["sq"]}` on δ = 1 and `H = 0` on δ = −1,
+  ⟨{p}⟩ = {E} since {p} {"∈" if p_in else "∉"} Δ), `δ² = 1`, `{HPLUSDOC}` on δ = 1 and `H = 0` on δ = −1,
   where some nontrivial automorphism over X₀({N}) acts as δ;
 * the base: every automorphism of X₀({N}) is modular.
 
@@ -817,7 +952,7 @@ theorem row{ROW}_of_frobenius_realization {{K V : Type*}} [Field K] [CharZero K]
     (hfaith : Function.Injective ρ) (heq : ∀ g, G * ρ g = ρ (σ g) * G)
     (hGH : Commute G H) (hGδ : Commute G δ) (hHδ : Commute H δ)
     (hq : {hq}) (hδ2 : δ ^ 2 = 1)
-    (hplus : ∀ x, δ x = x → (H ^ 2 - {C["sq"]} : Module.End K V) x = 0)
+    (hplus : ∀ x, δ x = x → ({HPLUS} : Module.End K V) x = 0)
     (hminus : ∀ x, δ x = -x → H x = 0)
     {{d : Aut (gammaDelta {N} Da)}} (hd : ∀ x, forget Da_le_Db (d x) = forget Da_le_Db x)
     (hd1 : d ≠ 1) (hρd : ρ d = δ) :
@@ -845,7 +980,7 @@ theorem delta_sq : delta ^ 2 = 1 := by
 
 /-- **The cusp-form identities at {p}, on the δ-eigenspaces of S₂(Γ_Δ({N})).** -/
 theorem hecke{p} :
-    (∀ f : SX, delta f = f → T{p}X (T{p}X f) = ({C["sq"]} : ℂ) • f) ∧
+    {HECKEPLUS} ∧
       (∀ f : SX, delta f = -f → T{p}X f = 0) :=
   ⟨T{p}X_plus, T{p}X_minus⟩
 
