@@ -3,6 +3,7 @@
 This is the Lean development for Filip Najman's *Automorphisms of the modular curves X_Δ(N)*. It includes the checked Paper 60 source package and the FLT comparison developed on the same Mathlib pin. The working manuscript revision is `395e542`, which adds Remark 7.3 to the public preprint. [Preprint](https://hexagonmath.org/2611.00443v1)
 
 - [Start here for the next assignment, costs and replay checks](HANDOFF.md)
+- [General Galois and geometric arguments in §§3–5](notes/2026-12-16-general-galois.md)
 - [Section 8(a), full orders at 64 and 144, and three Table 1 covers](Paper60/X0Batch/README.md)
 - [Levels 45, 48, 72 and 96, with 26 Table 1 orders](notes/2026-12-15-table1-integration.md) · [Revised estimate](notes/2026-12-15-table1-integration.md#planning-estimate)
 - [Full-level curves X(M) for every M ≥ 7 and eight full Table 2 orders](notes/2026-12-15-full-level.md)

@@ -35,20 +35,20 @@ private theorem act_eq_fieldAutomorphismTate (a : Fa ≃ₐ[ℚbar] Fa) :
     act a = fieldAutomorphismTate N Δ p k a⁻¹ := rfl
 
 omit [NeZero N] in
-private theorem act_mul_rev (a b : Fa ≃ₐ[ℚbar] Fa) : act (a * b) = act b * act a := by
+theorem act_mul_rev (a b : Fa ≃ₐ[ℚbar] Fa) : act (a * b) = act b * act a := by
   simp only [act_eq_fieldAutomorphismTate, mul_inv_rev, map_mul]
 
 omit [NeZero N] in
 private theorem act_one : act (1 : Fa ≃ₐ[ℚbar] Fa) = 1 := by
   simp only [act_eq_fieldAutomorphismTate, inv_one, map_one]
 
-private theorem act_diamond (d : (ZMod N)ˣ) :
+theorem act_diamond (d : (ZMod N)ˣ) :
     act (D d) = (JH.tateEnd N Δ p (diamondHBar N Δ d⁻¹)).baseChange k := by
   unfold intermediateJacobianAutTate
   rw [← map_inv]
   rfl
 
-private theorem act_inverse_diamond_apply (d : (ZMod N)ˣ) (x : W) :
+theorem act_inverse_diamond_apply (d : (ZMod N)ˣ) (x : W) :
     act (D d) (act ((D d)⁻¹) x) = x := by
   change (act (D d) * act ((D d)⁻¹)) x = x
   rw [← act_mul_rev, inv_mul_cancel, act_one]
@@ -69,6 +69,31 @@ private theorem act_eq_on_detecting_subspace (M : Submodule k W)
     rfl
   exact eq_of_mul_inv_eq_one hfix |>.symm
 
+/-- A single diamond identity on a detecting subspace suffices to
+identify one prescribed Galois conjugate of the curve automorphism. -/
+theorem fourierAut_diamond_of_tate
+    (κ : CyclotomicField N ℚ →ₐ[ℚ] ℚbar)
+    (M : Submodule k W) (a : Fa ≃ₐ[ℚbar] Fa)
+    (hdetect : ∀ (b : Fa ≃ₐ[ℚbar] Fa), (∀ x ∈ M, act b x = x) → b = 1)
+    (hDstable : ∀ (d : (ZMod N)ˣ) x, x ∈ M → act (D d) x ∈ M)
+    (d : (ZMod N)ˣ) (s : Gal) (hs : levelCyclotomicCharacter N κ s = d ^ 2)
+    (hdiamond : ∀ x ∈ M, act (D d) (act a x) = act (arithmeticAutGaloisConj N Δ s a) (act (D d) x)) :
+    cyclotomicDiamondConj N Δ κ s a = D d * a * (D d)⁻¹ := by
+  have hq : (D d)⁻¹ * a * D d = arithmeticAutGaloisConj N Δ s a := by
+    apply act_eq_on_detecting_subspace N Δ p k M hdetect
+    intro x hx
+    let y := act ((D d)⁻¹) x
+    have hy : y ∈ M := by
+      change act ((D d)⁻¹) x ∈ M
+      rw [← map_inv]
+      exact hDstable d⁻¹ x hx
+    have he := hdiamond y hy
+    rw [show act (D d) y = x from act_inverse_diamond_apply N Δ p k d x] at he
+    simpa only [act_mul_rev, mul_apply_eq_comp] using he
+  rw [cyclotomicDiamondConj, hs, map_pow, ← hq]
+  simp only [pow_two]
+  group
+
 /-- Detecting the non-CM restriction promotes the two restricted Tate identities to
 effective cyclotomic descent and the positive diamond conjugation for the twisted action. -/
 theorem fourierAut_cyclotomic_descends_and_diamond_of_tate
@@ -88,21 +113,8 @@ theorem fourierAut_cyclotomic_descends_and_diamond_of_tate
       arithmeticAutGaloisConj N Δ s a = a :=
     act_eq_on_detecting_subspace N Δ p k M hdetect _ _ (hfix s hs)
   refine ⟨fourierAut_descendsToCyclotomic_of_invariant N κ Δ a hGal, hGal, ?_⟩
-  intro d s hs
-  have hq : (D d)⁻¹ * a * D d = arithmeticAutGaloisConj N Δ s a := by
-    apply act_eq_on_detecting_subspace N Δ p k M hdetect
-    intro x hx
-    let y := act ((D d)⁻¹) x
-    have hy : y ∈ M := by
-      change act ((D d)⁻¹) x ∈ M
-      rw [← map_inv]
-      exact hDstable d⁻¹ x hx
-    have he := hdiamond d s hs y hy
-    rw [show act (D d) y = x from act_inverse_diamond_apply N Δ p k d x] at he
-    simpa only [act_mul_rev, mul_apply_eq_comp] using he
-  rw [cyclotomicDiamondConj, hs, map_pow, ← hq]
-  simp only [pow_two]
-  group
+  exact fun d s hs => fourierAut_diamond_of_tate N Δ p k κ M a hdetect hDstable
+    d s hs (hdiamond d s hs)
 
 variable [IsAlgClosed k]
 variable {I : Type*} [Fintype I] [DecidableEq I] {V : I → Type*}
@@ -110,7 +122,7 @@ variable {I : Type*} [Fintype I] [DecidableEq I] {V : I → Type*}
 
 /-- Newform data on the actual Jacobian Tate module needed by the proof of
 Corollary 3.4. The index includes oldform multiplicities. -/
-structure NonCMJacobianRealization (κ : CyclotomicField N ℚ →ₐ[ℚ] ℚbar)
+structure PrimitiveJacobianRealization (κ : CyclotomicField N ℚ →ₐ[ℚ] ℚbar)
     (I : Type*) (V : I → Type*) [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
     (C : Type*) where
   representations : ∀ i, Representation k Gal (V i)
@@ -121,9 +133,6 @@ structure NonCMJacobianRealization (κ : CyclotomicField N ℚ →ₐ[ℚ] ℚba
   diamondEigenvalue : I → (ZMod N)ˣ → k
   determinant : ∀ i g, LinearMap.det (representations i g) =
     (commonDeterminantFactor g : k) * diamondEigenvalue i (levelCyclotomicCharacter N κ g)
-  twist_factors : ∀ i j (χ : Gal →* kˣ),
-    Nonempty ((scalarTwist (representations i) χ).Equiv (representations j)) →
-      (levelCyclotomicCharacter N κ).ker ≤ χ.ker
   embedding : (∀ i, V i) →ₗ[k] W
   embedding_injective : Function.Injective embedding
   map_galois : ∀ g x, (JH.tateGaloisRep N Δ p g).baseChange k (embedding x) =
@@ -139,19 +148,28 @@ structure NonCMJacobianRealization (κ : CyclotomicField N ℚ →ₐ[ℚ] ℚba
       ∀ (g : L'.toIntermediateField.fixingSubgroup) (x : W) (j : C),
         cmProjection ((JH.tateGaloisRep N Δ p g).baseChange k x) j = (χ j g : k) * cmProjection x j
 
-/-- Corollary 3.4 from a realization of the non-CM summands in the intermediate
-Jacobian Tate module. The CM quotient may split into characters after enlarging
-the finite Galois field of definition of the automorphism. -/
-theorem fourierAut_cyclotomic_descends_and_diamond_of_newformRealization
+/-- The extra conductor assertion is needed for arbitrary lifts of
+cyclotomic labels. Actual squares of Galois elements use only the parent. -/
+structure NonCMJacobianRealization (κ : CyclotomicField N ℚ →ₐ[ℚ] ℚbar)
+    (I : Type*) (V : I → Type*) [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
+    (C : Type*)
+    extends PrimitiveJacobianRealization N Δ p k κ I V C where
+  twist_factors : ∀ i j (χ : Gal →* kˣ),
+    Nonempty ((scalarTwist (representations i) χ).Equiv (representations j)) →
+      (levelCyclotomicCharacter N κ).ker ≤ χ.ker
+
+/-- Parts (a) and (b) of Proposition 3.2 before using faithfulness.
+The diamond operator here acts on Tate, hence the inverse label in the
+coefficient convention. -/
+theorem tate_invariance_and_diamond_on_nonCM
     (κ : CyclotomicField N ℚ →ₐ[ℚ] ℚbar) {C : Type*}
     (R : NonCMJacobianRealization N Δ p k κ I V C)
-    (hdetect : ∀ (b : Fa ≃ₐ[ℚbar] Fa),
-      (∀ x ∈ LinearMap.range R.embedding, act b x = x) → b = 1)
     (a : Fa ≃ₐ[ℚbar] Fa) :
-    FourierAutDescendsToCyclotomic N κ Δ a ∧
-      (∀ s : Gal, levelCyclotomicCharacter N κ s = 1 → arithmeticAutGaloisConj N Δ s a = a) ∧
-      (∀ (d : (ZMod N)ˣ) (s : Gal), levelCyclotomicCharacter N κ s = d ^ 2 →
-        cyclotomicDiamondConj N Δ κ s a = D d * a * (D d)⁻¹) := by
+    (∀ s : Gal, levelCyclotomicCharacter N κ s = 1 → ∀ y,
+      act (arithmeticAutGaloisConj N Δ s a) (R.embedding y) = act a (R.embedding y)) ∧
+    (∀ (d : (ZMod N)ˣ) (s : Gal), levelCyclotomicCharacter N κ s = d ^ 2 → ∀ y,
+      act (D d) (act a (R.embedding y)) =
+        act (arithmeticAutGaloisConj N Δ s a) (act (D d) (R.embedding y))) := by
   obtain ⟨L, hL, ha⟩ := exists_finiteGalois_fourierAut_definition N Δ κ a
   obtain ⟨L', hLL', χ, hP⟩ := R.cm_characters L
   let H := L'.toIntermediateField.fixingSubgroup
@@ -167,6 +185,22 @@ theorem fourierAut_cyclotomic_descends_and_diamond_of_newformRealization
     (hLL'.trans hL) R.dimension_two R.commonDeterminantFactor R.diamondEigenvalue
     R.determinant (fun i j ψ _ => R.twist_factors i j ψ) R.embedding R.embedding_injective
     R.map_galois R.map_diamond a ha' hstable
+  exact ⟨hinv, fun d s hs y => by simpa only [act_diamond] using hdiam d s hs y⟩
+
+/-- Corollary 3.4 from a realization of the non-CM summands in the intermediate
+Jacobian Tate module. The CM quotient may split into characters after enlarging
+the finite Galois field of definition of the automorphism. -/
+theorem fourierAut_cyclotomic_descends_and_diamond_of_newformRealization
+    (κ : CyclotomicField N ℚ →ₐ[ℚ] ℚbar) {C : Type*}
+    (R : NonCMJacobianRealization N Δ p k κ I V C)
+    (hdetect : ∀ (b : Fa ≃ₐ[ℚbar] Fa),
+      (∀ x ∈ LinearMap.range R.embedding, act b x = x) → b = 1)
+    (a : Fa ≃ₐ[ℚbar] Fa) :
+    FourierAutDescendsToCyclotomic N κ Δ a ∧
+      (∀ s : Gal, levelCyclotomicCharacter N κ s = 1 → arithmeticAutGaloisConj N Δ s a = a) ∧
+      (∀ (d : (ZMod N)ˣ) (s : Gal), levelCyclotomicCharacter N κ s = d ^ 2 →
+        cyclotomicDiamondConj N Δ κ s a = D d * a * (D d)⁻¹) := by
+  obtain ⟨hinv, hdiam⟩ := tate_invariance_and_diamond_on_nonCM N Δ p k κ R a
   refine fourierAut_cyclotomic_descends_and_diamond_of_tate N Δ p k κ
     (LinearMap.range R.embedding) a hdetect ?_ ?_ ?_
   · rintro d _ ⟨y, rfl⟩
@@ -175,8 +209,10 @@ theorem fourierAut_cyclotomic_descends_and_diamond_of_newformRealization
   · rintro g hg _ ⟨y, rfl⟩
     exact hinv g hg y
   · rintro d g hg _ ⟨y, rfl⟩
-    simpa only [act_diamond] using hdiam d g hg y
+    exact hdiam d g hg y
 
+#print axioms tate_invariance_and_diamond_on_nonCM
+#print axioms fourierAut_diamond_of_tate
 #print axioms fourierAut_cyclotomic_descends_and_diamond_of_tate
 #print axioms fourierAut_cyclotomic_descends_and_diamond_of_newformRealization
 

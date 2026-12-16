@@ -1,10 +1,12 @@
 # Paper 60 handoff for Codex and Claude Code
 
-16 December 2026 · `codex/paper60-opus-rows` · working manuscript `395e542`
+16 December 2026 · `codex/paper60-general-galois` · working manuscript `395e542`
 
 **Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. [All five positive cases](companions/ogg-port/CheckFiveArithmetic.lean) and [Proposition 9.1](companions/ogg-port/CheckProposition91.lean) hold on the Fourier fields over the algebraic closure of ℚ. The general exclusion is open. The comparison with a marked moduli model remains separate. Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a theorem.
 
 ## Start here
+
+[General arguments in §§3–5](notes/2026-12-16-general-galois.md) build on `4af5973`. Reuse [the gonality criterion](companions/ogg-port/CheckClassicalGonality.lean), [the squarefree X₀ theorem](companions/ogg-port/CheckSquarefreeGonality.lean) and [the two trace reductions](companions/ogg-port/CheckTraceModularity.lean). For the exclusion theorem one actual Frobenius lift suffices. For the full descent statement see [the all-lift criterion](companions/ogg-port/CheckGeneralDescent.lean). The four-hour Opus branch handles small levels separately. Check its current scope before assigning any §8 work.
 
 The nine Opus commits after `890c620` through `1d47115` are integrated. [Section 8(a)](Paper60/X0Batch/README.md) has all 37 genera and modular subgroup orders, full orders 96 at level 64 and 288 at level 144, and candidates 128 or 384 at level 128. Use [the Fourier-field results](companions/ogg-port/CheckX0Bases.lean) for the corresponding arithmetic statements.
 
@@ -64,7 +66,7 @@ For an independent target, see the [16 remaining indices](notes/2026-12-15-table
 |---|---|---|
 | **CM comparison** | Apply the checked coefficients and dimensions to the remaining §8 cases. Coordinate the identification with the Jacobian before starting that comparison. | [Proposition 6.3](companions/ogg-port/CheckRibetComplete.lean) and [proof map](notes/2026-12-15-ordinary.md) |
 | **Large levels** | Use the two estimates as inputs to the geometric correspondence criterion. The 58 exceptions still require their separate treatment. | [Gonality or trace](companions/gonality/SectionSeven.lean) and [CM inequality](companions/ogg-port/CheckRibetComplete.lean) |
-| **Galois and geometric comparisons** | Extend irreducibility to nontrivial nebentypus. Supply general self-twist exclusions and twist conductors for the actual primitive blocks. Complete the marked correspondence and the CM quotient comparison. | [FLT companion](companions/ogg-port/README.md) and [status](STATUS.md) |
+| **Galois and geometric comparisons** | Extend irreducibility to nontrivial nebentypus. Identify the classical quadratic self-twist count with the CM count. Establish the finite-intersection trace formula and compatible Hermitian adjoints. General twist conductors are needed for every lift. | [FLT companion](companions/ogg-port/README.md) and [status](STATUS.md) |
 | **Further small levels and assembly** | Resolve ordinary X₀ cases and the remaining 16 full Table 1 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Inventory](notes/2026-12-12-section8-inventory.md) and [current refinements](STATUS.md) |
 
 Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the CM estimate. The 979 of 1,449 checked §8 numerical alternatives and the manuscript's 1,362 full criteria also measure different statements. Coordinate any further shared model and Jacobian comparisons with the Ogg team.
@@ -76,7 +78,7 @@ The [15 December estimate](notes/2026-12-15-table1-integration.md#planning-estim
 ## Verification and handback
 
 * Rebuilt the full `Paper60.lean` import against cached dependencies. [The main audit](Audit.lean) passed **1,838** reports, including 110 for the [new modules](Paper60/X0Batch/README.md#replay). Kernel replay passed for the 12 new analytic modules and both updated arithmetic modules. The 16 December run used previously compiled Section 6 dependencies after the full Lake build started recomputing large scans. The [focused replay](notes/2026-12-15-table1-integration.md#replay) includes the 19 regenerated certificates. Earlier builds of the entire dependency tree saw memory pressure in `GenusEnumeration.Result`.
-* The [full gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed **135** reports against Paper 63 at `d545bab`. The [FLT companion](companions/ogg-port/README.md#replay) passed **844** reports across 202 freshly compiled companion modules. The 6,749 FLT dependency sources were checked against a fresh preparation at the previous checkpoint. This replay reused those dependency objects.
+* The [full gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed **135** reports against Paper 63 at `d545bab`. The [FLT companion](companions/ogg-port/README.md#replay) passed **933** reports across 226 modules after the [incremental replay](notes/2026-12-16-general-galois.md#replay) of the general arguments. The 6,749 FLT dependency sources were checked against a fresh preparation at the previous checkpoint. This replay reused those dependency objects.
 * [Earlier verification records](https://github.com/F-Najman/automorphisms_XDelta/blob/8597542e35704c793c98ea96c081711aded9df22/lean/HANDOFF.md#verification-and-handback) include the focused Brandt builds, sign arguments, and previous branch replays.
 * Build each changed module on its own pin. Inspect hypotheses and `#print axioms` for every endpoint. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. A theorem conditional on the target input remains conditional.
 * Send the integrator the branch, commit, file list, named declarations, unresolved hypotheses and replay commands. The integrator owns `Paper60.lean`, `Audit.lean`, shared certificate lists, FLT patches and status. After staging all new files, regenerate the repository checksums from the repository root with `bash code/make_manifest.sh`, stage `MANIFEST.sha256`, and run `sha256sum -c MANIFEST.sha256`.
