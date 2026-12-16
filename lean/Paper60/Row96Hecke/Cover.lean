@@ -1,7 +1,7 @@
 import Paper60.SectionEight.DiamondNormalizer
 import Paper60.SectionEight.DiamondCovers
 import Paper60.NearHurwitzWork.Level96
-import Paper60.Gamma0SixtyThree
+import Paper60.X0Aut.ModularCount
 
 /-! # The unramified double cover X_Δ(96) → X₀(96), Table 1, row 37
 

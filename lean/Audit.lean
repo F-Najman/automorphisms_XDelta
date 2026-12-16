@@ -2044,6 +2044,14 @@ end
 #print axioms Paper60.X0Aut.L96.modular_card
 #print axioms Paper60.X0Aut.L96.card_aut_mem
 #print axioms Paper60.X0Aut.L96.all_modular_iff
+#print axioms Paper60.OpusBases.X96Inf.hstab
+#print axioms Paper60.X0Aut.Trace96.trace_sq_ne_two
+#print axioms Paper60.X0Aut.Trace96.free
+#print axioms Paper60.X0Aut.Trace96.no_four
+#print axioms Paper60.X0Aut.L96.card_cusps
+#print axioms Paper60.X0Aut.L96.cusp_iff_fixed_four
+#print axioms Paper60.X0Aut.L96.self_normalizing
+#print axioms Paper60.X0Aut.L96.refined_orders
 
 -- Section 8(a), bounds for the compact curves X₀(N)
 #print axioms Paper60.X0Batch.genus_of_checks
