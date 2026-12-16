@@ -1,0 +1,42 @@
+import Paper60.OpusBases.Octic40
+import Paper60.OpusBases.Branch
+import Paper60.OpusBases.Lift
+import Paper60.OpusBases.Euler40
+import Paper60.OpusBases.Rel40Data
+import Paper60.OpusBases.Rel40Checks
+import Paper60.OpusBases.Forms40
+import Paper60.OpusBases.Curve40
+import Paper60.OpusBases.Hyper
+import Paper60.OpusBases.L22Data
+import Paper60.OpusBases.L22Full
+import Paper60.OpusBases.L28Data
+import Paper60.OpusBases.L28Full
+import Paper60.OpusBases.O30Data
+import Paper60.OpusBases.O30Full
+import Paper60.OpusBases.O33Data
+import Paper60.OpusBases.O33Full
+import Paper60.OpusBases.O35Data
+import Paper60.OpusBases.O35Full
+
+/-! # Opus bases shift, 16 December 2026
+
+Full automorphism groups of hyperelliptic `X₀(N)` from explicit models:
+`Level40.X0_40_full_aut : X0Batch.Full 40 3 16` (and `X0_40_all_modular`, the base hypothesis of
+the Table 1 row 15 companion theorem), `L22.X0_22_full_aut : Full 22 2 4`,
+`L28.X0_28_full_aut : Full 28 2 12` (base hypothesis of row 7), `O30.X0_30_full_aut : Full 30 3 8`,
+`O33.X0_33_full_aut : Full 33 3 4`, `O35.X0_35_full_aut : Full 35 3 4`.
+
+General tools: `Branch.card_algEquiv_le` (branch preservation and the bound by twice the Möbius
+permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split reduction),
+`Hyper.full_of_model`. -/
+
+#print axioms Paper60.OpusBases.Level40.X0_40_full_aut
+#print axioms Paper60.OpusBases.Level40.X0_40_all_modular
+#print axioms Paper60.OpusBases.L22.X0_22_full_aut
+#print axioms Paper60.OpusBases.L28.X0_28_full_aut
+#print axioms Paper60.OpusBases.O30.X0_30_full_aut
+#print axioms Paper60.OpusBases.O33.X0_33_full_aut
+#print axioms Paper60.OpusBases.O35.X0_35_full_aut
+#print axioms Paper60.OpusBases.Branch.card_algEquiv_le
+#print axioms Paper60.OpusBases.Lift.ncard_images_le_of_split
+#print axioms Paper60.OpusBases.Hyper.full_of_model
