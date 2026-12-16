@@ -133,33 +133,40 @@ weight-16 tables at Sturm length 97). The kernel replay of `Rel40Checks` peaks a
   at order 384 (signature `(2,3,8)`) and `∈ {16, 32}` at 320 (`(2,4,5)`). No order is excluded
   yet. The next input is the explicit structure of the order-64 modular group (centralizers,
   conjugacy classes, elliptic elements of order four) for a centralizer gap as at level 128.
-* **Genus two at 26, 29, 31, 50 and genus three at 39.** `S₂(Γ₀(N))` contains no eta quotient, and
-  there are not even holomorphic weight-two eta quotients with trivial character (searched with
-  exponents up to ±10). A basis would need weight-one Eisenstein products (Tau Ceti
-  `normalizedCharE1MF`, as in `NextCountsWork/L21Eis`) or theta series. Level 26 is the base of
-  Table 1 row 4.
+* **Genus two at 26, 29, 31, 50 and genus three at 39.** The model half is done (`S26Model` …
+  `S50Model`: `full_of_relation` gives `X0Batch.Full N 2 m` from any transcendental `x` with
+  `y² = F*(x)`). Missing are the forms: `S₂(Γ₀(N))` contains no eta quotient, and there are not even
+  holomorphic weight-two eta quotients with trivial character (searched with exponents up to ±10).
+  A basis would need weight-one Eisenstein products (Tau Ceti `normalizedCharE1MF`, as in
+  `NextCountsWork/L21Eis`) or theta series. Level 26 is the base of Table 1 row 4.
 * **Row 7.** The base hypothesis is now proved; the cusp tests `CuspTests 28 Ramified28.Da u5 3 (X+2) X`
   still need a minus-space basis for the character `(28/·)` and a dimension module as in
   `OpusFour/Row15/DimensionX`.
-* **Table 2, remaining rows (fixed-point method).** A cusp-fixing translation `τ ↦ τ + 1/k` normalizes
-  `Γ_Δ(N)` iff `k² ∣ N`, every `d ∈ Δ` has `d² ≡ 1 (mod k)` and `Δ + (N/k)ℤ = Δ`; the order-six
-  element `(1/√3)[[3, −1/p], [3p, 0]]` normalizes `Γ_Δ(3p²)` when `Δ ⊆ {±1 mod p}` is stable under
-  `+3p` (`ell6.py`). The fixed-point method is exhausted on the remaining rows (exploration in Sage, UNVERIFIED in Lean;
-  parabolic normalizer elements `A·T_s·A⁻¹` at every cusp `a/c`, `c ∣ N`, `s = j/h`, `h ∣ 2N`, and elliptic
-  elements with small entries). Row 7 is closed by `T2Row7` (stabilizer of order 20 at `−1/10`). The
-  cusp stabilizers have order 5 at rows 9, 10, 13, 14, 17–20, orders 7 and 28 at row 22 and orders 5
-  and 10 at rows 23, 25, 27, and each surviving candidate has a signature with a period divisible by
-  them: rows 9, 10 (`(2,4,10)`), 13, 14 (`(2,4,10)`, `(2,3,60)`), 17–20 (`(2,3,90)`, `(2,3,20)`, `(2,3,10)`),
-  row 22 at 1344 (`(2,3,168)`, `28 ∣ 168`). Candidates with `6K ≥ n` are outside `branch_mem`. At the
-  bases 42, 56, 60, 120 every modular fixed-point stabilizer found has order 2 (cusps and elliptic
-  points), and every candidate above `6K` has a period-2 branch point; at 96 the cusp stabilizers have
-  order dividing 4. On Table 1 the same search narrows only row 12 (cusp `1/6`, order 6); rows 3–7, 9, 15, 18, 19, 27–29, 32,
-  37, 38 have cusp stabilizers of order at most 4 or none that help. **Stabilizer-index argument** (`T2Row22Stab`, completed for row 22 by `T2Row22Core` and `T2Row22Hstab`): if the modular stabilizer of a cusp `x0` is exactly
-  `⟨u⟩` of order `o`, a candidate `n` is excluded whenever every period `e` divisible by `o` has
-  `e·m/n > o`. Beyond row 22 (1344) this would exclude 360, 1080, 720, 2160 in rows 17, 18, 19, 20
-  (`o = 5`, `e = 90`). It needs `hstab` for the relevant cusp: the elements of the normalizer fixing
-  `a/c` are `±A·T_s·A⁻¹`, and normalizing `Γ_Δ(N)` forces `s` into the lattice found by the search.
-  The remaining exclusions need a different argument (normal core, coset action,
-  or explicit models).
+* **Table 2 and Table 1, remaining rows.** Closed here: Table 2 rows 2, 7, 11, 12, 22, 24, 26.
+  Two methods were used: `card_ne_of_fixed` (a modular automorphism of order `o` with a fixed point
+  excludes every order whose signatures have no period divisible by `o`) and the stabilizer-index
+  argument (`StabIndex.card_ne`: if the modular stabilizer of `x` is exactly `⟨u⟩`, an order `n` is
+  excluded when `ord u · n < m·e` for every admissible ramification index `e` divisible by `ord u`).
+  The second needs `hstab` for the chosen point. At a cusp `A∞` it reduces to matrix algebra
+  (`T2Row22Core.fix_eq`: normalizer elements fixing the cusp are `±A·T_s·A⁻¹`, with `s` in the
+  lattice of the parabolic generator) plus the cusp-orbit transport of `T2Row22Hstab.hstab`.
+
+  Survey (Sage, UNVERIFIED in Lean): parabolic normalizer elements `A·T_s·A⁻¹` at every cusp `a/c`,
+  `c ∣ N`, `s = j/h`, `h ∣ 2N`, and elliptic elements `(1/√e)[[ae, b/h], [cN/h, de]]` with entries in
+  `[−5, 5]`. The cusp stabilizers have order 5 at Table 2 rows 9, 10, 13, 14, 17–20, and order 5 or
+  10 at rows 23, 25, 27. Elliptic image orders are at most 3. The remaining candidates have a
+  signature with a period divisible by these orders: rows 9, 10 (`(2,4,10)`), 13, 14 (`(2,4,10)`,
+  `(2,3,60)`), 17–20 (`(2,3,20)`, `(2,3,10)`). Candidates with `6K ≥ n` are outside `branch_mem`.
+  **Next exact goals:** the stabilizer-index argument at the cusp `∞` (translation by `1/5`, order
+  5) excludes 360, 1080, 720, 2160 in rows 17, 18, 19, 20 (`e = 90`, `5·n < m·90`). It needs, per
+  row: a `trans.py`-style module for `Γ_Δ(175)` with `k = 5`, the analogue of `fix_eq` at `∞`
+  (`h = [[a, b], [0, a⁻¹]]`; conjugating `[[1, 1], [0, 1]]` and its inverse gives `a² = 1`, and
+  conjugating `[[1, 0], [175, 1]]` gives `175b, 175b² ∈ ℤ`, so `b ∈ (1/5)ℤ`), the transport as in
+  `T2Row22Hstab` with `A = 1`, and `StabIndex.card_ne`. On Table 1 only row 12 narrows (cusp `1/6`,
+  order 6: `[36, 72, 108, 144]`); rows 3–7, 9, 15, 18, 19, 27–29, 32, 37, 38 have cusp stabilizers of
+  order at most 4 or none that help. At the bases 42, 56, 60, 120 every modular stabilizer found has
+  order 2, and every candidate above `6K` has a period-2 branch point; at 96 the cusp stabilizers
+  have order dividing 4. These need a different argument (normal core, coset action, or explicit
+  models).
 * The bases at 42, 56, 60 and 120 are not hyperelliptic. A canonical-net argument as for rows 8
   and 11 (`Row30`, `Row33`) is the natural route.
