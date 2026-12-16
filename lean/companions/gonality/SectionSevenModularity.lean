@@ -1,14 +1,14 @@
 import SectionSeven
+import CheckIntersectionLevels
 import CheckRealTwistCM
 import CheckFourierForget
 import CheckSquarefreeGonality
 
 /-! # From the numerical estimates of §7 to modularity
 
-This module uses both companion builds. For squarefree X₀ at levels above
-438 other than 510 and 570, the point count suffices. No comparison
-hypotheses are needed in that theorem. The point count also handles every signed
-subgroup above 6912 and X₁ outside the finite list above 200.
+The strict trace branch uses the finite-intersection theorem. Every
+signed subgroup is covered above 200 outside the finite CM scan. The
+squarefree X₀ result needs no exclusions from that scan.
 -/
 
 set_option autoImplicit false
@@ -98,10 +98,9 @@ theorem squarefreeTop_modular_small (hm : N ∈ squarefreeTopSmall) (ι : ℚbar
 
 local notation "Fa" => xHFunctionFieldBar N Δ
 
-/-- At squarefree X₀ every level above 200 reduces to the geometric
-intersection formula at those primes where gonality is insufficient. -/
+/-- At squarefree X₀ every level above 200 is covered. -/
 theorem squarefreeTop_modular_above200 (hN : Squarefree N) (hn : 200 < N)
-    (ι : ℚbar →ₐ[ℚ] ℂ) (hint : StrictTraceIntersection (N := N) ⊤ ι) :
+    (ι : ℚbar →ₐ[ℚ] ℂ) :
     ∀ a : Fa₀ ≃ₐ[ℚbar] Fa₀, IsFourierModular N H₀ ι a := by
   obtain ⟨hb, ℓ, hℓ, hg, halt⟩ := squarefree_X0_numerical_complete hn hN
   let : Fact ℓ.Prime := ⟨hℓ⟩
@@ -109,18 +108,28 @@ theorem squarefreeTop_modular_above200 (hN : Squarefree N) (hn : 200 < N)
     congr 1
     exact gammaDelta_top_eq N
   exact modular_of_numerical_alternative H₀ (Subgroup.mem_top _) ι
-    (squarefreeTop_twistBound_zero hN) (by omega) ℓ hg halt (fun _ => hint)
+    (squarefreeTop_twistBound_zero hN) (by omega) ℓ hg halt
+    (fun _ => strictTraceIntersection H₀ (Subgroup.mem_top _) ι)
+
+/-- The squarefree X₀ conclusion on the compact analytic curve. -/
+theorem squarefreeTop_analytic_modular_above200 (hN : Squarefree N) (hn : 200 < N) :
+    ∀ u : Analytic.Aut Γ₀, Analytic.IsModular u := by
+  obtain ⟨hb, _⟩ := squarefree_X0_numerical_complete hn hN
+  have he : Analytic.genus Γ₀ = Analytic.genus (CongruenceSubgroup.Gamma0 N) := by
+    congr 1
+    exact gammaDelta_top_eq N
+  exact (fourier_all_modular_iff N H₀ IsAlgClosed.lift (by omega)).mp
+    (squarefreeTop_modular_above200 hN hn IsAlgClosed.lift)
 
 /-- The arithmetic criterion above 200 outside the finite CM scan.
 The intersection formula enters only in the strict trace case. -/
 theorem modular_above200 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N)
-    (hex : N ∉ exactLevels) (ι : ℚbar →ₐ[ℚ] ℂ)
-    (hint : StrictTraceIntersection Δ ι) :
+    (hex : N ∉ exactLevels) (ι : ℚbar →ₐ[ℚ] ℂ) :
     ∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a := by
   obtain ⟨ℓ, hℓ, hg, halt⟩ := sectionSeven_complete Δ hs hn
   let : Fact ℓ.Prime := ⟨hℓ⟩
   exact modular_of_numerical_alternative Δ hs ι (packetCMUpperBound Δ)
-    (Ribet.sectionSeven N hn hex Δ hs) ℓ hg halt (fun _ => hint)
+    (Ribet.sectionSeven N hn hex Δ hs) ℓ hg halt (fun _ => strictTraceIntersection Δ hs ι)
 
 /-- The point count alone now suffices outside the finite CM scan. -/
 theorem modular_above200_of_pointCount (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N)
@@ -140,25 +149,18 @@ theorem xOne_modular_above200 (hn : 200 < N) (hex : N ∉ exactLevels)
   modular_above200_of_pointCount _ (Subgroup.mem_zpowers _) hn hex ι
     (x1PointCount_above_60 (by omega))
 
-/-- Both realizations, with a comparison needed only if the point count fails. -/
+/-- Both realizations, including the strict trace cases. -/
 theorem modular_above200_both (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
-    (hn : 200 < N) (hex : N ∉ exactLevels) (ι : ℚbar →ₐ[ℚ] ℂ)
-    (hint : ¬ pointCountBound N Δ.index → StrictTraceIntersection Δ ι) :
+    (hn : 200 < N) (hex : N ∉ exactLevels) (ι : ℚbar →ₐ[ℚ] ℂ) :
     (∀ u : Analytic.Aut (gammaDelta N Δ), Analytic.IsModular u) ∧
       (∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a) := by
-  have hf : ∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a := by
-    by_cases hpt : pointCountBound N Δ.index
-    · exact modular_above200_of_pointCount Δ hs hn hex ι hpt
-    · exact modular_above200 Δ hs hn hex ι (hint hpt)
+  have hf := modular_above200 Δ hs hn hex ι
   have hg := Ribet.sectionSeven N hn hex Δ hs
   exact ⟨(fourier_all_modular_iff N Δ ι (by omega)).mp hf, hf⟩
 
 theorem xOne_analytic_modular_above200 (hn : 200 < N) (hex : N ∉ exactLevels) :
     ∀ u : Analytic.Aut (gammaDelta N (NormalizerLean.pmOne N)), Analytic.IsModular u := by
-  have hpt : pointCountBound N (NormalizerLean.pmOne N).index :=
-    x1PointCount_above_60 (by omega)
-  exact (modular_above200_both _ (Subgroup.mem_zpowers _)
-    hn hex IsAlgClosed.lift (fun h => (h hpt).elim)).1
+  exact (modular_above200_both _ (Subgroup.mem_zpowers _) hn hex IsAlgClosed.lift).1
 
 /-- All signed intermediate curves above the largest level in the CM scan. -/
 theorem modular_above6912 (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
@@ -169,8 +171,7 @@ theorem modular_above6912 (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
     intro hm
     have hc : exactLevels.all (fun n => decide (n ≤ 6912)) = true := by decide
     exact hn.not_ge (of_decide_eq_true (List.all_eq_true.mp hc _ hm))
-  have hpt := pointCountBound_mono Δ.index_pos (pointCountBound_of_ge_3514 (n := N) (by omega))
-  exact modular_above200_both Δ hs (by omega) hex ι (fun h => (h hpt).elim)
+  exact modular_above200_both Δ hs (by omega) hex ι
 
 /-- The non-top pairs left by the point-count test above 200, away from
 the finite CM list. Membership says nothing about exceptional automorphisms. -/
@@ -231,16 +232,25 @@ theorem mem_intermediatePointCountFailures_iff {i : ℕ} (hn : 200 < N)
       h (pointCountBound_mono he (by decide +kernel))
     interval_cases i <;> decide
 
-/-- All signed intermediate curves of index at least two, away from
-the finite CM scan and eleven specific point-count failures. -/
+/-- All intermediate groups outside the finite CM scan. -/
 theorem modular_intermediate_above200 (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
-    (hn : 200 < N) (hex : N ∉ exactLevels) (hi : 2 ≤ Δ.index)
-    (hp : (N, Δ.index) ∉ intermediatePointCountFailures) (ι : ℚbar →ₐ[ℚ] ℂ) :
+    (hn : 200 < N) (hex : N ∉ exactLevels) (ι : ℚbar →ₐ[ℚ] ℂ) :
     (∀ u : Analytic.Aut (gammaDelta N Δ), Analytic.IsModular u) ∧
       (∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a) :=
-  modular_above200_both Δ hs hn hex ι fun h =>
-    (hp ((mem_intermediatePointCountFailures_iff hn hex hi).mpr h)).elim
+  modular_above200_both Δ hs hn hex ι
 
+/-- All eleven intermediate point-count failures lie outside the CM list. -/
+theorem modular_of_intermediatePointCountFailure (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
+    (h : (N, Δ.index) ∈ intermediatePointCountFailures) (ι : ℚbar →ₐ[ℚ] ℂ) :
+    (∀ u : Analytic.Aut (gammaDelta N Δ), Analytic.IsModular u) ∧
+      (∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a) := by
+  have hlist : intermediatePointCountFailures.all
+      (fun p => decide (200 < p.1 ∧ p.1 ∉ exactLevels)) = true := by decide
+  obtain ⟨hn, hex⟩ := of_decide_eq_true (List.all_eq_true.mp hlist _ h)
+  exact modular_above200_both Δ hs hn hex ι
+
+#print axioms Paper60.OggPort.modular_of_intermediatePointCountFailure
+#print axioms Paper60.OggPort.squarefreeTop_analytic_modular_above200
 #print axioms Paper60.OggPort.mem_intermediatePointCountFailures_iff
 #print axioms Paper60.OggPort.modular_intermediate_above200
 #print axioms Paper60.OggPort.modular_above6912

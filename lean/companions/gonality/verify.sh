@@ -16,7 +16,7 @@ if [[ -n ${LEAN_PATH:-} ]]; then
   paths="$paths:$LEAN_PATH"
 fi
 export LEAN_PATH="$work:$paths"
-for module in GonalityDivisorUniqueness DivisorRigidity HeckeFibres HeckeFibresAnalytic HeckePicard HeckeIndex HeckeScaling HeckeDivisor HeckeIteration HeckeCusps HeckeSupportGrowth HeckeReturns; do
+for module in GonalityDivisorUniqueness DivisorRigidity HeckeFibres HeckeFibresAnalytic HeckePicard HeckeIndex HeckeScaling HeckeDivisor HeckeBidegree HeckeIteration HeckeCusps HeckeSupportGrowth HeckeReturns; do
   echo "Checking $module"
   lean -j2 -s65536 --root="$here" -o "$work/$module.olean" "$here/$module.lean"
 done

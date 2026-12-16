@@ -1,14 +1,14 @@
 # Paper 60 handoff for Codex and Claude Code
 
-16 December 2026 · `codex/paper60-real-twists` · working manuscript `395e542`
+16 December 2026 · `codex/paper60-intersection-conductor` · working manuscript `395e542`
 
 **Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. [All five positive cases](companions/ogg-port/CheckFiveArithmetic.lean) and [Proposition 9.1](companions/ogg-port/CheckProposition91.lean) hold on the Fourier fields over the algebraic closure of ℚ. The general exclusion is open. The comparison with a marked moduli model remains separate. Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a theorem.
 
 ## Start here
 
-[Real quadratic self-twists, Lemma 3.1(a) and remaining effort](notes/2026-12-16-real-twists.md) extend `5a6a754f9829`. Import [CheckRealTwistRestriction](companions/ogg-port/CheckRealTwistRestriction.lean) for the restriction criterion and [CheckRealTwistCM](companions/ogg-port/CheckRealTwistCM.lean) for the unrestricted packet bound. Use `modular_above6912`, `modular_intermediate_above200` and `xOne_modular_above200` in the joint module. The [eleven pairs](notes/2026-12-16-real-twists.md#large-levels) concern index ≥ 2 outside the CM list.
+[Lemma 3.1(b), the intersection formula and the large-level application](notes/2026-12-16-conductor-intersections.md) extend `d21877e05a49`. Reuse [CheckConductorDescent](companions/ogg-port/CheckConductorDescent.lean) for the packet and every-lift arguments, [CheckIntersectionSingle](companions/ogg-port/CheckIntersectionSingle.lean) for the single trace and [CheckIntersectionApplications](companions/ogg-port/CheckIntersectionApplications.lean) for Proposition 4.1(a). In [SectionSevenModularity](companions/gonality/SectionSevenModularity.lean), `modular_above200_both` covers every signed subgroup outside the 58 levels, including the eleven pairs where point counting failed. The squarefree X₀ result covers every N > 200.
 
-[General proofs and the joint §7 application](notes/2026-12-16-hecke-geometry.md) extend `9210103`. Use [CheckAllLevelsCriterion](companions/ogg-port/CheckAllLevelsCriterion.lean) for the modularity tests and [CheckAllLevelsLifts](companions/ogg-port/CheckAllLevelsLifts.lean) for every lift. [SectionSevenModularity](companions/gonality/SectionSevenModularity.lean) proves exclusion at squarefree X₀ above 438 except 510 and 570, and at 69 more levels. Reuse [the exact count for all self-twists](companions/ogg-port/CheckPacketCMBasis.lean) and [the classical CM and non-CM sums](companions/ogg-port/CheckClassicalCMTrace.lean). Keep the ordinary base and cover queue with the separate Opus shift.
+Reuse the [real twist exclusion and Lemma 3.1(a)](notes/2026-12-16-real-twists.md), [self-twist count](companions/ogg-port/CheckPacketCMBasis.lean), [CM and non-CM sums](companions/ogg-port/CheckClassicalCMTrace.lean) and [general criteria](notes/2026-12-16-hecke-geometry.md). Leave `Paper60/OpusBases/` and `certificates/opusbases/` with the separate Opus shift.
 
 [The 16 December integration](notes/2026-12-16-opus-integration.md) combines Opus through `517da48` with the general comparison proofs at `d59c4a8`. The [order lists for all 70 entries](companions/ogg-port/CheckOpusFourBounds.lean) give 26 exact Table 1 orders and 10 exact Table 2 orders. [X₀(128)](Paper60/OpusFour/X128Full.lean) has order 128. [The Fourier-field theorem](companions/ogg-port/CheckOpusFourOrders.lean) also gives the two new Table 2 orders at levels 98 and 162.
 
@@ -71,20 +71,20 @@ For an independent target, see the [16 remaining indices](notes/2026-12-15-table
 | Assignment | First deliverable | Where to work |
 |---|---|---|
 | **CM comparison** | Apply the checked coefficients and dimensions to the remaining §8 cases. Coordinate the identification with the Jacobian before starting that comparison. | [Proposition 6.3](companions/ogg-port/CheckRibetComplete.lean) and [proof map](notes/2026-12-15-ordinary.md) |
-| **Large levels** | The point-count branch is complete outside the 58 levels. Supply the strict trace intersection comparison for the other branch. | [Joint theorem](companions/gonality/SectionSevenModularity.lean) and [ranges](notes/2026-12-16-real-twists.md#large-levels) |
-| **Galois and geometric comparisons** | [Lemma 3.1(a)](companions/ogg-port/CheckRealTwistRestriction.lean) and the sign question are settled. Establish the finite-intersection trace formula and compatible Hermitian adjoints. Prove Lemma 3.1(b) for the every-lift argument. | [Next proofs](notes/2026-12-16-real-twists.md#next-independent-proofs) and [status](STATUS.md) |
+| **Large levels** | Both numerical branches are proved outside the CM list. Apply the remaining tests to individual levels on that list. | [Joint theorem](companions/gonality/SectionSevenModularity.lean) and [exact levels](Paper60/Levels.lean) |
+| **Galois and geometric comparisons** | Construct compatible positive adjoints for Proposition 4.1(b). Both parts of Lemma 3.1 and the finite-intersection trace formula are proved. | [Next proofs](notes/2026-12-16-conductor-intersections.md#next-independent-proofs) and [status](STATUS.md) |
 | **Further small levels and assembly** | Resolve ordinary X₀ cases, 16 Table 1 orders and 18 Table 2 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Inventory](notes/2026-12-12-section8-inventory.md) and [current refinements](STATUS.md) |
 
 Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the CM estimate. The 979 of 1,449 checked §8 numerical alternatives and the manuscript's 1,362 full criteria also measure different statements. Coordinate any further shared model and Jacobian comparisons with the Ogg team.
 
 ## Remaining effort
 
-The [16 December revision](notes/2026-12-16-opus-integration.md#planning-estimate) is **$505–605 before Ogg** and **$680–840 including Ogg**. The previous checkpoint was $915–1,045, with an interim forecast of $820–960. These are estimates on the historical API scale.
+The [last historical estimate](notes/2026-12-16-real-twists.md#remaining-effort) predates the conductor and intersection proofs and omits the separate Opus shift.
 
 ## Verification and handback
 
 * The [focused Lake build](notes/2026-12-16-opus-integration.md#verification), full `Paper60.lean` import and [main audit](Audit.lean) passed **2,076** axiom checks, including 238 additional endpoints. The replay used cached dependencies including the large Section 6 scans. Earlier builds of the entire dependency tree saw memory pressure in `GenusEnumeration.Result`.
-* The [full gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed **135** reports against Paper 63 at `d545bab`. The [FLT companion](companions/ogg-port/README.md#replay) passed **964** reports across 231 modules after [integration](notes/2026-12-16-opus-integration.md#verification). The 6,749 FLT dependency sources were checked against a fresh preparation at the previous checkpoint. This replay reused those dependency objects.
+* The [conductor and intersection replay](notes/2026-12-16-conductor-intersections.md#replay) checked 1,278 reports across 331 FLT companion modules and 913 across 263 joint modules with cached dependencies. All 70 new modules and the joint application passed separate kernel replay. The standalone [gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed 135 reports against Paper 63 at `d545bab`.
 * [Earlier verification records](https://github.com/F-Najman/automorphisms_XDelta/blob/8597542e35704c793c98ea96c081711aded9df22/lean/HANDOFF.md#verification-and-handback) include the focused Brandt builds, sign arguments, and previous branch replays.
 * Build each changed module on its own pin. Inspect hypotheses and `#print axioms` for every endpoint. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. A theorem conditional on the target input remains conditional.
 * Send the integrator the branch, commit, file list, named declarations, unresolved hypotheses and replay commands. The integrator owns `Paper60.lean`, `Audit.lean`, shared certificate lists, FLT patches and status. After staging all new files, regenerate the repository checksums from the repository root with `bash code/make_manifest.sh`, stage `MANIFEST.sha256`, and run `sha256sum -c MANIFEST.sha256`.

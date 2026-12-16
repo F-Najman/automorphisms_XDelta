@@ -5,7 +5,7 @@ This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES]
 
 ## General modularity tests
 
-[The current proof map](../../notes/2026-12-16-real-twists.md) covers real quadratic self-twists, [Lemma 3.1(a)](CheckRealTwistRestriction.lean) and the large-level applications. Use [the joint replay](replay-joint.sh) for the last step. Use [the tests for one Frobenius](CheckAllLevelsCriterion.lean) to prove modularity and [the all-lift theorems](CheckAllLevelsLifts.lean) for the full marked identities. [The trace formulas](CheckFullNormStrong.lean) count all degeneracy copies. [The common component](CheckCorrespondenceWeights.lean) gives equality with all local multiplicities.
+[The current proof map](../../notes/2026-12-16-conductor-intersections.md) covers Lemma 3.1(b), the [finite-intersection formula](CheckIntersectionSingle.lean) and [Proposition 4.1(a)](CheckIntersectionApplications.lean). Use [the joint replay](replay-joint.sh) for the application above 200. See also [real quadratic self-twists](../../notes/2026-12-16-real-twists.md) and [Lemma 3.1(a)](CheckRealTwistRestriction.lean).
 
 ## Arithmetic automorphisms and the two tables
 
@@ -106,7 +106,7 @@ At squarefree ambient level the geometric comparisons give simultaneous Galois, 
 
 ## General Galois and geometric arguments
 
-[Proof map and exact remaining inputs](../../notes/2026-12-16-general-galois.md). [All-level coordinates](CheckGeneralTateCoordinates.lean) and [the character quotient](CheckGeneralTateSplitting.lean) use the actual Tate module. [A single Frobenius square](CheckGaloisSquares.lean) leads to [the modularity criterion](CheckGeneralGonalityCriterion.lean) without a conductor input. [The all-lift statements](CheckGeneralDescent.lean) retain that input. [The two trace arguments](CheckTraceModularity.lean) use [incidence on compact curves](CheckCorrespondenceIncidence.lean), [an arithmetic trace identity](CheckTateMixedTrace.lean) and, for part (b), [a positive trace square](CheckTracePositivity.lean).
+[All-level coordinates](CheckGeneralTateCoordinates.lean) and [the character quotient](CheckGeneralTateSplitting.lean) use the actual Tate module. [CheckConductorDescent](CheckConductorDescent.lean) supplies the conductor and cyclotomic kernel results for all prescribed lifts. The [finite-intersection proof](CheckIntersectionComplete.lean) and [equality with multiplicities](CheckCorrespondenceWeights.lean) give the two geometric inputs. For part (b), [the positivity argument](CheckTracePositivity.lean) still requires compatible adjoints.
 
 ## CM restriction and inertia
 
@@ -141,6 +141,6 @@ Use the [tested import list](../../notes/2026-12-15-ordinary.md#combining-import
 
 ## Remaining comparisons
 
-Beyond squarefree X₀, [the construction](CheckGeneralDescent.lean) gives `NonCMJacobianRealization` from ordinary irreducibility and conductor control between packets without quadratic self-twists. [Ordinary irreducibility](CheckNebentypusIrreducibility.lean) is available at every intermediate level with auxiliary prime away from N. [Quadratic self-twists](CheckSelfTwistComparison.lean) are equivalent to classical Dirichlet self-twists of irreducible packets. Paper 60’s local conductor theorem gives the bound from `HasLocalNewformTwistRealization`, which supplies compatible Weil–Deligne realizations and identifies their conductor exponents with the original and twisted primitive levels. [Local conductor input](../../Paper60/SectionThreeNewformConductors.lean) [Exclusion of real quadratic self-twists](CheckRealTwistExclusion.lean) gives [the CM criterion](CheckRealTwistCM.lean). The full count [equals the cusp-space CM dimension](CheckPacketCMBasis.lean) including old copies. [The classical sums](CheckClassicalCMTrace.lean) require no sign hypothesis. The trace branches also require the geometric inputs in [CheckTraceModularity](CheckTraceModularity.lean). [Input structure](CheckCorollary34.lean)
+[Ordinary irreducibility](CheckNebentypusIrreducibility.lean) is available at every intermediate level with auxiliary prime away from N. [The direct Fricke argument](CheckConductorFricke.lean) proves conductor control without a local Weil–Deligne hypothesis. [Exclusion of real quadratic self-twists](CheckRealTwistExclusion.lean) gives [the CM criterion](CheckRealTwistCM.lean). The full count [equals the cusp-space CM dimension](CheckPacketCMBasis.lean) including old copies. [The classical sums](CheckClassicalCMTrace.lean) require no sign hypothesis. The CM comparison with the Jacobian and the marked moduli model remain separate.
 
 A global equivariant comparison of the Fricke-twisted Fourier curve with the marked moduli model, and a global identification of the marked weighted Hecke correspondence, also remain open. The checked specialization acts on the function fields and on valuation-ring points. Extension of automorphisms as morphisms of integral schemes is a separate question.

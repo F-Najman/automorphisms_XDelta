@@ -2,8 +2,9 @@
 
 This is the Lean development for Filip Najman's *Automorphisms of the modular curves X_Δ(N)*. It includes the checked Paper 60 source package and the FLT comparison developed on the same Mathlib pin. The working manuscript revision is `395e542`, which adds Remark 7.3 to the public preprint. [Preprint](https://hexagonmath.org/2611.00443v1)
 
-- [Start here for the next assignment, costs and replay checks](HANDOFF.md)
-- [Exact orders at 98, 128 and 162, five descents and bounds on every table entry](notes/2026-12-16-opus-integration.md) · [Current estimate](notes/2026-12-16-opus-integration.md#planning-estimate)
+- [Start here for the next assignment and replay checks](HANDOFF.md)
+- [Lemma 3.1(b), the finite-intersection formula and modularity above 200 outside the CM list](notes/2026-12-16-conductor-intersections.md)
+- [Exact orders at 98, 128 and 162, five descents and bounds on every table entry](notes/2026-12-16-opus-integration.md) · [Historical estimate](notes/2026-12-16-opus-integration.md#planning-estimate)
 - [Real quadratic self-twists, Lemma 3.1(a) and the large-level ranges](notes/2026-12-16-real-twists.md)
 - [General modularity criteria and the joint squarefree X₀ exclusion](notes/2026-12-16-hecke-geometry.md)
 - [General Galois and geometric arguments in §§3–5](notes/2026-12-16-general-galois.md)

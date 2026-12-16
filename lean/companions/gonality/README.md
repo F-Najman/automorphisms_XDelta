@@ -60,4 +60,4 @@ For an existing built checkout at these pins, run just the last command with the
 
 ## Applying the estimates to automorphisms
 
-[SectionSevenModularity](SectionSevenModularity.lean) combines the point count with the FLT comparison for all signed subgroups above 6912. See [the precise ranges and eleven remaining index ≥ 2 pairs](../../notes/2026-12-16-real-twists.md#large-levels) above 200 outside the CM list. Use the [joint replay instructions](../../notes/2026-12-16-hecke-geometry.md#replay) after the two standalone builds. The standard gonality audit stays independent of FLT.
+[SectionSevenModularity](SectionSevenModularity.lean) combines the point count and the strict trace formula with the FLT comparison. It proves modularity for every signed subgroup above 200 outside the 58 levels in the CM calculation and for all squarefree X₀ above 200. See [the joint results and replay](../../notes/2026-12-16-conductor-intersections.md#large-levels). The standard gonality audit stays independent of FLT.
