@@ -5,6 +5,7 @@ import Paper60.OpusFour.Gap128
 import Paper60.OpusFour.HurwitzRemark
 import Paper60.OpusFour.IndexTwoDescent
 import Paper60.OpusFour.MobiusCount
+import Paper60.OpusFour.MobiusReduction
 import Paper60.OpusFour.Mobius
 import Paper60.OpusFour.Ramified26
 import Paper60.OpusFour.Ramified28
@@ -134,3 +135,4 @@ and prints the axioms of the main endpoints. -/
 #print axioms Paper60.OpusFour.Tgap.card_aut_mem_candidates
 #print axioms Paper60.OpusFour.Table2Mask.T2Row27.cover
 #print axioms Paper60.OpusFour.Table1Mask.T1Row14.genus_H
+#print axioms Paper60.OpusFour.Mobius.ncard_images_le_reduction
