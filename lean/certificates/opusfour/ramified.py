@@ -174,6 +174,9 @@ else:
     TITLE = "the double cover"
     STAB = f"""By a finite check this always lies in `Δ`, so each of the {Z(base_cusps)} cusps of
   `X₀({Z(N)})` has two preimages."""
+    if DEG > 2:
+        TITLE = f"the unramified cover of degree {IDXW}"
+        STAB = STAB.replace("has two preimages", f"has {IDXW} preimages")
 if e2 or e3:
     STAB += f"""
 * `X₀({Z(N)})` has {Z(e2)} elliptic points of order two and {Z(e3)} of order three, and `Γ_Δ({Z(N)})` has none,
