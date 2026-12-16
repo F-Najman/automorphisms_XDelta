@@ -30,6 +30,9 @@ TABLE = 2 if sys.argv[1].startswith("t2:") else 1
 CONFIG2 = {
     # Table 2 row: (level, the generators besides -1, bounds for their exponents, odd primes)
     13: (150, (11, 1), (10, 1), [3, 5]),
+    2: (75, (4, 1), (10, 1), [3, 5]),
+    9: (125, (4, 1), (50, 1), [5]),
+    17: (175, (4, 1), (30, 1), [5, 7]),
     24: (200, (9, 11), (10, 10), [5]),
 }
 # Table 1 rows at a level with two rows of Table 1 are selected by `t1:ROW`.
@@ -65,9 +68,13 @@ else:
 V, W = GS[0], GS[1]
 JB, KB = BS[0], BS[1]
 assert ODD == sorted({p for p in range(3, N + 1) if N % p == 0 and all(p % r for r in range(2, p))})
-assert len(ODD) == 1 or (len(ODD) == 2 and ODD[0] == 3)
-Q = ODD[0]
-Q2 = ODD[1] if len(ODD) == 2 else None
+assert len(ODD) == 1 or (len(ODD) == 2 and (ODD[0] == 3 or N % 2))
+# The template has a 2-adic and a 3-adic coprimality condition. For odd N the 2-adic slot takes the
+# first odd prime, and the 3-adic slot the second one (or is removed).
+SLOTA = ODD[0] if N % 2 else 2
+REST = ODD[1:] if N % 2 else ODD
+Q = REST[0] if REST else None
+Q2 = REST[1] if len(REST) > 1 else None
 
 units = [u for u in range(N) if gcd(u, N) == 1]
 S = {1}
@@ -240,7 +247,18 @@ if len(GS) == 3:
     (hw (Subgroup.npow_mem_zpowers _ k))) (hz (Subgroup.npow_mem_zpowers _ l))''')
 rep("({4, 12} : Finset ℕ)", f"({Z(RAMstr)} : Finset ℕ)", s.count("({4, 12} : Finset ℕ)"))
 rep("`gcd(48, c) ∈ {4, 12}`", f"`gcd(48, c) ∈ {Z(RAMstr)}`", s.count("`gcd(48, c) ∈ {4, 12}`"))
-if Q != 3:
+if Q is None:
+    # a single prime: remove the 3-adic condition
+    rep("""    ¬ ((ZMod.castHom (by norm_num : 3 ∣ 48) (ZMod 3) a = 0) ∧
+      ZMod.castHom (by norm_num : 3 ∣ 48) (ZMod 3) c = 0) →
+""", "")
+    rep("""  have h3 := congrArg (Int.cast : ℤ → ZMod 3) hdetZ
+  push_cast at h2 h3""", """  push_cast at h2""")
+    a = s.index("  have c3 : ¬")
+    b = s.index("  have hchk := residue_check _ _ c2 c3")
+    s = s[:a] + s[b:]
+    rep("  have hchk := residue_check _ _ c2 c3", "  have hchk := residue_check _ _ c2")
+elif Q != 3:
     # the q-adic coprimality condition replaces the 3-adic one
     rep("(by norm_num : 3 ∣ 48) (ZMod 3)", f"(by norm_num : {Z(Q)} ∣ 48) (ZMod {Z(Q)})", 4)
     rep("have h3 := congrArg (Int.cast : ℤ → ZMod 3) hdetZ", f"have h3 := congrArg (Int.cast : ℤ → ZMod {Z(Q)}) hdetZ")
@@ -274,6 +292,14 @@ elif Q2 is not None:
     simp only [zero_mul, mul_zero, sub_zero] at hq2
     exact absurd hq2 (by decide)
   have hchk := residue_check _ _ c2 c3 cq2''')
+if N % 2:
+    rep("(by norm_num : 2 ∣ 48) (ZMod 2)", f"(by norm_num : {Z(SLOTA)} ∣ 48) (ZMod {Z(SLOTA)})", 4)
+    rep("have h2 := congrArg (Int.cast : ℤ → ZMod 2) hdetZ",
+        f"have h2 := congrArg (Int.cast : ℤ → ZMod {Z(SLOTA)}) hdetZ")
+    rep("""    rw [ha, hc] at h2
+    simp at h2""", """    rw [ha, hc] at h2
+    simp only [zero_mul, mul_zero, sub_zero] at h2
+    exact absurd h2 (by decide)""")
 rep("theorem H_index : H.index = 192 := by", f"theorem H_index : H.index = {Z(index)} := by")
 rep("6 * Nat.card HR.CuspOrbit = 12 + 192 at heq", f"6 * Nat.card HR.CuspOrbit = 12 + {Z(index)} at heq")
 rep('''/-- **`X_Δ(48)` has genus 7.** -/
@@ -374,5 +400,9 @@ s = s.replace(f"#print axioms Paper60.OpusFour.{NAME}.genus_H",
               f"#print axioms Paper60.OpusFour.{NAME}.base_genus\n"
               f"#print axioms Paper60.OpusFour.{NAME}.cover")
 assert "Table1Row21" not in s.split("-/", 1)[1].replace("Table1Row21/Genus.lean", "")
+if len(S) > 50:
+    # large residue literals exceed the default recursion depth of the elaborator
+    s = s.replace(f"namespace Paper60.OpusFour.{NAME}\n",
+                  f"set_option maxRecDepth 10000\n\nnamespace Paper60.OpusFour.{NAME}\n", 1)
 Path(f"Paper60/OpusFour/{NAME}.lean").write_text(s, encoding="utf-8")
 print("ok")
