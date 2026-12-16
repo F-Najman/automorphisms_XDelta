@@ -4,7 +4,8 @@ Branch `claude/paper60-four-hours` from `4af5973`. Lean 4.37.0-rc1, Mathlib `31c
 manuscript `395e542` (with the uncommitted `rem:hurwitz` read, not edited). All statements are
 about the compact analytic curves of `gammaDelta N Δ` on the exact subgroups
 `NormalizerLean.Table1.entries i` / `Table2.entries i`. Every endpoint below has `#print axioms`
-equal to `propext`, `Classical.choice`, `Quot.sound` (two list identities use only `propext`).
+equal to `propext`, `Classical.choice`, `Quot.sound` (a few decidable list identities use only
+`propext`).
 
 ## Full automorphism groups (unconditional)
 
@@ -51,7 +52,8 @@ points. The Hecke identities of the packet (`spectra.tsv`) enter as hypotheses: 
 
 Hypotheses of each `rowN_of_frobenius_realization`, to be instantiated by the integrator:
 
-* `hbase`: every automorphism of `X₀(N)` is modular (open for N = 40, 42, 56, 60, 69, 120);
+* `hbase`: every automorphism of `X₀(N)` is modular (open for N = 26, 28, 40, 42, 44, 56, 60, 69,
+  120);
 * a faithful representation `ρ` of `Aut(X)` with an operator `G` (Frobenius at p) equivariant up
   to an automorphism `σ`, and commuting `H`, `δ` with `G² − HG + pE = 0` (`E = 1` if `p ∈ Δ`,
   `E = δ` if not), `δ² = 1`, the plus and minus annihilators of the table on `δ = ±1`;
