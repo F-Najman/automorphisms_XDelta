@@ -1,4 +1,4 @@
-# Paper 60 · genus-four trigonal curves X₀(81) and X₀(54) (Opus eight-hour shift)
+# Paper 60 · genus-four trigonal curves: X₀(81), X₀(54), Table 1 rows 6 and 7 (Opus eight-hour shift)
 
 16–17 December 2026 · branch `claude/paper60-x81` (from `claude/paper60-x0-42` at `6920178`) ·
 Claude Code (Claude Opus 5.5; Opus 5.5 and Fable 5.2 subagents, see below) · Lean `v4.37.0-rc1`
@@ -16,7 +16,12 @@ import, audit, manifest, companion or the manuscript was changed.
 | `X81.full81` ([Classification](../Paper60/OpusBases/X81/Classification.lean)) | `X0Batch.Full 81 4 18` | canonical cone `u·x₂ = x₁²`, cyclic cubic `y³ = t⁶ + 9t³ + 27`, `t = 3η(27τ)/η(3τ)`; the vertex is fixed, so every automorphism is a Möbius map on `t` permuting the six roots (6 maps mod 19), kernel ≤ 3 |
 | `X54.full54` ([Classification](../Paper60/OpusBases/X54/Classification.lean)) | `X0Batch.Full 54 4 36` | smooth quadric `y₀y₃ = y₁y₂`, cubic `y₀³ − 8y₁³ + y₂³ + y₃³ = 0`, i.e. `t³(w³ − 8) + w³ + 1 = 0`; every automorphism preserves the ruling `w` (Möbius on the roots of `w⁶ − 7w³ − 8`, 6 maps mod 19, kernel ≤ 3) or exchanges the rulings (one coset): `≤ 2 · 3 · 6` |
 
-Both endpoints have only `propext`, `Classical.choice` and `Quot.sound`.
+| `T1R6.table1_row6_full_aut` ([Classification](../Paper60/OpusBases/T1R6/Classification.lean)) | Table 1 row 6: `X_Δ(28)`, `Δ = {±1, ±13}`, genus 4, exactly 36 automorphisms, all modular | quadric `r₂r₃ = r₀² + 3r₁²`, cubic `r₀³ − 9r₀r₁² + (1+3ω)r₂³ + (1+3ω̄)r₃³ = 0` from eta quotients and weight-one Eisenstein products (Fable 5.2 subagent); split coordinates over ℚ(√−3) and `μ³ = −(1+3ω)/14` give `t³(w³ − 28) + β(w³ − 1) = 0`; `w⁶ − 29w³ + 28` has 6 Möbius maps mod 61: `≤ 2·3·6` |
+| `T1R7.table1_row7_full_aut` ([Classification](../Paper60/OpusBases/T1R7/Classification.lean)) | Table 1 row 7: `X_Δ(28)`, `Δ = ⟨−1, 19⟩`, genus 4, exactly 8 automorphisms, all modular | cone `r₀r₂ = r₁²`, cubic `r₃³ + 5r₁²r₃ = r₁(7r₂² − r₀²)`, all four coordinates eta quotients (two with character χ₋₄χ₋₇; Opus subagent); `Genus4.card_le_cone7` |
+
+All endpoints have only `propext`, `Classical.choice` and `Quot.sound`. Rows 6 and 7 no longer need
+the normality of the deck group (row 6, `TripleCovers.row6_of_normal`) or the Hecke tests at 3
+(row 7).
 
 Reusable pieces:
 
