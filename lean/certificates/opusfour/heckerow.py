@@ -62,6 +62,13 @@ CONFIGS = {
         layers=[(1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60, 120),
                 (4, 8, 12, 20, 24, 40, 60, 120), (4, 8, 12, 20, 24, 40, 60, 120)],
         ann=[144, 0, -40, 0, 1], annop="(T ^ 2 - 4) * (T ^ 2 - 36)", sep="row38_commute"),
+    18: dict(
+        N=42, gens=(5, 1, 1), D=11, p=5, genus=9, g0=5, modcount=16, disc=21,
+        gns="Paper60.OpusFour.Unramified42", gshort="Unramified42",
+        gmod="Paper60.OpusFour.Unramified42", ram=(), den=0,
+        layers=[(1, 2, 7, 14), (1, 2, 7, 14)],
+        ann=[0, 2, 1], annop="T * (T + 2)", mann=[-6, 0, 1], mannop="T ^ 2 - 6",
+        sep="row18_commute", sepmod="Paper60.OpusFour.Separation3"),
 }
 ETA = json.loads((root / "certificates/opusfour/data/eta.json").read_text(encoding="utf-8"))
 for row, cfg in CONFIGS.items():
@@ -158,11 +165,15 @@ for f in fams:
     assert Cm.det() != 0
     T = s.Matrix(P // p + 1, m, lambda n, j: J[p * n, j] + (sign * p * J[n // p, j] if n % p == 0 else 0))
     M = Cm.inv() * T.extract(sample, list(range(m)))
-    assert J[:T.rows, :] * M == T and all(v.q == 1 for v in M)
+    assert J[:T.rows, :] * M == T
+    # integral Hecke matrices, except for a family handled in polynomial mode (rational allowed)
+    assert all(v.q == 1 for v in M) or (name == "minus" and "mann" in C)
     if name == "plus" and "sq" in C:
         assert M ** 2 == C["sq"] * s.eye(m)
     elif name == "plus":
         assert sum((c * M ** k for k, c in enumerate(C["ann"])), s.zeros(m)) == s.zeros(m)
+    elif "mann" in C:
+        assert sum((c * M ** k for k, c in enumerate(C["mann"])), s.zeros(m)) == s.zeros(m)
     else:
         assert M == s.zeros(m)
     f[3] = J
@@ -274,6 +285,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 8000
 """
 scales = {}
+RATIONAL = {}
 for name, rows, sign, J, sample, Cm, M in fams:
     n = len(rows)
     Name = name.capitalize()
@@ -303,16 +315,23 @@ def atP (i k : Fin {n}) : ℤ :=
 
 theorem sample_bound : ∀ k, {p} * (sample k).val < {P + 1} := by decide +kernel
 """
-    if name == "plus" and "ann" in C:
-        d = len(C["ann"]) - 1
+    annk = "ann" if name == "plus" else "mann"
+    if annk in C:
+        d = len(C[annk]) - 1
         pows = [M ** k for k in range(d + 1)]
+        RAT = any(v.q != 1 for v in M)
+        TY = "ℚ" if RAT else "ℤ"
+        ACAST = "(annCoeff k : ℚ)" if RAT else "annCoeff k"
+        JCAST = "(jet j (sample k) : ℚ)" if RAT else "jet j (sample k)"
+        ACAT = "(atP i k : ℚ)" if RAT else "atP i k"
+        RATIONAL[name] = RAT
         samples += f"""
-/-- The matrix of T_{p} on the plus forms: `T_{p} fᵢ = ∑ⱼ heckeMat j i • fⱼ`. -/
-def heckeMat : Fin {n} → Fin {n} → ℤ :=
+/-- The matrix of T_{p} on the {name} forms: `T_{p} fᵢ = ∑ⱼ heckeMat j i • fⱼ`. -/
+def heckeMat : Fin {n} → Fin {n} → {TY} :=
   {mat(M)}
 
 /-- The powers `heckeMat ^ k`, `k ≤ {d}`. -/
-def heckePow : Fin {d + 1} → Fin {n} → Fin {n} → ℤ :=
+def heckePow : Fin {d + 1} → Fin {n} → Fin {n} → {TY} :=
   {vec(mat(X) for X in pows)}
 
 theorem heckePow_zero : ∀ i j, heckePow 0 i j = if i = j then 1 else 0 := by
@@ -322,14 +341,14 @@ theorem heckePow_succ : ∀ (k : Fin {d}) i j,
     heckePow k.succ i j = ∑ l, heckePow k.castSucc i l * heckeMat l j := by
   decide +kernel
 
-/-- The coefficients of the plus annihilator `{C["annop"]}`, in ascending order. -/
-def annCoeff : Fin {d + 1} → ℤ := {vec(C["ann"])}
+/-- The coefficients of the {name} annihilator `{C[annk + "op"]}`, in ascending order. -/
+def annCoeff : Fin {d + 1} → ℤ := {vec(C[annk])}
 
-theorem annihilator : ∀ i j, ∑ k, annCoeff k * heckePow k i j = 0 := by
+theorem annihilator : ∀ i j, ∑ k, {ACAST} * heckePow k i j = 0 := by
   decide +kernel
 
-/-- T_{p} acts on the plus forms through `heckeMat`, on the sample coefficients. -/
-theorem hecke_samples : ∀ i k, ∑ j, heckeMat j i * jet j (sample k) = atP i k := by
+/-- T_{p} acts on the {name} forms through `heckeMat`, on the sample coefficients. -/
+theorem hecke_samples : ∀ i k, ∑ j, heckeMat j i * {JCAST} = {ACAT} := by
   decide +kernel
 
 #print axioms independent_samples
@@ -699,6 +718,80 @@ got = re.findall(r"\(if g ∈ \(\{([0-9, ]*)\} : Finset ℕ\) then 1 else 0\)", 
 assert [tuple(int(x) for x in t.split(", ")) for t in got] == [tuple(L) for L in C["layers"]], got
 (out / "DimensionX.lean").write_text(dx, encoding="utf-8")
 
+def poly_block(fam):
+    """The polynomial annihilator of T on one diamond eigenspace, as Lean text."""
+    ANN = C["ann"] if fam == "plus" else C["mann"]
+    ANNOP = C["annop"] if fam == "plus" else C["mannop"]
+    FAM, CAP, SUF = fam, fam.capitalize(), "" if fam == "plus" else "_minus"
+    NF = NP if fam == "plus" else NM
+    DF = "f" if fam == "plus" else "-f"
+    EIG = "δ = 1" if fam == "plus" else "δ = −1"
+    WMEM = "mem_Wp_of_delta" if fam == "plus" else "mem_Wm_of_delta"
+    dd = len(ANN) - 1
+    OP = ANNOP.replace("T", "T13X")
+    SIMPS = "".join(f"{lem}, " for op, lem in (("*", "map_mul"), ("+", "map_add"), ("-", "map_sub"),
+                                               ("^", "map_pow")) if op in ANNOP)
+    OPX = re.sub(r"(?<!\^ )\b(\d+)\b", r"((\1 : ℕ) : Polynomial ℂ)", ANNOP.replace("T", "Polynomial.X"))
+    return f"""/-- Powers of T₁₃ on the {FAM} basis. -/
+theorem T13X_pow_{FAM}Piece (k : Fin {dd + 1}) :
+    ∀ i : Fin {NF}, (T13X ^ (k : ℕ)) ({FAM}Piece i) =
+      ∑ j, ({CAP}.heckePow k j i : ℂ) • {FAM}Piece j := by
+  induction k using Fin.induction with
+  | zero =>
+    intro i
+    rw [Fin.val_zero, pow_zero, one_apply_eq_self]
+    rw [Finset.sum_eq_single i (fun j _ hj ↦ by simp [{CAP}.heckePow_zero j i, hj]) (by simp)]
+    simp [{CAP}.heckePow_zero i i]
+  | succ k ih =>
+    intro i
+    simp only [Fin.val_castSucc] at ih
+    rw [Fin.val_succ, pow_succ, mul_apply_eq_comp, T13X_{FAM}Piece, map_sum]
+    simp only [map_smul, ih, Finset.smul_sum, smul_smul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    rw [← Finset.sum_smul, {CAP}.heckePow_succ k j i]
+    push_cast
+    congr 1
+    exact Finset.sum_congr rfl fun l _ ↦ mul_comm _ _
+
+/-- The {FAM} annihilator as a polynomial. -/
+theorem annPoly{SUF}_eq : ({OPX} : Polynomial ℂ) =
+    ∑ k : Fin {dd + 1}, Polynomial.C ({CAP}.annCoeff k : ℂ) * Polynomial.X ^ (k : ℕ) := by
+  simp [Fin.sum_univ_succ, {CAP}.annCoeff]
+  ring
+
+/-- The {FAM} annihilator `{ANNOP}` as a sum of powers of T₁₃. -/
+theorem annop{SUF}_eq : ({OP} : Module.End ℂ SX) =
+    ∑ k : Fin {dd + 1}, ({CAP}.annCoeff k : ℂ) • T13X ^ (k : ℕ) := by
+  rw [show ({OP} : Module.End ℂ SX) = Polynomial.aeval T13X ({OPX} : Polynomial ℂ) by
+      simp only [{SIMPS}Polynomial.aeval_X, map_natCast]
+      norm_num,
+    annPoly{SUF}_eq, map_sum]
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  rw [map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X, Algebra.smul_def]
+
+/-- The {FAM} annihilator kills the {FAM} basis. -/
+theorem T13X_ann_{FAM}Piece (i : Fin {NF}) : ({OP} : Module.End ℂ SX) ({FAM}Piece i) = 0 := by
+  rw [annop{SUF}_eq, LinearMap.sum_apply]
+  simp only [LinearMap.smul_apply, T13X_pow_{FAM}Piece, Finset.smul_sum, smul_smul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_eq_zero fun j _ ↦ ?_
+  rw [← Finset.sum_smul]
+  have h : (∑ k, ({CAP}.annCoeff k : ℂ) * ({CAP}.heckePow k j i : ℂ)) = 0 := by
+    exact_mod_cast {CAP}.annihilator j i
+  rw [h, zero_smul]
+
+/-- **`{ANNOP.replace("T", "T₁₃")} = 0` on the {EIG} eigenspace of S₂(Γ_Δ(60)).** -/
+theorem T13X_{FAM} : ∀ f : SX, delta f = {DF} → ({OP} : Module.End ℂ SX) f = 0 := by
+  intro f hf
+  obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).mp ({WMEM} hf)
+  rw [map_sum]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  rw [map_smul, T13X_ann_{FAM}Piece, smul_zero]
+
+"""
+
+
 # Hecke
 hk = (SRC / "Hecke.lean").read_text(encoding="utf-8")
 i = hk.index("/-! # T₁₃ on the two diamond eigenspaces")
@@ -707,6 +800,11 @@ if p_in:
     rule = f"Since {p} ∈ Δ, ⟨{p}⟩ = 1 on SX and aₙ(T_{p}f) = a_{{{p}n}}(f) + {p}·[{p} ∣ n]·a_{{n/{p}}}(f)."
 else:
     rule = f"Since {p} ∉ Δ, ⟨{p}⟩ = δ on SX and aₙ(T_{p}f) = a_{{{p}n}}(f) + {p}·[{p} ∣ n]·a_{{n/{p}}}(δf)."
+if "mann" in C:
+    MINUSDOC = f"""* `T{p}X_minusPiece`: T_{p} acts on the minus basis by `Minus.heckeMat`, which satisfies
+  `{C["mannop"].replace("T", "M")} = 0`, so `T{p}X_minus`: `{C["mannop"].replace("T", "T_" + str(p))} = 0` on δ = −1."""
+else:
+    MINUSDOC = f"* `T{p}X_minus`: T_{p} = 0 on δ = −1."
 if "sq" in C:
     PLUSDOC = f"""* `T{p}X_plusPiece`: T_{p} acts on the plus basis by the integer matrix `Plus.heckeMat`, whose
   square is {C["sq"]}, so `T{p}X_plus`: T_{p}² = {C["sq"]} on δ = 1;"""
@@ -725,7 +823,7 @@ since dim S₂(Γ_Δ({N})) ≤ {C["genus"]} (`DimX.finrank_SX_le`) they span the
 eigenspaces. Comparing sample coefficients (up to q^{P}) with `Samples` gives
 
 {PLUSDOC}
-* `T{p}X_minus`: T_{p} = 0 on δ = −1. -/
+{MINUSDOC} -/
 
 """ + hk[j:]
 steps = [
@@ -753,71 +851,11 @@ if "sq" in C:
         ("delta f = f → T13X (T13X f) = (4 : ℂ) • f", f"delta f = f → T13X (T13X f) = ({C['sq']} : ℂ) • f", 1),
     ]
 else:
-    dd = len(C["ann"]) - 1
-    OP = C["annop"].replace("T", "T13X")
-    OPX = re.sub(r"(?<!\^ )\b(\d+)\b", r"((\1 : ℕ) : Polynomial ℂ)",
-                 C["annop"].replace("T", "Polynomial.X"))
     a = hk.index("/-- T₁₃² = 4 on the plus basis. -/")
     b = hk.index("/-- **T₁₃ = 0 on the δ = −1 eigenspace")
-    hk = hk[:a] + f"""/-- Powers of T₁₃ on the plus basis. -/
-theorem T13X_pow_plusPiece (k : Fin {dd + 1}) :
-    ∀ i : Fin 7, (T13X ^ (k : ℕ)) (plusPiece i) =
-      ∑ j, (Plus.heckePow k j i : ℂ) • plusPiece j := by
-  induction k using Fin.induction with
-  | zero =>
-    intro i
-    rw [Fin.val_zero, pow_zero, one_apply_eq_self]
-    rw [Finset.sum_eq_single i (fun j _ hj ↦ by simp [Plus.heckePow_zero j i, hj]) (by simp)]
-    simp [Plus.heckePow_zero i i]
-  | succ k ih =>
-    intro i
-    simp only [Fin.val_castSucc] at ih
-    rw [Fin.val_succ, pow_succ, mul_apply_eq_comp, T13X_plusPiece, map_sum]
-    simp only [map_smul, ih, Finset.smul_sum, smul_smul]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    rw [← Finset.sum_smul, Plus.heckePow_succ k j i]
-    push_cast
-    congr 1
-    exact Finset.sum_congr rfl fun l _ ↦ mul_comm _ _
-
-/-- The plus annihilator as a polynomial. -/
-theorem annPoly_eq : ({OPX} : Polynomial ℂ) =
-    ∑ k : Fin {dd + 1}, Polynomial.C (Plus.annCoeff k : ℂ) * Polynomial.X ^ (k : ℕ) := by
-  simp [Fin.sum_univ_succ, Plus.annCoeff]
-  ring
-
-/-- The plus annihilator `{C["annop"]}` as a sum of powers of T₁₃. -/
-theorem annop_eq : ({OP} : Module.End ℂ SX) =
-    ∑ k : Fin {dd + 1}, (Plus.annCoeff k : ℂ) • T13X ^ (k : ℕ) := by
-  rw [show ({OP} : Module.End ℂ SX) = Polynomial.aeval T13X ({OPX} : Polynomial ℂ) by
-      simp only [map_mul, map_sub, map_pow, Polynomial.aeval_X, map_natCast]
-      norm_num,
-    annPoly_eq, map_sum]
-  refine Finset.sum_congr rfl fun k _ ↦ ?_
-  rw [map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X, Algebra.smul_def]
-
-/-- The plus annihilator kills the plus basis. -/
-theorem T13X_ann_plusPiece (i : Fin 7) : ({OP} : Module.End ℂ SX) (plusPiece i) = 0 := by
-  rw [annop_eq, LinearMap.sum_apply]
-  simp only [LinearMap.smul_apply, T13X_pow_plusPiece, Finset.smul_sum, smul_smul]
-  rw [Finset.sum_comm]
-  refine Finset.sum_eq_zero fun j _ ↦ ?_
-  rw [← Finset.sum_smul]
-  have h : (∑ k, (Plus.annCoeff k : ℂ) * (Plus.heckePow k j i : ℂ)) = 0 := by
-    exact_mod_cast Plus.annihilator j i
-  rw [h, zero_smul]
-
-/-- **`{C["annop"].replace("T", "T₁₃")} = 0` on the δ = 1 eigenspace of S₂(Γ_Δ(60)).** -/
-theorem T13X_plus : ∀ f : SX, delta f = f → ({OP} : Module.End ℂ SX) f = 0 := by
-  intro f hf
-  obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).mp (mem_Wp_of_delta hf)
-  rw [map_sum]
-  refine Finset.sum_eq_zero fun i _ => ?_
-  rw [map_smul, T13X_ann_plusPiece, smul_zero]
-
-""" + hk[b:]
-    steps += [("Fin 7", f"Fin {NP}", 5)]
+    hk = hk[:a] + poly_block("plus") + hk[b:]
+    # the polynomial block is written with the final family size already
+    steps += [("Fin 7", f"Fin {NP}", 3 + (2 if NP == 7 else 0))]
 if p_in:
     a = hk.index("/-- ⟨13⟩ is the relative diamond δ on S₂(Γ_Δ(60)). -/")
     b = hk.index("/-- Diamond operators commute with the Hecke operators")
@@ -870,6 +908,27 @@ theorem coeffX_T13X (f : SX) (m : ℕ) :
         ("rw [show (-1 : ℤ) * 13 = -13 by norm_num, ← e]", "rw [← e]", 1),
     ]
 hk = port(hk, steps)
+if "mann" in C:
+    # T on the minus basis through a matrix and a polynomial annihilator, as on the plus side
+    a = hk.index("/-- **T₁₃ on the plus basis**")
+    b = hk.index("theorem T13X_minusPiece")
+    c = hk.index("/-- Powers of T₁₃ on the plus basis. -/")
+    minus_thm = port(hk[a:b], [
+        ("/-- **T₁₃ on the plus basis**", "/-- **T₁₃ on the minus basis**", 1),
+        ("mem_Wp_of_delta (by rw [delta_T13X, delta_plusPiece, one_smul])",
+         "mem_Wm_of_delta (by rw [delta_T13X, delta_minusPiece, neg_one_smul, map_neg])", 1),
+        ("eq_zero_of_plus_samples", "eq_zero_of_minus_samples", 1),
+        (f"(i : Fin {NP})", f"(i : Fin {NM})", 1),
+    ]).replace("plusPiece", "minusPiece").replace("Plus.", "Minus.").replace("∈ Wp", "∈ Wm")
+    if RATIONAL.get("minus"):
+        minus_thm = port(minus_thm, [("  rw [← e]\n  push_cast\n  rfl\n",
+            "  have e' := congrArg (fun q : ℚ ↦ (q : ℂ)) e\n"
+            "  simp only [Rat.cast_sum, Rat.cast_mul, Rat.cast_intCast] at e'\n"
+            "  exact e'.symm\n", 1)])
+    hk = hk[:b] + minus_thm + hk[c:]
+    a = hk.index("/-- **T₁₃ = 0 on the δ = −1 eigenspace")
+    b = hk.index("end\nend Paper60.OpusFour.Row29")
+    hk = hk[:a] + poly_block("minus") + hk[b:]
 hk = hk.replace("118", str(P + 1))
 hk = re.sub(r"(?<!\d)13(?!\d)", str(p), hk) if p != 13 else hk
 hk = level(common(hk))
@@ -910,6 +969,14 @@ cv = level(common(cv))
 E = "1" if p_in else "δ"
 hq = f"G ^ 2 - H * G + {p} = 0" if p_in else f"G ^ 2 - H * G + {p} * δ = 0"
 dsq = D * D % N
+if "mann" in C:
+    HMINUS = f"({C['mannop'].replace('T', 'H')} : Module.End K V) x = 0"
+    HMINUSDOC = C["mannop"].replace("T", "H") + " = 0"
+    HECKEMINUS = f"(∀ f : SX, delta f = -f → ({C['mannop'].replace('T', f'T{p}X')} : Module.End ℂ SX) f = 0)"
+else:
+    HMINUS = "H x = 0"
+    HMINUSDOC = "H = 0"
+    HECKEMINUS = f"(∀ f : SX, delta f = -f → T{p}X f = 0)"
 if "sq" in C:
     HPLUS = f"H ^ 2 - {C['sq']}"
     HPLUSDOC = f"H² = {C['sq']}"
@@ -920,7 +987,7 @@ else:
     HECKEPLUS = f"(∀ f : SX, delta f = f → ({C['annop'].replace('T', f'T{p}X')} : Module.End ℂ SX) f = 0)"
 assembly = f"""import Paper60.OpusFour.Row{ROW}.Cover
 import Paper60.OpusFour.Row{ROW}.Hecke
-import Paper60.OpusFour.Separation
+import {C.get("sepmod", "Paper60.OpusFour.Separation")}
 
 /-! # Table 1, row {ROW}: assembly from a Frobenius realization at {p}
 
@@ -932,7 +999,7 @@ The remaining inputs are
 * a faithful representation ρ of Aut(X) with a Frobenius-type operator G at {p} (for instance
   Frobenius on a rational Tate module), equivariant up to an automorphism σ of Aut(X), and
   commuting operators H and δ with `{hq.replace(" = 0", "")} = 0` (Eichler–Shimura;
-  ⟨{p}⟩ = {E} since {p} {"∈" if p_in else "∉"} Δ), `δ² = 1`, `{HPLUSDOC}` on δ = 1 and `H = 0` on δ = −1,
+  ⟨{p}⟩ = {E} since {p} {"∈" if p_in else "∉"} Δ), `δ² = 1`, `{HPLUSDOC}` on δ = 1 and `{HMINUSDOC}` on δ = −1,
   where some nontrivial automorphism over X₀({N}) acts as δ;
 * the base: every automorphism of X₀({N}) is modular.
 
@@ -975,7 +1042,7 @@ theorem row{ROW}_of_frobenius_realization {{K V : Type*}} [Field K] [CharZero K]
     (hGH : Commute G H) (hGδ : Commute G δ) (hHδ : Commute H δ)
     (hq : {hq}) (hδ2 : δ ^ 2 = 1)
     (hplus : ∀ x, δ x = x → ({HPLUS} : Module.End K V) x = 0)
-    (hminus : ∀ x, δ x = -x → H x = 0)
+    (hminus : ∀ x, δ x = -x → {HMINUS})
     {{d : Aut (gammaDelta {N} Da)}} (hd : ∀ x, forget Da_le_Db (d x) = forget Da_le_Db x)
     (hd1 : d ≠ 1) (hρd : ρ d = δ) :
     Analytic.genus (gammaDelta {N} Da) = {C["genus"]} ∧ Nat.card (Aut (gammaDelta {N} Da)) = {C["modcount"]} ∧
@@ -1003,7 +1070,7 @@ theorem delta_sq : delta ^ 2 = 1 := by
 /-- **The cusp-form identities at {p}, on the δ-eigenspaces of S₂(Γ_Δ({N})).** -/
 theorem hecke{p} :
     {HECKEPLUS} ∧
-      (∀ f : SX, delta f = -f → T{p}X f = 0) :=
+      {HECKEMINUS} :=
   ⟨T{p}X_plus, T{p}X_minus⟩
 
 end
