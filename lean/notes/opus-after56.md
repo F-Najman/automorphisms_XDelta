@@ -68,10 +68,14 @@ combination `U` of two eta quotients. Lean needs no weight-two form at all. The 
   modular group S₄; a bound below 48 needs a stabilizer argument like `NextCountsWork.L24Stab`.
 * **Genus four (38, 44, 54, 61, 81).** The canonical quadric has rank 4 at 38, 44, 54, 61 and
   rank 3 at 81 (Sage). At 81 the vertex of the cone is intrinsic, so the trigonal map is unique and
-  every automorphism descends to the conic. The branch divisor of the trigonal map (12 points) then
-  plays the role of the hyperelliptic roots, and the existing Möbius count modulo `p`
-  (`Lift`, `OpusFour.MobiusReduction`) could bound the group; this needs the analogue of
-  `Branch.mobOn_of_model` for a degree-three cover.
+  every automorphism descends to the conic. **Concrete plan for 81:** in the Sage basis
+  `Q = x₀x₂ − x₁² − 2x₂x₃`, vertex `(2, 0, 0, 1)`; on the ruling over `t = x₁/(x₀ − 2x₃)` the
+  cubic is a cubic in `w = x₃` whose discriminant is `−2187 (t⁶ + t³/3 + 1/27)²`. So the trigonal
+  cover is cyclic, totally ramified over the six points `s = 3t` with `s⁶ + s³ + 1 = 0` (the
+  primitive ninth roots of unity). The Möbius maps permuting them number 6 (count modulo 19, 37,
+  73, 109, 127), so `#Aut ≤ 3 · 6 = 18`, the modular count. Lean needs the cyclic-cubic analogue
+  of `Hyper` (genus of `y³ = f(x)`, generation) and the uniqueness of the degree-three rational
+  subfield (from the rank of the canonical quadric).
 * **Eta bases at the remaining ordinary levels** (Sage, weight-two cusp eta quotients with small
   exponents, rank against the genus): 80: 7/7, 100: 7/7, 98: 6/7, 54: 4/4, 81: 3/4, 44: 3/4,
   38: 2/4, 61: 0/4. So the canonical coordinates at 54, 80 and 100 can be built as at 42 and 56;
