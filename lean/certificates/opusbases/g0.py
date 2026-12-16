@@ -8,7 +8,8 @@ from pathlib import Path
 import sys
 
 N = int(sys.argv[1])
-GEN = {56: ("Paper60.X0Batch.Genera", "X0Batch.genus56", 5),
+GEN = {42: ("Paper60.X0Batch.Genera", "X0Batch.genus42", 5),
+       56: ("Paper60.X0Batch.Genera", "X0Batch.genus56", 5),
        60: ("Paper60.X0Batch.Genera", "X0Batch.genus60", 7),
        96: ("Paper60.Row96Hecke.Assembly", "Row96Hecke.base_genus", 9),
        120: ("Paper60.OpusFour.Unramified120", "OpusFour.Unramified120.base_genus", 17)}
