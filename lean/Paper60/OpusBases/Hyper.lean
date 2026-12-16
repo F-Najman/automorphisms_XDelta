@@ -71,6 +71,18 @@ theorem ext_onInterior {F G : K0 N} (he : ∀ τ : ℍ, F (pt N τ) = G (pt N τ
 theorem alg_apply (c : ℂ) (z : X0 N) : algebraMap ℂ (K0 N) c z = (c : OnePoint ℂ) :=
   congrFun (MeromorphicFunction.coe_algebraMap c) z
 
+/-- Evaluation of a polynomial in a meromorphic function at a point with a finite value. -/
+theorem aeval_apply_of_eq_coe (P : ℂ[X]) {s : K0 N} {z : X0 N} {v : ℂ} (hs : s z = v) :
+    (aeval s P) z = ((P.eval v : ℂ) : OnePoint ℂ) := by
+  induction P using Polynomial.induction_on' with
+  | add p q hp hq =>
+    rw [map_add, eval_add]
+    exact MeromorphicFunction.add_apply_of_eq_coe hp hq
+  | monomial n a =>
+    rw [aeval_monomial, eval_monomial]
+    exact MeromorphicFunction.mul_apply_of_eq_coe (alg_apply a z)
+      (MeromorphicFunction.pow_apply_of_eq_coe hs n)
+
 /-- **In a function field of genus `g ≥ 2`, a squarefree model of genus `g` generates.** -/
 theorem adjoin_eq_top_of_genus {F : Type*} [Field F] [Algebra ℂ F] (hF : IsFunctionField ℂ F)
     (hex : IsIntegrallyClosedIn ℂ F) {g : ℕ} (hg : genus ℂ F = g) (h2 : 2 ≤ g) {p : ℂ[X]}
