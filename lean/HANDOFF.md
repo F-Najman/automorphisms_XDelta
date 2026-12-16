@@ -6,6 +6,10 @@
 
 ## Start here
 
+[The joint proof](notes/2026-12-16-cm-scan.md) now covers all X₀ above 200, all signed subgroups above 1440 and at least 673 small-level pairs. Only proper subgroups at [31 levels](notes/2026-12-16-cm-scan.md#the-remaining-subgroup-calculations) remain above 200. For new calculations use the character score sum in `CheckScanPerDelta` or the stable kernels and trace comparison in `CheckScanCriterion`. Import `SectionSevenModularity` in the joint environment for the actual modularity conclusions.
+
+The independent Opus queue after level 56 starts with level 60 and Table 1 index 29. Check for newer work under `Paper60/OpusBases/After56/` on the Opus branch before claiming small models. This checkout includes the Opus work through `1709afb`.
+
 [All three parts of Proposition 4.1 and the §5 modularity criterion](notes/2026-12-16-positive-adjoints.md) are proved. Import `CheckPositiveCriterion` for `Paper60.OggPort.proposition41b_arithmetic`, `proposition41`, `modular_of_norm_difference` and `modularityCriterion`. For part (b) supply the strict difference of the two classical sums. No matrix or adjoint hypotheses remain.
 
 The latest [level 96 proof](Paper60/X0Aut/Cusps96.lean) builds on `d138b16`. The modular group is self-normalizing. The [order-320 exclusion](Paper60/X0Aut/Exclude320.lean) leaves **64 or 192**. The [level-42 and level-56 proofs](notes/2026-12-16-x0-42-56-integration.md) are integrated through `1709afb`.
@@ -95,18 +99,19 @@ For an independent target use the [remaining indices](notes/2026-12-16-x0-42-56-
 | Assignment | First deliverable | Where to work |
 |---|---|---|
 | **CM comparison** | Apply the checked coefficients and dimensions to the remaining §8 cases. Coordinate the identification with the Jacobian before starting that comparison. | [Proposition 6.3](companions/ogg-port/CheckRibetComplete.lean) and [proof map](notes/2026-12-15-ordinary.md) |
-| **Large levels** | Both numerical branches are proved outside the CM list. Apply the remaining tests to individual levels on that list. | [Joint theorem](companions/gonality/SectionSevenModularity.lean) and [exact levels](Paper60/Levels.lean) |
+| **Large levels** | Certify the character scores and subgroup genera starting at 1080 and 1440. Only proper subgroups on the [31-level list](notes/2026-12-16-cm-scan.md#the-remaining-subgroup-calculations) remain. | [Subgroup test](companions/ogg-port/CheckScanPerDelta.lean) and [joint results](companions/gonality/SectionSevenModularity.lean) |
 | **Galois and geometric comparisons** | Apply the combined criterion to the §8 certificates. Both parts of Lemma 3.1 and all of Proposition 4.1 are proved. | [Next proofs](notes/2026-12-16-positive-adjoints.md#next-work) and [status](STATUS.md) |
 | **Further small levels and assembly** | Resolve 20 ordinary cases, 13 Table 1 orders and 11 Table 2 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Current inventory](notes/2026-12-16-x0-42-56-integration.md#remaining-cases) and [theorem status](STATUS.md) |
 
-Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the CM estimate. The 979 of 1,449 checked §8 numerical alternatives and the manuscript's 1,362 full criteria also measure different statements. Coordinate any further shared model and Jacobian comparisons with the Ogg team.
+Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the uniform CM estimate. Of the latter, 27 levels now have an unconditional proof for every signed subgroup. The §8 counts of 979 numerical alternatives, 673 modularity conclusions and the manuscript's 1,362 full criteria refer to distinct tests. Coordinate shared model and Jacobian comparisons with the Ogg team.
 
 ## Remaining effort
 
-The [estimate before levels 42 and 56 and the positive adjoints](notes/2026-12-16-bases-integration.md#planning-estimate) is **$280–380 before Ogg** and **$455–615 overall**, in historical API dollars.
+The [updated estimate](notes/2026-12-16-cm-scan.md#planning-estimate) is **$210–290 before Ogg** and **$385–525 overall** in historical API dollars. It assumes reusable exports for the deferred comparisons.
 
 ## Verification and handback
 
+* The [CM and Hecke scans](notes/2026-12-16-cm-scan.md#verification) passed 1,486 ordinary companion reports and 1,168 joint reports. These audits overlap. The main project has no new imports for this step.
 * [The positive pairing and the combined criterion](notes/2026-12-16-positive-adjoints.md#verification) passed 1,346 reports in 352 companion modules. All 19 new modules passed kernel replay.
 
 * [Levels 42, 56 and 96](notes/2026-12-16-x0-42-56-integration.md#verification) passed 2,282 main and 1,297 companion reports.

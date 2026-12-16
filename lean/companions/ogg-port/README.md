@@ -5,6 +5,8 @@ This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES]
 
 ## General modularity tests
 
+[The CM and Hecke scan](../../notes/2026-12-16-cm-scan.md) proves the subgroup dimension formula and the sufficient score inequality in [CheckScanPerDelta](CheckScanPerDelta.lean). [CheckScanCriterion](CheckScanCriterion.lean) uses the simultaneous kernels at inert primes through 60. For the direct alternative, [CheckScanInertTransfer](CheckScanInertTransfer.lean) supplies prime and trace witnesses, including oldforms at 23. The [joint application](../gonality/SectionSevenModularity.lean) covers every X₀ above 200 and all signed subgroups above 1440.
+
 [Proposition 4.1 and the §5 criterion](../../notes/2026-12-16-positive-adjoints.md) are proved. Import [CheckPositiveCriterion](CheckPositiveCriterion.lean) for all three tests. [CheckPositiveProposition](CheckPositiveProposition.lean) contains the identity for every prescribed Galois lift.
 
 [The earlier proof map](../../notes/2026-12-16-conductor-intersections.md) covers Lemma 3.1(b), the [finite-intersection formula](CheckIntersectionSingle.lean) and [Proposition 4.1(a)](CheckIntersectionApplications.lean). Use [the joint replay](replay-joint.sh) for the application above 200. See also [real quadratic self-twists](../../notes/2026-12-16-real-twists.md) and [Lemma 3.1(a)](CheckRealTwistRestriction.lean).

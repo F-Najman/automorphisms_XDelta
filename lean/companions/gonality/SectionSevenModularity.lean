@@ -1,4 +1,7 @@
 import SectionSeven
+import SectionScanOrdinary
+import CheckScanInertTransfer
+import CheckScanCriterion
 import CheckIntersectionLevels
 import CheckRealTwistCM
 import CheckFourierForget
@@ -7,8 +10,8 @@ import CheckSquarefreeGonality
 /-! # From the numerical estimates of §7 to modularity
 
 The strict trace branch uses the finite-intersection theorem. Every
-signed subgroup is covered above 200 outside the finite CM scan. The
-squarefree X₀ result needs no exclusions from that scan.
+signed subgroup is covered above 200 outside a list of 31 levels. The
+ordinary quotient X₀ is covered for all levels above 200.
 -/
 
 set_option autoImplicit false
@@ -249,6 +252,52 @@ theorem modular_of_intermediatePointCountFailure (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
   obtain ⟨hn, hex⟩ := of_decide_eq_true (List.all_eq_true.mp hlist _ h)
   exact modular_above200_both Δ hs hn hex ι
 
+/-- Every automorphism of the ordinary quotient is modular for N > 200,
+both on the compact curve and in the arithmetic Fourier realization. -/
+theorem xZero_modular_above200 (hn : 200 < N) : Scan.both N H₀ := by
+  by_cases hm : N ∈ exactLevels
+  · exact Scan.ordinary_exceptional_both hn hm
+  · exact ⟨(modular_above200_both H₀ (Subgroup.mem_top _) hn hm IsAlgClosed.lift).1,
+      modular_above200 H₀ (Subgroup.mem_top _) hn hm⟩
+
+/-- Only proper signed subgroups at these levels require further work. -/
+def remainingIntermediate : List ℕ :=
+  exactLevels.filter fun n => n ∉ [243, 256, 512, 1024] ∧ n ∉ Scan.additionalLevels
+
+theorem remainingIntermediate_spec :
+    remainingIntermediate.Nodup ∧ remainingIntermediate.length = 31 ∧
+      (remainingIntermediate.all fun n => decide (n ≤ 1440)) = true := by decide +kernel
+
+/-- Simultaneous exclusion, with no restriction on the ordinary quotient. -/
+theorem modular_above200_except_intermediate (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
+    (hn : 200 < N) (h : N ∉ remainingIntermediate ∨ Δ = ⊤) : Scan.both N Δ := by
+  rcases h with h | rfl
+  · by_cases hm : N ∈ exactLevels
+    · by_cases hp : N ∈ [243, 256, 512, 1024]
+      · exact Scan.primePower_both Δ hs (by simpa using hp)
+      have ha : N ∈ Scan.additionalLevels := by
+        by_contra he
+        exact h (List.mem_filter.mpr ⟨hm, decide_eq_true ⟨hp, he⟩⟩)
+      obtain ⟨ℓ, fs, hℓ, hg, hi, ht⟩ := Scan.additional_witness ha
+      let : Fact ℓ.Prime := ⟨hℓ⟩
+      exact Scan.all_inert_both Δ hs hn ℓ hg hi ht
+    · exact ⟨(modular_above200_both Δ hs hn hm IsAlgClosed.lift).1,
+        modular_above200 Δ hs hn hm⟩
+  · exact xZero_modular_above200 hn
+
+/-- No character or level exceptions remain above 1440. -/
+theorem modular_above1440 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 1440 < N) : Scan.both N Δ := by
+  refine modular_above200_except_intermediate Δ hs (by omega) (.inl fun h => ?_)
+  exact hn.not_ge (of_decide_eq_true (List.all_eq_true.mp remainingIntermediate_spec.2.2 _ h))
+
+#print axioms Paper60.OggPort.modular_above1440
+#print axioms Paper60.OggPort.xZero_modular_above200
+#print axioms Paper60.OggPort.remainingIntermediate_spec
+#print axioms Paper60.OggPort.modular_above200_except_intermediate
+#print axioms Paper60.OggPort.Scan.proposition71c
+#print axioms Paper60.OggPort.Scan.above200_of_perDelta
+#print axioms Paper60.OggPort.Scan.small_modularity_count
+#print axioms Paper60.OggPort.Scan.modular_of_scan
 #print axioms Paper60.OggPort.modular_of_intermediatePointCountFailure
 #print axioms Paper60.OggPort.squarefreeTop_analytic_modular_above200
 #print axioms Paper60.OggPort.mem_intermediatePointCountFailures_iff

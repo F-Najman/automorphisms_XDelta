@@ -60,4 +60,4 @@ For an existing built checkout at these pins, run just the last command with the
 
 ## Applying the estimates to automorphisms
 
-[SectionSevenModularity](SectionSevenModularity.lean) combines the point count and the strict trace formula with the FLT comparison. It proves modularity for every signed subgroup above 200 outside the 58 levels in the CM calculation and for all squarefree X₀ above 200. See [the joint results and replay](../../notes/2026-12-16-conductor-intersections.md#large-levels). The standard gonality audit stays independent of FLT.
+[SectionSevenModularity](SectionSevenModularity.lean) combines the point count and the strict trace formula with the FLT comparison. It proves modularity for every X₀ above 200 and for every signed subgroup above 1440. Proper signed subgroups at 31 levels remain. [SectionScanOrdinary](SectionScanOrdinary.lean) proves Proposition 7.1(c) and [SectionScanModularity](SectionScanModularity.lean) proves modularity at no fewer than 673 eligible small-level pairs. See [the proof map and replay instructions](../../notes/2026-12-16-cm-scan.md#verification). The standard gonality audit stays independent of FLT.
