@@ -109,7 +109,7 @@ weight-16 tables at Sturm length 97). The kernel replay of `Rel40Checks` peaks a
   excludes none of 128, 192, 320, 384. `Deck96Conj` certifies that the Fricke conjugate of
   `deck96` is the different modular involution `half`, so descent along X₀(96) → X₀(48) applies
   only to the centralizer; `Descent96.card_centralizer_le` gives `#C(deck96) ≤ 96`. Since `deck96`
-  has eight fixed points, the fixed-point count of an involution then forces `#C(deck96) ∈ {16, 64}`
+  has eight fixed points, the fixed-point count of an involution then forces (informal, UNVERIFIED in Lean) `#C(deck96) ∈ {16, 64}`
   at order 384 (signature `(2,3,8)`) and `∈ {16, 32}` at 320 (`(2,4,5)`). No order is excluded
   yet. The next input is the explicit structure of the order-64 modular group (centralizers,
   conjugacy classes, elliptic elements of order four) for a centralizer gap as at level 128.
