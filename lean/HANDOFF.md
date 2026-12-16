@@ -6,17 +6,17 @@
 
 ## Start here
 
-The latest [level 96 proof](Paper60/X0Aut/Cusps96.lean) builds on `d138b16`. The modular group is self-normalizing. The only possible full orders are **64, 192, 320**. The newer level-42 work on `claude/paper60-x0-42` is separate.
+The latest [level 96 proof](Paper60/X0Aut/Cusps96.lean) builds on `d138b16`. The modular group is self-normalizing. The [order-320 exclusion](Paper60/X0Aut/Exclude320.lean) leaves **64 or 192**. The newer level-42 work on `claude/paper60-x0-42` is separate.
 
 [The normal core and the one-cusp criterion](Paper60/X0Aut/Core96.lean) show that a nonmodular automorphism must send every cusp to a noncusp. In either larger order the normal core of the modular group has order 32 and excludes the translation by 1/4.
 
-From `lean/` replay the 20 focused checks with
+From `lean/` replay the 36 focused checks with
 
 ```bash
-lake build Paper60.X0Aut.Core96
+lake build Paper60.X0Aut.Exclude320
 {
-  echo 'import Paper60.X0Aut.Core96'
-  grep -E '^#print axioms Paper60\.(X0Aut\.(L96|Trace96)|SectionEight\.ThirtyFour|OpusBases\.X96Inf)\.' Audit.lean
+  echo 'import Paper60.X0Aut.Exclude320'
+  grep -E '^#print axioms Paper60\.(X0Aut\.(L96|Trace96|Five32)|SectionEight\.ThirtyFour|OpusBases\.X96Inf)\.' Audit.lean
 } | lake env lean -j2 -s65536 --stdin
 ```
 
@@ -80,9 +80,9 @@ After the [FLT replay](companions/ogg-port/README.md#replay), inspect `CheckProp
 
 ## Suggested first assignment for a new agent
 
-Prove **|Aut X₀(96)| < 128** on the compact curve or on its Fourier field. The [refined bound](Paper60/X0Aut/Cusps96.lean) leaves 64, 192 and 320. Excluding the last two gives the exact order 64, and [the transfer to row 37](companions/ogg-port/CheckRow96.lean) gives 128 upstairs. The Frobenius argument at 5 is complete. Check for newer work before starting and use a separate file for the bound.
+Prove **|Aut X₀(96)| < 128** on the compact curve or on its Fourier field. The [final pair](Paper60/X0Aut/Exclude320.lean) leaves 64 and 192. Excluding 192 gives the exact order 64, and [the transfer to row 37](companions/ogg-port/CheckRow96.lean) gives 128 upstairs. The Frobenius argument at 5 is complete. Check for newer work before starting and use a separate file for the bound.
 
-For order 320, try to exclude a nontrivial order-five action on the [normal core](Paper60/X0Aut/Core96.lean). This is an unchecked suggestion. The core is an index-two subgroup of the modular group omitting the translation by 1/4. Enumerate these subgroups using explicit normalizer matrices. For each subgroup of order 32 it suffices to find either a characteristic subset of size three or four (necessarily fixed pointwise by any order-five automorphism), or a count of elements of order four that is nonzero modulo five. Indeed the fixed subgroup has order dividing 32 and congruent to 32 modulo five, hence order two or 32. If an order-five element centralizes the core, its Sylow subgroup has normalizer of order at least 160, forcing a unique Sylow five-subgroup. Compare with the 64 points of inertia five in signature (2,4,5). Another possible route is to use the one-cusp criterion with an intrinsic characterization of a single cusp image.
+For order 192, study the conjugation action on the [order-32 core](Paper60/X0Aut/Core96.lean). The modular group has index three and the core has index six in the full group. Every order-three element must move the half translation by [`centralizer_half`](Paper60/X0Aut/Exclude320.lean). The [explicit witnesses](Paper60/X0Aut/Fricke96.lean) are the squares of the quarter translation, its Fricke conjugate and the product of the translation with Fricke. The full stabilizer of infinity is cyclic of order four by `fix_infinity` and `X96Inf.hstab`. Try to use this to isolate the signature (2,4,6).
 
 For an independent target use the [remaining indices](notes/2026-12-16-bases-integration.md#remaining-cases). At 96 [the centralizer](Paper60/OpusBases/Descent96.lean) has order at most 96, but [Fricke conjugation](Paper60/OpusBases/Deck96Conj.lean) shows the deck group is not normal. At level 28 the base is settled for both covers.
 

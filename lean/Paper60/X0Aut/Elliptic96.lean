@@ -7,7 +7,7 @@ open Matrix Matrix.SpecialLinearGroup OpusBases.X96Inf OpusBases.X96T
 open OpusBases.G96 (H)
 open scoped MatrixGroups UpperHalfPlane
 
-private theorem trace_bound {g : SL(2, ℝ)} {z : ℍ} (hz : g • z = z) (hg : piZ g ≠ 1) :
+theorem trace_bound {g : SL(2, ℝ)} {z : ℍ} (hz : g • z = z) (hg : piZ g ≠ 1) :
     |(g : Matrix (Fin 2) (Fin 2) ℝ).trace| < 2 :=
   (Matrix.isElliptic_iff_abs_trace_lt_two g.det_coe).mp
     (isElliptic_of_smul_eq_self_of_ne_one hz hg)

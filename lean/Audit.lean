@@ -2058,6 +2058,22 @@ end
 #print axioms Paper60.X0Aut.L96.translation_not_in_core
 #print axioms Paper60.X0Aut.L96.fix_infinity
 #print axioms Paper60.X0Aut.L96.modular_of_cusp_image
+#print axioms Paper60.X0Aut.Five32.structure_of_five
+#print axioms Paper60.X0Aut.Five32.no_five
+#print axioms Paper60.X0Aut.L96.act_eq
+#print axioms Paper60.X0Aut.L96.w_sq
+#print axioms Paper60.X0Aut.L96.r_sq
+#print axioms Paper60.X0Aut.L96.tb
+#print axioms Paper60.X0Aut.L96.ar
+#print axioms Paper60.X0Aut.L96.b_ne_a
+#print axioms Paper60.X0Aut.L96.r_distinct
+#print axioms Paper60.X0Aut.L96.fixed_half_is_cusp
+#print axioms Paper60.X0Aut.L96.centralizer_half
+#print axioms Paper60.X0Aut.L96.a_core
+#print axioms Paper60.X0Aut.L96.conjugate_in_core
+#print axioms Paper60.X0Aut.L96.core_no_five
+#print axioms Paper60.X0Aut.L96.exclude_320
+#print axioms Paper60.X0Aut.L96.final_pair
 
 -- Section 8(a), bounds for the compact curves X₀(N)
 #print axioms Paper60.X0Batch.genus_of_checks
