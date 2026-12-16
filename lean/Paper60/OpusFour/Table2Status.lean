@@ -1,6 +1,7 @@
 import Paper60.FullLevel.TableTwo
 import Paper60.OpusFour.Table2Tgap
 import Paper60.OpusFour.Table2Degree
+import Paper60.OpusFour.Table2Mask
 
 /-! # Status of Table 2
 
@@ -9,11 +10,11 @@ import Paper60.OpusFour.Table2Degree
 * Two more rows have full order equal to the normalizer index, all automorphisms modular
   (`Table2Degree`): row 5 (`X_Δ(98)`, genus 19, order 336) and row 15 (`X_Δ(162)`, genus 46,
   order 648).
-* Ten rows have a proved genus and a candidate list for the full order (`Table2Tgap`,
-  `Table2Degree`): rows 2 (genus 9), 9 (16), 13 (37), 14 (73), 17 (29), 18 (85), 19 (57),
-  20 (169), 24 (37) and 26 (73).
-* The remaining 8 rows (`table2_open`) have neither here; they are ramified over the cusps of
-  `X₀(N)` with degree at least three.
+* The other 18 rows have a proved genus and a candidate list for the full order (`Table2Tgap`,
+  `Table2Degree`, `Table2Mask`): rows 2 (genus 9), 7 (31), 9 (16), 10 (76), 11 (33), 12 (65),
+  13 (37), 14 (73), 17 (29), 18 (85), 19 (57), 20 (169), 22 (109), 23 (85), 24 (37), 25 (85),
+  26 (73) and 27 (169). These lists are possible orders, not full orders.
+* No row is left without one of the two (`table2_open`).
 
 `table2_status` collects these statements. -/
 
@@ -25,13 +26,14 @@ open Analytic NormalizerLean.Table2
 def table2Full : Finset (Fin 28) := {5, 15}
 
 /-- The rows of Table 2 with a genus and a candidate list from this batch. -/
-def table2Candidates : Finset (Fin 28) := {2, 9, 13, 14, 17, 18, 19, 20, 24, 26}
+def table2Candidates : Finset (Fin 28) :=
+  {2, 7, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27}
 
-/-- The rows of Table 2 with neither a full order nor a candidate list. -/
+/-- The rows of Table 2 with neither a full order nor a candidate list: none. -/
 def table2Open : Finset (Fin 28) :=
   Finset.univ \ (FullLevel.TableTwo.provedRows ∪ table2Full ∪ table2Candidates)
 
-theorem table2_open : table2Open = {7, 10, 11, 12, 22, 23, 25, 27} := by
+theorem table2_open : table2Open = ∅ := by
   decide
 
 /-- Ten of the 28 rows have a full order. -/
@@ -76,8 +78,38 @@ theorem table2_status :
     ⟨Table2Row19.genus_H, table2_row19_candidates⟩, ⟨Table2Row20.genus_H, table2_row20_candidates⟩,
     ⟨Table2Row26.genus_H, table2_row26_candidates⟩⟩
 
+/-- **The status of the eight Table 2 rows that are ramified over `X₀(N)` with degree at least
+three** (`Table2Mask`). -/
+theorem table2_status_mask :
+    (Analytic.genus Table2Mask.T2Row7.H = 31 ∧
+      Nat.card (Aut Table2Mask.T2Row7.H) ∈ ([240, 480, 720, 1200, 1440] : List ℕ)) ∧
+    (Analytic.genus Table2Mask.T2Row10.H = 76 ∧
+      Nat.card (Aut Table2Mask.T2Row10.H) ∈ ([500, 1000, 1500, 3000] : List ℕ)) ∧
+    (Analytic.genus Table2Mask.T2Row11.H = 33 ∧
+      Nat.card (Aut Table2Mask.T2Row11.H) ∈ ([336, 672, 2688] : List ℕ)) ∧
+    (Analytic.genus Table2Mask.T2Row12.H = 65 ∧
+      Nat.card (Aut Table2Mask.T2Row12.H) ∈ ([672, 1344, 5376] : List ℕ)) ∧
+    (Analytic.genus Table2Mask.T2Row22.H = 109 ∧
+      Nat.card (Aut Table2Mask.T2Row22.H) ∈ ([672, 1344, 2016] : List ℕ)) ∧
+    (Analytic.genus Table2Mask.T2Row23.H = 85 ∧
+      Nat.card (Aut Table2Mask.T2Row23.H) ∈ ([240, 480, 720, 960, 1440, 1680, 3360] : List ℕ)) ∧
+    (Analytic.genus Table2Mask.T2Row25.H = 85 ∧
+      Nat.card (Aut Table2Mask.T2Row25.H) ∈ ([240, 480, 720, 960, 1440, 1680, 3360] : List ℕ)) ∧
+    (Analytic.genus Table2Mask.T2Row27.H = 169 ∧
+      Nat.card (Aut Table2Mask.T2Row27.H) ∈
+        ([480, 960, 1440, 1920, 2880, 3360, 6720] : List ℕ)) :=
+  ⟨⟨Table2Mask.T2Row7.genus_H, Table2Mask.T2Row7.candidates⟩,
+    ⟨Table2Mask.T2Row10.genus_H, Table2Mask.T2Row10.candidates⟩,
+    ⟨Table2Mask.T2Row11.genus_H, Table2Mask.T2Row11.candidates⟩,
+    ⟨Table2Mask.T2Row12.genus_H, Table2Mask.T2Row12.candidates⟩,
+    ⟨Table2Mask.T2Row22.genus_H, Table2Mask.T2Row22.candidates⟩,
+    ⟨Table2Mask.T2Row23.genus_H, Table2Mask.T2Row23.candidates⟩,
+    ⟨Table2Mask.T2Row25.genus_H, Table2Mask.T2Row25.candidates⟩,
+    ⟨Table2Mask.T2Row27.genus_H, Table2Mask.T2Row27.candidates⟩⟩
+
 end Paper60.OpusFour
 
 #print axioms Paper60.OpusFour.table2_open
 #print axioms Paper60.OpusFour.card_full
 #print axioms Paper60.OpusFour.table2_status
+#print axioms Paper60.OpusFour.table2_status_mask
