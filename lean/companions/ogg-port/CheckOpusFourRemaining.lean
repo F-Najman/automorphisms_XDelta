@@ -1,4 +1,5 @@
 import Paper60.OpusBases.L28Full
+import Paper60.OpusBases.After56.W26Full
 import CheckDiamondRealization
 import Paper60.OpusFour.Row4Assembly
 import Paper60.OpusFour.Row7Assembly
@@ -41,6 +42,17 @@ theorem row4_of_cusp_tests
   simp only [map_mul, map_sub, map_add, map_ofNat, aeval_X] at hP hQ
   simp only [ite_true, Nat.cast_ofNat] at hq
   exact Row4.row4_of_frobenius_realization hbase G H D ρ σ hf heq hGH hGD hHD hq hD hP hQ ha ha1 hρ
+
+/-- The base X₀(26) of row 4 is settled by `OpusBases.After56.W26.X0_26_full_aut`, so only the
+two Hecke tests at 11 remain. -/
+theorem row4_of_hecke_tests
+    (ht : CuspTests 26 Ramified26.Da Row4.u11 11 ((X - 6) * (X + 2)) X) :
+    let r := NormalizerLean.Table1.entries (4 : Fin 42)
+    letI : NeZero r.level := ⟨r.level_ne_zero⟩
+    Analytic.genus (gammaDelta r.level r.subgroup) = 4 ∧
+      Nat.card (Analytic.Aut (gammaDelta r.level r.subgroup)) = 8 ∧
+      ∀ a : Analytic.Aut (gammaDelta r.level r.subgroup), Analytic.IsModular a :=
+  row4_of_cusp_tests OpusBases.After56.W26.X0_26_full_aut.2.2 ht
 
 theorem row7_of_cusp_tests
     (hbase : ∀ a : Analytic.Aut (gammaDelta 28 ⊤), Analytic.IsModular a)
@@ -115,6 +127,7 @@ theorem row32_of_cusp_tests
   exact Row32.row32_of_frobenius_realization hbase G H D ρ σ hf heq hGH hGD hHD hq hD hP hQ ha ha1 hρ
 
 #print axioms row4_of_cusp_tests
+#print axioms row4_of_hecke_tests
 #print axioms row7_of_cusp_tests
 #print axioms row7_of_hecke_tests
 #print axioms row19_of_cusp_tests

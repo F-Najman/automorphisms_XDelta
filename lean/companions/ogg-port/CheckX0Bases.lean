@@ -7,6 +7,9 @@ import Paper60.OpusBases.O30Full
 import Paper60.OpusBases.O33Full
 import Paper60.OpusBases.O35Full
 import Paper60.OpusBases.Curve40
+import Paper60.OpusBases.After56.W26Full
+import Paper60.OpusBases.After56.W39Full
+import Paper60.OpusBases.After56.W50Full
 import CheckFourierClassification
 import Paper60.X0Aut.Level48
 import Paper60.X0Batch.Level64
@@ -47,6 +50,14 @@ theorem X0_23_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
 
 #print axioms X0_23_fourier_full_aut
 
+theorem X0_26_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 26 ⊤
+    genusFF Qb K = 2 ∧ Nat.card (K ≃ₐ[Qb] K) = 4 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 26 ⊤ ι a :=
+  to_fourier 26 2 4 ι (by decide) OpusBases.After56.W26.X0_26_full_aut
+
+#print axioms X0_26_fourier_full_aut
+
 theorem X0_28_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
     let K := xHFunctionFieldBar 28 ⊤
     genusFF Qb K = 2 ∧ Nat.card (K ≃ₐ[Qb] K) = 12 ∧
@@ -79,6 +90,14 @@ theorem X0_35_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
 
 #print axioms X0_35_fourier_full_aut
 
+theorem X0_39_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 39 ⊤
+    genusFF Qb K = 3 ∧ Nat.card (K ≃ₐ[Qb] K) = 4 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 39 ⊤ ι a :=
+  to_fourier 39 3 4 ι (by decide) OpusBases.After56.W39.X0_39_full_aut
+
+#print axioms X0_39_fourier_full_aut
+
 theorem X0_40_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
     let K := xHFunctionFieldBar 40 ⊤
     genusFF Qb K = 3 ∧ Nat.card (K ≃ₐ[Qb] K) = 16 ∧
@@ -108,6 +127,14 @@ theorem X0_48_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
     genusFF Qb K = 3 ∧ Nat.card (K ≃ₐ[Qb] K) = 48 ∧
       ∀ a : K ≃ₐ[Qb] K, IsFourierModular 48 ⊤ ι a :=
   to_fourier 48 3 48 ι (by decide) X0_48_full_aut
+
+theorem X0_50_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 50 ⊤
+    genusFF Qb K = 2 ∧ Nat.card (K ≃ₐ[Qb] K) = 4 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 50 ⊤ ι a :=
+  to_fourier 50 2 4 ι (by decide) OpusBases.After56.W50.X0_50_full_aut
+
+#print axioms X0_50_fourier_full_aut
 
 theorem X0_72_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
     let K := xHFunctionFieldBar 72 ⊤
