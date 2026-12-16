@@ -13,6 +13,7 @@ equal to `propext`, `Classical.choice`, `Quot.sound` (two list identities use on
 | `X0_128_full_aut` ([X128Full](X128Full.lean)) | `X0Batch.Full 128 9 128`: `X₀(128)` has exactly 128 automorphisms, all modular. Also `X0_128_card_aut`, `X0_128_all_modular`, `X128.card_aut_ne_384` |
 | `hurwitz_remark` ([HurwitzRemark](HurwitzRemark.lean)) | The ten curves of `rem:hurwitz` (Table 1 indices 13, 24, 25, 26, 31, 35, 36, 39, 40, 41) have the stated genus and full order, all modular; levels, generators and modular counts checked against the remark |
 | `table2_row5_full`, `table2_row15_full` ([Table2Degree](Table2Degree.lean)) | Table 2 row 5: `X_Δ(98)` (genus 19) has exactly 336 automorphisms, all modular. Row 15: `X_Δ(162)` (genus 46) has exactly 648, all modular. Tgap leaves a single candidate, and `all_modular_of_card_eq` turns equal counts into modularity |
+| `table1_full` ([Table1Status](Table1Status.lean)) | 18 rows of Table 1 (0, 1, 2, 8, 10, 11, 17, 20 and the ten Hurwitz rows) with genus and full order, all modular, on the exact Table 1 subgroups, collected from the existing `table1_rowI_(genus_)full_aut`; each order equals the modular count |
 | `table2_status` ([Table2Status](Table2Status.lean)) | Table 2 now has 10 full orders: the 8 of `FullLevel.TableTwo.provedRows` and rows 5, 15 (`card_full`) |
 
 `X0_128`: 384 is excluded as for row 39. Under `#Aut = 384` the signature is `(0; 2, 3, 8)`, the
@@ -84,7 +85,7 @@ products of integer plus roots, minus trace zero; instances `row29/15/28/38_comm
 | [DiamondParity](DiamondParity.lean) | Diamond operators on `S₂(Γ_Δ(N))`: `⟨u⟩ = 1` on `Δ`, multiplicativity; for index two every diamond is `1` or `⟨δ⟩`, `⟨δ⟩² = 1`, and the projectors `(1 ± ⟨δ⟩)/2` are complementary idempotents |
 | [IndexTwoDescent](IndexTwoDescent.lean) | Generic index-two descent for any `N`, `Δ` with `−1 ∈ Δ`, `δ ∉ Δ` (branch points allowed): the deck involution, `descends_of_commute`, `all_modular_of_commute` |
 | [Table2Decks](Table2Decks.lean) | Deck groups of the 11 unramified Table 2 covers (rows 2, 13, 17, 24 of degree 2; rows 5, 14, 15, 18, 19, 20, 26 of degree 3–12): covering maps, deck order equal to the degree, deck elements modular |
-| [Cover96](Cover96.lean) | `X₀(96) → X₀(48)` has degree 2 and ramification degree 8 (`X₀(48)` has genus 3), so it is not a covering map. The handoff's remark that the genera force no ramification assumed genus 5 for the base |
+| [Cover96](Cover96.lean), [Deck96](Deck96.lean) | `X₀(96) → X₀(48)` has degree 2 and ramification degree 8 (`X₀(48)` has genus 3), so it is not a covering map; the handoff's remark that the genera force no ramification assumed genus 5 for the base. `Γ₀(48)` normalizes `Γ₀(96)`, and `[[1, 0], [48, 1]]` gives the deck involution `deck96` (over `X₀(48)`, modular, nontrivial, `deck96_sq`) |
 | [TgapBases](TgapBases.lean) | `X₀(69)`: 4 modular automorphisms, `#Aut` in a 30-element list; `X₀(120)`: 32 modular, a 15-element list. Not new upper bounds (`84(g − 1)` remains) |
 | [Mobius](Mobius.lean), [MobiusCount](MobiusCount.lean) | Over any field: Möbius maps preserve cross ratios (`cross_mob`), a point is determined by its cross ratio with three distinct points (`eq_of_cross_eq`), and the number of Möbius permutations of a finite set is at most the cross-ratio triple count (`ncard_images_le`). For the seven sextics: at most 2, 1, 2, 6, 1, 1, 2 Möbius permutations of the six roots modulo p (`images22` … `images50`). Modulo p only |
 | [Sextics](Sextics.lean) | The seven genus-two sextics of the packet (N = 22, 23, 26, 28, 29, 31, 50): six distinct roots mod p, unit leading coefficient, and cross-ratio stabilizer counts 2, 1, 2, 6, 1, 1, 2, by kernel evaluation. Modulo p only: no identification of the sextic with `X₀(N)` and no transfer to characteristic zero |
@@ -100,7 +101,7 @@ The candidate lists are possible orders, not full orders.
   Tgap lists.
 * Genus-two models: the identification of each sextic with `X₀(N)` (Wronskian identity, G4 and
   G22–G50) and the transfer of the mod-p bounds of `MobiusCount` to characteristic zero (G3).
-* X₀(96): the deck involution of `Cover96`, the lifting subgroup, and any exclusion among
+* X₀(96): the lifting subgroup of `Deck96`, normality of the deck involution, and any exclusion among
   128, 192, 320, 384 (Tgap gives the same five orders as `X0Aut.L96.card_aut_mem`).
 * Deck normality and base modularity for the conditional `*_of_normal` and
   `*_of_frobenius_realization` theorems.
@@ -131,7 +132,7 @@ lake build Paper60.OpusFour.X128Full Paper60.OpusFour.HurwitzRemark Paper60.Opus
   Paper60.OpusFour.IndexTwoDescent Paper60.OpusFour.Sextics Paper60.OpusFour.Separation3 \
   Paper60.OpusFour.Row4Assembly Paper60.OpusFour.Row7Assembly Paper60.OpusFour.Row19Assembly \
   Paper60.OpusFour.Table2Decks Paper60.OpusFour.Cover96 Paper60.OpusFour.TgapBases \
-  Paper60.OpusFour.MobiusCount
+  Paper60.OpusFour.MobiusCount Paper60.OpusFour.Deck96 Paper60.OpusFour.Table1Status
 ```
 
 `certificates/opusfour/data/eta.json` is the packet's eta data (same SHA-256).
