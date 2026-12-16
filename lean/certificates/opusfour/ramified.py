@@ -24,6 +24,7 @@ CONFIG = {
     44: (19, (7, 1), (10, 1), [11]),
     56: (28, (31, 29), (6, 2), [7]),
     120: (38, (7, 71, 61), (4, 2, 2), [3, 5]),
+    26: (4, (17, 1), (6, 1), [13]),
 }
 ROW, GS, BS, ODD = CONFIG[N]
 V, W = GS[0], GS[1]
@@ -77,8 +78,13 @@ for p in range(2, N + 1):
 index = 2 * psi
 assert (12 + index - 6 * cusps) % 12 == 0
 genus = (12 + index - 6 * cusps) // 12
-assert (12 + psi - 6 * base_cusps) % 12 == 0
-g0 = (12 + psi - 6 * base_cusps) // 12
+# elliptic points of Γ₀(N): solutions of x² + 1 = 0 and x² − x + 1 = 0 modulo N
+e2 = sum(1 for x in range(N) if (x * x + 1) % N == 0)
+e3 = sum(1 for x in range(N) if (x * x - x + 1) % N == 0)
+# Γ_Δ(N) has none: the template checks that no d ∈ Δ satisfies d² = −1 or d² + d + 1 = 0
+assert not any((d * d + 1) % N == 0 or (d * d + d + 1) % N == 0 for d in S)
+assert (12 + psi - 3 * e2 - 4 * e3 - 6 * base_cusps) % 12 == 0
+g0 = (12 + psi - 3 * e2 - 4 * e3 - 6 * base_cusps) // 12
 ramdeg = 2 * genus - 2 - 2 * (2 * g0 - 2)
 print(f"N={N} row={ROW} S={S} RAM={RAM} cusps={cusps} index={index} genus={genus} g0={g0} ram={ramdeg}")
 
@@ -94,7 +100,7 @@ def rep(old, new, count=1):
 
 Sstr = "{" + ", ".join(map(str, S)) + "}"
 RAMstr = "{" + ", ".join(map(str, RAM)) + "}"
-NAME = ("Ramified" if RAM else "Unramified") + str(N)
+NAME = ("Ramified" if ramdeg else "Unramified") + str(N)
 if RAM:
     TITLE = "the ramified double cover"
     STAB = f"""By a finite check this lies in `Δ` unless `gcd({N}, c) ∈ {RAMstr}`; its square
@@ -105,6 +111,11 @@ else:
     TITLE = "the double cover"
     STAB = f"""By a finite check this always lies in `Δ`, so each of the {base_cusps} cusps of
   `X₀({N})` has two preimages."""
+if e2 or e3:
+    STAB += f"""
+* `X₀({N})` has {e2} elliptic points of order two and {e3} of order three, and `Γ_Δ({N})` has none,
+  so the cover is ramified over them."""
+    TITLE = "the double cover"
 GDOC = ", ".join(str(g) for g in GS if g != 1)
 a = s.index("/-! # Table 1, row 21")
 b = s.index("namespace Paper60.Table1Row21.L48")
@@ -239,7 +250,7 @@ s = s[:open_end] + f'''/-! ### The base `X₀({N})` and the forgetful map -/
 
 /-- **`X₀({N})` has genus {g0}.** -/
 theorem base_genus : Analytic.genus (gammaDelta {N} ⊤) = {g0} := by
-  apply Paper60.X0Batch.genus_of_checks {N} {g0} {psi} 0 0 {base_cusps} gamma0_index{N}
+  apply Paper60.X0Batch.genus_of_checks {N} {g0} {psi} {e2} {e3} {base_cusps} gamma0_index{N}
   · rw [Nat.card_eq_fintype_card]
     decide +kernel
   · rw [Nat.card_eq_fintype_card]
