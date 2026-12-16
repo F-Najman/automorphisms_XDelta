@@ -14,6 +14,7 @@ modular. The axioms of every endpoint are `propext`, `Classical.choice` and `Quo
 |---|---|---|
 | `Level40.X0_40_full_aut` ([Curve40](../../Paper60/OpusBases/Curve40.lean)) | `Full 40 3 16` | Octic model from the row-15 plus eta quotients |
 | `Level40.X0_40_all_modular` | `∀ a, IsModular a` at level 40 | The `hbase` input of `table1_row15_genus_full_aut_of_base` |
+| `Bases.table1_row15_of_commute`, `Bases.table1_row6_of_normal` ([Bases](../../Paper60/OpusBases/Bases.lean)) | Rows 15 and 6 of Table 1 from centrality, respectively normality, of the deck group alone | `OpusFour.Row15.row15_of_commute`, `OpusFour.TripleCovers.row6_of_normal` with the new bases |
 | `L22.X0_22_full_aut` ([L22Full](../../Paper60/OpusBases/L22Full.lean)) | `Full 22 2 4` | Sextic, eta basis |
 | `L28.X0_28_full_aut` ([L28Full](../../Paper60/OpusBases/L28Full.lean)) | `Full 28 2 12` | Sextic, eta basis; its `.2.2` is the `hbase` of `row7_of_cusp_tests` |
 | `O30.X0_30_full_aut` ([O30Full](../../Paper60/OpusBases/O30Full.lean)) | `Full 30 3 8` | Octic, eta quotients with `fh = g²` |
@@ -100,7 +101,7 @@ python3 -B certificates/opusbases/hecke2.py 23
 git diff --stat -- Paper60/OpusBases   # the generators reproduce the checked-in files
 lake build Paper60.OpusBases.All
 for m in Octic40 Branch Lift Euler40 Rel40Data Rel40Checks Forms40 Curve40 Hyper L22Data L22Full \
-  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 Sig96 T2Row2 T2Row11 T2Row12 T2Row24 T2Row26 All; do
+  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 Sig96 T2Row2 T2Row11 T2Row12 T2Row24 T2Row26 Bases All; do
   lake env leanchecker -v Paper60.OpusBases.$m
 done
 ```
