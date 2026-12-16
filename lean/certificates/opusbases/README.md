@@ -24,6 +24,7 @@ modular. The axioms of every endpoint are `propext`, `Classical.choice` and `Quo
 | `Deck96Conj.deck96_ne_half`, `Deck96Conj.not_normal` | `deck96 ≠ half`; `{1, deck96}` is not normal in the modular group | `M⁻¹T` has the entry `1/2` |
 | `Descent96.over_eq`, `Descent96.descends_of_commute` ([Descent96](../../Paper60/OpusBases/Descent96.lean)) | Automorphisms over X₀(48) are `1`, `deck96`; commuting ones descend | Port of `Row48Hecke/Cover` and `Row38/Cover` |
 | `Descent96.card_centralizer_le` | `#C(deck96) ≤ 96` | Descent and `X0Aut.X0_48_full_aut` (order 48) |
+| `Sig96.ramificationIdx_mem` ([Sig96](../../Paper60/OpusBases/Sig96.lean)) | Ramification indices at orders 128, 192, 320, 384: `[2,4,8]`, `[2,3,4,6,12]`, `[2,4,5]`, `[2,3,8]` | `NearHurwitzWork.branch_mem` with kernel triple checks |
 
 ## Method
 
@@ -69,7 +70,7 @@ For a hyperelliptic `X₀(N)` of genus `g ≥ 2`:
 ## Files
 
 * General: `Branch`, `Lift`, `Hyper`, `Octic40` (supplied, unchanged), `All` (imports and axiom checks).
-* X₀(96): `Deck96Conj` (queue items N9602, N9603), `Descent96` (N9601, N9606, N9607, N9610).
+* X₀(96): `Deck96Conj` (queue items N9602, N9603), `Descent96` (N9601, N9606, N9607, N9610), `Sig96` (N9614).
 * Level 40: `Euler40`, `Rel40Data`, `Rel40Checks`, `Forms40`, `Curve40`, generated in part by
   `level40.py`.
 * Levels 22 and 28: `L22Data`, `L22Full`, `L28Data`, `L28Full` from `sextic.py N`.
@@ -93,7 +94,7 @@ python3 -B certificates/opusbases/hecke2.py 23
 git diff --stat -- Paper60/OpusBases   # the generators reproduce the checked-in files
 lake build Paper60.OpusBases.All
 for m in Octic40 Branch Lift Euler40 Rel40Data Rel40Checks Forms40 Curve40 Hyper L22Data L22Full \
-  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 All; do
+  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 Sig96 All; do
   lake env leanchecker -v Paper60.OpusBases.$m
 done
 ```
