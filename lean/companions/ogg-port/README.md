@@ -5,7 +5,7 @@ This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES]
 
 ## General modularity tests
 
-[The CM and Hecke scan](../../notes/2026-12-16-cm-scan.md) proves the subgroup dimension formula and the sufficient score inequality in [CheckScanPerDelta](CheckScanPerDelta.lean). [CheckScanCriterion](CheckScanCriterion.lean) uses the simultaneous kernels at inert primes through 60. For the direct alternative, [CheckScanInertTransfer](CheckScanInertTransfer.lean) supplies prime and trace witnesses, including oldforms at 23. The [joint application](../gonality/SectionSevenModularity.lean) covers every X₀ above 200 and all signed subgroups above 1440.
+[The joint application](../../notes/2026-12-16-all-large-levels.md) gives modularity and the full automorphism order at **every level above 200 for every signed subgroup**. [CheckDeltaWeight](CheckDeltaWeight.lean) combines the genus inequality with the sum of character scores. [CheckDeltaUnits](CheckDeltaUnits.lean) sharpens the bounds at discriminants −3 and −4. [CheckDeltaSeventy](CheckDeltaSeventy.lean) and [CheckDeltaOdd](CheckDeltaOdd.lean) supply inert-prime witnesses at 23 and 11. For §8 see the [earlier CM and Hecke scan](../../notes/2026-12-16-cm-scan.md) and [CheckScanCriterion](CheckScanCriterion.lean).
 
 [Proposition 4.1 and the §5 criterion](../../notes/2026-12-16-positive-adjoints.md) are proved. Import [CheckPositiveCriterion](CheckPositiveCriterion.lean) for all three tests. [CheckPositiveProposition](CheckPositiveProposition.lean) contains the identity for every prescribed Galois lift.
 

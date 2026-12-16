@@ -6,9 +6,9 @@
 
 ## Start here
 
-[The joint proof](notes/2026-12-16-cm-scan.md) now covers all X₀ above 200, all signed subgroups above 1440 and at least 673 small-level pairs. Only proper subgroups at [31 levels](notes/2026-12-16-cm-scan.md#the-remaining-subgroup-calculations) remain above 200. For new calculations use the character score sum in `CheckScanPerDelta` or the stable kernels and trace comparison in `CheckScanCriterion`. Import `SectionSevenModularity` in the joint environment for the actual modularity conclusions.
+[Every signed subgroup above 200](notes/2026-12-16-all-large-levels.md) is settled, including 1080, 1440 and the other 29 outstanding levels. Import `SectionSevenModularity` in the joint environment. Use `Paper60.OggPort.modular_above200_all` for modularity and `theorem11_iff_residual` to reduce Theorem 1.1 to levels 13–200. The residual test leaves **at most 771** pairs before taking account of the separate classifications.
 
-The independent Opus queue after level 56 starts with level 60 and Table 1 index 29. Check for newer work under `Paper60/OpusBases/After56/` on the Opus branch before claiming small models. This checkout includes the Opus work through `1709afb`.
+Keep the Opus work on small models and ordinary levels separate. This checkout includes the integration through `1709afb`. Check the Opus branch `claude/paper60-x0-42` and `Paper60/OpusBases/After56/` for later work before assigning any of those cases.
 
 [All three parts of Proposition 4.1 and the §5 modularity criterion](notes/2026-12-16-positive-adjoints.md) are proved. Import `CheckPositiveCriterion` for `Paper60.OggPort.proposition41b_arithmetic`, `proposition41`, `modular_of_norm_difference` and `modularityCriterion`. For part (b) supply the strict difference of the two classical sums. No matrix or adjoint hypotheses remain.
 
@@ -99,17 +99,19 @@ For an independent target use the [remaining indices](notes/2026-12-16-x0-42-56-
 | Assignment | First deliverable | Where to work |
 |---|---|---|
 | **CM comparison** | Apply the checked coefficients and dimensions to the remaining §8 cases. Coordinate the identification with the Jacobian before starting that comparison. | [Proposition 6.3](companions/ogg-port/CheckRibetComplete.lean) and [proof map](notes/2026-12-15-ordinary.md) |
-| **Large levels** | Certify the character scores and subgroup genera starting at 1080 and 1440. Only proper subgroups on the [31-level list](notes/2026-12-16-cm-scan.md#the-remaining-subgroup-calculations) remain. | [Subgroup test](companions/ogg-port/CheckScanPerDelta.lean) and [joint results](companions/gonality/SectionSevenModularity.lean) |
+| **Small-level scan** | Start with the numerical alternatives missing the CM bound. Reuse `Scan.twice_by` at discriminants −3 and −4. Count new pairs disjointly from the 673 full tests. | [Proof map](notes/2026-12-16-all-large-levels.md) and [residual count](companions/gonality/SectionEightResidual.lean) |
 | **Galois and geometric comparisons** | Apply the combined criterion to the §8 certificates. Both parts of Lemma 3.1 and all of Proposition 4.1 are proved. | [Next proofs](notes/2026-12-16-positive-adjoints.md#next-work) and [status](STATUS.md) |
 | **Further small levels and assembly** | Resolve 20 ordinary cases, 13 Table 1 orders and 11 Table 2 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Current inventory](notes/2026-12-16-x0-42-56-integration.md#remaining-cases) and [theorem status](STATUS.md) |
 
-Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the uniform CM estimate. Of the latter, 27 levels now have an unconditional proof for every signed subgroup. The §8 counts of 979 numerical alternatives, 673 modularity conclusions and the manuscript's 1,362 full criteria refer to distinct tests. Coordinate shared model and Jacobian comparisons with the Ogg team.
+Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the uniform CM estimate. All 58 are covered by 17 original character bounds, 13 sharper bounds and 28 common inert-prime arguments. The §8 counts of 979 numerical alternatives, 673 modularity conclusions and the manuscript’s 1,362 full criteria refer to distinct tests. Coordinate shared model and Jacobian comparisons with the Ogg team.
 
 ## Remaining effort
 
-The [updated estimate](notes/2026-12-16-cm-scan.md#planning-estimate) is **$210–290 before Ogg** and **$385–525 overall** in historical API dollars. It assumes reusable exports for the deferred comparisons.
+The [estimate at `ef6ab78`](notes/2026-12-16-cm-scan.md#planning-estimate) was **$210–290 before Ogg** and **$385–525 overall** in historical API dollars. It predates the completion of the 31 levels and assumes reusable exports for the deferred comparisons.
 
 ## Verification and handback
+
+* [All large levels](notes/2026-12-16-all-large-levels.md#verification) passed 1,546 ordinary companion reports and 1,331 joint reports, including 41 at the joint root. The audits overlap. The new proofs and revised joint root also passed separate kernel replay.
 
 * The [CM and Hecke scans](notes/2026-12-16-cm-scan.md#verification) passed 1,486 ordinary companion reports and 1,168 joint reports. These audits overlap. The main project has no new imports for this step.
 * [The positive pairing and the combined criterion](notes/2026-12-16-positive-adjoints.md#verification) passed 1,346 reports in 352 companion modules. All 19 new modules passed kernel replay.

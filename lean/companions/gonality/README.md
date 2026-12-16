@@ -23,7 +23,7 @@ The point-count estimate misses exactly the eight index-one levels 510, 540, 570
 
 [`Paper60.GonalityBridge.sectionSeven_complete`](SectionSeven.lean) proves the strict gonality or trace alternative for **every** signed subgroup at every level above 200. The prime is good and may differ from ℓ. For full diamond quotients the [first 42 certificates](../../Paper60/SectionSeven/ResidualTrace.lean), [next 25](../../certificates/extra/README.md) and [last 40 quaternionic theta certificates](../../Paper60/SectionSeven/Brandt/Coverage.lean) exhaust the earlier list of 107 levels up to 500. The scan in Remark 7.3 above 500 is separate.
 
-The CM condition of Proposition 4.1(a,c) is separate. At squarefree X₀ levels above 200, `squarefree_X0_numerical_complete` gives both inequalities unconditionally. For general signed Δ above 200, `numerical_complete_of_ribetModulus` supplies both outside the 58 levels of Proposition 6.9 under the [RibetModulus hypothesis](../../Paper60/SectionSeven/Ribet.lean). The [separate FLT proof](../ogg-port/CheckRibetVanishing.lean) covers every subgroup at levels supported on primes congruent to 1 modulo 4. Applying the geometric correspondence criterion remains open.
+The CM condition of Proposition 4.1(a,c) is separate from the standalone gonality proof. For general signed Δ above 200, `numerical_complete_of_ribetModulus` supplies both inequalities outside the 58 levels of Proposition 6.9 under the [RibetModulus hypothesis](../../Paper60/SectionSeven/Ribet.lean). The joint FLT proof below removes this hypothesis and handles all 58 levels.
 
 ## Small levels
 
@@ -60,4 +60,4 @@ For an existing built checkout at these pins, run just the last command with the
 
 ## Applying the estimates to automorphisms
 
-[SectionSevenModularity](SectionSevenModularity.lean) combines the point count and the strict trace formula with the FLT comparison. It proves modularity for every X₀ above 200 and for every signed subgroup above 1440. Proper signed subgroups at 31 levels remain. [SectionScanOrdinary](SectionScanOrdinary.lean) proves Proposition 7.1(c) and [SectionScanModularity](SectionScanModularity.lean) proves modularity at no fewer than 673 eligible small-level pairs. See [the proof map and replay instructions](../../notes/2026-12-16-cm-scan.md#verification). The standard gonality audit stays independent of FLT.
+[SectionSevenModularity](SectionSevenModularity.lean) imports [the full criterion above 200](SectionSevenAll.lean), [the order formulas and reduction of Theorem 1.1](SectionSevenReduction.lean) and [the §8 bound of 771 remaining pairs](SectionEightResidual.lean). Every signed subgroup is covered above 200 in both models. See [proof map and replay instructions](../../notes/2026-12-16-all-large-levels.md#verification). The standalone gonality audit stays independent of FLT.

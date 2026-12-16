@@ -1,4 +1,6 @@
 import SectionSeven
+import SectionEightResidual
+import CheckDeltaMargin
 import SectionScanOrdinary
 import CheckScanInertTransfer
 import CheckScanCriterion
@@ -9,9 +11,9 @@ import CheckSquarefreeGonality
 
 /-! # From the numerical estimates of §7 to modularity
 
-The strict trace branch uses the finite-intersection theorem. Every
-signed subgroup is covered above 200 outside a list of 31 levels. The
-ordinary quotient X₀ is covered for all levels above 200.
+The strict trace branch uses the finite-intersection theorem. The imported
+subgroup estimates cover all 31 levels left by the preliminary sieve,
+so every signed subgroup is covered above 200 in both models.
 -/
 
 set_option autoImplicit false
@@ -260,7 +262,7 @@ theorem xZero_modular_above200 (hn : 200 < N) : Scan.both N H₀ := by
   · exact ⟨(modular_above200_both H₀ (Subgroup.mem_top _) hn hm IsAlgClosed.lift).1,
       modular_above200 H₀ (Subgroup.mem_top _) hn hm⟩
 
-/-- Only proper signed subgroups at these levels require further work. -/
+/-- The preliminary sieve left these 31 levels. All are covered by `modular_above200_all`. -/
 def remainingIntermediate : List ℕ :=
   exactLevels.filter fun n => n ∉ [243, 256, 512, 1024] ∧ n ∉ Scan.additionalLevels
 
@@ -290,6 +292,23 @@ theorem modular_above1440 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 1440 < N) : Scan
   refine modular_above200_except_intermediate Δ hs (by omega) (.inl fun h => ?_)
   exact hn.not_ge (of_decide_eq_true (List.all_eq_true.mp remainingIntermediate_spec.2.2 _ h))
 
+#print axioms Paper60.OggPort.Scan.bounds_1080
+#print axioms Paper60.OggPort.Scan.bounds_1440
+#print axioms Paper60.OggPort.Scan.partition_checked
+#print axioms Paper60.OggPort.Scan.perDelta_scores
+#print axioms Paper60.OggPort.Scan.cm_units
+#print axioms Paper60.OggPort.Scan.common_witness
+#print axioms Paper60.OggPort.Scan.further_witness
+#print axioms Paper60.OggPort.Scan.proposition71
+#print axioms Paper60.OggPort.Scan.both_of_full
+#print axioms Paper60.OggPort.modular_above200_all
+#print axioms Paper60.OggPort.analytic_order_above200
+#print axioms Paper60.OggPort.fourier_order_above200
+#print axioms Paper60.OggPort.theorem11_iff_small
+#print axioms Paper60.OggPort.theorem11_iff_residual
+#print axioms Paper60.OggPort.Scan.small_test_count
+#print axioms Paper60.OggPort.Scan.small_positive_count
+#print axioms Paper60.OggPort.Scan.residual_count_le
 #print axioms Paper60.OggPort.modular_above1440
 #print axioms Paper60.OggPort.xZero_modular_above200
 #print axioms Paper60.OggPort.remainingIntermediate_spec
