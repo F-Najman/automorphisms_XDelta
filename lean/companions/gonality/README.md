@@ -57,3 +57,7 @@ python3 companions/gonality/verify-full.py ../../formalization_papers/gonality-d
 ```
 
 For an existing built checkout at these pins, run just the last command with the actual path. It rebuilds the companion modules and checks every axiom report in [Audit.lean](Audit.lean).
+
+## Applying the estimates to automorphisms
+
+[SectionSevenModularity](SectionSevenModularity.lean) combines the point count with the FLT comparison for squarefree X₀. It also states the precise remaining hypotheses in the general case. Use the [joint replay instructions](../../notes/2026-12-16-hecke-geometry.md#replay) after the two standalone builds. The standard gonality audit stays independent of FLT.

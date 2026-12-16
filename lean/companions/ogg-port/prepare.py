@@ -68,6 +68,7 @@ def main():
     ribet_patch = Path(__file__).with_name("flt-ribet-lean-4.37.patch")
 
     specialization_patch = Path(__file__).with_name("flt-specialization-lean-4.37.patch")
+    nebentypus_patch = Path(__file__).with_name("flt-nebentypus-lean-4.37.patch")
     special_tate_patch = Path(__file__).with_name("flt-special-tate-lean-4.37.patch")
 
     def applied(patch):
@@ -97,6 +98,8 @@ def main():
         subprocess.run(["git", "-C", str(flt), "apply", str(specialization_patch)], check=True)
     if not applied(special_tate_patch):
         subprocess.run(["git", "-C", str(flt), "apply", str(special_tate_patch)], check=True)
+    if not applied(nebentypus_patch):
+        subprocess.run(["git", "-C", str(flt), "apply", str(nebentypus_patch)], check=True)
 
 
 if __name__ == "__main__":

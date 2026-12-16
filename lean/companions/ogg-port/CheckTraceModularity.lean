@@ -61,6 +61,25 @@ def FiniteHeckeIntersectionFormula : Prop :=
 
 variable (τ : k →+* ℂ)
 
+/-- The finite intersection formula gives an infinite set for the specified pair,
+so that the target of the correspondence remains fixed. -/
+theorem infinite_of_large_mixed_trace
+    (hint : FiniteHeckeIntersectionFormula N Δ p k ℓ hg ι)
+    {u v : Aut} {a b : Ga} (hu : AnalyticAutDescends N Δ ι u a)
+    (hv : AnalyticAutDescends N Δ ι v b)
+    (hb : 4 * ((ℓ : ℝ) + 1)^2 < (τ (mix a b)).re) :
+    {P : X | ∃ Q, Q ∈ (pt P).support ∧ v Q ∈ (pt (u P)).support}.Infinite := by
+  intro h
+  obtain ⟨m, _, hm⟩ := hint u v a b hu hv h
+  let n := ∑ P ∈ h.toFinset, m P
+  have he := congrArg (fun z => (τ z).re) hm
+  change (τ (mix a b + 2 * (n : k))).re = (τ (4 * ((ℓ : k) + 1)^2)).re at he
+  simp only [map_add, map_mul, map_natCast, map_ofNat, pow_two, Complex.add_re,
+    Complex.add_im, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat,
+    Complex.natCast_re, Complex.natCast_im, Complex.one_re, Complex.one_im,
+    zero_mul, mul_zero, sub_zero, add_zero, map_one] at he
+  linarith [show (0 : ℝ) ≤ n by positivity]
+
 theorem analyticAut_modular_of_large_mixed_trace (hsign : (-1 : (ZMod N)ˣ) ∈ Δ)
     (hgen : 2 ≤ Analytic.genus Γ)
     (hint : FiniteHeckeIntersectionFormula N Δ p k ℓ hg ι)
@@ -71,16 +90,7 @@ theorem analyticAut_modular_of_large_mixed_trace (hsign : (-1 : (ZMod N)ˣ) ∈ 
   obtain ⟨a, hu, _⟩ := existsUnique_arithmeticAutDescends N Δ ι hgen u
   obtain ⟨b, hb⟩ := hbig a
   obtain ⟨v, hv⟩ := exists_analyticAutDescends N Δ ι b
-  refine ⟨v, fun h => ?_⟩
-  obtain ⟨m, _, hm⟩ := hint u v a b hu hv h
-  let n := ∑ P ∈ h.toFinset, m P
-  have he := congrArg (fun z => (τ z).re) hm
-  change (τ (mix a b + 2 * (n : k))).re = (τ (4 * ((ℓ : k) + 1)^2)).re at he
-  simp only [map_add, map_mul, map_natCast, map_ofNat, pow_two, Complex.add_re,
-    Complex.add_im, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat,
-    Complex.natCast_re, Complex.natCast_im, Complex.one_re, Complex.one_im,
-    zero_mul, mul_zero, sub_zero, add_zero, map_one] at he
-  linarith [show (0 : ℝ) ≤ n by positivity]
+  exact ⟨v, infinite_of_large_mixed_trace N Δ p k ℓ hg ι τ hint hu hv hb⟩
 
 variable [IsAlgClosed k]
 variable {I C : Type*} [Fintype I] [DecidableEq I] {V : I → Type*}
@@ -131,6 +141,7 @@ theorem analyticAut_modular_of_tate_trace_difference
   exact lt_of_lt_of_le (by linarith)
     (mixedHeckeTrace_bound τ ρ htr E B T _ _ _ _ hid hproj hT (hu a) (hu (conj s a)) he)
 
+#print axioms infinite_of_large_mixed_trace
 #print axioms analyticAut_modular_of_large_mixed_trace
 #print axioms analyticAut_modular_of_tate_trace
 #print axioms analyticAut_modular_of_tate_trace_difference

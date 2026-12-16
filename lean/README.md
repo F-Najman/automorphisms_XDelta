@@ -4,6 +4,7 @@ This is the Lean development for Filip Najman's *Automorphisms of the modular cu
 
 - [Start here for the next assignment, costs and replay checks](HANDOFF.md)
 - [Exact orders at 98, 128 and 162, five descents and bounds on every table entry](notes/2026-12-16-opus-integration.md) · [Current estimate](notes/2026-12-16-opus-integration.md#planning-estimate)
+- [General modularity criteria and the joint squarefree X₀ exclusion](notes/2026-12-16-hecke-geometry.md)
 - [General Galois and geometric arguments in §§3–5](notes/2026-12-16-general-galois.md)
 - [Section 8(a), full orders at 64 and 144, and three Table 1 covers](Paper60/X0Batch/README.md)
 - [Levels 45, 48, 72 and 96, with 26 Table 1 orders](notes/2026-12-15-table1-integration.md)
@@ -49,6 +50,8 @@ git clone https://github.com/anthropics/fermats-last-theorem.git ../../flt-paper
 git -C ../../flt-paper60 checkout --detach 6e837e75355538c7f80bab5b956861e86c4eacc2
 bash companions/ogg-port/replay.sh ../../flt-paper60
 ```
+
+To combine this build with the full Paper 63 gonality theorem, use the [separate joint replay](notes/2026-12-16-hecke-geometry.md#replay).
 
 Set `PAPER60_FLT_JOBS` to choose parallelism for the FLT dependency replay. See the [companion README](companions/ogg-port/README.md#replay) for build output locations and the boundary of the verified claims.
 

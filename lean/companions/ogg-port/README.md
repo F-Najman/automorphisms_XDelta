@@ -3,6 +3,10 @@
 
 This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2). The build uses Paper 60’s Lean 4.37.0-rc1 and Mathlib `31ce06eaadf4`. The FLT release uses Lean 4.33.1. The compatibility patches apply to a separate FLT checkout and preserve the statements of the exported theorems below. They also update FLT’s scoped-attribute utility for Lean 4.37’s environment logging API.
 
+## General modularity tests
+
+[The joint proof map](../../notes/2026-12-16-hecke-geometry.md) describes the two remaining comparisons in the large-level argument and the [joint replay](replay-joint.sh). Use [the tests for one Frobenius](CheckAllLevelsCriterion.lean) to prove modularity and [the all-lift theorems](CheckAllLevelsLifts.lean) for the full marked identities. [The trace formulas](CheckFullNormStrong.lean) count all degeneracy copies. [The common component](CheckCorrespondenceWeights.lean) gives equality with all local multiplicities.
+
 ## Arithmetic automorphisms and the two tables
 
 [The integration note](../../notes/2026-12-16-opus-integration.md) records the current scope. [Order lists on the Fourier fields](CheckOpusFourBounds.lean) give 26 singleton orders in Table 1 and 10 in Table 2. [Full orders](CheckOpusFourOrders.lean) include the ordinary X₀(128) and Table 2 indices 5 and 15. [Hecke separation](CheckOpusFourHecke.lean) gives centrality and descent in rows 15, 18, 28, 29 and 38. [Unique restriction](CheckOpusFourDescent.lean) holds on their Fourier fields. The [four remaining Hecke packages](CheckOpusFourRemaining.lean) still require cusp-space identities.
@@ -117,7 +121,7 @@ At squarefree ambient level the geometric comparisons give simultaneous Galois, 
 Run `bash companions/ogg-port/replay.sh PATH_TO_FLT` from the Lean project. `PATH_TO_FLT`
 should be a dedicated checkout pinned to FLT `6e837e75355538c7f80bab5b956861e86c4eacc2`.
 See the [checkout and command](../../README.md#flt-companion). The runner builds Paper 60 and the
-Tau Ceti modules imported by the companion, applies the nine local FLT patches, and checks
+Tau Ceti modules imported by the companion, applies the ten local FLT patches including the [Γ₁ quotient patch](flt-nebentypus-lean-4.37.patch), and checks
 the companion modules in dependency order. The [arithmetic oldforms patch](flt-arithmetic-oldforms-lean-4.37.patch)
 updates the pinned Chebotarev, Tate continuity and degeneracy dependencies for Lean 4.37. A checked copy of the Paper 63 divisor rigidity lemma
 supplies the Hecke companion input.
@@ -137,6 +141,6 @@ Use the [tested import list](../../notes/2026-12-15-ordinary.md#combining-import
 
 ## Remaining comparisons
 
-Beyond squarefree X₀, [the construction](CheckGeneralDescent.lean) gives `NonCMJacobianRealization` from ordinary irreducibility and conductor control between packets without quadratic self-twists. Ordinary irreducibility is available for X₀ at all levels with auxiliary prime away from N. [Quadratic self-twists](CheckSelfTwistComparison.lean) are equivalent to classical Dirichlet self-twists of irreducible packets. Paper 60’s local conductor theorem gives the bound from `HasLocalNewformTwistRealization`, which supplies compatible Weil–Deligne realizations and identifies their conductor exponents with the original and twisted primitive levels. [Local conductor input](../../Paper60/SectionThreeNewformConductors.lean) To apply condition (CM), identify the self-twist count with the cusp-space count of CM forms including old copies. The trace branches also require the geometric inputs in [CheckTraceModularity](CheckTraceModularity.lean). [Input structure](CheckCorollary34.lean)
+Beyond squarefree X₀, [the construction](CheckGeneralDescent.lean) gives `NonCMJacobianRealization` from ordinary irreducibility and conductor control between packets without quadratic self-twists. [Ordinary irreducibility](CheckNebentypusIrreducibility.lean) is available at every intermediate level with auxiliary prime away from N. [Quadratic self-twists](CheckSelfTwistComparison.lean) are equivalent to classical Dirichlet self-twists of irreducible packets. Paper 60’s local conductor theorem gives the bound from `HasLocalNewformTwistRealization`, which supplies compatible Weil–Deligne realizations and identifies their conductor exponents with the original and twisted primitive levels. [Local conductor input](../../Paper60/SectionThreeNewformConductors.lean) The count for imaginary twists [equals the cusp-space CM dimension](CheckPacketCMBasis.lean) including old copies. For the full count and [the classical sums](CheckClassicalCMTrace.lean), prove [exclusion of real quadratic self-twists](CheckPacketCMCount.lean). The trace branches also require the geometric inputs in [CheckTraceModularity](CheckTraceModularity.lean). [Input structure](CheckCorollary34.lean)
 
 A global equivariant comparison of the Fricke-twisted Fourier curve with the marked moduli model, and a global identification of the marked weighted Hecke correspondence, also remain open. The checked specialization acts on the function fields and on valuation-ring points. Extension of automorphisms as morphisms of integral schemes is a separate question.

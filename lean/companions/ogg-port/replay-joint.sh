@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Run after the ordinary FLT and gonality builds. Keep the two original builds intact.
+set -euo pipefail
+if [[ $# -ne 2 ]]; then
+  echo "Usage: $0 PREPARED_FLT_CHECKOUT BUILT_PAPER63_CHECKOUT" >&2
+  exit 2
+fi
+port=$(cd "$(dirname "$0")" && pwd)
+flt=$(cd "$1" && pwd)
+paper63=$(cd "$2" && pwd)
+joint="$flt/.lake/paper60-joint"
+cache=${OGG_PORT_OLEAN_DIR:-"$flt/.lake/paper60-flt/lib/lean"}
+ulimit -s 262144
+cd "$flt"
+if [[ $(git rev-parse HEAD) != 6e837e75355538c7f80bab5b956861e86c4eacc2 ]]; then
+  echo "Use the pinned FLT checkout from replay.sh." >&2
+  exit 1
+fi
+git apply --reverse --check "$port/flt-nebentypus-lean-4.37.patch"
+mapfile -t roots < <(awk '/^import (Definitions|Theorems|P2M)\./ {print $2}' "$port"/Check*.lean | sort -u)
+python3 -B "$port/prepare_joint.py" "$joint" "$cache" "${roots[@]}"
+export OGG_PORT_OLEAN_DIR="$joint/lib/lean"
+export OGG_PORT_LOG_DIR="$joint/logs"
+paths=$(lake env python3 -c 'import os
+print(os.pathsep.join(map(os.path.abspath, os.environ["LEAN_PATH"].split(os.pathsep))))')
+(
+  cd "$joint/src"
+  export LEAN_PATH="$OGG_PORT_OLEAN_DIR:$paths"
+  python3 "$port/build_slice.py" -j "${PAPER60_FLT_JOBS:-8}" "${roots[@]}"
+)
+cd "$port/../.."
+python3 companions/gonality/verify-full.py "$paper63" --joint "$OGG_PORT_OLEAN_DIR"

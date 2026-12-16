@@ -1,0 +1,184 @@
+import SectionSeven
+import CheckPacketCMCount
+import CheckFourierForget
+import CheckSquarefreeGonality
+
+/-! # From the numerical estimates of §7 to modularity
+
+This module uses both companion builds. For squarefree X₀ at levels above
+438 other than 510 and 570, the point count suffices. No comparison
+hypotheses are needed in that theorem. The general result below isolates
+the remaining inputs to the two branches.
+-/
+
+set_option autoImplicit false
+set_option quotPrecheck false
+set_option maxHeartbeats 2600000
+set_option backward.isDefEq.respectTransparency.types false
+
+namespace Paper60.OggPort
+
+open AlgebraicCurve ModularCurve Paper60.OggHecke
+open Paper60.Hecke Paper60.GonalityBridge Paper60.Levels Paper60.SectionSeven
+open Paper60.CharacterHeckeWork.ResidualTraceAssembly
+open TauCeti TauCeti.AlgebraicGeometry TauCeti.RiemannSurface
+
+noncomputable section
+
+local notation "ℚbar" => AlgebraicClosure ℚ
+variable {N : ℕ} [NeZero N] (Δ : Subgroup (ZMod N)ˣ)
+local notation "H₀" => (⊤ : Subgroup (ZMod N)ˣ)
+local notation "Γ₀" => gammaDelta N H₀
+local notation "Fa₀" => xHFunctionFieldBar N H₀
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 0 in
+private theorem small_tail :
+    ((List.range' 439 62).filter fun n => decide (¬ pointCountBound n 1)) =
+      [444, 450, 480] := by decide +kernel
+
+omit [NeZero N] in
+/-- Only two squarefree levels in this range fail the point-count test. -/
+theorem squarefreeTop_pointCount_above438 (hN : Squarefree N) (hn : 438 < N)
+    (h510 : N ≠ 510) (h570 : N ≠ 570) : pointCountBound N 1 := by
+  have h4 : ¬ 4 ∣ N := Nat.squarefree_iff_prime_squarefree.mp hN 2 (by decide)
+  have h9 : ¬ 9 ∣ N := Nat.squarefree_iff_prime_squarefree.mp hN 3 (by decide)
+  have h25 : ¬ 25 ∣ N := Nat.squarefree_iff_prime_squarefree.mp hN 5 (by decide)
+  by_contra hb
+  by_cases hn' : 500 < N
+  · have hm := (largeLevelExceptions_iff hn').mp hb
+    simp [largeTraceLevels] at hm
+    omega
+  have hm : N ∈ (List.range' 439 62).filter (fun n => decide (¬ pointCountBound n 1)) :=
+    List.mem_filter.mpr ⟨List.mem_range'_1.mpr ⟨by omega, by omega⟩, decide_eq_true hb⟩
+  rw [small_tail] at hm
+  simp at hm
+  omega
+
+/-- The point count alone gives the strict gonality bound needed in §5. -/
+theorem squarefreeTop_modular_of_pointCount (hN : Squarefree N) (hpt : pointCountBound N 1)
+    (ι : ℚbar →ₐ[ℚ] ℂ) :
+    (∀ u : Analytic.Aut Γ₀, Analytic.IsModular u) ∧
+    (∀ a : Fa₀ ≃ₐ[ℚbar] Fa₀, IsFourierModular N H₀ ι a) := by
+  have hgon := strict_gammaDelta_of_pointCount (N := N) ⊤ (Subgroup.mem_top _) (by simpa using hpt)
+  obtain ⟨hp, hg⟩ := leastMissingPrime_spec (NeZero.ne N)
+  let : Fact (leastMissingPrime N).Prime := ⟨hp⟩
+  exact ⟨squarefreeTop_modular_of_gonality N _ hN hg hgon,
+    squarefreeTop_fourier_modular_of_gonality N _ hN hg hgon ι⟩
+
+/-- Unconditional exclusion on the compact curve and arithmetic Fourier
+field. The two excluded levels are exceptions to the estimate only. -/
+theorem squarefreeTop_modular_above438 (hN : Squarefree N) (hn : 438 < N)
+    (h510 : N ≠ 510) (h570 : N ≠ 570) (ι : ℚbar →ₐ[ℚ] ℂ) :
+    (∀ u : Analytic.Aut Γ₀, Analytic.IsModular u) ∧
+    (∀ a : Fa₀ ≃ₐ[ℚbar] Fa₀, IsFourierModular N H₀ ι a) :=
+  squarefreeTop_modular_of_pointCount hN (squarefreeTop_pointCount_above438 hN hn h510 h570) ι
+
+/-- All smaller squarefree levels in the range of §§7–8 passing the same test. -/
+def squarefreeTopSmall : List ℕ :=
+  [231, 255, 273, 285, 286, 290, 291, 303, 305, 309, 310, 321, 322, 326, 327, 329,
+   334, 335, 339, 341, 345, 346, 355, 357, 358, 362, 365, 367, 370, 371, 373, 374,
+   377, 379, 381, 382, 383, 385, 386, 389, 391, 393, 394, 395, 397, 398, 399, 401,
+   403, 406, 407, 409, 410, 411, 413, 415, 417, 418, 419, 421, 422, 427, 429, 430,
+   431, 433, 434, 435, 437]
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 8000 in
+theorem squarefreeTopSmall_exact :
+    (List.range' 13 426).filter (fun n => decide (pointCountBound n 1 ∧ Squarefree n)) =
+      squarefreeTopSmall ∧ squarefreeTopSmall.length = 69 ∧ squarefreeTopSmall.Nodup := by
+  decide +kernel
+
+theorem squarefreeTop_modular_small (hm : N ∈ squarefreeTopSmall) (ι : ℚbar →ₐ[ℚ] ℂ) :
+    (∀ u : Analytic.Aut Γ₀, Analytic.IsModular u) ∧
+    (∀ a : Fa₀ ≃ₐ[ℚbar] Fa₀, IsFourierModular N H₀ ι a) := by
+  rw [← squarefreeTopSmall_exact.1] at hm
+  obtain ⟨hpt, hN⟩ := of_decide_eq_true (List.mem_filter.mp hm).2
+  exact squarefreeTop_modular_of_pointCount hN hpt ι
+
+local notation "Fa" => xHFunctionFieldBar N Δ
+
+/-- At squarefree X₀ every level above 200 reduces to the geometric
+intersection formula at those primes where gonality is insufficient. -/
+theorem squarefreeTop_modular_above200 (hN : Squarefree N) (hn : 200 < N)
+    (ι : ℚbar →ₐ[ℚ] ℂ) (hint : StrictTraceIntersection (N := N) ⊤ ι) :
+    ∀ a : Fa₀ ≃ₐ[ℚbar] Fa₀, IsFourierModular N H₀ ι a := by
+  obtain ⟨hb, ℓ, hℓ, hg, halt⟩ := squarefree_X0_numerical_complete hn hN
+  let : Fact ℓ.Prime := ⟨hℓ⟩
+  have he : Analytic.genus Γ₀ = Analytic.genus (CongruenceSubgroup.Gamma0 N) := by
+    congr 1
+    exact gammaDelta_top_eq N
+  exact modular_of_numerical_alternative H₀ (Subgroup.mem_top _) ι
+    (squarefreeTop_twistBound_zero hN) (by omega) ℓ hg halt (fun _ => hint)
+
+/-- At general signed levels there are two remaining comparisons.
+The CM inequality and the good-prime alternative both come from §7. -/
+theorem modular_above200 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N)
+    (hex : N ∉ exactLevels) (ι : ℚbar →ₐ[ℚ] ℂ)
+    (hcount : PacketCMUpperBound Δ) (hint : StrictTraceIntersection Δ ι) :
+    ∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a := by
+  obtain ⟨ℓ, hℓ, hg, halt⟩ := sectionSeven_complete Δ hs hn
+  let : Fact ℓ.Prime := ⟨hℓ⟩
+  exact modular_of_numerical_alternative Δ hs ι hcount (Ribet.sectionSeven N hn hex Δ hs)
+    ℓ hg halt (fun _ => hint)
+
+/-- No intersection formula is needed for a level and index passing
+the point-count test. -/
+theorem modular_above200_of_pointCount (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N)
+    (hex : N ∉ exactLevels) (ι : ℚbar →ₐ[ℚ] ℂ)
+    (hcount : PacketCMUpperBound Δ) (hpt : pointCountBound N Δ.index) :
+    ∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a := by
+  obtain ⟨hp, hg⟩ := leastMissingPrime_spec (NeZero.ne N)
+  let : Fact (leastMissingPrime N).Prime := ⟨hp⟩
+  have hgon := strict_gammaDelta_of_pointCount Δ hs hpt
+  exact modular_of_numerical_alternative Δ hs ι hcount (Ribet.sectionSeven N hn hex Δ hs)
+    _ hg (.inl hgon) (fun h => (h hgon).elim)
+
+theorem xOne_modular_above200 (hn : 200 < N) (hex : N ∉ exactLevels)
+    (ι : ℚbar →ₐ[ℚ] ℂ) (hcount : PacketCMUpperBound (NormalizerLean.pmOne N)) :
+    ∀ a : xHFunctionFieldBar N (NormalizerLean.pmOne N) ≃ₐ[ℚbar]
+      xHFunctionFieldBar N (NormalizerLean.pmOne N),
+        IsFourierModular N (NormalizerLean.pmOne N) ι a :=
+  modular_above200_of_pointCount _ (Subgroup.mem_zpowers _) hn hex ι hcount
+    (x1PointCount_above_60 (by omega))
+
+/-- The signed intermediate curve. Both realizations have only modular
+automorphisms once real self-twists are excluded. The finite-intersection
+comparison is required only when the point count fails. -/
+theorem modular_above200_of_excludeRealTwists (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
+    (hn : 200 < N) (hex : N ∉ exactLevels) (ι : ℚbar →ₐ[ℚ] ℂ)
+    (hreal : ExcludeRealTwists Δ)
+    (hint : ¬ pointCountBound N Δ.index → StrictTraceIntersection Δ ι) :
+    (∀ u : Analytic.Aut (gammaDelta N Δ), Analytic.IsModular u) ∧
+      (∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a) := by
+  have hc := packetCMUpperBound_of_excludeRealTwists hreal
+  have hf : ∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a := by
+    by_cases hpt : pointCountBound N Δ.index
+    · exact modular_above200_of_pointCount Δ hs hn hex ι hc hpt
+    · exact modular_above200 Δ hs hn hex ι hc (hint hpt)
+  have hg := Ribet.sectionSeven N hn hex Δ hs
+  exact ⟨(fourier_all_modular_iff N Δ ι (by omega)).mp hf, hf⟩
+
+/-- At X₁, only the real quadratic case remains for these levels. -/
+theorem xOne_analytic_modular_above200 (hn : 200 < N) (hex : N ∉ exactLevels)
+    (hreal : ExcludeRealTwists (NormalizerLean.pmOne N)) :
+    ∀ u : Analytic.Aut (gammaDelta N (NormalizerLean.pmOne N)), Analytic.IsModular u := by
+  have hpt : pointCountBound N (NormalizerLean.pmOne N).index :=
+    x1PointCount_above_60 (by omega)
+  exact (modular_above200_of_excludeRealTwists _ (Subgroup.mem_zpowers _)
+    hn hex IsAlgClosed.lift hreal (fun h => (h hpt).elim)).1
+
+#print axioms Paper60.OggPort.modular_above200_of_excludeRealTwists
+#print axioms Paper60.OggPort.xOne_analytic_modular_above200
+#print axioms Paper60.OggPort.squarefreeTop_pointCount_above438
+#print axioms Paper60.OggPort.squarefreeTop_modular_of_pointCount
+#print axioms Paper60.OggPort.squarefreeTopSmall_exact
+#print axioms Paper60.OggPort.squarefreeTop_modular_small
+#print axioms Paper60.OggPort.squarefreeTop_modular_above438
+#print axioms Paper60.OggPort.squarefreeTop_modular_above200
+#print axioms Paper60.OggPort.modular_above200
+#print axioms Paper60.OggPort.modular_above200_of_pointCount
+#print axioms Paper60.OggPort.xOne_modular_above200
+
+end
+end Paper60.OggPort

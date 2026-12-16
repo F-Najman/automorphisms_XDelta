@@ -1,6 +1,5 @@
 import HeckeFibres
-import TauCeti.Analysis.Complex.RiemannSurface.FiberMultiset
-import TauCeti.RingTheory.Polynomial.Vieta
+import CheckFiberThreshold
 
 /-! # Irreducibility of a finite holomorphic correspondence
 
@@ -63,12 +62,23 @@ private theorem separating_coordinate (x : X) (F : Set X) (hF : F.Finite) :
     · rw [show g t = v from ite_eq_right htU] at ht
       exact (hne ht.symm).elim
 
+private theorem count_map_separating {X : Type*} [DecidableEq X] (g : X → ℂ) (v : ℂ) (x : X)
+    (hg : ∀ t, g t = v ↔ t = x) (S : Multiset X) : (S.map g).count v = S.count x := by
+  induction S using Multiset.induction_on with
+  | empty => simp
+  | cons y S ih =>
+    rw [Multiset.map_cons, Multiset.count_cons, Multiset.count_cons, ih]
+    by_cases h : y = x
+    · simp [h, (hg x).mpr rfl]
+    · simp [Ne.symm h, Ne.symm (mt (hg y).mp h)]
+
 omit [PreconnectedSpace Y] in
-private theorem incidence_eventually_of_frequently
+private theorem multiplicity_eventually_of_frequently [DecidableEq X]
     (a b : FiniteHolomorphicMap Y X) {A B : Z → X}
     (hA : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) A) (hB : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) B) (z : Z)
-    (h : ∃ᶠ t in 𝓝[≠] z, ∃ y, a y = A t ∧ b y = B t) :
-    ∀ᶠ t in 𝓝 z, ∃ y, a y = A t ∧ b y = B t := by
+    (m : ℕ) (hl : ∀ t, m ≤ ((fiberMultiset a (A t)).map b).count (B t))
+    (h : ∃ᶠ t in 𝓝[≠] z, m < ((fiberMultiset a (A t)).map b).count (B t)) :
+    ∀ᶠ t in 𝓝 z, m < ((fiberMultiset a (A t)).map b).count (B t) := by
   classical
   let c := chartAt ℂ z
   let d := chartAt ℂ (A z)
@@ -94,22 +104,26 @@ private theorem incidence_eventually_of_frequently
         (hA.continuous.continuousAt.comp (c.symm.continuousAt (c.map_source hc))).tendsto
     filter_upwards [ht.eventually (d.open_source.mem_nhds hd)] with t ht'
     simp only [comp_apply, d.left_inv ht', R]
-  let F : ℂ → ℂ := fun t => ((R t).map fun w => v t - w).prod
-  have hF : AnalyticAt ℂ F (c z) := by
-    have hcard (t) : (R t).card = degree a := by
-      simp only [R, Multiset.card_map, a.card_fiberMultiset]
-    simp only [F, Multiset.prod_map_sub_eq_pow_add_sum_esymm (hcard _)]
-    exact (hv.pow _).add (Finset.analyticAt_fun_sum _ fun j _ =>
-      (analyticAt_const.mul (hes j)).mul (hv.pow _))
-  have he : ∀ᶠ t in 𝓝 z, F (c t) = 0 ↔ ∃ y, a y = A t ∧ b y = B t := by
-    filter_upwards [c.open_source.mem_nhds hc, (hB z).continuousAt.eventually hsep] with t ht ht'
-    simp only [F, R, v, c.left_inv ht, Multiset.prod_eq_zero_iff, Multiset.mem_map,
-      mem_fiberMultiset (a.finite_fiber (A t))]
-    constructor
-    · rintro ⟨w, ⟨y, ⟨hy, _⟩, rfl⟩, hw⟩
-      exact ⟨y, hy, (ht'.2 _).mp (sub_eq_zero.mp hw).symm⟩
-    · rintro ⟨y, hy, hy'⟩
-      exact ⟨_, ⟨y, ⟨hy, localMultiplicity_pos a y⟩, rfl⟩, sub_eq_zero.mpr ((ht'.2 _).mpr hy').symm⟩
+  have hcount : ∀ᶠ t in 𝓝 (c z), (R t).count (v t) =
+      ((fiberMultiset a (A (c.symm t))).map b).count (B (c.symm t)) := by
+    have ht : Tendsto (fun t => B (c.symm t)) (𝓝 (c z)) (𝓝 (B z)) := by
+      simpa only [Function.comp_def, c.left_inv hc] using
+        (hB.continuous.continuousAt.comp (c.symm.continuousAt (c.map_source hc))).tendsto
+    filter_upwards [ht.eventually hsep] with t ht'
+    unfold R v
+    rw [← Multiset.map_map]
+    exact count_map_separating g _ _ ht'.2 _
+  have hcard : ∀ᶠ t in 𝓝 (c z), (R t).card = degree a :=
+    .of_forall fun t => by simp only [R, Multiset.card_map, a.card_fiberMultiset]
+  obtain ⟨F, hF, hf⟩ := analyticAt_count_threshold hv m hcard hes (by
+    filter_upwards [hcount] with t ht
+    rw [ht]
+    exact hl _)
+  have he : ∀ᶠ t in 𝓝 z, F (c t) = 0 ↔
+      m < ((fiberMultiset a (A t)).map b).count (B t) := by
+    filter_upwards [c.open_source.mem_nhds hc, (c.continuousAt hc).eventually hf,
+      (c.continuousAt hc).eventually hcount] with t ht ht' heq
+    rw [ht', heq, c.left_inv ht]
   have ht : Tendsto c (𝓝[≠] z) (𝓝[≠] c z) := by
     rw [tendsto_nhdsWithin_iff]
     refine ⟨(c.continuousAt hc).continuousWithinAt.tendsto, ?_⟩
@@ -123,25 +137,42 @@ private theorem incidence_eventually_of_frequently
   filter_upwards [he, (c.continuousAt hc).eventually hz] with t ht' h0 using ht'.mp h0
 
 omit [PreconnectedSpace Y] in
-theorem incidence_of_infinite [CompactSpace Z] [PreconnectedSpace Z]
+/-- A fibre multiplicity that exceeds a global lower bound at infinitely
+many points of a compact connected parameter curve exceeds it everywhere. -/
+theorem multiplicity_of_infinite [DecidableEq X] [CompactSpace Z] [PreconnectedSpace Z]
     (a b : FiniteHolomorphicMap Y X) {A B : Z → X}
     (hA : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) A) (hB : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) B)
-    (hinf : {t | ∃ y, a y = A t ∧ b y = B t}.Infinite) :
-    ∀ t, ∃ y, a y = A t ∧ b y = B t := by
-  let P (t : Z) := ∃ y, a y = A t ∧ b y = B t
+    (m : ℕ) (hl : ∀ t, m ≤ ((fiberMultiset a (A t)).map b).count (B t))
+    (hinf : {t | m < ((fiberMultiset a (A t)).map b).count (B t)}.Infinite) :
+    ∀ t, m < ((fiberMultiset a (A t)).map b).count (B t) := by
+  let P (t : Z) := m < ((fiberMultiset a (A t)).map b).count (B t)
   let U := {z | ∀ᶠ t in 𝓝 z, P t}
   have hu : IsClopen U := by
     refine ⟨isClosed_iff_frequently.mpr fun z hz => ?_, isOpen_setOfPred_eventually_nhds⟩
     by_cases h : z ∈ U
     · exact h
-    · apply incidence_eventually_of_frequently a b hA hB z
+    · apply multiplicity_eventually_of_frequently a b hA hB z m hl
       exact frequently_nhdsWithin_iff.mpr (hz.mono fun y hy =>
         ⟨(show ∀ᶠ t in 𝓝 y, P t from hy).self_of_nhds, fun he => h (he ▸ hy)⟩)
   obtain ⟨z, _, hz⟩ := hinf.exists_accPt_of_subset_isCompact isCompact_univ (subset_univ _)
-  have hzu : z ∈ U := incidence_eventually_of_frequently a b hA hB z
+  have hzu : z ∈ U := multiplicity_eventually_of_frequently a b hA hB z m hl
     (frequently_iff_neBot.mpr hz)
   intro t
   exact (show ∀ᶠ s in 𝓝 t, P s from eq_univ_iff_forall.mp (hu.eq_univ ⟨z, hzu⟩) t).self_of_nhds
+
+omit [PreconnectedSpace Y] in
+theorem incidence_of_infinite [CompactSpace Z] [PreconnectedSpace Z]
+    (a b : FiniteHolomorphicMap Y X) {A B : Z → X}
+    (hA : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) A) (hB : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) B)
+    (hinf : {t | ∃ y, a y = A t ∧ b y = B t}.Infinite) :
+    ∀ t, ∃ y, a y = A t ∧ b y = B t := by
+  classical
+  have he (t : Z) : 0 < ((fiberMultiset a (A t)).map b).count (B t) ↔
+      ∃ y, a y = A t ∧ b y = B t := by
+    simp only [Multiset.count_pos, Multiset.mem_map, mem_fiberMultiset (a.finite_fiber _),
+      localMultiplicity_pos a, and_true]
+  exact fun t => (he t).mp (multiplicity_of_infinite a b hA hB 0 (fun _ => Nat.zero_le _)
+    (hinf.mono fun s hs => (he s).mpr hs) t)
 
 /-- If the original and the translated correspondence meet over infinitely
 many base points, every image pair lies on the original correspondence. -/
@@ -163,6 +194,7 @@ theorem maps_correspondence_of_infinite (a b : FiniteHolomorphicMap Y X)
   exact (mem_support_correspondencePointDivisor a b _ _).mpr
     (incidence_of_infinite a b (hu.comp a.holomorphic) (hv.comp b.holomorphic) hS t)
 
+#print axioms multiplicity_of_infinite
 #print axioms incidence_of_infinite
 #print axioms maps_correspondence_of_infinite
 
