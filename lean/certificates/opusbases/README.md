@@ -1,0 +1,116 @@
+# Opus bases shift, 16 December 2026
+
+Branch `claude/paper60-opus-bases` from `9210103`, local commits only. Lean 4.37.0-rc1, Mathlib
+`31ce06eaadf4`, pinned dependencies of this repository. Everything is in `lean/Paper60/OpusBases/`
+and `lean/certificates/opusbases/`, namespace `Paper60.OpusBases`. Written by Claude Opus 5.5.
+
+## Results
+
+All statements concern the compact analytic curve of `gammaDelta N ⊤ = Γ₀(N)`, using the
+existing target `X0Batch.Full N g m`: genus `g`, exactly `m` automorphisms, every automorphism
+modular. The axioms of every endpoint are `propext`, `Classical.choice` and `Quot.sound`.
+
+| Theorem | Statement | Method |
+|---|---|---|
+| `Level40.X0_40_full_aut` ([Curve40](../../Paper60/OpusBases/Curve40.lean)) | `Full 40 3 16` | Octic model from the row-15 plus eta quotients |
+| `Level40.X0_40_all_modular` | `∀ a, IsModular a` at level 40 | The `hbase` input of `table1_row15_genus_full_aut_of_base` |
+| `L22.X0_22_full_aut` ([L22Full](../../Paper60/OpusBases/L22Full.lean)) | `Full 22 2 4` | Sextic, eta basis |
+| `L28.X0_28_full_aut` ([L28Full](../../Paper60/OpusBases/L28Full.lean)) | `Full 28 2 12` | Sextic, eta basis; its `.2.2` is the `hbase` of `row7_of_cusp_tests` |
+| `O30.X0_30_full_aut` ([O30Full](../../Paper60/OpusBases/O30Full.lean)) | `Full 30 3 8` | Octic, eta quotients with `fh = g²` |
+| `O33.X0_33_full_aut` ([O33Full](../../Paper60/OpusBases/O33Full.lean)) | `Full 33 3 4` | Octic, eta quotients with `fh = g²` |
+| `O35.X0_35_full_aut` ([O35Full](../../Paper60/OpusBases/O35Full.lean)) | `Full 35 3 4` | Octic, eta quotients with `fh = g²` |
+| `H23.X0_23_full_aut` ([H23Full](../../Paper60/OpusBases/H23Full.lean)) | `Full 23 2 2` | Sextic, `f = η₁²η₂₃²`, `g = T₂ f` |
+
+## Method
+
+For a hyperelliptic `X₀(N)` of genus `g ≥ 2`:
+
+1. **Forms.** Two weight-two cusp forms `f, g` on `Γ₀(N)` with integral q-expansions, certified
+   through the Sturm length by Euler-product certificates (`etaCoeff_of_stages`). The character
+   of each eta quotient is shown trivial on all of `(ℤ/N)ˣ`. At level 23, the second form is the
+   Hecke image `T₂ f`, with `aₘ(T₂f) = a₂ₘ(f) + 2a_{m/2}(f)` (`H23.Q1_heckeH`, trivial diamond).
+2. **Wronskian identity.** `W = f·ϑg − g·ϑf` (Serre derivatives; the `E₂` terms cancel, so
+   `W = f·Dg − g·Df` with `D = q d/dq`). The identity `W² = f^{2g+2} P(g/f)` (genus 2, weight 12) or
+   `f²W² = f^{8} P(g/f)` (genus 3, weight 16) is proved by the Sturm bound. Every product table is
+   kernel-checked against the convolution of its factors.
+3. **Model.** `x` and `y` are ratios of forms of equal weight by powers of a nonvanishing eta
+   quotient (`Hyper.ratioMF`). The relation holds pointwise on `ℍ`, hence in the meromorphic
+   function field (`Hyper.ext_onInterior`, `Hyper.aeval_apply_of_eq_coe`). The model polynomial
+   is monic integral, possibly after reversal (`x ↦ 1/x`).
+4. **Generation.** `Hyper.adjoin_eq_top_of_genus`: the genus of `ℂ(x, y)` (`QuadraticMobius.Model.genus`)
+   equals the genus of `X₀(N)` (`X0Batch.k_genus`), so Riemann–Hurwitz forces equality.
+5. **Branch preservation.** `Branch.mobOn_of_model`: for an even-degree squarefree model, the
+   Möbius map of an automorphism is finite at every root and permutes the roots. From `p∘m = v²p`
+   in `K(X)`, after clearing denominators the root multiplicity at a root of `p` is odd on one side.
+   `Branch.card_algEquiv_le` gives `#Aut ≤ 2 · #(Möbius permutations of the roots)`.
+6. **Reduction.** `Lift.exists_lift`: the complex roots of a monic `P ∈ ℤ[X]` that splits into
+   distinct linear factors modulo `p` lie in the algebraic integers of `ℂ`, and reduce, modulo a
+   maximal ideal above `p` (lying over), to the given residues in a residue field containing `𝔽_p`.
+   `Lift.stabCountF_map` transfers the stabilizer count along `𝔽_p → k`, and
+   `Lift.ncard_images_le_of_split` with `OpusFour.Mobius.ncard_images_le_reduction` bounds the
+   complex Möbius permutations by the count modulo `p`. That count is computed by kernel `decide`.
+7. **Conclusion.** `Hyper.full_of_model` combines these with the existing modular counts and
+   `X0Batch.full_of_le`.
+
+| Level | Forms (eta exponents in divisor order) | Model | `p` | Count | Bound |
+|---:|---|---|---:|---:|---:|
+| 40 | `f = b + c`, `g = b` (row-15 plus forms) | `Y² = P(s)`, `P = x⁸+8x⁶−2x⁴+8x²+1` | 29 | 8 | 16 |
+| 22 | `η₁²η₁₁² + 2η₂²η₂₂²`, `η₂²η₂₂²` | reversed packet sextic | 47 | 2 | 4 |
+| 28 | `η₁η₂η₇η₁₄ + η₂η₄η₁₄η₂₈`, `η₂η₄η₁₄η₂₈` | reversed packet sextic | 23 | 6 | 12 |
+| 30 | `(−1,1,3,3,−1,−1,−1,1)`, `(−1,2,2,2,−1,−1,−1,2)` | reversed octic | 19 | 4 | 8 |
+| 33 | `η₁²η₁₁²`, `η₁η₃η₁₁η₃₃` | reversed octic | 53 | 2 | 4 |
+| 35 | `η₅²η₇²`, `η₁η₅η₇η₃₅` | reversed octic | 71 | 2 | 4 |
+| 23 | `η₁²η₂₃²`, `T₂(η₁²η₂₃²)` | `x⁶−2x⁵−23x⁴−50x³−58x²−32x−11` | 59 | 1 | 2 |
+
+## Files
+
+* General: `Branch`, `Lift`, `Hyper`, `Octic40` (supplied, unchanged), `All` (imports and axiom checks).
+* Level 40: `Euler40`, `Rel40Data`, `Rel40Checks`, `Forms40`, `Curve40`, generated in part by
+  `level40.py`.
+* Levels 22 and 28: `L22Data`, `L22Full`, `L28Data`, `L28Full` from `sextic.py N`.
+* Levels 30, 33 and 35: `O30Data`, `O30Full`, … from `octic.py N`.
+* Level 23: `H23Data`, `H23Full` from `hecke2.py 23`.
+
+Python only generates data and Lean text. Sage was used to find the forms, the octics and the
+primes (scratch scripts outside the repository); every claim is checked in Lean.
+
+## Replay
+
+From `lean/`:
+
+```bash
+ulimit -s 262144
+export LEAN_NUM_THREADS=3
+python3 -B certificates/opusbases/level40.py
+for N in 22 28; do python3 -B certificates/opusbases/sextic.py $N; done
+for N in 30 33 35; do python3 -B certificates/opusbases/octic.py $N; done
+python3 -B certificates/opusbases/hecke2.py 23
+git diff --stat -- Paper60/OpusBases   # the generators reproduce the checked-in files
+lake build Paper60.OpusBases.All
+for m in Octic40 Branch Lift Euler40 Rel40Data Rel40Checks Forms40 Curve40 Hyper L22Data L22Full \
+  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full All; do
+  lake env leanchecker -v Paper60.OpusBases.$m
+done
+```
+
+The longest compiles are `Rel40Checks` (about 5 minutes) and `O30Data` (about 10 minutes, the
+weight-16 tables at Sturm length 97). The kernel replay of `Rel40Checks` peaks at about 36 GB.
+
+## Open
+
+* **X₀(96)** (Table 1 row 37). All 16 cusps form one orbit of the order-64 modular group, with
+  stabilizer `C₄` (translation by `1/4`). Elliptic elements of normalizers have order at most 4.
+  So no modular element of order 8 has a fixed point, and `NearHurwitzWork.card_ne_of_fixed`
+  excludes none of 128, 192, 320, 384. Next: the centralizer of the deck involution
+  (descent to X₀(48), `|C_A(σ)| ≤ 96`) and explicit elliptic order-four elements for a
+  centralizer gap at 384.
+* **Genus two at 26, 29, 31, 50 and genus three at 39.** `S₂(Γ₀(N))` contains no eta quotient, and
+  there are not even holomorphic weight-two eta quotients with trivial character (searched with
+  exponents up to ±10). A basis would need weight-one Eisenstein products (Tau Ceti
+  `normalizedCharE1MF`, as in `NextCountsWork/L21Eis`) or theta series. Level 26 is the base of
+  Table 1 row 4.
+* **Row 7.** The base hypothesis is now proved; the cusp tests `CuspTests 28 Ramified28.Da u5 3 (X+2) X`
+  still need a minus-space basis for the character `(28/·)` and a dimension module as in
+  `OpusFour/Row15/DimensionX`.
+* The bases at 42, 56, 60 and 120 are not hyperelliptic. A canonical-net argument as for rows 8
+  and 11 (`Row30`, `Row33`) is the natural route.
