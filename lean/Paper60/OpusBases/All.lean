@@ -23,6 +23,8 @@ import Paper60.OpusBases.Deck96Conj
 import Paper60.OpusBases.Descent96
 import Paper60.OpusBases.Sig96
 import Paper60.OpusBases.T2Row2
+import Paper60.OpusBases.T2Row24
+import Paper60.OpusBases.T2Row26
 
 /-! # Opus bases shift, 16 December 2026
 
@@ -40,7 +42,9 @@ and `Descent96.card_centralizer_le` (the centralizer of `deck96` has at most 96 
 `Sig96.ramificationIdx_mem` (the Riemann–Hurwitz ramification filters at orders 128, 192, 320, 384).
 
 Table 2, row 2: `T2Row2.table2_row2_full` (`X_Δ(75)`, `Δ = ⟨−1, 4⟩`: genus 9, exactly 120
-automorphisms, all modular; an elliptic normalizer element of order six excludes 240).
+automorphisms, all modular; an elliptic normalizer element of order six excludes 240); `T2Row24.table2_row24_full` (480) and
+`T2Row26.table2_row26_full` (960) on `X_Δ(200)`, where translation by 1/10 (order 10, fixing ∞)
+excludes 1440 and 2880.
 
 General tools: `Branch.card_algEquiv_le` (branch preservation and the bound by twice the Möbius
 permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split reduction),
@@ -62,6 +66,8 @@ permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split red
 #print axioms Paper60.OpusBases.Descent96.card_centralizer_le
 #print axioms Paper60.OpusBases.Sig96.ramificationIdx_mem
 #print axioms Paper60.OpusBases.T2Row2.table2_row2_full
+#print axioms Paper60.OpusBases.T2Row24.table2_row24_full
+#print axioms Paper60.OpusBases.T2Row26.table2_row26_full
 #print axioms Paper60.OpusBases.Branch.card_algEquiv_le
 #print axioms Paper60.OpusBases.Lift.ncard_images_le_of_split
 #print axioms Paper60.OpusBases.Hyper.full_of_model
