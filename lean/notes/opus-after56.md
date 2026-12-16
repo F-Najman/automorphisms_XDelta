@@ -90,9 +90,8 @@ combination `U` of two eta quotients. Lean needs no weight-two form at all. The 
   imported types (`X0Batch.Full 26 2 4`, `Full 50 2 4`, `Full 39 3 4`, …) and prints the axioms.
   Compile times: `W26Data` 4 min, `W50Data` 36 min (39 GB), `W39Data` 54 min (70 GB); the other
   modules take seconds.
-* `lake env leanchecker -v` exits 0 on `Reduce`, `Row4`, `Row5`, `Row29`, `W26Data`, `W26Full`,
-  `W50Data`, `W50Full`, `W39Full`, `All`. For `W39Data` the independent replay, started at 21:06,
-  was still running at handback; its `lake build` passed the kernel check.
+* `lake env leanchecker -v` exits 0 on every module: `Reduce`, `Row4`, `Row5`, `Row29`,
+  `W26Data`, `W26Full`, `W50Data`, `W50Full`, `W39Data` (52 min, 68 GB), `W39Full`, `All`.
 * The generators reproduce all six generated files byte for byte; `w4search.sage` re-derives the
   pairs, the combinations `U` and the relations; `x60_vertex.sage` and `x60_branch.sage` rerun.
 * No `sorry`, `native_decide`, `axiom` or `unsafe` in `After56/`; `git diff --check` clean; all
