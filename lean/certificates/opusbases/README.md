@@ -128,5 +128,14 @@ weight-16 tables at Sturm length 97). The kernel replay of `Rel40Checks` peaks a
 * **Row 7.** The base hypothesis is now proved; the cusp tests `CuspTests 28 Ramified28.Da u5 3 (X+2) X`
   still need a minus-space basis for the character `(28/·)` and a dimension module as in
   `OpusFour/Row15/DimensionX`.
+* **Table 2, remaining rows (fixed-point method).** A cusp-fixing translation `τ ↦ τ + 1/k` normalizes
+  `Γ_Δ(N)` iff `k² ∣ N`, every `d ∈ Δ` has `d² ≡ 1 (mod k)` and `Δ + (N/k)ℤ = Δ`; the order-six
+  element `(1/√3)[[3, −1/p], [3p, 0]]` normalizes `Γ_Δ(3p²)` when `Δ ⊆ {±1 mod p}` is stable under
+  `+3p` (`ell6.py`). These elements do not settle the other open rows (exploration, UNVERIFIED in
+  Lean): rows 9, 13, 14 keep a candidate with period 5 or 4 in every signature (`(2,4,10)` at 200,
+  480, 960); rows 17–20, 23, 25, 27 have candidates with `6K ≥ n`, outside `branch_mem`; row 22 needs an
+  element of order 5 or 10. Row 7 (`X_Δ(100)`, `Δ = ±1 mod 20`): translation by `1/5` excludes 480,
+  720 and 1440, and 1200 needs one element of order 3, 6, 8, 10 or 12 with a fixed point. If the
+  modular quotient has signature `(2, 5, 20)` some cusp has stabilizer `C₂₀`; it was not found.
 * The bases at 42, 56, 60 and 120 are not hyperelliptic. A canonical-net argument as for rows 8
   and 11 (`Row30`, `Row33`) is the natural route.
