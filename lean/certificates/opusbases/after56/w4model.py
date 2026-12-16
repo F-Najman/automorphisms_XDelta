@@ -33,6 +33,10 @@ CONFIG = {
     26: dict(divs=[1, 2, 13, 26], index=42, F=[1, -8, 8, -18, 8, -8, 1], mod=4,
              eta=[[-1, 5, 5, -1], [1, 3, 3, 1], [-1, 3, 5, 1], [1, 5, 3, -1]],
              U=[0, 0, 13, -1]),
+    50: dict(divs=[1, 2, 5, 10, 25, 50], index=90, F=[1, -4, 0, -10, 0, -4, 1], mod=4,
+             eta=[[-2, 5, 0, 4, 2, -1], [-1, 4, 0, 4, 1, 0], [-2, 4, 0, 4, 2, 0],
+                  [-1, 5, 0, 4, 1, -1]],
+             U=[0, 0, 5, -1]),
 }
 
 N = int(sys.argv[1])
@@ -211,6 +215,13 @@ irr = " ".join([f"je{i}" for i in range(NE)] + ["jU", "jAU", "jP", "jP2"] +
                [f"jm{k}" for k in range(7)] + ["conv"])
 
 
+VL = ["  have v0 : t0 τ = ((BF τ * BF τ) * BF τ) * ((BF τ * BF τ) * BF τ) := rfl\n",
+      "  have v1 : t1 τ = ((BF τ * BF τ) * (BF τ * BF τ) * BF τ) * AF τ := rfl\n",
+      "  have v2 : t2 τ = ((BF τ * BF τ) * (BF τ * BF τ)) * (AF τ * AF τ) := rfl\n",
+      "  have v3 : t3 τ = ((BF τ * BF τ) * BF τ) * ((AF τ * AF τ) * AF τ) := rfl\n",
+      "  have v4 : t4 τ = (BF τ * BF τ) * ((AF τ * AF τ) * (AF τ * AF τ)) := rfl\n",
+      "  have v5 : t5 τ = BF τ * ((AF τ * AF τ) * (AF τ * AF τ) * AF τ) := rfl\n",
+      "  have v6 : t6 τ = ((AF τ * AF τ) * AF τ) * ((AF τ * AF τ) * AF τ) := rfl\n"]
 full = f"""import Paper60.OpusBases.After56.W{N}Data
 import Paper60.OpusBases.S{N}Model
 import Paper60.OpusBases.Hyper
@@ -238,6 +249,8 @@ open UpperHalfPlane Paper60.L21 Polynomial TauCeti.RiemannSurface
 open scoped MatrixGroups ModularForm UpperHalfPlane BigOperators Manifold
 
 noncomputable section
+
+set_option maxRecDepth 100000
 
 abbrev H : Subgroup SL(2, ℤ) := gammaDelta {N} ⊤
 abbrev G : Subgroup (GL (Fin 2) ℝ) := H.map (mapGL ℝ)
@@ -474,14 +487,7 @@ theorem relation_values (τ : ℍ) :
   simp only [relForm, FunLike.coe_sub, FunLike.coe_add, FunLike.coe_smul, Pi.sub_apply,
     Pi.add_apply, Pi.smul_apply, smul_eq_mul, zero_apply] at h
   have vP : P2 τ = ((AF τ * UF τ) * BF τ) * ((AF τ * UF τ) * BF τ) := rfl
-  have v0 : t0 τ = ((BF τ * BF τ) * BF τ) * ((BF τ * BF τ) * BF τ) := rfl
-  have v1 : t1 τ = ((BF τ * BF τ) * (BF τ * BF τ) * BF τ) * AF τ := rfl
-  have v2 : t2 τ = ((BF τ * BF τ) * (BF τ * BF τ)) * (AF τ * AF τ) := rfl
-  have v3 : t3 τ = ((BF τ * BF τ) * BF τ) * ((AF τ * AF τ) * AF τ) := rfl
-  have v4 : t4 τ = (BF τ * BF τ) * ((AF τ * AF τ) * (AF τ * AF τ)) := rfl
-  have v5 : t5 τ = BF τ * ((AF τ * AF τ) * (AF τ * AF τ) * AF τ) := rfl
-  have v6 : t6 τ = ((AF τ * AF τ) * AF τ) * ((AF τ * AF τ) * AF τ) := rfl
-  simp only [vP, v0, v1, v2, v3, v4, v5, v6] at h
+""" + "".join(VL[k] for k in range(7) if FS[k] != 0) + f"""  simp only [{", ".join(["vP"] + [f"v{k}" for k in range(7) if FS[k] != 0])}] at h
   linear_combination h
 
 /-! ### The model on the curve -/

@@ -26,6 +26,8 @@ open scoped MatrixGroups ModularForm UpperHalfPlane BigOperators Manifold
 
 noncomputable section
 
+set_option maxRecDepth 100000
+
 abbrev H : Subgroup SL(2, ℤ) := gammaDelta 26 ⊤
 abbrev G : Subgroup (GL (Fin 2) ℝ) := H.map (mapGL ℝ)
 
