@@ -111,6 +111,7 @@ theorem deck_eq_deck_iff (k k' : Γ (⊤ : Subgroup (ZMod N)ˣ)) :
   rw [normalizerAut_eq_iff, QuotientGroup.eq]
   rfl
 
+omit [NeZero N] in
 theorem deckOf_ne_one (hs : (-1 : (ZMod N)ˣ) ∈ D) {d : (ZMod N)ˣ} (hd : d ∉ D) :
     deckOf D d ≠ 1 := by
   intro h
