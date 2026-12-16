@@ -40,6 +40,7 @@ import Paper60.OpusBases.T1Row12Cusp
 import Paper60.OpusBases.T2Row22Stab
 import Paper60.OpusBases.T2Row22Core
 import Paper60.OpusBases.T2Row22Hstab
+import Paper60.OpusBases.StabIndex
 import Paper60.OpusBases.Bases
 
 /-! # Opus bases shift, 16 December 2026
@@ -71,6 +72,9 @@ row 27 `[480, 960, 1440, 1920, 2880]`, by cusp-fixing automorphisms of orders 28
 Genus-two models without forms: `S26.full_of_relation`, `S29`, `S31`, `S50` give `X0Batch.Full N 2 m`
 from any model `y² = F*(x)` with `x` transcendental (the bound `card_fieldAut_le` is unconditional
 on the forms).
+
+Generic stabilizer-index exclusion: `StabIndex.card_ne` (any `X_Δ(N)`, a point whose modular
+stabilizer is `⟨u⟩`; checked against row 22 by `T2Row22Hstab.card_ne_1344'`).
 
 Table 1 reductions: `Bases.table1_row15_of_commute`, `Bases.table1_row6_of_normal` (base hypotheses discharged).
 
@@ -111,6 +115,7 @@ permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split red
 #print axioms Paper60.OpusBases.T2Row22Stab.table2_row22_full_of_stab
 #print axioms Paper60.OpusBases.T2Row22Core.fix_eq
 #print axioms Paper60.OpusBases.T2Row22Hstab.table2_row22_full
+#print axioms Paper60.OpusBases.StabIndex.card_ne
 #print axioms Paper60.OpusBases.Bases.table1_row15_of_commute
 #print axioms Paper60.OpusBases.Bases.table1_row6_of_normal
 #print axioms Paper60.OpusBases.Branch.card_algEquiv_le

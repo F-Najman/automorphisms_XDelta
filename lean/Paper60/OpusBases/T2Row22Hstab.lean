@@ -1,5 +1,6 @@
 import Paper60.OpusBases.T2Row22Stab
 import Paper60.OpusBases.T2Row22Core
+import Paper60.OpusBases.StabIndex
 
 /-! # Table 2, row 22: `X_Δ(196)` has exactly 672 automorphisms, all modular
 
@@ -168,9 +169,24 @@ theorem table2_row22_full :
       ∀ v : Analytic.Aut H, Analytic.IsModular v :=
   T2Row22Stab.table2_row22_full_of_stab hstab
 
+/-- The same exclusion through the generic `StabIndex.card_ne` (a check of its hypotheses). -/
+theorem card_ne_1344' : Nat.card (Analytic.Aut H) ≠ 1344 :=
+  StabIndex.card_ne x0 uAut T2Row22Cusp.uAut_x0 (by rw [T2Row22Cusp.orderOf_uAut]; norm_num) hstab
+    (m := 672) (Paper60.OpusFour.table2_modularAutomorphisms (22 : Fin 28)) [2, 3, 168] T2Row22Stab.D
+    T2Row22Stab.mem_D T2Row22Stab.triple (by norm_num) (by norm_num) (by norm_num)
+    (by rw [T2Row22Cusp.k_genus]; norm_num) (by
+      intro e he hd
+      rw [T2Row22Cusp.orderOf_uAut] at hd ⊢
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl | rfl
+      · norm_num at hd
+      · norm_num at hd
+      · norm_num)
+
 end
 
 end Paper60.OpusBases.T2Row22Hstab
 
 #print axioms Paper60.OpusBases.T2Row22Hstab.hstab
 #print axioms Paper60.OpusBases.T2Row22Hstab.table2_row22_full
+#print axioms Paper60.OpusBases.T2Row22Hstab.card_ne_1344'
