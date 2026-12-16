@@ -294,14 +294,21 @@ theorem T19X_pow_plusPiece (k : Fin 4) :
     congr 1
     exact Finset.sum_congr rfl fun l _ ↦ mul_comm _ _
 
+/-- The plus annihilator as a polynomial. -/
+theorem annPoly_eq : ((Polynomial.X - ((8 : ℕ) : Polynomial ℂ)) * (Polynomial.X ^ 2 - ((4 : ℕ) : Polynomial ℂ)) : Polynomial ℂ) =
+    ∑ k : Fin 4, Polynomial.C (Plus.annCoeff k : ℂ) * Polynomial.X ^ (k : ℕ) := by
+  simp [Fin.sum_univ_succ, Plus.annCoeff]
+  ring
+
 /-- The plus annihilator `(T - 8) * (T ^ 2 - 4)` as a sum of powers of T₁₃. -/
 theorem annop_eq : ((T19X - 8) * (T19X ^ 2 - 4) : Module.End ℂ SX) =
     ∑ k : Fin 4, (Plus.annCoeff k : ℂ) • T19X ^ (k : ℕ) := by
-  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Algebra.smul_def, map_intCast]
-  simp [Plus.annCoeff]
-  noncomm_ring
-  simp only [zsmul_eq_mul]
-  norm_num
+  rw [show ((T19X - 8) * (T19X ^ 2 - 4) : Module.End ℂ SX) = Polynomial.aeval T19X ((Polynomial.X - ((8 : ℕ) : Polynomial ℂ)) * (Polynomial.X ^ 2 - ((4 : ℕ) : Polynomial ℂ)) : Polynomial ℂ) by
+      simp only [map_mul, map_sub, map_pow, Polynomial.aeval_X, map_natCast]
+      norm_num,
+    annPoly_eq, map_sum]
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  rw [map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X, Algebra.smul_def]
 
 /-- The plus annihilator kills the plus basis. -/
 theorem T19X_ann_plusPiece (i : Fin 5) : ((T19X - 8) * (T19X ^ 2 - 4) : Module.End ℂ SX) (plusPiece i) = 0 := by
