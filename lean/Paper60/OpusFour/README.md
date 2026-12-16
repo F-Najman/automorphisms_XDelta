@@ -12,6 +12,8 @@ equal to `propext`, `Classical.choice`, `Quot.sound` (two list identities use on
 |---|---|
 | `X0_128_full_aut` ([X128Full](X128Full.lean)) | `X0Batch.Full 128 9 128`: `X₀(128)` has exactly 128 automorphisms, all modular. Also `X0_128_card_aut`, `X0_128_all_modular`, `X128.card_aut_ne_384` |
 | `hurwitz_remark` ([HurwitzRemark](HurwitzRemark.lean)) | The ten curves of `rem:hurwitz` (Table 1 indices 13, 24, 25, 26, 31, 35, 36, 39, 40, 41) have the stated genus and full order, all modular; levels, generators and modular counts checked against the remark |
+| `table2_row5_full`, `table2_row15_full` ([Table2Degree](Table2Degree.lean)) | Table 2 row 5: `X_Δ(98)` (genus 19) has exactly 336 automorphisms, all modular. Row 15: `X_Δ(162)` (genus 46) has exactly 648, all modular. Tgap leaves a single candidate, and `all_modular_of_card_eq` turns equal counts into modularity |
+| `table2_status` ([Table2Status](Table2Status.lean)) | Table 2 now has 10 full orders: the 8 of `FullLevel.TableTwo.provedRows` and rows 5, 15 (`card_full`) |
 
 `X0_128`: 384 is excluded as for row 39. Under `#Aut = 384` the signature is `(0; 2, 3, 8)`, the
 translation `t` (order 8, fixing `∞`) and the elliptic `y` (order 4, fixing `(−1+i)/16`) force
@@ -59,20 +61,32 @@ products of integer plus roots, minus trace zero; instances `row29/15/28/38_comm
 |---|---|
 | [Ramified40](Ramified40.lean), [Ramified28](Ramified28.lean), [Ramified44](Ramified44.lean), [Ramified26](Ramified26.lean), [Unramified56](Unramified56.lean), [Unramified120](Unramified120.lean), [Unramified42](Unramified42.lean), [Table1Row1Genus](Table1Row1Genus.lean), [Table1Row2Genus](Table1Row2Genus.lean) | `genus_H`, `cusps`, `base_genus`, `cover` (degree two and ramification degree) for Table 1 rows 15, 7, 19, 4, 28, 38, 18, 1, 2. Row 4 is ramified at the two elliptic points of `X₀(26)` |
 | [Table2Row13](Table2Row13.lean), [Table2Row24](Table2Row24.lean) | Table 2 rows 13 and 24: genus 37, unramified double covers of `X₀(150)`, `X₀(200)` |
+| [Table2Row2](Table2Row2.lean), [Table2Row9](Table2Row9.lean), [Table2Row17](Table2Row17.lean) | Table 2 rows 2, 9, 17 (odd levels 75, 125, 175): genus 9, 16, 29; double covers, row 9 ramified at the two elliptic points of `X₀(125)` |
+| [Table2Row5](Table2Row5.lean), [Table2Row14](Table2Row14.lean), [Table2Row15](Table2Row15.lean), [Table2Row18](Table2Row18.lean), [Table2Row19](Table2Row19.lean), [Table2Row20](Table2Row20.lean), [Table2Row26](Table2Row26.lean) | Table 2 rows whose cusps of `X₀(N)` all split completely: unramified covers of degree 3, 4, 3, 6, 4, 12, 4 and genus 19, 73, 46, 85, 57, 169, 73 (`ramified.py t2:I`, degree mode) |
+| [Table1Mask](Table1Mask.lean), [Table2Mask](Table2Mask.lean) | Rows with elliptic points or ramified cusps in degree ≥ 3, by residue masks (`maskgenus.py`): `Da_eq` identifies the table subgroup with `GenusEnumeration.maskSub`, `twelve_mul_genus_maskSub` gives `genus_H`; also `base_genus`, `cover` (degree, ramification degree), `candidates`, `strict`. Table 1 rows 3, 5, 9, 12, 14, 30 (genus 4, 4, 6, 7, 4, 9); Table 2 rows 7, 10, 11, 12, 22, 23, 25, 27 (genus 31, 76, 33, 65, 109, 85, 85, 169; ramification 12, 10, 4, 8, 24, 24, 24, 48) |
+| [UnramifiedDecks](UnramifiedDecks.lean) | `deck_of_unramified` (ramification 0 ⇒ covering map, deck group of order the degree, deck elements modular). Table 1 rows 5, 9, 14: cyclic deck groups of order 3, 5, 3 over `X₀(26)`, `X₀(31)`, `X₀(37)`; row 30: order 2 over `X₀(63)`. `row5_of_normal` (12) and `row9_of_normal` (10) under deck normality and base modularity |
 | [TripleCovers](TripleCovers.lean) | Rows 6 and 27: unramified degree-3 covers of `X₀(28)`, `X₀(54)`, deck groups of order 3; `all_modular_of_normal`; `row6_of_normal` (36) and `row27_of_normal` (108) under deck normality and base modularity |
 | [Tgap](Tgap.lean), [TgapTable](TgapTable.lean) | `card_aut_mem_candidates` for any finite-index Γ; explicit lists (with strictness against the naive list) for `X₀(N)`, N = 30, 33, 34, 35, 38, 39, 43, 44, 45, 54, 57, 61, 80, 81, 84, 98, 100, and Table 1 rows 4, 7, 15, 18, 19, 28, 29, 32, 38 |
-| [Table2Tgap](Table2Tgap.lean) | `table2_modularAutomorphisms` (all 28 rows); rows 13 and 24: `#Aut ∈ {240, 480, 720, 1440}`, `{480, 1440}` |
-| [Table1Genera](Table1Genera.lean) | `table1_genus_modular`: genus and modular count on 36 of the 42 rows; missing 3, 5, 9, 12, 14, 30 |
+| [Table2Tgap](Table2Tgap.lean), [Table2Degree](Table2Degree.lean) | `table2_modularAutomorphisms` (all 28 rows); candidate lists for rows 2, 5, 9, 13, 14, 15, 17, 18, 19, 20, 24, 26 |
+| [Table2Status](Table2Status.lean) | `table2_status`, `table2_status_mask`: every row of Table 2 has a full order (10 rows) or a genus and a candidate list (18 rows); `table2_open = ∅` |
+| [Table1Genera](Table1Genera.lean) | `table1_genus_modular`: genus and modular count on all 42 rows (`table1Genera_rows`); row 30 on the exact Table 1 subgroup |
+| [DiamondParity](DiamondParity.lean) | Diamond operators on `S₂(Γ_Δ(N))`: `⟨u⟩ = 1` on `Δ`, multiplicativity; for index two every diamond is `1` or `⟨δ⟩`, `⟨δ⟩² = 1`, and the projectors `(1 ± ⟨δ⟩)/2` are complementary idempotents |
+| [IndexTwoDescent](IndexTwoDescent.lean) | Generic index-two descent for any `N`, `Δ` with `−1 ∈ Δ`, `δ ∉ Δ` (branch points allowed): the deck involution, `descends_of_commute`, `all_modular_of_commute` |
+| [Sextics](Sextics.lean) | The seven genus-two sextics of the packet (N = 22, 23, 26, 28, 29, 31, 50): six distinct roots mod p, unit leading coefficient, and cross-ratio stabilizer counts 2, 1, 2, 6, 1, 1, 2, by kernel evaluation. Modulo p only: no identification of the sextic with `X₀(N)` and no transfer to characteristic zero |
 
 The candidate lists are possible orders, not full orders.
 
 ## Not done
 
 * Rows 7, 4 and 19 Hecke identities: no eta basis of the minus space at 28 or 26 (searched
-  exponents −3..4); level 44 untouched.
+  exponents −3..4); at 44 only three plus forms.
 * Row 32 Hecke identities and basis at 69.
-* X₀(96) base bound, genus-two models (G-items), degree-3/5 genera for rows 3, 5, 9, 12, row 14,
-  Table 2 rows of odd level or degree above two.
+* X₀(96) base bound; new bounds for X₀(40), X₀(42), X₀(56), X₀(60), X₀(69), X₀(120) beyond the
+  Tgap lists.
+* Genus-two models (G-items other than the mod-p checks in `Sextics`): the identification of each
+  sextic with `X₀(N)` and the characteristic-zero stabilizer bound.
+* Deck normality and base modularity for the conditional `*_of_normal` and
+  `*_of_frobenius_realization` theorems.
 * Stale docstring in the integrated `X0Batch/Ramified60.lean:201` (says `{4, 12}`, should be
   `{2, 6, 10, 30}`); not edited (outside this directory).
 
@@ -85,15 +99,19 @@ ulimit -s 262144
 python3 -B certificates/opusfour/x128.py
 python3 -B certificates/opusfour/level60.py
 for r in 15 28 38 18; do python3 -B certificates/opusfour/heckerow.py $r; done
-for n in 40 28 44 56 120 26 42 t2:13 t2:24 t1:1 t1:2; do python3 -B certificates/opusfour/ramified.py $n; done
+for n in 40 28 44 56 120 26 42 t2:13 t2:24 t1:1 t1:2 t2:2 t2:9 t2:17 \
+    t2:5 t2:14 t2:15 t2:18 t2:19 t2:20 t2:26; do python3 -B certificates/opusfour/ramified.py $n; done
 python3 -B certificates/opusfour/row32.py
 python3 -B certificates/opusfour/tgap.py
+python3 -B certificates/opusfour/maskgenus.py
 python3 -B certificates/opusfour/table1.py
 git diff --stat   # no changes
 lake build Paper60.OpusFour.X128Full Paper60.OpusFour.HurwitzRemark Paper60.OpusFour.Row29.Assembly \
   Paper60.OpusFour.Row15.Assembly Paper60.OpusFour.Row28.Assembly Paper60.OpusFour.Row38.Assembly \
   Paper60.OpusFour.Row18.Assembly Paper60.OpusFour.Row32.Assembly Paper60.OpusFour.TgapTable \
-  Paper60.OpusFour.Table2Tgap Paper60.OpusFour.TripleCovers Paper60.OpusFour.Table1Genera
+  Paper60.OpusFour.Table2Tgap Paper60.OpusFour.TripleCovers Paper60.OpusFour.Table1Genera \
+  Paper60.OpusFour.Table2Status Paper60.OpusFour.UnramifiedDecks Paper60.OpusFour.DiamondParity \
+  Paper60.OpusFour.IndexTwoDescent Paper60.OpusFour.Sextics Paper60.OpusFour.Separation3
 ```
 
 `certificates/opusfour/data/eta.json` is the packet's eta data (same SHA-256).
