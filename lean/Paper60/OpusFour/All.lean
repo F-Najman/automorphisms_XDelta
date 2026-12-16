@@ -66,6 +66,7 @@ import Paper60.OpusFour.Table1Mask
 import Paper60.OpusFour.Table1Row1Genus
 import Paper60.OpusFour.Table1Row2Genus
 import Paper60.OpusFour.Table1Status
+import Paper60.OpusFour.Table1Tgap
 import Paper60.OpusFour.Table2Decks
 import Paper60.OpusFour.Table2Degree
 import Paper60.OpusFour.Table2Mask
@@ -136,3 +137,4 @@ and prints the axioms of the main endpoints. -/
 #print axioms Paper60.OpusFour.Table2Mask.T2Row27.cover
 #print axioms Paper60.OpusFour.Table1Mask.T1Row14.genus_H
 #print axioms Paper60.OpusFour.Mobius.ncard_images_le_reduction
+#print axioms Paper60.OpusFour.Table1Tgap.table1_covered
