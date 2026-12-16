@@ -5,7 +5,9 @@ This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES]
 
 ## General modularity tests
 
-[The current proof map](../../notes/2026-12-16-conductor-intersections.md) covers Lemma 3.1(b), the [finite-intersection formula](CheckIntersectionSingle.lean) and [Proposition 4.1(a)](CheckIntersectionApplications.lean). Use [the joint replay](replay-joint.sh) for the application above 200. See also [real quadratic self-twists](../../notes/2026-12-16-real-twists.md) and [Lemma 3.1(a)](CheckRealTwistRestriction.lean).
+[Proposition 4.1 and the §5 criterion](../../notes/2026-12-16-positive-adjoints.md) are proved. Import [CheckPositiveCriterion](CheckPositiveCriterion.lean) for all three tests. [CheckPositiveProposition](CheckPositiveProposition.lean) contains the identity for every prescribed Galois lift.
+
+[The earlier proof map](../../notes/2026-12-16-conductor-intersections.md) covers Lemma 3.1(b), the [finite-intersection formula](CheckIntersectionSingle.lean) and [Proposition 4.1(a)](CheckIntersectionApplications.lean). Use [the joint replay](replay-joint.sh) for the application above 200. See also [real quadratic self-twists](../../notes/2026-12-16-real-twists.md) and [Lemma 3.1(a)](CheckRealTwistRestriction.lean).
 
 ## Arithmetic automorphisms and the two tables
 
@@ -106,7 +108,7 @@ At squarefree ambient level the geometric comparisons give simultaneous Galois, 
 
 ## General Galois and geometric arguments
 
-[All-level coordinates](CheckGeneralTateCoordinates.lean) and [the character quotient](CheckGeneralTateSplitting.lean) use the actual Tate module. [CheckConductorDescent](CheckConductorDescent.lean) supplies the conductor and cyclotomic kernel results for all prescribed lifts. The [finite-intersection proof](CheckIntersectionComplete.lean) and [equality with multiplicities](CheckCorrespondenceWeights.lean) give the two geometric inputs. For part (b), [the positivity argument](CheckTracePositivity.lean) still requires compatible adjoints.
+[All-level coordinates](CheckGeneralTateCoordinates.lean) and [the character quotient](CheckGeneralTateSplitting.lean) use the actual Tate module. [CheckConductorDescent](CheckConductorDescent.lean) supplies the conductor and cyclotomic kernel results for all prescribed lifts. The [finite-intersection proof](CheckIntersectionComplete.lean) and [equality with multiplicities](CheckCorrespondenceWeights.lean) give the two geometric inputs. For part (b), the [common positive pairing](CheckPositiveMetric.lean) supplies the [adjoints on the arithmetic Tate module](CheckPositiveApplications.lean).
 
 ## CM restriction and inertia
 

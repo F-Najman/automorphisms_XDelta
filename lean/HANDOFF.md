@@ -6,6 +6,8 @@
 
 ## Start here
 
+[All three parts of Proposition 4.1 and the §5 modularity criterion](notes/2026-12-16-positive-adjoints.md) are proved. Import `CheckPositiveCriterion` for `Paper60.OggPort.proposition41b_arithmetic`, `proposition41`, `modular_of_norm_difference` and `modularityCriterion`. For part (b) supply the strict difference of the two classical sums. No matrix or adjoint hypotheses remain.
+
 The latest [level 96 proof](Paper60/X0Aut/Cusps96.lean) builds on `d138b16`. The modular group is self-normalizing. The [order-320 exclusion](Paper60/X0Aut/Exclude320.lean) leaves **64 or 192**. The [level-42 and level-56 proofs](notes/2026-12-16-x0-42-56-integration.md) are integrated through `1709afb`.
 
 [The normal core and the one-cusp criterion](Paper60/X0Aut/Core96.lean) show that a nonmodular automorphism must send every cusp to a noncusp. At order 192 the normal core of the modular group has order 32 and excludes the translation by 1/4.
@@ -94,16 +96,18 @@ For an independent target use the [remaining indices](notes/2026-12-16-x0-42-56-
 |---|---|---|
 | **CM comparison** | Apply the checked coefficients and dimensions to the remaining §8 cases. Coordinate the identification with the Jacobian before starting that comparison. | [Proposition 6.3](companions/ogg-port/CheckRibetComplete.lean) and [proof map](notes/2026-12-15-ordinary.md) |
 | **Large levels** | Both numerical branches are proved outside the CM list. Apply the remaining tests to individual levels on that list. | [Joint theorem](companions/gonality/SectionSevenModularity.lean) and [exact levels](Paper60/Levels.lean) |
-| **Galois and geometric comparisons** | Construct compatible positive adjoints for Proposition 4.1(b). Both parts of Lemma 3.1 and the finite-intersection trace formula are proved. | [Next proofs](notes/2026-12-16-conductor-intersections.md#next-independent-proofs) and [status](STATUS.md) |
+| **Galois and geometric comparisons** | Apply the combined criterion to the §8 certificates. Both parts of Lemma 3.1 and all of Proposition 4.1 are proved. | [Next proofs](notes/2026-12-16-positive-adjoints.md#next-work) and [status](STATUS.md) |
 | **Further small levels and assembly** | Resolve 20 ordinary cases, 13 Table 1 orders and 11 Table 2 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Current inventory](notes/2026-12-16-x0-42-56-integration.md#remaining-cases) and [theorem status](STATUS.md) |
 
 Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the CM estimate. The 979 of 1,449 checked §8 numerical alternatives and the manuscript's 1,362 full criteria also measure different statements. Coordinate any further shared model and Jacobian comparisons with the Ogg team.
 
 ## Remaining effort
 
-The [current planning estimate](notes/2026-12-16-bases-integration.md#planning-estimate) is **$280–380 before Ogg** and **$455–615 overall**, in historical API dollars.
+The [estimate before levels 42 and 56 and the positive adjoints](notes/2026-12-16-bases-integration.md#planning-estimate) is **$280–380 before Ogg** and **$455–615 overall**, in historical API dollars.
 
 ## Verification and handback
+
+* [The positive pairing and the combined criterion](notes/2026-12-16-positive-adjoints.md#verification) passed 1,346 reports in 352 companion modules. All 19 new modules passed kernel replay.
 
 * [Levels 42, 56 and 96](notes/2026-12-16-x0-42-56-integration.md#verification) passed 2,282 main and 1,297 companion reports.
 
