@@ -23,6 +23,7 @@ modular. The axioms of every endpoint are `propext`, `Classical.choice` and `Quo
 | `H23.X0_23_full_aut` ([H23Full](../../Paper60/OpusBases/H23Full.lean)) | `Full 23 2 2` | Sextic, `f = η₁²η₂₃²`, `g = T₂ f` |
 | `T2Row2.table2_row2_full` ([T2Row2](../../Paper60/OpusBases/T2Row2.lean)) | Table 2 row 2, `X_Δ(75)`, `Δ = ⟨−1, 4⟩`: genus 9, exactly 120 automorphisms, all modular | `g = (1/√3)[[3, −1/5], [15, 0]]` normalizes `Γ_Δ(75)`, has order 6 and fixes `(3 + i√3)/30`; at 240 the only signature is `(2, 3, 10)` |
 | `T2Row24.table2_row24_full`, `T2Row26.table2_row26_full` ([T2Row24](../../Paper60/OpusBases/T2Row24.lean), [T2Row26](../../Paper60/OpusBases/T2Row26.lean)) | Table 2 rows 24 and 26 (`X_Δ(200)`, genus 37 and 73): exactly 480 and 960 automorphisms, all modular | Translation by `1/10` normalizes `Γ_Δ(200)`, has order 10 and fixes `∞`; at 1440 and 2880 the only signature is `(2, 4, 5)`. Generator `trans.py ROW` |
+| `T2Row7.table2_row7_full` ([T2Row7](../../Paper60/OpusBases/T2Row7.lean)) | Table 2 row 7 (`X_Δ(100)`, `Δ = ±1 mod 20`, genus 31): exactly 240 automorphisms, all modular | `G = [[4, 3/10], [−30, −2]]`, conjugate by `A = [[−1, 0], [10, −1]]` to `τ ↦ τ + 3/10`, normalizes `Γ_Δ(100)`, induces an automorphism of order 20 and fixes the cusp `−1/10`; the signatures at 480, 720, 1200, 1440 have no period divisible by 20. Generator `row7.py` |
 | `T2Row11.table2_row11_full`, `T2Row12.table2_row12_full` ([T2Row11](../../Paper60/OpusBases/T2Row11.lean), [T2Row12](../../Paper60/OpusBases/T2Row12.lean)) | Table 2 rows 11 and 12 (`X_Δ(147)`, genus 33 and 65): exactly 336 and 672 automorphisms, all modular | As for row 2 with `p = 7`: `g = (1/√3)[[3, −1/7], [21, 0]]` of order 6 fixes `(3 + i√3)/42`; the larger candidates have signatures `(2,3,14)` and `(2,3,7)`. Generator `ell6.py ROW` |
 | `Deck96Conj.fricke_conj_deck` ([Deck96Conj](../../Paper60/OpusBases/Deck96Conj.lean)) | Fricke conjugate of `deck96` is `half` (`τ ↦ τ + 1/2`) | `W M W⁻¹ = T⁻¹` in `SL₂(ℝ)`, `T² ∈ Γ₀(96)` |
 | `Deck96Conj.deck96_ne_half`, `Deck96Conj.not_normal` | `deck96 ≠ half`; `{1, deck96}` is not normal in the modular group | `M⁻¹T` has the entry `1/2` |
@@ -74,7 +75,7 @@ For a hyperelliptic `X₀(N)` of genus `g ≥ 2`:
 ## Files
 
 * General: `Branch`, `Lift`, `Hyper`, `Octic40` (supplied, unchanged), `All` (imports and axiom checks).
-* Table 2 rows 2, 11, 12, 24, 26: `T2Row2`, `T2Row11`, `T2Row12` (from `ell6.py`), `T2Row24`, `T2Row26` (from `trans.py`).
+* Table 2 rows 2, 7, 11, 12, 24, 26: `T2Row7` (from `row7.py`), `T2Row2`, `T2Row11`, `T2Row12` (from `ell6.py`), `T2Row24`, `T2Row26` (from `trans.py`).
 * X₀(96): `Deck96Conj` (queue items N9602, N9603), `Descent96` (N9601, N9606, N9607, N9610), `Sig96` (N9614).
 * Level 40: `Euler40`, `Rel40Data`, `Rel40Checks`, `Forms40`, `Curve40`, generated in part by
   `level40.py`.
@@ -96,12 +97,13 @@ python3 -B certificates/opusbases/level40.py
 for N in 22 28; do python3 -B certificates/opusbases/sextic.py $N; done
 for N in 30 33 35; do python3 -B certificates/opusbases/octic.py $N; done
 for R in 11 12; do python3 -B certificates/opusbases/ell6.py $R; done
+python3 -B certificates/opusbases/row7.py
 for R in 24 26; do python3 -B certificates/opusbases/trans.py $R; done
 python3 -B certificates/opusbases/hecke2.py 23
 git diff --stat -- Paper60/OpusBases   # the generators reproduce the checked-in files
 lake build Paper60.OpusBases.All
 for m in Octic40 Branch Lift Euler40 Rel40Data Rel40Checks Forms40 Curve40 Hyper L22Data L22Full \
-  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 Sig96 T2Row2 T2Row11 T2Row12 T2Row24 T2Row26 Bases All; do
+  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 Sig96 T2Row2 T2Row7 T2Row11 T2Row12 T2Row24 T2Row26 Bases All; do
   lake env leanchecker -v Paper60.OpusBases.$m
 done
 ```
@@ -135,8 +137,6 @@ weight-16 tables at Sturm length 97). The kernel replay of `Rel40Checks` peaks a
   `+3p` (`ell6.py`). These elements do not settle the other open rows (exploration, UNVERIFIED in
   Lean): rows 9, 13, 14 keep a candidate with period 5 or 4 in every signature (`(2,4,10)` at 200,
   480, 960); rows 17–20, 23, 25, 27 have candidates with `6K ≥ n`, outside `branch_mem`; row 22 needs an
-  element of order 5 or 10. Row 7 (`X_Δ(100)`, `Δ = ±1 mod 20`): translation by `1/5` excludes 480,
-  720 and 1440, and 1200 needs one element of order 3, 6, 8, 10 or 12 with a fixed point. If the
-  modular quotient has signature `(2, 5, 20)` some cusp has stabilizer `C₂₀`; it was not found.
+  element of order 5 or 10. Row 7 is closed by `T2Row7`: the cusp `−1/10` has stabilizer of order 20 in the normalizer, found by searching parabolic normalizer elements at cusps other than `∞`.
 * The bases at 42, 56, 60 and 120 are not hyperelliptic. A canonical-net argument as for rows 8
   and 11 (`Row30`, `Row33`) is the natural route.

@@ -27,6 +27,7 @@ import Paper60.OpusBases.T2Row24
 import Paper60.OpusBases.T2Row26
 import Paper60.OpusBases.T2Row11
 import Paper60.OpusBases.T2Row12
+import Paper60.OpusBases.T2Row7
 import Paper60.OpusBases.Bases
 
 /-! # Opus bases shift, 16 December 2026
@@ -48,7 +49,8 @@ Table 2, row 2: `T2Row2.table2_row2_full` (`X_Δ(75)`, `Δ = ⟨−1, 4⟩`: gen
 automorphisms, all modular; an elliptic normalizer element of order six excludes 240); `T2Row24.table2_row24_full` (480) and
 `T2Row26.table2_row26_full` (960) on `X_Δ(200)`, where translation by 1/10 (order 10, fixing ∞)
 excludes 1440 and 2880; `T2Row11.table2_row11_full` (336) and `T2Row12.table2_row12_full` (672) on
-`X_Δ(147)`, by the order-six element `(1/√3)[[3, −1/7], [21, 0]]`.
+`X_Δ(147)`, by the order-six element `(1/√3)[[3, −1/7], [21, 0]]`; `T2Row7.table2_row7_full` (`X_Δ(100)`,
+240), by an automorphism of order 20 fixing the cusp `−1/10`.
 
 Table 1 reductions: `Bases.table1_row15_of_commute`, `Bases.table1_row6_of_normal` (base hypotheses discharged).
 
@@ -76,6 +78,7 @@ permutations of the roots), `Lift.ncard_images_le_of_split` (lifting a split red
 #print axioms Paper60.OpusBases.T2Row26.table2_row26_full
 #print axioms Paper60.OpusBases.T2Row11.table2_row11_full
 #print axioms Paper60.OpusBases.T2Row12.table2_row12_full
+#print axioms Paper60.OpusBases.T2Row7.table2_row7_full
 #print axioms Paper60.OpusBases.Bases.table1_row15_of_commute
 #print axioms Paper60.OpusBases.Bases.table1_row6_of_normal
 #print axioms Paper60.OpusBases.Branch.card_algEquiv_le
