@@ -6,8 +6,10 @@ import Paper60.OpusFour.Table1Mask
 
 For the nine Table 1 rows 6, 16, 21, 22, 23, 27, 33, 34, 37, `Tgap.card_aut_mem_candidates` with
 the genus of `Table1Genera` and the modular count of the table gives a list of possible orders
-(`RowI.candidates`). Several of these rows have full-order theorems elsewhere in the repository,
-stated in other forms or conditionally; these lists do not replace them.
+(`RowI.candidates`). Rows 16, 21, 22, 23, 33 and 34 have full-order theorems in the FLT companion
+(`companions/ogg-port`, `CheckRow16`, `CheckRows48`, `CheckRows72`), a separate package not imported
+here; rows 6, 27 and 37 have the conditional or refined statements of `NearHurwitzWork`,
+`OpusFour.TripleCovers` and `companions/ogg-port/CheckRow96`. These lists do not replace them.
 
 `table1_covered`: every row of Table 1 is in `table1FullRows` (full order, `table1_full`), in the
 `TgapTable` rows 4, 7, 15, 18, 19, 28, 29, 32, 38, in the `Table1Mask` rows 3, 5, 9, 12, 14, 30, or in
