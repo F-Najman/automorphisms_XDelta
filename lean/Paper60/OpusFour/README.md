@@ -38,6 +38,14 @@ conditional assembly (`Assembly`).
 | 38 | 120 | ⟨13⟩, 13 ∉ Δ | `T13X_plus`: `(T² − 4)(T² − 36) = 0`; `T13X_minus`: `T = 0` | `Row38.row38_of_frobenius_realization`: genus 33, `#Aut = 64` |
 | 18 | 42 | ⟨11⟩, 5 ∈ Δ | `T5X_plus`: `T(T + 2) = 0`; `T5X_minus`: `T² = 6` (rational Hecke matrix) | `Row18.row18_of_frobenius_realization`: genus 9, `#Aut = 16` |
 | 32 | 69 | ⟨2⟩, 11 ∈ Δ | not proved (no level-69 basis) | `Row32.row32_of_frobenius_realization`: genus 13, `#Aut = 8` |
+| 4 | 26 | ⟨11⟩, 11 ∉ Δ | not proved (no minus basis at 26) | `Row4.row4_of_frobenius_realization` ([Row4Assembly](Row4Assembly.lean)): genus 4, `#Aut = 8` |
+| 7 | 28 | ⟨5⟩, 3 ∈ Δ | not proved (no minus basis at 28) | `Row7.row7_of_frobenius_realization` ([Row7Assembly](Row7Assembly.lean)): genus 4, `#Aut = 8` |
+| 19 | 44 | ⟨3⟩, 3 ∉ Δ | not proved (three plus forms at 44) | `Row19.row19_of_frobenius_realization` ([Row19Assembly](Row19Assembly.lean)): genus 8, `#Aut = 8` |
+
+Rows 4, 7 and 19 are ramified double covers; their assemblies use
+[IndexTwoDescent](IndexTwoDescent.lean) (`deck_eq`, `all_modular_of_commute`), which allows branch
+points. The Hecke identities of the packet (`spectra.tsv`) enter as hypotheses: row 4
+`(T − 6)(T + 2) = 0` / `T = 0`, row 7 `T = −2` / `T = 0`, row 19 `(T − 1)(T + 1) = 0` / `T² = −3`.
 
 Hypotheses of each `rowN_of_frobenius_realization`, to be instantiated by the integrator:
 
@@ -53,7 +61,10 @@ The cusp-form identities are proved; transferring them to the Tate module
 Separation lemmas: [Separation](Separation.lean) (`commute_of_plus_roots`, either sign of `E`,
 products of integer plus roots, minus trace zero; instances `row29/15/28/38_commute`),
 [Separation2](Separation2.lean) (quadratic plus factors, `row32_commute` at 11),
-[Separation3](Separation3.lean) (row 18: Lucas polynomials, `row18_commute`).
+[Separation3](Separation3.lean) (row 18: Lucas polynomials, `row18_commute`),
+[Separation4](Separation4.lean) (row 19 at 3: the minus roots `s` of `W² − 3W + 9` have `s³ = −27`,
+`isCoprime_A3_S3`, `row19_commute`). Rows 4 and 7 are instances of
+`Separation.commute_of_frobenius_equivariant` (`Row4.row4_commute`, `Row7.row7_commute`).
 
 ## Covers, genera and candidate orders
 
@@ -72,6 +83,10 @@ products of integer plus roots, minus trace zero; instances `row29/15/28/38_comm
 | [Table1Genera](Table1Genera.lean) | `table1_genus_modular`: genus and modular count on all 42 rows (`table1Genera_rows`); row 30 on the exact Table 1 subgroup |
 | [DiamondParity](DiamondParity.lean) | Diamond operators on `S₂(Γ_Δ(N))`: `⟨u⟩ = 1` on `Δ`, multiplicativity; for index two every diamond is `1` or `⟨δ⟩`, `⟨δ⟩² = 1`, and the projectors `(1 ± ⟨δ⟩)/2` are complementary idempotents |
 | [IndexTwoDescent](IndexTwoDescent.lean) | Generic index-two descent for any `N`, `Δ` with `−1 ∈ Δ`, `δ ∉ Δ` (branch points allowed): the deck involution, `descends_of_commute`, `all_modular_of_commute` |
+| [Table2Decks](Table2Decks.lean) | Deck groups of the 11 unramified Table 2 covers (rows 2, 13, 17, 24 of degree 2; rows 5, 14, 15, 18, 19, 20, 26 of degree 3–12): covering maps, deck order equal to the degree, deck elements modular |
+| [Cover96](Cover96.lean) | `X₀(96) → X₀(48)` has degree 2 and ramification degree 8 (`X₀(48)` has genus 3), so it is not a covering map. The handoff's remark that the genera force no ramification assumed genus 5 for the base |
+| [TgapBases](TgapBases.lean) | `X₀(69)`: 4 modular automorphisms, `#Aut` in a 30-element list; `X₀(120)`: 32 modular, a 15-element list. Not new upper bounds (`84(g − 1)` remains) |
+| [Mobius](Mobius.lean), [MobiusCount](MobiusCount.lean) | Over any field: Möbius maps preserve cross ratios (`cross_mob`), a point is determined by its cross ratio with three distinct points (`eq_of_cross_eq`), and the number of Möbius permutations of a finite set is at most the cross-ratio triple count (`ncard_images_le`). For the seven sextics: at most 2, 1, 2, 6, 1, 1, 2 Möbius permutations of the six roots modulo p (`images22` … `images50`). Modulo p only |
 | [Sextics](Sextics.lean) | The seven genus-two sextics of the packet (N = 22, 23, 26, 28, 29, 31, 50): six distinct roots mod p, unit leading coefficient, and cross-ratio stabilizer counts 2, 1, 2, 6, 1, 1, 2, by kernel evaluation. Modulo p only: no identification of the sextic with `X₀(N)` and no transfer to characteristic zero |
 
 The candidate lists are possible orders, not full orders.
@@ -83,8 +98,10 @@ The candidate lists are possible orders, not full orders.
 * Row 32 Hecke identities and basis at 69.
 * X₀(96) base bound; new bounds for X₀(40), X₀(42), X₀(56), X₀(60), X₀(69), X₀(120) beyond the
   Tgap lists.
-* Genus-two models (G-items other than the mod-p checks in `Sextics`): the identification of each
-  sextic with `X₀(N)` and the characteristic-zero stabilizer bound.
+* Genus-two models: the identification of each sextic with `X₀(N)` (Wronskian identity, G4 and
+  G22–G50) and the transfer of the mod-p bounds of `MobiusCount` to characteristic zero (G3).
+* X₀(96): the deck involution of `Cover96`, the lifting subgroup, and any exclusion among
+  128, 192, 320, 384 (Tgap gives the same five orders as `X0Aut.L96.card_aut_mem`).
 * Deck normality and base modularity for the conditional `*_of_normal` and
   `*_of_frobenius_realization` theorems.
 * Stale docstring in the integrated `X0Batch/Ramified60.lean:201` (says `{4, 12}`, should be
@@ -111,7 +128,10 @@ lake build Paper60.OpusFour.X128Full Paper60.OpusFour.HurwitzRemark Paper60.Opus
   Paper60.OpusFour.Row18.Assembly Paper60.OpusFour.Row32.Assembly Paper60.OpusFour.TgapTable \
   Paper60.OpusFour.Table2Tgap Paper60.OpusFour.TripleCovers Paper60.OpusFour.Table1Genera \
   Paper60.OpusFour.Table2Status Paper60.OpusFour.UnramifiedDecks Paper60.OpusFour.DiamondParity \
-  Paper60.OpusFour.IndexTwoDescent Paper60.OpusFour.Sextics Paper60.OpusFour.Separation3
+  Paper60.OpusFour.IndexTwoDescent Paper60.OpusFour.Sextics Paper60.OpusFour.Separation3 \
+  Paper60.OpusFour.Row4Assembly Paper60.OpusFour.Row7Assembly Paper60.OpusFour.Row19Assembly \
+  Paper60.OpusFour.Table2Decks Paper60.OpusFour.Cover96 Paper60.OpusFour.TgapBases \
+  Paper60.OpusFour.MobiusCount
 ```
 
 `certificates/opusfour/data/eta.json` is the packet's eta data (same SHA-256).
