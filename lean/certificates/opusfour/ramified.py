@@ -25,13 +25,15 @@ CONFIG = {
     56: (28, (31, 29), (6, 2), [7]),
     120: (38, (7, 71, 61), (4, 2, 2), [3, 5]),
     26: (4, (17, 1), (6, 1), [13]),
+    42: (18, (5, 1), (6, 1), [3, 7]),
 }
 ROW, GS, BS, ODD = CONFIG[N]
 V, W = GS[0], GS[1]
 JB, KB = BS[0], BS[1]
 assert ODD == sorted({p for p in range(3, N + 1) if N % p == 0 and all(p % r for r in range(2, p))})
-assert len(ODD) == 1 or ODD == [3, 5]
+assert len(ODD) == 1 or (len(ODD) == 2 and ODD[0] == 3)
 Q = ODD[0]
+Q2 = ODD[1] if len(ODD) == 2 else None
 
 units = [u for u in range(N) if gcd(u, N) == 1]
 S = {1}
@@ -178,30 +180,31 @@ if Q != 3:
     simp only [zero_mul, mul_zero, sub_zero] at h3
     exact absurd h3 (by decide)''')
 else:
-    # keep the 3-adic condition and add the 5-adic one, as in `X0Batch/ramified60.py`
+    # keep the 3-adic condition and add the q-adic one for the second odd prime q, as in
+    # `X0Batch/ramified60.py`
     rep('''    ¬ ((ZMod.castHom (by norm_num : 3 ∣ 48) (ZMod 3) a = 0) ∧
       ZMod.castHom (by norm_num : 3 ∣ 48) (ZMod 3) c = 0) →
-''', '''    ¬ ((ZMod.castHom (by norm_num : 3 ∣ 48) (ZMod 3) a = 0) ∧
+''', f'''    ¬ ((ZMod.castHom (by norm_num : 3 ∣ 48) (ZMod 3) a = 0) ∧
       ZMod.castHom (by norm_num : 3 ∣ 48) (ZMod 3) c = 0) →
-    ¬ ((ZMod.castHom (by norm_num : 5 ∣ 48) (ZMod 5) a = 0) ∧
-      ZMod.castHom (by norm_num : 5 ∣ 48) (ZMod 5) c = 0) →
+    ¬ ((ZMod.castHom (by norm_num : {Q2} ∣ 48) (ZMod {Q2}) a = 0) ∧
+      ZMod.castHom (by norm_num : {Q2} ∣ 48) (ZMod {Q2}) c = 0) →
 ''')
     rep('''  have h3 := congrArg (Int.cast : ℤ → ZMod 3) hdetZ
-  push_cast at h2 h3''', '''  have h3 := congrArg (Int.cast : ℤ → ZMod 3) hdetZ
-  have h5 := congrArg (Int.cast : ℤ → ZMod 5) hdetZ
-  push_cast at h2 h3 h5''')
+  push_cast at h2 h3''', f'''  have h3 := congrArg (Int.cast : ℤ → ZMod 3) hdetZ
+  have hq2 := congrArg (Int.cast : ℤ → ZMod {Q2}) hdetZ
+  push_cast at h2 h3 hq2''')
     rep('''    rw [ha, hc] at h3
     simp at h3
-  have hchk := residue_check _ _ c2 c3''', '''    rw [ha, hc] at h3
+  have hchk := residue_check _ _ c2 c3''', f'''    rw [ha, hc] at h3
     simp at h3
-  have c5 : ¬ ((ZMod.castHom (by norm_num : 5 ∣ 48) (ZMod 5) ((γ 0 0 : ℤ) : ZMod 48) = 0) ∧
-      ZMod.castHom (by norm_num : 5 ∣ 48) (ZMod 5) ((γ 1 0 : ℤ) : ZMod 48) = 0) := by
+  have cq2 : ¬ ((ZMod.castHom (by norm_num : {Q2} ∣ 48) (ZMod {Q2}) ((γ 0 0 : ℤ) : ZMod 48) = 0) ∧
+      ZMod.castHom (by norm_num : {Q2} ∣ 48) (ZMod {Q2}) ((γ 1 0 : ℤ) : ZMod 48) = 0) := by
     rintro ⟨ha, hc⟩
     rw [map_intCast] at ha hc
-    rw [ha, hc] at h5
-    simp only [zero_mul, mul_zero, sub_zero] at h5
-    exact absurd h5 (by decide)
-  have hchk := residue_check _ _ c2 c3 c5''')
+    rw [ha, hc] at hq2
+    simp only [zero_mul, mul_zero, sub_zero] at hq2
+    exact absurd hq2 (by decide)
+  have hchk := residue_check _ _ c2 c3 cq2''')
 rep("theorem H_index : H.index = 192 := by", f"theorem H_index : H.index = {index} := by")
 rep("6 * Nat.card HR.CuspOrbit = 12 + 192 at heq", f"6 * Nat.card HR.CuspOrbit = 12 + {index} at heq")
 rep('''/-- **`X_Δ(48)` has genus 7.** -/

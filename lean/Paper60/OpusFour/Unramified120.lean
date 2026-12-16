@@ -245,8 +245,8 @@ theorem cuspGenerator_residue (γ : SL(2, ℤ)) :
     rwa [Matrix.det_fin_two] at this
   have h2 := congrArg (Int.cast : ℤ → ZMod 2) hdetZ
   have h3 := congrArg (Int.cast : ℤ → ZMod 3) hdetZ
-  have h5 := congrArg (Int.cast : ℤ → ZMod 5) hdetZ
-  push_cast at h2 h3 h5
+  have hq2 := congrArg (Int.cast : ℤ → ZMod 5) hdetZ
+  push_cast at h2 h3 hq2
   have c2 : ¬ ((ZMod.castHom (by norm_num : 2 ∣ 120) (ZMod 2) ((γ 0 0 : ℤ) : ZMod 120) = 0) ∧
       ZMod.castHom (by norm_num : 2 ∣ 120) (ZMod 2) ((γ 1 0 : ℤ) : ZMod 120) = 0) := by
     rintro ⟨ha, hc⟩
@@ -259,14 +259,14 @@ theorem cuspGenerator_residue (γ : SL(2, ℤ)) :
     rw [map_intCast] at ha hc
     rw [ha, hc] at h3
     simp at h3
-  have c5 : ¬ ((ZMod.castHom (by norm_num : 5 ∣ 120) (ZMod 5) ((γ 0 0 : ℤ) : ZMod 120) = 0) ∧
+  have cq2 : ¬ ((ZMod.castHom (by norm_num : 5 ∣ 120) (ZMod 5) ((γ 0 0 : ℤ) : ZMod 120) = 0) ∧
       ZMod.castHom (by norm_num : 5 ∣ 120) (ZMod 5) ((γ 1 0 : ℤ) : ZMod 120) = 0) := by
     rintro ⟨ha, hc⟩
     rw [map_intCast] at ha hc
-    rw [ha, hc] at h5
-    simp only [zero_mul, mul_zero, sub_zero] at h5
-    exact absurd h5 (by decide)
-  have hchk := residue_check _ _ c2 c3 c5
+    rw [ha, hc] at hq2
+    simp only [zero_mul, mul_zero, sub_zero] at hq2
+    exact absurd hq2 (by decide)
+  have hchk := residue_check _ _ c2 c3 cq2
   rw [← gcd_natAbs_eq (γ 1 0) 2, ← pow_one (((γ 1 0 : ℤ) : ZMod 120).val),
     ← gcd_natAbs_eq (γ 1 0) 1, pow_one] at hchk
   unfold ramified
