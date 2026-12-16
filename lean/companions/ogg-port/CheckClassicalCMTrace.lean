@@ -57,14 +57,13 @@ variable (hp : ¬ p ∣ N) (ℓ : ℕ) [Fact ℓ.Prime] (hg : ¬ ℓ ∣ N)
     (τ : PadicAlgCl p ≃+* ℂ)
     (hτ : ∀ (a : IntermediateTateEigencharacters N Δ ∅ p (PadicAlgCl p)) (j : GoodHeckeGen N ∅),
       primitivePacket N ∅ (P a).level_dvd (P a).nebentypus (P a).form j = τ (a.val j))
-    (hr : ExcludeRealTwists Δ)
 local notation "t" => (Sum.inl ⟨ℓ, Fact.out, hg, Set.notMem_empty _⟩ : GoodHeckeGen N ∅)
 
-include hp hτ hr in
+include hp hτ in
 theorem classicalNorms_eq_packetNorms :
     (∑ i : StrongCopies P, ‖τ (i.val.1.val t)‖ ^ 2) = classicalNonCMNorm Δ ℓ ∧
     (∑ i : SelfTwistCopies P, ‖τ (i.val.1.val t)‖ ^ 2) = classicalCMNorm Δ ℓ := by
-  obtain ⟨⟨ec, hc⟩, ⟨en, hn⟩⟩ := exists_strong_and_cm_equivs P hp τ hτ hr
+  obtain ⟨⟨ec, hc⟩, ⟨en, hn⟩⟩ := exists_strong_and_cm_equivs P hp τ hτ
   constructor
   · unfold classicalNonCMNorm
     apply Fintype.sum_equiv en
@@ -89,10 +88,10 @@ local notation "tr" => LinearMap.trace K W
 variable (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (ι : AlgebraicClosure ℚ →ₐ[ℚ] ℂ)
     (κ : CyclotomicField N ℚ →ₐ[ℚ] AlgebraicClosure ℚ)
 
-include hp hr hs in
+include hp hs in
 /-- The test from part (b), in terms of just the two classical sums.
 Only the geometric comparison and adjoint hypotheses remain in addition
-to excluding real twists and checking the numerical inequality. -/
+to checking the numerical inequality. -/
 theorem modular_of_classical_norm_difference (hne : ℓ ≠ p)
     (hgen : 2 ≤ Analytic.genus Γ) (hint : FiniteHeckeIntersectionFormula N Δ p K ℓ hg ι)
     {L : Type*} [Fintype L] [DecidableEq L] (ρ : Module.End K W →+* Matrix L L ℂ)
@@ -101,12 +100,12 @@ theorem modular_of_classical_norm_difference (hne : ℓ ≠ p)
     (hbig : ((ℓ : ℝ) + 1)^2 < classicalNonCMNorm Δ ℓ - classicalCMNorm Δ ℓ) :
     ∀ a : Ga, IsFourierModular N Δ ι a := by
   obtain ⟨Q, hQ⟩ := exists_packets_common_embedding Δ τ
-  obtain ⟨hn, hc⟩ := classicalNorms_eq_packetNorms Q hp ℓ hg τ hQ hr
+  obtain ⟨hn, hc⟩ := classicalNorms_eq_packetNorms Q hp ℓ hg τ hQ
   rw [← hn, ← hc] at hbig
   exact modular_of_norm_difference_allLevels Q hp ℓ hg hs ι τ.toRingHom hne (Set.notMem_empty _)
     hgen hint ρ htr hT hact hbig
 
-include hp hτ hr in
+include hp hτ in
 /-- Corollary 3.4 with the numerical CM inequality on the actual cusp
 space. Conductor control concerns only the chosen strong constituents. -/
 theorem fourierAut_corollary34_classical (hfactor : StrongTwistsFactor P κ)
@@ -119,10 +118,10 @@ theorem fourierAut_corollary34_classical (hfactor : StrongTwistsFactor P κ)
         cyclotomicDiamondConj N Δ κ s a = arithmeticDiamond N Δ d * a *
           (arithmeticDiamond N Δ d)⁻¹) := by
   refine fourierAut_corollary34_allLevels P hp κ hfactor ?_ a
-  rw [← card_selfTwistCopies_allLevels P hp, card_selfTwistCopies_eq_cm P hp τ hτ hr]
+  rw [← card_selfTwistCopies_allLevels P hp, card_selfTwistCopies_eq_cm P hp τ hτ]
   omega
 
-include hp hτ hr in
+include hp hτ in
 /-- The marked identity in (b) for every lift, from the difference of the
 classical sums. The conductor assumption controls the prescribed lift. -/
 theorem proposition41b_classical (hfactor : StrongTwistsFactor P κ)
@@ -134,7 +133,7 @@ theorem proposition41b_classical (hfactor : StrongTwistsFactor P κ)
     (σ : Gal) (hσ : levelCyclotomicCharacter N κ σ = primeDiamond hg)
     (u : Analytic.Aut Γ) (a : Ga) (hu : AnalyticAutDescends N Δ ι u a) :
     MarkedHeckeIdentity N Δ ℓ hg ι κ σ u a := by
-  obtain ⟨hn, hc⟩ := classicalNorms_eq_packetNorms P hp ℓ hg τ hτ hr
+  obtain ⟨hn, hc⟩ := classicalNorms_eq_packetNorms P hp ℓ hg τ hτ
   rw [← hn, ← hc] at hbig
   exact proposition41b_allLevels P hp ℓ hg ι τ.toRingHom κ hfactor hne (Set.notMem_empty _)
     hint ρ htr hT hact hbig σ hσ u a hu

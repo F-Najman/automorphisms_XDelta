@@ -60,4 +60,4 @@ For an existing built checkout at these pins, run just the last command with the
 
 ## Applying the estimates to automorphisms
 
-[SectionSevenModularity](SectionSevenModularity.lean) combines the point count with the FLT comparison for squarefree X₀. It also states the precise remaining hypotheses in the general case. Use the [joint replay instructions](../../notes/2026-12-16-hecke-geometry.md#replay) after the two standalone builds. The standard gonality audit stays independent of FLT.
+[SectionSevenModularity](SectionSevenModularity.lean) combines the point count with the FLT comparison for all signed subgroups above 6912. See [the precise ranges and eleven remaining index ≥ 2 pairs](../../notes/2026-12-16-real-twists.md#large-levels) above 200 outside the CM list. Use the [joint replay instructions](../../notes/2026-12-16-hecke-geometry.md#replay) after the two standalone builds. The standard gonality audit stays independent of FLT.

@@ -1,4 +1,4 @@
-import CheckPacketCMCount
+import CheckRealTwistCM
 
 /-! # Exact indexing of old copies on an intermediate curve
 
@@ -92,23 +92,21 @@ abbrev compatibleNonCMIndices (Δ : Subgroup (ZMod N)ˣ) :=
 include hp hτ in
 /-- These equivalences preserve every good Hecke eigenvalue, with one
 index for each old copy in both summands. -/
-theorem exists_strong_and_cm_equivs (hr : ExcludeRealTwists Δ) :
+theorem exists_strong_and_cm_equivs :
     (∃ e : SelfTwistCopies P ≃ compatibleCMIndices Δ, ∀ i j,
       classicalIndexSystem (e i).val j = τ (i.val.1.val j)) ∧
     (∃ e : StrongCopies P ≃ compatibleNonCMIndices Δ, ∀ i j,
       classicalIndexSystem (e i).val.val j = τ (i.val.1.val j)) := by
   obtain ⟨e, he, hm⟩ := exists_classicalIndex_equiv P hp τ hτ
   have hh (i : J) : (P i.1).HasQuadraticSelfTwist ↔ (e i).val ∈ compatibleCMIndices Δ :=
-    ((P i.1).hasQuadraticSelfTwist_iff_hasQuadraticDirichletSelfTwist
-      (continuous_padicInt_algebraMap_padicAlgCl p) ((P i.1).irreducible hp)).trans
-        ((imaginaryTwist_iff_classical P hr i.1).symm.trans (hm i))
+    ((P i.1).selfTwist_iff_imaginary hp).trans (hm i)
   refine ⟨⟨(Equiv.subtypeEquiv e hh).trans (flattenCM Δ), fun i j => he i.val j⟩, ?_⟩
   exact ⟨Equiv.subtypeEquiv e (fun i => not_congr (hh i)), fun i j => he i.val j⟩
 
 include hp hτ in
-theorem card_selfTwistCopies_eq_cm (hr : ExcludeRealTwists Δ) :
+theorem card_selfTwistCopies_eq_cm :
     Nat.card (SelfTwistCopies P) = Module.finrank ℂ (cmSubspaceDelta N Δ) := by
-  obtain ⟨⟨e, _⟩, _⟩ := exists_strong_and_cm_equivs P hp τ hτ hr
+  obtain ⟨⟨e, _⟩, _⟩ := exists_strong_and_cm_equivs P hp τ hτ
   exact (Nat.card_congr e).trans (card_compatibleCMIndices_eq Δ)
 
 #print axioms card_all_copies

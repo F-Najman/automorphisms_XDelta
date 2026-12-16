@@ -1,5 +1,5 @@
 import SectionSeven
-import CheckPacketCMCount
+import CheckRealTwistCM
 import CheckFourierForget
 import CheckSquarefreeGonality
 
@@ -7,8 +7,8 @@ import CheckSquarefreeGonality
 
 This module uses both companion builds. For squarefree X₀ at levels above
 438 other than 510 and 570, the point count suffices. No comparison
-hypotheses are needed in that theorem. The general result below isolates
-the remaining inputs to the two branches.
+hypotheses are needed in that theorem. The point count also handles every signed
+subgroup above 6912 and X₁ outside the finite list above 200.
 -/
 
 set_option autoImplicit false
@@ -111,64 +111,140 @@ theorem squarefreeTop_modular_above200 (hN : Squarefree N) (hn : 200 < N)
   exact modular_of_numerical_alternative H₀ (Subgroup.mem_top _) ι
     (squarefreeTop_twistBound_zero hN) (by omega) ℓ hg halt (fun _ => hint)
 
-/-- At general signed levels there are two remaining comparisons.
-The CM inequality and the good-prime alternative both come from §7. -/
+/-- The arithmetic criterion above 200 outside the finite CM scan.
+The intersection formula enters only in the strict trace case. -/
 theorem modular_above200 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N)
     (hex : N ∉ exactLevels) (ι : ℚbar →ₐ[ℚ] ℂ)
-    (hcount : PacketCMUpperBound Δ) (hint : StrictTraceIntersection Δ ι) :
+    (hint : StrictTraceIntersection Δ ι) :
     ∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a := by
   obtain ⟨ℓ, hℓ, hg, halt⟩ := sectionSeven_complete Δ hs hn
   let : Fact ℓ.Prime := ⟨hℓ⟩
-  exact modular_of_numerical_alternative Δ hs ι hcount (Ribet.sectionSeven N hn hex Δ hs)
-    ℓ hg halt (fun _ => hint)
+  exact modular_of_numerical_alternative Δ hs ι (packetCMUpperBound Δ)
+    (Ribet.sectionSeven N hn hex Δ hs) ℓ hg halt (fun _ => hint)
 
-/-- No intersection formula is needed for a level and index passing
-the point-count test. -/
+/-- The point count alone now suffices outside the finite CM scan. -/
 theorem modular_above200_of_pointCount (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 200 < N)
-    (hex : N ∉ exactLevels) (ι : ℚbar →ₐ[ℚ] ℂ)
-    (hcount : PacketCMUpperBound Δ) (hpt : pointCountBound N Δ.index) :
+    (hex : N ∉ exactLevels) (ι : ℚbar →ₐ[ℚ] ℂ) (hpt : pointCountBound N Δ.index) :
     ∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a := by
   obtain ⟨hp, hg⟩ := leastMissingPrime_spec (NeZero.ne N)
   let : Fact (leastMissingPrime N).Prime := ⟨hp⟩
   have hgon := strict_gammaDelta_of_pointCount Δ hs hpt
-  exact modular_of_numerical_alternative Δ hs ι hcount (Ribet.sectionSeven N hn hex Δ hs)
-    _ hg (.inl hgon) (fun h => (h hgon).elim)
+  exact modular_of_numerical_alternative Δ hs ι (packetCMUpperBound Δ)
+    (Ribet.sectionSeven N hn hex Δ hs) _ hg (.inl hgon) (fun h => (h hgon).elim)
 
 theorem xOne_modular_above200 (hn : 200 < N) (hex : N ∉ exactLevels)
-    (ι : ℚbar →ₐ[ℚ] ℂ) (hcount : PacketCMUpperBound (NormalizerLean.pmOne N)) :
+    (ι : ℚbar →ₐ[ℚ] ℂ) :
     ∀ a : xHFunctionFieldBar N (NormalizerLean.pmOne N) ≃ₐ[ℚbar]
       xHFunctionFieldBar N (NormalizerLean.pmOne N),
         IsFourierModular N (NormalizerLean.pmOne N) ι a :=
-  modular_above200_of_pointCount _ (Subgroup.mem_zpowers _) hn hex ι hcount
+  modular_above200_of_pointCount _ (Subgroup.mem_zpowers _) hn hex ι
     (x1PointCount_above_60 (by omega))
 
-/-- The signed intermediate curve. Both realizations have only modular
-automorphisms once real self-twists are excluded. The finite-intersection
-comparison is required only when the point count fails. -/
-theorem modular_above200_of_excludeRealTwists (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
+/-- Both realizations, with a comparison needed only if the point count fails. -/
+theorem modular_above200_both (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
     (hn : 200 < N) (hex : N ∉ exactLevels) (ι : ℚbar →ₐ[ℚ] ℂ)
-    (hreal : ExcludeRealTwists Δ)
     (hint : ¬ pointCountBound N Δ.index → StrictTraceIntersection Δ ι) :
     (∀ u : Analytic.Aut (gammaDelta N Δ), Analytic.IsModular u) ∧
       (∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a) := by
-  have hc := packetCMUpperBound_of_excludeRealTwists hreal
   have hf : ∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a := by
     by_cases hpt : pointCountBound N Δ.index
-    · exact modular_above200_of_pointCount Δ hs hn hex ι hc hpt
-    · exact modular_above200 Δ hs hn hex ι hc (hint hpt)
+    · exact modular_above200_of_pointCount Δ hs hn hex ι hpt
+    · exact modular_above200 Δ hs hn hex ι (hint hpt)
   have hg := Ribet.sectionSeven N hn hex Δ hs
   exact ⟨(fourier_all_modular_iff N Δ ι (by omega)).mp hf, hf⟩
 
-/-- At X₁, only the real quadratic case remains for these levels. -/
-theorem xOne_analytic_modular_above200 (hn : 200 < N) (hex : N ∉ exactLevels)
-    (hreal : ExcludeRealTwists (NormalizerLean.pmOne N)) :
+theorem xOne_analytic_modular_above200 (hn : 200 < N) (hex : N ∉ exactLevels) :
     ∀ u : Analytic.Aut (gammaDelta N (NormalizerLean.pmOne N)), Analytic.IsModular u := by
   have hpt : pointCountBound N (NormalizerLean.pmOne N).index :=
     x1PointCount_above_60 (by omega)
-  exact (modular_above200_of_excludeRealTwists _ (Subgroup.mem_zpowers _)
-    hn hex IsAlgClosed.lift hreal (fun h => (h hpt).elim)).1
+  exact (modular_above200_both _ (Subgroup.mem_zpowers _)
+    hn hex IsAlgClosed.lift (fun h => (h hpt).elim)).1
 
-#print axioms Paper60.OggPort.modular_above200_of_excludeRealTwists
+/-- All signed intermediate curves above the largest level in the CM scan. -/
+theorem modular_above6912 (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
+    (hn : 6912 < N) (ι : ℚbar →ₐ[ℚ] ℂ) :
+    (∀ u : Analytic.Aut (gammaDelta N Δ), Analytic.IsModular u) ∧
+      (∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a) := by
+  have hex : N ∉ exactLevels := by
+    intro hm
+    have hc : exactLevels.all (fun n => decide (n ≤ 6912)) = true := by decide
+    exact hn.not_ge (of_decide_eq_true (List.all_eq_true.mp hc _ hm))
+  have hpt := pointCountBound_mono Δ.index_pos (pointCountBound_of_ge_3514 (n := N) (by omega))
+  exact modular_above200_both Δ hs (by omega) hex ι (fun h => (h hpt).elim)
+
+/-- The non-top pairs left by the point-count test above 200, away from
+the finite CM list. Membership says nothing about exceptional automorphisms. -/
+def intermediatePointCountFailures : List (ℕ × ℕ) :=
+  [(204, 2), (210, 2), (210, 3), (210, 4), (210, 5), (210, 6), (222, 2),
+    (270, 2), (420, 2), (420, 3), (630, 2)]
+
+private theorem intermediatePointCountFailures_checked :
+    (intermediatePointCountFailures.all fun p => decide
+      (¬ pointCountBound p.1 p.2)) = true := by decide +kernel
+
+omit [NeZero N] in
+/-- Exact reduction at every index at least two, with no upper bound on the level. -/
+theorem mem_intermediatePointCountFailures_iff {i : ℕ} (hn : 200 < N)
+    (hex : N ∉ exactLevels) (hi : 2 ≤ i) :
+    (N, i) ∈ intermediatePointCountFailures ↔ ¬ pointCountBound N i := by
+  constructor
+  · intro hm
+    exact of_decide_eq_true
+      (List.all_eq_true.mp intermediatePointCountFailures_checked (N, i) hm)
+  intro h
+  by_cases hn' : 500 < N
+  · rcases (largeLevelPairs_iff hn' (by omega : 1 ≤ i)).mp h with h1 | ⟨rfl, rfl⟩
+    · omega
+    · decide
+  have sm : N = 204 ∨ N = 210 ∨ N = 222 ∨ N = 270 ∨ N = 420 := by
+    rcases smallLevels_reduction hn (by omega) (by decide : 1 ≤ 2) with hp | hm | hm
+    · exact (h (pointCountBound_mono hi hp)).elim
+    · have h315 : N ≠ 315 := by
+        rintro rfl
+        exact h (pointCountBound_mono hi (by decide +kernel))
+      have := hm.1
+      omega
+    · have ht : N ∈ smallLevelExceptionsIndexTwo := by
+        simpa [smallLevelExceptions] using hm
+      simp only [smallLevelExceptionsIndexTwo, List.mem_cons, List.not_mem_nil, or_false] at ht
+      have h216 : N ≠ 216 := fun h => hex (h ▸ (by decide : 216 ∈ exactLevels))
+      have h240 : N ≠ 240 := fun h => hex (h ▸ (by decide : 240 ∈ exactLevels))
+      have h300 : N ≠ 300 := fun h => hex (h ▸ (by decide : 300 ∈ exactLevels))
+      omega
+  rcases sm with rfl | rfl | rfl | rfl | rfl
+  · have : i < 3 := Nat.lt_of_not_ge fun he =>
+      h (pointCountBound_mono he (by decide +kernel))
+    interval_cases i
+    decide
+  · have : i < 7 := Nat.lt_of_not_ge fun he =>
+      h (pointCountBound_mono he (by decide +kernel))
+    interval_cases i <;> decide
+  · have : i < 3 := Nat.lt_of_not_ge fun he =>
+      h (pointCountBound_mono he (by decide +kernel))
+    interval_cases i
+    decide
+  · have : i < 3 := Nat.lt_of_not_ge fun he =>
+      h (pointCountBound_mono he (by decide +kernel))
+    interval_cases i
+    decide
+  · have : i < 4 := Nat.lt_of_not_ge fun he =>
+      h (pointCountBound_mono he (by decide +kernel))
+    interval_cases i <;> decide
+
+/-- All signed intermediate curves of index at least two, away from
+the finite CM scan and eleven specific point-count failures. -/
+theorem modular_intermediate_above200 (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
+    (hn : 200 < N) (hex : N ∉ exactLevels) (hi : 2 ≤ Δ.index)
+    (hp : (N, Δ.index) ∉ intermediatePointCountFailures) (ι : ℚbar →ₐ[ℚ] ℂ) :
+    (∀ u : Analytic.Aut (gammaDelta N Δ), Analytic.IsModular u) ∧
+      (∀ a : Fa ≃ₐ[ℚbar] Fa, IsFourierModular N Δ ι a) :=
+  modular_above200_both Δ hs hn hex ι fun h =>
+    (hp ((mem_intermediatePointCountFailures_iff hn hex hi).mpr h)).elim
+
+#print axioms Paper60.OggPort.mem_intermediatePointCountFailures_iff
+#print axioms Paper60.OggPort.modular_intermediate_above200
+#print axioms Paper60.OggPort.modular_above6912
+#print axioms Paper60.OggPort.modular_above200_both
 #print axioms Paper60.OggPort.xOne_analytic_modular_above200
 #print axioms Paper60.OggPort.squarefreeTop_pointCount_above438
 #print axioms Paper60.OggPort.squarefreeTop_modular_of_pointCount

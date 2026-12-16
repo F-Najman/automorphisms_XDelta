@@ -1,5 +1,7 @@
 # General modularity tests and the point-count application
 
+> Update later on 16 December. [The sign question and Lemma 3.1(a) are proved](2026-12-16-real-twists.md). The hypotheses below describe the earlier checkpoint. The current joint build uses `modular_above200_both` and the [new ranges](2026-12-16-real-twists.md#large-levels). The replay commands at the end remain applicable.
+
 16 December 2026 · Paper 60 · manuscript `395e542` · based on `9210103`
 
 ## What can be applied now
