@@ -2608,3 +2608,11 @@ end
 #print axioms Paper60.OpusBases.X42.ratio_mem
 #print axioms Paper60.OpusBases.X42.y_quadrics
 #print axioms Paper60.OpusBases.X42.table1_row18_of_commute
+#print axioms Paper60.OpusBases.X56.full56
+#print axioms Paper60.OpusBases.X56.card_aut
+#print axioms Paper60.OpusBases.X56.field_bound
+#print axioms Paper60.OpusBases.X56.discLabel_eq
+#print axioms Paper60.OpusBases.X56.scalar_of_kernelLabel_eq
+#print axioms Paper60.OpusBases.X56.ratio_mem
+#print axioms Paper60.OpusBases.X56.y_quadrics
+#print axioms Paper60.OpusBases.X56.table1_row28_of_commute

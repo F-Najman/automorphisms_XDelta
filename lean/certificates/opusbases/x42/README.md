@@ -8,7 +8,7 @@ the base hypothesis from `OpusFour.Row18.row18_of_commute`, leaving only central
 involution, which the FLT companion proves (`table1_row18_central` in `CheckOpusFourHecke`).
 
 The argument is the genus-five argument of `Paper60/Row33` (Table 1 index 11) on Γ₀(42). The
-same route applies to X₀(56), which also has genus five and is not trigonal (Hasegawa–Shimura).
+same route gives [X₀(56)](../x56/README.md).
 
 ## Modules
 
@@ -71,6 +71,7 @@ From `lean/`:
 python3 -I -B certificates/opusbases/x42/forms.py          # rewrites Data.lean (unchanged)
 python3 -I certificates/opusbases/x42/ranks.py \
   Paper60/OpusBases/X42/Data.lean Paper60/OpusBases/X42/Net.lean > Paper60/OpusBases/X42/RankData.lean
+# ranks.py reads `pairs` from the net module and is shared with X₀(56)
 lake build Paper60.OpusBases.X42.Classification Paper60.OpusBases.X42.Row18
 { echo 'import Paper60.OpusBases.All'; grep -E '^#print axioms Paper60\.OpusBases\.X42\.' Audit.lean; } \
   | lake env lean --stdin
