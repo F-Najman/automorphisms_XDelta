@@ -1,5 +1,5 @@
 import SectionSeven
-import SectionEightTraceJobs
+import SectionEightTraceFinal
 import CheckDeltaMargin
 import SectionScanOrdinary
 import CheckScanInertTransfer
@@ -14,7 +14,7 @@ import CheckSquarefreeGonality
 The strict trace branch uses the finite-intersection theorem. The imported
 subgroup estimates cover all 31 levels left by the preliminary sieve,
 so every signed subgroup is covered above 200 in both models. Section 8
-reduces the remaining exclusion to 210 specified subgroups.
+reduces the remaining exclusion to 170 specified subgroups.
 -/
 
 set_option autoImplicit false
@@ -335,6 +335,24 @@ theorem modular_above1440 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 1440 < N) : Scan
 #print axioms Paper60.OggPort.Scan.both_of_trace_job
 #print axioms Paper60.OggPort.Scan.both_of_difference_job
 #print axioms Paper60.OggPort.theorem11_iff_other_of_scans
+#print axioms Paper60.OggPort.Scan.family_witness
+#print axioms Paper60.OggPort.Scan.jobs_spec
+#print axioms Paper60.OggPort.Scan.pending_spec
+#print axioms Paper60.OggPort.Scan.full_at_family
+#print axioms Paper60.OggPort.Scan.solved_at_requested_prime
+#print axioms Paper60.OggPort.Scan.family_modular
+#print axioms Paper60.OggPort.Scan.family_full_count
+#print axioms Paper60.OggPort.Scan.family_both_count
+#print axioms Paper60.OggPort.Scan.family_residual_le
+#print axioms Paper60.OggPort.Scan.residual_pending
+#print axioms Paper60.OggPort.Scan.fullTrace_antitone
+#print axioms Paper60.OggPort.Scan.maximal_spec
+#print axioms Paper60.OggPort.Scan.fullTrace_of_dvd
+#print axioms Paper60.OggPort.Scan.basic_spec
+#print axioms Paper60.OggPort.Scan.maximal_of_basic
+#print axioms Paper60.OggPort.theorem11_iff_pending
+#print axioms Paper60.OggPort.pendingTraces_iff_basic
+#print axioms Paper60.OggPort.theorem11_iff_other_of_basic
 #print axioms Paper60.OggPort.modular_above1440
 #print axioms Paper60.OggPort.xZero_modular_above200
 #print axioms Paper60.OggPort.remainingIntermediate_spec
