@@ -2,7 +2,7 @@ import Paper60.NearHurwitzWork.Row39Orbit
 import Paper60.NearHurwitzWork.GapChecks
 import Mathlib.GroupTheory.IndexNormal
 
-/-! # The signature (2,3,8) forbids a quotient of order four
+/-! # Each of the signatures (2,3,8) and (2,4,5) forbids a quotient of order four
 
 The ramification indices in a Galois quotient of degree four divide
 the gcd of the original indices with four. This gives insufficient
@@ -121,7 +121,13 @@ private theorem no_four (hgenus : genus ℂ E = 0)
   linarith only [hc, hsum, hpos]
 
 set_option maxHeartbeats 2000000 in
-theorem no_index_four (hg : genus ℂ FX = 9) (hc : Nat.card B = 384)
+private theorem no_index_four_of_signature (hg : genus ℂ FX = 9)
+    {n : ℕ} (hc : Nat.card B = n) (hn : 2 ∣ n) (hlarge : 6 * 16 < n)
+    (D : List ℕ) (hD : ∀ x, 2 ≤ x → x ∣ n → x ∈ D)
+    (sig : Multiset ℕ)
+    (htri : ∀ a ∈ D, ∀ b ∈ D, ∀ c ∈ D,
+      n / a + n / b + n / c + 16 = n → ({a,b,c} : Multiset ℕ) = sig)
+    (hsmall : (sig.map (fun i => 1 - 1 / (Nat.gcd i 4 : ℚ))).sum < 3 / 2)
     (N : Subgroup A) [N.Normal] : N.index ≠ 4 := by
   intro hi
   rw [Nat.card_congr (autField (X := X)).toEquiv] at hc
@@ -129,22 +135,33 @@ theorem no_index_four (hg : genus ℂ FX = 9) (hc : Nat.card B = 384)
   rw [Subgroup.card_top, hc] at hs hr
   rw [show 2 * (genus ℂ FX : ℚ) - 2 = 16 by rw [hg]; norm_num] at hr
   let e := s.val.map (fun Q ↦ Q.ramificationIdxIn FX)
-  have he : ∀ x ∈ e, 2 ≤ x ∧ x ∣ 384 := by
+  have he : ∀ x ∈ e, 2 ≤ x ∧ x ∣ n := by
     intro x hx
     obtain ⟨Q, hQ, rfl⟩ := Multiset.mem_map.mp hx
     exact hs Q (Finset.mem_val.mp hQ)
-  obtain ⟨h0,a,b,c,heq,hsum⟩ := three_of_branch (K := 16) he (by decide) (by decide) (by decide) hr
-  let D : List ℕ := [2,3,4,6,8,12,16,24,32,48,64,96,128,192,384]
-  have hD : ∀ x, 2 ≤ x → x ∣ 384 → x ∈ D := mem_of_bounded (by decide) (by decide +kernel)
-  have htri : ∀ a ∈ D, ∀ b ∈ D, ∀ c ∈ D,
-      384 / a + 384 / b + 384 / c + 16 = 384 →
-      ({a,b,c} : Multiset ℕ) = {2,3,8} := by decide +kernel
+  obtain ⟨h0,a,b,c,heq,hsum⟩ := three_of_branch (K := 16) he hn (by decide) hlarge hr
   have hd (x) (hx : x ∈ e) := hD x (he x hx).1 (he x hx).2
   have hsig := htri a (hd _ (by rw [heq]; simp)) b (hd _ (by rw [heq]; simp))
     c (hd _ (by rw [heq]; simp)) hsum
   refine no_four h0 s ?_ hmem N hi
   rw [show s.val.map _ = _ from heq, hsig]
-  norm_num
+  exact hsmall
+
+set_option maxHeartbeats 2000000 in
+theorem no_index_four (hg : genus ℂ FX = 9) (hc : Nat.card B = 384)
+    (N : Subgroup A) [N.Normal] : N.index ≠ 4 :=
+  no_index_four_of_signature hg hc (by decide) (by decide)
+    [2,3,4,6,8,12,16,24,32,48,64,96,128,192,384]
+    (mem_of_bounded (by decide) (by decide +kernel)) {2,3,8}
+    (by decide +kernel) (by norm_num) N
+
+set_option maxHeartbeats 2000000 in
+theorem no_index_four_320 (hg : genus ℂ FX = 9) (hc : Nat.card B = 320)
+    (N : Subgroup A) [N.Normal] : N.index ≠ 4 :=
+  no_index_four_of_signature hg hc (by decide) (by decide)
+    [2,4,5,8,10,16,20,32,40,64,80,160,320]
+    (mem_of_bounded (by decide) (by decide +kernel)) {2,4,5}
+    (by decide +kernel) (by norm_num) N
 
 /-- Two independent sign characters would give the forbidden quotient. -/
 theorem dependent (hg : genus ℂ FX = 9) (hc : Nat.card B = 384)

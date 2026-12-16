@@ -1,10 +1,28 @@
 # Paper 60 handoff for Codex and Claude Code
 
-16 December 2026 · `codex/paper60-intersection-conductor` · working manuscript `395e542`
+16 December 2026 · `codex/paper60-next-bounds` · working manuscript `395e542`
 
 **Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. [All five positive cases](companions/ogg-port/CheckFiveArithmetic.lean) and [Proposition 9.1](companions/ogg-port/CheckProposition91.lean) hold on the Fourier fields over the algebraic closure of ℚ. The general exclusion is open. The comparison with a marked moduli model remains separate. Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a theorem.
 
 ## Start here
+
+The latest [level 96 proof](Paper60/X0Aut/Cusps96.lean) builds on `d138b16`. The modular group is self-normalizing. The [order-320 exclusion](Paper60/X0Aut/Exclude320.lean) leaves **64 or 192**. The newer level-42 work on `claude/paper60-x0-42` is separate.
+
+[The normal core and the one-cusp criterion](Paper60/X0Aut/Core96.lean) show that a nonmodular automorphism must send every cusp to a noncusp. In either larger order the normal core of the modular group has order 32 and excludes the translation by 1/4.
+
+[The signature at order 192](Paper60/X0Aut/Signature96.lean) is (2,4,6). The full stabilizer of infinity has order four. A quadratic quotient excludes (3,3,4). Theorem `six_fixed` gives an automorphism of order six that fixes a noncusp. Its cube lies in the normal core.
+
+From `lean/` replay the 41 focused checks with
+
+```bash
+lake build Paper60.X0Aut.Signature96
+{
+  echo 'import Paper60.X0Aut.Signature96'
+  grep -E '^#print axioms Paper60\.(X0Aut\.(L96|Trace96|Five32)|SectionEight\.ThirtyFour|OpusBases\.X96Inf)\.' Audit.lean
+} | lake env lean -j2 -s65536 --stdin
+```
+
+The general modular subgroup and full-diamond count are now in [ModularSubgroup](Paper60/ModularSubgroup.lean) and [ModularCount](Paper60/X0Aut/ModularCount.lean). The original modules still import them. This avoids rebuilding the level-63 canonical equations for level 96. This checkpoint used the focused Lake build and audit only.
 
 [Ordinary bases, both tables and the current estimate](notes/2026-12-16-bases-integration.md) integrate the 37 Opus commits through `990a2fa8dee8` with `f6e6b0e9ad4c`. Read [the exact §8(a) orders](companions/ogg-port/CheckSectionEightOrdinary.lean), [the three list counts](companions/ogg-port/CheckSectionEightCoverage.lean) and [all 70 table bounds](companions/ogg-port/CheckOpusFourBounds.lean). Full orders are proved in 50 of the 87 manuscript list entries, with Table 2 counted separately. The Opus shift has handed back its work.
 
@@ -64,7 +82,9 @@ After the [FLT replay](companions/ogg-port/README.md#replay), inspect `CheckProp
 
 ## Suggested first assignment for a new agent
 
-Prove **|Aut X₀(96)| < 128** on the compact curve or on its Fourier field. The [base calculation](Paper60/X0Aut/Level96.lean) leaves 64, 128, 192, 320 and 384. Excluding the last four gives the exact order 64, and [the transfer to row 37](companions/ogg-port/CheckRow96.lean) gives 128 upstairs. The Frobenius argument at 5 is complete. Check for newer work before starting and use a separate file for the bound.
+Prove **|Aut X₀(96)| < 128** on the compact curve or on its Fourier field. The [final pair](Paper60/X0Aut/Exclude320.lean) leaves 64 and 192. Excluding 192 gives the exact order 64, and [the transfer to row 37](companions/ogg-port/CheckRow96.lean) gives 128 upstairs. The Frobenius argument at 5 is complete. Check for newer work before starting and use a separate file for the bound.
+
+For order 192, study the conjugation action on the [order-32 core](Paper60/X0Aut/Core96.lean). The modular group has index three and the core has index six in the full group. Every order-three element must move the half translation by [`centralizer_half`](Paper60/X0Aut/Exclude320.lean). The [explicit witnesses](Paper60/X0Aut/Fricke96.lean) are the squares of the quarter translation, its Fricke conjugate and the product of the translation with Fricke. Use `six_fixed` to investigate which core involutions can occur as the cube of an order-six stabilizer generator. Such an involution has a noncuspidal fixed point and is centralized by an element of order three. The half translation and its modular conjugates fail these tests.
 
 For an independent target use the [remaining indices](notes/2026-12-16-bases-integration.md#remaining-cases). At 96 [the centralizer](Paper60/OpusBases/Descent96.lean) has order at most 96, but [Fricke conjugation](Paper60/OpusBases/Deck96Conj.lean) shows the deck group is not normal. At level 28 the base is settled for both covers.
 

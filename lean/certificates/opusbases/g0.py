@@ -11,13 +11,12 @@ N = int(sys.argv[1])
 GEN = {42: ("Paper60.X0Batch.Genera", "X0Batch.genus42", 5),
        56: ("Paper60.X0Batch.Genera", "X0Batch.genus56", 5),
        60: ("Paper60.X0Batch.Genera", "X0Batch.genus60", 7),
-       96: ("Paper60.Row96Hecke.Assembly", "Row96Hecke.base_genus", 9),
+       96: ("Paper60.Row96Hecke.Cover", "Row96Hecke.base_genus", 9),
        120: ("Paper60.OpusFour.Unramified120", "OpusFour.Unramified120.base_genus", 17)}
 imp, gl, g = GEN[N]
 S = [d for d in range(N) if gcd(d, N) == 1]
 phi = len(S)
-src = f"""import Paper60.OpusFour.Table2Mask
-import {imp}
+src = ("" if N == 96 else "import Paper60.OpusFour.Table2Mask\n") + f"""import {imp}
 
 /-! # `Γ₀({N})` in the residue-set interface of the Table 2 row modules
 

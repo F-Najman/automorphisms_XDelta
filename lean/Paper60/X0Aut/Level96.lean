@@ -1,4 +1,4 @@
-import Paper60.X0Aut.Level72
+import Paper60.X0Aut.ModularCount
 import Paper60.Row96Hecke.Cover
 import Paper60.NearHurwitzWork.GapChecks2
 
