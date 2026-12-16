@@ -7,7 +7,7 @@ This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES]
 
 [Proof map](../../notes/2026-12-15-geometric-hecke.md) · [Group comparison](CheckLevel63HeckeComparison.lean) · [Proposition 9.1](CheckProposition91.lean) · [Five exceptional pairs](CheckFiveArithmetic.lean) · [26 geometric orders and the classification criterion](CheckTableOneGeometric.lean) · [Tate realization](CheckFourierTateRealization.lean) · [Row 16 realization](CheckRow16Realization.lean) · [Row 16 classification](CheckRow16.lean)
 
-[The general comparison](CheckDiamondHeckeCompare.lean) and [Tate realization](CheckDiamondRealization.lean) complete [rows 21–23](CheckRows48.lean) and [rows 33–34](CheckRows72.lean). The [two ordinary bases](CheckX0Bases.lean) have full orders 48 and 96. [Row 37](CheckRow96.lean) needs the [level-96 bound](../../notes/2026-12-15-table1-integration.md#what-remains-at-level-96).
+[The general comparison](CheckDiamondHeckeCompare.lean) and [Tate realization](CheckDiamondRealization.lean) complete [rows 21–23](CheckRows48.lean) and [rows 33–34](CheckRows72.lean). The [ordinary bases](CheckX0Bases.lean) at 48, 64, 72 and 144 have full orders 48, 96, 96 and 288. The same file gives the genus and modular order on every §8(a) row, and the two candidate orders at 128. [CheckX0Covers](CheckX0Covers.lean) proves the degree and ramification results for indices 29, 32 and 38, and both unramified deck group statements. [Row 37](CheckRow96.lean) needs the [level-96 bound](../../notes/2026-12-15-table1-integration.md#what-remains-at-level-96).
 
 ## Good reduction and specialization
 
@@ -124,7 +124,7 @@ The dependency replay uses a larger Lean thread stack. Its module logs are under
 FLT build path `PATH_TO_FLT/.lake/paper60-flt/lib/lean`, followed by the pinned packages on
 `LEAN_PATH`, and run the check through `companions/gonality/verify.sh -- lean` as in `replay.sh`.
 
-The combined 15 December replay checked 6,749 FLT dependency modules with cached objects, and all their sources matched a fresh preparation. The latest replay compiled all 201 companion modules against the cached dependencies and checked **834 axiom reports**, including [the full-level classification and eight Table 2 orders](CheckFullLevel.lean).
+The combined 15 December replay checked 6,749 FLT dependency modules with cached objects, and all their sources matched a fresh preparation. The 16 December replay compiled all 202 companion modules against the cached dependencies and checked **844 axiom reports**, including [the full-level classification and eight Table 2 orders](CheckFullLevel.lean).
 
 
 Use the [tested import list](../../notes/2026-12-15-ordinary.md#combining-imports) when combining these results with Paper 60. The full umbrella and the full gonality companion each bring in a Tau Ceti definition that conflicts with FLT's `WeierstrassCurve.invar`.

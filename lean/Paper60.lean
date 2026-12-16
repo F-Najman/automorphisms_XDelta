@@ -269,6 +269,13 @@ import Paper60.Row48Hecke.Assembly
 import Paper60.Row72Hecke.Assembly
 import Paper60.Row96Hecke.Assembly
 import Paper60.X0Aut.Level96
+import Paper60.X0Batch.Level64
+import Paper60.X0Batch.Level144
+import Paper60.X0Batch.Level128
+import Paper60.X0Batch.Section8a
+import Paper60.X0Batch.Ramified60
+import Paper60.X0Batch.Cover69
+import Paper60.X0Batch.Cover120
 import Paper60.Table1Row21.Assembly
 import Paper60.Table1Row22.Assembly
 import Paper60.Table1Row33.Assembly

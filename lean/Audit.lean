@@ -2044,3 +2044,127 @@ end
 #print axioms Paper60.X0Aut.L96.modular_card
 #print axioms Paper60.X0Aut.L96.card_aut_mem
 #print axioms Paper60.X0Aut.L96.all_modular_iff
+
+-- Section 8(a), bounds for the compact curves X₀(N)
+#print axioms Paper60.X0Batch.genus_of_checks
+#print axioms Paper60.X0Batch.finite_aut
+#print axioms Paper60.X0Batch.card_aut_le_hurwitz
+#print axioms Paper60.X0Batch.card_aut_mul_le_of_fixed
+#print axioms Paper60.X0Batch.modular_dvd_card_aut
+#print axioms Paper60.X0Batch.full_of_card_eq
+#print axioms Paper60.X0Batch.full_of_le
+
+-- Levels 64 and 144, full groups
+#print axioms Paper60.X0Batch.genus64
+#print axioms Paper60.X0Batch.modular64
+#print axioms Paper60.X0Batch.X0_64_full_aut
+#print axioms Paper60.X0Batch.genus144
+#print axioms Paper60.X0Batch.modular144
+#print axioms Paper60.X0Batch.L144.orderOf_tAut
+#print axioms Paper60.X0Batch.L144.tAut_x0
+#print axioms Paper60.X0Batch.card_aut144_le
+#print axioms Paper60.X0Batch.X0_144_full_aut
+
+-- Level 128, two possible orders
+#print axioms Paper60.X0Batch.genus128
+#print axioms Paper60.X0Batch.modular128
+#print axioms Paper60.X0Batch.X0_128_candidates
+#print axioms Paper60.X0Batch.X0_128_full_of_card
+#print axioms Paper60.X0Batch.X0_128_all_modular_iff
+
+-- Section 8(a), genera and modular subgroup orders for the 37 levels
+#print axioms Paper60.X0Batch.iotaStable35
+#print axioms Paper60.X0Batch.wStar35
+#print axioms Paper60.X0Batch.genus22
+#print axioms Paper60.X0Batch.modular22
+#print axioms Paper60.X0Batch.genus23
+#print axioms Paper60.X0Batch.modular23
+#print axioms Paper60.X0Batch.genus26
+#print axioms Paper60.X0Batch.modular26
+#print axioms Paper60.X0Batch.genus28
+#print axioms Paper60.X0Batch.modular28
+#print axioms Paper60.X0Batch.genus29
+#print axioms Paper60.X0Batch.modular29
+#print axioms Paper60.X0Batch.genus30
+#print axioms Paper60.X0Batch.modular30
+#print axioms Paper60.X0Batch.genus31
+#print axioms Paper60.X0Batch.modular31
+#print axioms Paper60.X0Batch.genus33
+#print axioms Paper60.X0Batch.modular33
+#print axioms Paper60.X0Batch.genus34
+#print axioms Paper60.X0Batch.modular34
+#print axioms Paper60.X0Batch.genus35
+#print axioms Paper60.X0Batch.modular35
+#print axioms Paper60.X0Batch.genus37
+#print axioms Paper60.X0Batch.modular37
+#print axioms Paper60.X0Batch.genus38
+#print axioms Paper60.X0Batch.modular38
+#print axioms Paper60.X0Batch.genus39
+#print axioms Paper60.X0Batch.modular39
+#print axioms Paper60.X0Batch.genus40
+#print axioms Paper60.X0Batch.modular40
+#print axioms Paper60.X0Batch.genus42
+#print axioms Paper60.X0Batch.modular42
+#print axioms Paper60.X0Batch.genus43
+#print axioms Paper60.X0Batch.modular43
+#print axioms Paper60.X0Batch.genus44
+#print axioms Paper60.X0Batch.modular44
+#print axioms Paper60.X0Batch.genus45
+#print axioms Paper60.X0Batch.modular45
+#print axioms Paper60.X0Batch.genus50
+#print axioms Paper60.X0Batch.modular50
+#print axioms Paper60.X0Batch.genus54
+#print axioms Paper60.X0Batch.modular54
+#print axioms Paper60.X0Batch.genus56
+#print axioms Paper60.X0Batch.modular56
+#print axioms Paper60.X0Batch.genus57
+#print axioms Paper60.X0Batch.modular57
+#print axioms Paper60.X0Batch.genus60
+#print axioms Paper60.X0Batch.modular60
+#print axioms Paper60.X0Batch.genus61
+#print axioms Paper60.X0Batch.modular61
+#print axioms Paper60.X0Batch.genus63
+#print axioms Paper60.X0Batch.modular63
+#print axioms Paper60.X0Batch.genus80
+#print axioms Paper60.X0Batch.modular80
+#print axioms Paper60.X0Batch.genus81
+#print axioms Paper60.X0Batch.modular81
+#print axioms Paper60.X0Batch.genus84
+#print axioms Paper60.X0Batch.modular84
+#print axioms Paper60.X0Batch.genus98
+#print axioms Paper60.X0Batch.modular98
+#print axioms Paper60.X0Batch.genus100
+#print axioms Paper60.X0Batch.modular100
+#print axioms Paper60.X0Batch.genus108
+#print axioms Paper60.X0Batch.modular108
+#print axioms Paper60.X0Batch.section8a_levels
+#print axioms Paper60.X0Batch.section8aLevels_length
+#print axioms Paper60.X0Batch.section8aLevels_nodup
+#print axioms Paper60.X0Batch.section8a_genus_ge_two
+#print axioms Paper60.X0Batch.section8a_holds
+#print axioms Paper60.X0Batch.section8a_two_mul_le_of_nonmodular
+
+-- Table 1 row 29, double cover of X₀(60)
+#print axioms Paper60.X0Batch.Ramified60.Da_index
+#print axioms Paper60.X0Batch.Ramified60.cuspGenerator_mem_iff
+#print axioms Paper60.X0Batch.Ramified60.ramified_card
+#print axioms Paper60.X0Batch.Ramified60.cusps
+#print axioms Paper60.X0Batch.Ramified60.genus_H
+#print axioms Paper60.X0Batch.Ramified60.base_genus
+#print axioms Paper60.X0Batch.Ramified60.cover
+
+-- Table 1 row 32, double cover of X₀(69)
+#print axioms Paper60.X0Batch.Cover69.Da_index
+#print axioms Paper60.X0Batch.Cover69.genus_H
+#print axioms Paper60.X0Batch.Cover69.base_genus
+#print axioms Paper60.X0Batch.Cover69.cover
+#print axioms Paper60.X0Batch.Cover69.card_deckGroup
+#print axioms Paper60.X0Batch.Cover69.deck_modular
+
+-- Table 1 row 38, double cover of X₀(120)
+#print axioms Paper60.X0Batch.Cover120.Da_index
+#print axioms Paper60.X0Batch.Cover120.genus_H
+#print axioms Paper60.X0Batch.Cover120.base_genus
+#print axioms Paper60.X0Batch.Cover120.cover
+#print axioms Paper60.X0Batch.Cover120.card_deckGroup
+#print axioms Paper60.X0Batch.Cover120.deck_modular
