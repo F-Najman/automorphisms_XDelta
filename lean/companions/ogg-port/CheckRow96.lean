@@ -1,3 +1,4 @@
+import Paper60.X0Aut.Exclude320
 import CheckDiamondRealization
 import CheckFourierClassification
 import Paper60.X0Aut.Level96
@@ -45,12 +46,12 @@ local notation "Qb" => AlgebraicClosure ℚ
 theorem X0_96_fourier_candidates :
     let K := xHFunctionFieldBar 96 ⊤
     genusFF Qb K = 9 ∧
-      Nat.card (K ≃ₐ[Qb] K) ∈ ({64, 128, 192, 320, 384} : Finset ℕ) := by
+      Nat.card (K ≃ₐ[Qb] K) ∈ ({64, 192} : Finset ℕ) := by
   have hg : 2 ≤ Analytic.genus (gammaDelta 96 ⊤) :=
     (by decide : 2 ≤ 9).trans Row96Hecke.base_genus.ge
   refine ⟨(Specialization.genusFF_eq_analyticGenus 96 ⊤).trans Row96Hecke.base_genus, ?_⟩
   rw [card_fourierAut_eq_analytic 96 ⊤ hg]
-  exact X0Aut.L96.card_aut_mem
+  simpa only [Finset.mem_insert, Finset.mem_singleton] using X0Aut.L96.final_pair
 
 /-- A strict upper bound on the base suffices on the arithmetic Fourier
 fields. This bound is still an open input. -/

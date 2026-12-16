@@ -1,4 +1,9 @@
 import SectionSeven
+import SectionEightEtaResults
+import CheckDeltaMargin
+import SectionScanOrdinary
+import CheckScanInertTransfer
+import CheckScanCriterion
 import CheckIntersectionLevels
 import CheckRealTwistCM
 import CheckFourierForget
@@ -6,9 +11,10 @@ import CheckSquarefreeGonality
 
 /-! # From the numerical estimates of §7 to modularity
 
-The strict trace branch uses the finite-intersection theorem. Every
-signed subgroup is covered above 200 outside the finite CM scan. The
-squarefree X₀ result needs no exclusions from that scan.
+The strict trace branch uses the finite-intersection theorem. The imported
+subgroup estimates cover all 31 levels left by the preliminary sieve,
+so every signed subgroup is covered above 200 in both models. Section 8
+reduces the remaining exclusion to 170 specified subgroups.
 -/
 
 set_option autoImplicit false
@@ -249,6 +255,124 @@ theorem modular_of_intermediatePointCountFailure (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
   obtain ⟨hn, hex⟩ := of_decide_eq_true (List.all_eq_true.mp hlist _ h)
   exact modular_above200_both Δ hs hn hex ι
 
+/-- Every automorphism of the ordinary quotient is modular for N > 200,
+both on the compact curve and in the arithmetic Fourier realization. -/
+theorem xZero_modular_above200 (hn : 200 < N) : Scan.both N H₀ := by
+  by_cases hm : N ∈ exactLevels
+  · exact Scan.ordinary_exceptional_both hn hm
+  · exact ⟨(modular_above200_both H₀ (Subgroup.mem_top _) hn hm IsAlgClosed.lift).1,
+      modular_above200 H₀ (Subgroup.mem_top _) hn hm⟩
+
+/-- The preliminary sieve left these 31 levels. All are covered by `modular_above200_all`. -/
+def remainingIntermediate : List ℕ :=
+  exactLevels.filter fun n => n ∉ [243, 256, 512, 1024] ∧ n ∉ Scan.additionalLevels
+
+theorem remainingIntermediate_spec :
+    remainingIntermediate.Nodup ∧ remainingIntermediate.length = 31 ∧
+      (remainingIntermediate.all fun n => decide (n ≤ 1440)) = true := by decide +kernel
+
+/-- Simultaneous exclusion, with no restriction on the ordinary quotient. -/
+theorem modular_above200_except_intermediate (hs : (-1 : (ZMod N)ˣ) ∈ Δ)
+    (hn : 200 < N) (h : N ∉ remainingIntermediate ∨ Δ = ⊤) : Scan.both N Δ := by
+  rcases h with h | rfl
+  · by_cases hm : N ∈ exactLevels
+    · by_cases hp : N ∈ [243, 256, 512, 1024]
+      · exact Scan.primePower_both Δ hs (by simpa using hp)
+      have ha : N ∈ Scan.additionalLevels := by
+        by_contra he
+        exact h (List.mem_filter.mpr ⟨hm, decide_eq_true ⟨hp, he⟩⟩)
+      obtain ⟨ℓ, fs, hℓ, hg, hi, ht⟩ := Scan.additional_witness ha
+      let : Fact ℓ.Prime := ⟨hℓ⟩
+      exact Scan.all_inert_both Δ hs hn ℓ hg hi ht
+    · exact ⟨(modular_above200_both Δ hs hn hm IsAlgClosed.lift).1,
+        modular_above200 Δ hs hn hm⟩
+  · exact xZero_modular_above200 hn
+
+/-- No character or level exceptions remain above 1440. -/
+theorem modular_above1440 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 1440 < N) : Scan.both N Δ := by
+  refine modular_above200_except_intermediate Δ hs (by omega) (.inl fun h => ?_)
+  exact hn.not_ge (of_decide_eq_true (List.all_eq_true.mp remainingIntermediate_spec.2.2 _ h))
+
+#print axioms Paper60.OggPort.Scan.bounds_1080
+#print axioms Paper60.OggPort.Scan.bounds_1440
+#print axioms Paper60.OggPort.Scan.partition_checked
+#print axioms Paper60.OggPort.Scan.perDelta_scores
+#print axioms Paper60.OggPort.Scan.cm_units
+#print axioms Paper60.OggPort.Scan.common_witness
+#print axioms Paper60.OggPort.Scan.further_witness
+#print axioms Paper60.OggPort.Scan.proposition71
+#print axioms Paper60.OggPort.Scan.both_of_full
+#print axioms Paper60.OggPort.modular_above200_all
+#print axioms Paper60.OggPort.analytic_order_above200
+#print axioms Paper60.OggPort.fourier_order_above200
+#print axioms Paper60.OggPort.theorem11_iff_small
+#print axioms Paper60.OggPort.theorem11_iff_residual
+#print axioms Paper60.OggPort.Scan.small_test_count
+#print axioms Paper60.OggPort.Scan.small_positive_count
+#print axioms Paper60.OggPort.Scan.residual_count_le
+#print axioms Paper60.OggPort.Scan.small_point_cm
+#print axioms Paper60.OggPort.Scan.base_full_count
+#print axioms Paper60.OggPort.Scan.trace_accounting
+#print axioms Paper60.OggPort.Scan.full_quota
+#print axioms Paper60.OggPort.Scan.small_full_count
+#print axioms Paper60.OggPort.Scan.small_both_count
+#print axioms Paper60.OggPort.Scan.remaining_count_le
+#print axioms Paper60.OggPort.Scan.leftLevels_spec
+#print axioms Paper60.OggPort.Scan.residual_mem
+#print axioms Paper60.OggPort.theorem11_iff_remaining
+#print axioms Paper60.OggPort.Scan.remainingPairs_eq
+#print axioms Paper60.OggPort.Scan.remainingPairs_spec
+#print axioms Paper60.OggPort.Scan.eligible_remaining
+#print axioms Paper60.OggPort.Scan.residual_listed
+#print axioms Paper60.OggPort.theorem11_iff_list
+#print axioms Paper60.OggPort.Scan.cm_96_of_type
+#print axioms Paper60.OggPort.Scan.cm_192_of_type
+#print axioms Paper60.OggPort.Scan.withCM_spec
+#print axioms Paper60.OggPort.Scan.cm_remaining
+#print axioms Paper60.OggPort.Scan.traceJobs_spec
+#print axioms Paper60.OggPort.Scan.partition_remaining
+#print axioms Paper60.OggPort.Scan.trace_cm
+#print axioms Paper60.OggPort.Scan.both_of_trace_job
+#print axioms Paper60.OggPort.Scan.both_of_difference_job
+#print axioms Paper60.OggPort.theorem11_iff_other_of_scans
+#print axioms Paper60.OggPort.Scan.family_witness
+#print axioms Paper60.OggPort.Scan.jobs_spec
+#print axioms Paper60.OggPort.Scan.pending_spec
+#print axioms Paper60.OggPort.Scan.full_at_family
+#print axioms Paper60.OggPort.Scan.solved_at_requested_prime
+#print axioms Paper60.OggPort.Scan.family_modular
+#print axioms Paper60.OggPort.Scan.family_full_count
+#print axioms Paper60.OggPort.Scan.family_both_count
+#print axioms Paper60.OggPort.Scan.family_residual_le
+#print axioms Paper60.OggPort.Scan.residual_pending
+#print axioms Paper60.OggPort.Scan.fullTrace_antitone
+#print axioms Paper60.OggPort.Scan.maximal_spec
+#print axioms Paper60.OggPort.Scan.fullTrace_of_dvd
+#print axioms Paper60.OggPort.Scan.basic_spec
+#print axioms Paper60.OggPort.Scan.maximal_of_basic
+#print axioms Paper60.OggPort.theorem11_iff_pending
+#print axioms Paper60.OggPort.pendingTraces_iff_basic
+#print axioms Paper60.OggPort.theorem11_iff_other_of_basic
+#print axioms Paper60.OggPort.Scan.Eta.certificate
+#print axioms Paper60.OggPort.Scan.Eta.Level45.lower
+#print axioms Paper60.OggPort.Scan.Eta.Level56.lower
+#print axioms Paper60.OggPort.Scan.Eta.Level80A.lower
+#print axioms Paper60.OggPort.Scan.Eta.Level80B.lower
+#print axioms Paper60.OggPort.Scan.eta_partition
+#print axioms Paper60.OggPort.Scan.eta_both
+#print axioms Paper60.OggPort.Scan.basic_iff_open
+#print axioms Paper60.OggPort.Scan.listed_of_not_both
+#print axioms Paper60.OggPort.Scan.eta_both_count
+#print axioms Paper60.OggPort.theorem11_iff_open
+#print axioms Paper60.OggPort.theorem11_iff_other_after_eta
+#print axioms Paper60.OggPort.modular_above1440
+#print axioms Paper60.OggPort.xZero_modular_above200
+#print axioms Paper60.OggPort.remainingIntermediate_spec
+#print axioms Paper60.OggPort.modular_above200_except_intermediate
+#print axioms Paper60.OggPort.Scan.proposition71c
+#print axioms Paper60.OggPort.Scan.above200_of_perDelta
+#print axioms Paper60.OggPort.Scan.small_modularity_count
+#print axioms Paper60.OggPort.Scan.modular_of_scan
 #print axioms Paper60.OggPort.modular_of_intermediatePointCountFailure
 #print axioms Paper60.OggPort.squarefreeTop_analytic_modular_above200
 #print axioms Paper60.OggPort.mem_intermediatePointCountFailures_iff

@@ -3,7 +3,12 @@
 This is the Lean development for Filip Najman's *Automorphisms of the modular curves X_Δ(N)*. It includes the checked Paper 60 source package and the FLT comparison developed on the same Mathlib pin. The working manuscript revision is `395e542`, which adds Remark 7.3 to the public preprint. [Preprint](https://hexagonmath.org/2611.00443v1)
 
 - [Start here for the next assignment and replay checks](HANDOFF.md)
-- [Current estimate, seven ordinary bases and 50 of 87 exact orders in the three §8 lists](notes/2026-12-16-bases-integration.md)
+- [Section 8 and the remaining 170 pairs](notes/2026-12-16-individual-traces.md) · [61 sufficient trace jobs](certificates/eighttrace/trace-jobs.csv)
+- [Section 8 CM bounds](notes/2026-12-16-section-eight-cm.md) · [Earlier 210-pair list](certificates/eightpairs/pairs.csv)
+- [Modularity and the full order for every signed subgroup above 200](notes/2026-12-16-all-large-levels.md)
+- [Earlier CM scan, §8 coverage and historical estimate](notes/2026-12-16-cm-scan.md)
+- [Proposition 4.1, the common positive pairing and the §5 modularity criterion](notes/2026-12-16-positive-adjoints.md)
+- [Levels 42, 56 and 96 and 54 of 87 exact orders in the three §8 lists](notes/2026-12-16-x0-42-56-integration.md)
 - [Lemma 3.1(b), the finite-intersection formula and modularity above 200 outside the CM list](notes/2026-12-16-conductor-intersections.md)
 - [Exact orders at 98, 128 and 162, five descents and bounds on every table entry](notes/2026-12-16-opus-integration.md) · [Historical estimate](notes/2026-12-16-opus-integration.md#planning-estimate)
 - [Real quadratic self-twists, Lemma 3.1(a) and the large-level ranges](notes/2026-12-16-real-twists.md)

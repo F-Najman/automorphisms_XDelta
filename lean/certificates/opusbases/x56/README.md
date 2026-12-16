@@ -70,6 +70,4 @@ lake build Paper60.OpusBases.X56.Classification Paper60.OpusBases.X56.Row28
 ```
 
 These focused builds, the audit lines, and both generators (which reproduce their files byte for
-byte) were checked on 16 December 2026 (Lean `v4.37.0-rc1`). The full `Paper60` umbrella was not
-rebuilt. The FLT companion statements (`X0_56_fourier_full_aut` and the unconditional row 28) are
-not written yet.
+byte) were checked on 16 December 2026 (Lean `v4.37.0-rc1`). The [full import and audit](../../../notes/2026-12-16-x0-42-56-integration.md#verification) subsequently passed. The [Fourier-field comparison](../../../companions/ogg-port/CheckX0Bases.lean) and [unconditional row 28](../../../companions/ogg-port/CheckTableOneGeometric.lean) are integrated.

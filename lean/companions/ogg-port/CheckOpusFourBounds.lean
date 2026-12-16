@@ -40,10 +40,8 @@ def table1Bounds (i : Fin 42) : List ℕ :=
     | 7 => [8, 16, 24, 32, 40, 48, 56, 72, 120, 144]
     | 9 => [10, 20, 30, 40, 50, 60, 80, 90, 100, 120, 150, 180, 200, 240, 420]
     | 12 => [36, 72, 108, 144]
-    | 18 => [16, 32, 48, 64, 80, 96, 128, 144, 160, 192, 240, 288, 320, 384, 672]
     | 19 => [8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 112, 120, 168, 280, 336]
     | 27 => [108, 216, 324, 432]
-    | 28 => [32, 64, 96, 128, 160, 192, 288, 320, 384, 672]
     | 29 => [16, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 224, 240, 336, 560, 672]
     | 32 => [8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 160, 168,
         192, 216, 224, 240, 288, 360, 432, 480, 576, 1008]
@@ -52,7 +50,7 @@ def table1Bounds (i : Fin 42) : List ℕ :=
     | _ => []
 
 theorem table1_singleton_count :
-    (Finset.univ.filter (fun i ↦ (table1Bounds i).length = 1)).card = 27 := by
+    (Finset.univ.filter (fun i ↦ (table1Bounds i).length = 1)).card = 29 := by
   decide +kernel
 
 /-- The order on the Fourier field belongs to the displayed list for every row. -/
@@ -65,13 +63,13 @@ theorem table1_geometric_bounds (i : Fin 42) :
   · have hc := (OggPort.TableOne.geometric_orders IsAlgClosed.lift i hi).1
     rw [table1Bounds, ite_eq_left hi, List.mem_singleton]
     exact hc
-  have rest : i ∈ ({3, 4, 5, 6, 7, 9, 12, 18, 19, 27, 28, 29, 32, 37, 38} : Finset (Fin 42)) := by
+  have rest : i ∈ ({3, 4, 5, 6, 7, 9, 12, 19, 27, 29, 32, 37, 38} : Finset (Fin 42)) := by
     revert i
     decide +kernel
   simp only [Finset.mem_insert, Finset.mem_singleton] at rest
   let : NeZero (NormalizerLean.Table1.entries i).level :=
     ⟨(NormalizerLean.Table1.entries i).level_ne_zero⟩
-  rcases rest with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  rcases rest with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact transfer Table1Genera.genus_row3 (by decide) Table1Mask.T1Row3.candidates
   · exact transfer Table1Genera.genus_row4 (by decide) TgapTable.row4
   · exact transfer Table1Genera.genus_row5 (by decide) Table1Mask.T1Row5.candidates
@@ -82,13 +80,11 @@ theorem table1_geometric_bounds (i : Fin 42) :
   · exact transfer Table1Genera.genus_row7 (by decide) TgapTable.row7
   · exact transfer Table1Genera.genus_row9 (by decide) Table1Mask.T1Row9.candidates
   · exact transfer Table1Genera.genus_row12 (by decide) OpusBases.T1Row12Cusp.candidates'
-  · exact transfer Table1Genera.genus_row18 (by decide) TgapTable.row18
   · exact transfer Table1Genera.genus_row19 (by decide) TgapTable.row19
   · refine transfer Table1Genera.genus_row27 (by decide) ?_
     change _ ∈ ([108, 216, 324, 432] : List ℕ)
     simpa only [List.mem_cons, List.not_mem_nil, or_false, Finset.mem_insert,
       Finset.mem_singleton] using NearHurwitzWork.table1_row27_genus_card_aut_refined.2.2
-  · exact transfer Table1Genera.genus_row28 (by decide) TgapTable.row28
   · exact transfer Table1Genera.genus_row29 (by decide) TgapTable.row29
   · exact transfer Table1Genera.genus_row32 (by decide) TgapTable.row32
   · exact transfer Table1Genera.genus_row37 (by decide) Table1Tgap.Row37.candidates

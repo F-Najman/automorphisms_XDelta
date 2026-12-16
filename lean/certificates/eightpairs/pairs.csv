@@ -1,0 +1,211 @@
+N,mask_hex,subgroup_size,generators,index,genus,cmproxy,C1,C3_l,C3p_l,C2,paper_scan,strict_cm_proved,assignment
+13,0x1002,2,12,6,2,0,true,0,0,false,FAIL,True,separate argument
+16,0x8002,2,15,4,2,0,true,0,0,false,FAIL,True,separate argument
+17,0x10002,2,16,8,5,0,true,2,2,false,OK,True,trace at 2
+18,0x20002,2,17,3,2,0,true,0,0,false,FAIL,True,separate argument
+19,0x40002,2,18,9,7,0,true,2,2,false,OK,True,trace at 2
+20,0x80002,2,19,4,3,2,false,0,0,false,FAIL,False,separate argument
+21,0x100002,2,20,6,5,2,false,0,0,false,FAIL,False,separate argument
+21,0x102102,4,13 8,3,3,0,true,0,0,false,FAIL,True,separate argument
+22,0x200002,2,21,5,6,0,true,0,0,false,FAIL,True,separate argument
+22,0x2aa2aa,10,13,1,2,0,true,0,0,false,FAIL,True,separate argument
+23,0x400002,2,22,11,12,0,true,2,2,false,OK,True,trace at 2
+23,0x7ffffe,22,5,1,2,0,true,0,0,false,FAIL,True,separate argument
+24,0x800002,2,23,4,5,2,false,0,0,false,FAIL,False,separate argument
+24,0x820082,4,17 7,2,3,0,true,0,0,false,FAIL,True,separate argument
+24,0x880022,4,23 5,2,3,2,false,0,0,false,FAIL,False,separate argument
+25,0x1000002,2,24,10,12,0,true,2,2,false,OK,True,trace at 2
+25,0x1040082,4,7,5,4,0,true,0,0,false,FAIL,True,separate argument
+26,0x2000002,2,25,6,10,0,true,3,3,false,OK,True,trace at 3
+26,0x2aa8aaa,12,15,1,2,0,true,0,0,false,FAIL,True,separate argument
+26,0x2200022,4,21,3,4,0,true,0,0,false,FAIL,True,separate argument
+26,0x282020a,6,17,2,4,0,true,0,0,false,FAIL,True,separate argument
+27,0x4000002,2,26,9,13,1,true,2,2,false,OK,True,trace at 2
+28,0x8000002,2,27,6,10,2,true,3,3,false,OK,True,trace at 3
+28,0x800a002,4,13 15,3,4,0,true,0,0,false,FAIL,True,separate argument
+28,0xa8aaa2a,12,17 15,1,2,0,true,0,0,false,FAIL,True,separate argument
+28,0xa08020a,6,19,2,4,2,false,0,0,false,FAIL,False,separate argument
+29,0x10021002,4,12,7,8,0,true,2,2,false,OK,True,trace at 2
+29,0x13d122f2,14,4,2,4,0,true,2,2,false,OK,True,trace at 2
+29,0x1ffffffe,28,2,1,2,0,true,0,0,false,FAIL,True,separate argument
+30,0x20000002,2,29,4,9,0,true,0,0,false,FAIL,True,separate argument
+30,0x20080802,4,19 11,2,5,0,true,0,0,false,FAIL,True,separate argument
+30,0x208a2882,8,7 11,1,3,0,true,0,0,false,FAIL,True,separate argument
+31,0x46000062,6,26,5,6,0,true,0,0,false,FAIL,True,separate argument
+31,0x7ffffffe,30,3,1,2,0,true,0,0,false,FAIL,True,separate argument
+31,0x68818116,10,27,3,6,0,true,2,2,false,OK,True,trace at 2
+32,0x80000002,2,31,8,17,1,true,3,3,false,OK,True,trace at 3
+32,0x80028002,4,17 31,4,5,1,true,0,0,false,FAIL,True,separate argument
+33,0x100800402,4,10 23,5,11,0,true,2,2,false,OK,True,trace at 2
+33,0x1b69b65b6,20,13 23,1,3,0,true,0,0,false,FAIL,True,separate argument
+33,0x1a2030116,10,29,2,5,2,false,0,0,false,FAIL,False,separate argument
+34,0x200000002,2,33,8,21,0,true,3,3,false,OK,True,trace at 3
+34,0x200202002,4,13,4,9,0,true,3,3,false,OK,True,trace at 3
+34,0x20228a202,8,9,2,5,0,true,3,3,false,OK,True,trace at 3
+34,0x2aaa8aaaa,16,3,1,3,0,true,0,0,false,FAIL,True,separate argument
+35,0x401090802,6,24,4,9,0,true,2,2,false,OK,True,trace at 2
+35,0x428402142,8,27 34,3,7,0,true,2,2,false,OK,True,trace at 2
+35,0x420000042,4,29 34,6,13,0,true,2,2,false,OK,True,trace at 2
+35,0x4a5090a52,12,9 34,2,5,0,true,2,2,false,OK,True,trace at 2
+35,0x7adcf3b5e,24,22 31,1,3,0,true,0,0,false,FAIL,True,separate argument
+36,0x800000002,2,35,6,17,3,true,5,5,false,OK,True,trace at 5
+36,0x8000a0002,4,17 19,3,7,1,true,0,0,false,FAIL,True,separate argument
+36,0x802802802,6,23,2,3,3,false,0,0,false,FAIL,False,separate argument
+37,0x100c000c02,6,27,6,10,0,true,2,2,false,OK,True,trace at 2
+37,0x1080000042,4,31,9,16,0,true,2,2,false,OK,True,trace at 2
+37,0x165e211e9a,18,4,2,4,0,true,2,2,false,OK,True,trace at 2
+38,0x2088000882,6,27,3,10,0,true,3,3,false,OK,True,trace at 3
+38,0x2aaaa2aaaa,18,21,1,4,0,true,0,0,false,FAIL,True,separate argument
+39,0x4000c30002,6,23,4,9,0,true,2,2,false,OK,True,trace at 2
+39,0x4002004002,4,25 14,6,17,0,true,2,2,false,OK,True,trace at 2
+39,0x4482004122,8,34 14,3,9,0,true,2,2,false,OK,True,trace at 2
+39,0x4822c34412,12,4 14,2,5,0,true,2,2,false,OK,True,trace at 2
+39,0x6db2db4db6,24,28 14,1,3,0,true,0,0,false,FAIL,True,separate argument
+40,0x8000280002,4,39 21,4,9,4,false,0,0,false,FAIL,False,separate argument
+40,0x8020000802,4,39 29,4,13,0,true,3,3,false,OK,True,trace at 3
+40,0x8080000202,4,9 31,4,13,0,true,3,3,false,OK,True,trace at 3
+40,0x8280820282,8,17 31,2,7,0,true,3,3,false,OK,True,trace at 3
+40,0xa08800220a,8,37 31,2,7,0,true,0,0,false,FAIL,True,separate argument
+40,0x80a0280a02,8,9 21 31,2,5,0,true,0,0,false,FAIL,True,separate argument
+40,0xa2a8aa2a8a,16,17 21 31,1,3,0,true,0,0,false,FAIL,True,separate argument
+42,0x20000000002,2,41,6,25,4,true,5,5,false,OK,True,trace at 5
+42,0x20020002002,4,13 29,3,13,0,true,5,5,false,OK,True,trace at 5
+42,0x220a28a2822,12,31 29,1,5,0,true,0,0,false,FAIL,True,separate argument
+42,0x22002020022,6,5,2,9,0,true,0,0,false,FAIL,True,separate argument
+43,0x430000000c2,6,37,7,15,0,true,2,2,false,OK,True,trace at 2
+43,0x7fffffffffe,42,3,1,3,0,true,0,0,false,FAIL,True,separate argument
+43,0x68908610916,14,27,3,9,0,true,2,2,false,OK,True,trace at 2
+44,0x80000a00002,4,21 23,5,16,0,true,3,3,false,OK,True,trace at 3
+44,0x8a8020802a2,10,7,2,8,0,true,0,0,false,FAIL,True,separate argument
+44,0xaa8aaaaa2aa,20,13 23,1,4,0,true,0,0,false,FAIL,True,separate argument
+45,0x1000a0014002,6,14,4,9,2,true,2,0,false,OK,True,trace at 2
+45,0x1020140a0102,8,8 44,3,11,0,true,2,2,false,OK,True,trace at 2
+45,0x1204a4094812,12,34 44,2,5,2,false,0,0,false,FAIL,False,separate argument
+45,0x1a65b4cb6996,24,37 11,1,3,0,true,0,0,false,FAIL,True,separate argument
+48,0x800000000002,2,47,8,37,6,true,5,5,false,OK,True,trace at 5
+48,0x800002800002,4,25 47,4,13,6,false,0,0,false,FAIL,False,separate argument
+48,0x800080020002,4,31 17,4,19,0,true,5,5,false,OK,True,trace at 5
+48,0x802802802802,8,37 47,2,5,2,false,0,0,false,FAIL,False,separate argument
+48,0x820000000082,4,7 41,4,19,0,true,5,5,false,OK,True,trace at 5
+48,0x880022880022,8,19 47,2,7,4,false,0,0,false,FAIL,False,separate argument
+48,0x8a28a28a28a2,16,37 17 31,1,3,0,true,0,0,false,FAIL,True,separate argument
+48,0x820082820082,8,25 17 31,2,7,0,true,0,0,false,FAIL,True,separate argument
+49,0x10a142850a142,14,27,3,3,3,false,0,0,false,FAIL,False,separate argument
+50,0x20280a0280a02,10,29,2,4,0,true,0,0,false,FAIL,True,separate argument
+50,0x2080000000082,4,7,5,22,0,true,3,3,false,OK,True,trace at 3
+50,0x28aa2a8aa2a8a,20,27,1,2,0,true,0,0,false,FAIL,True,separate argument
+54,0x200028000a0002,6,35,3,10,2,true,0,0,false,FAIL,True,separate argument
+54,0x228a28a28a28a2,18,29,1,4,2,false,0,0,false,FAIL,False,separate argument
+56,0x80828282828202,12,17 15,2,11,0,true,3,3,false,OK,True,trace at 3
+56,0x80800082000202,6,31,4,21,6,true,3,3,false,OK,True,trace at 3
+56,0x88a80082002a22,12,47 13,2,11,2,true,3,3,false,OK,True,trace at 3
+56,0xa08020aa08020a,12,31 29,2,9,4,false,0,0,false,FAIL,False,separate argument
+56,0x800a002800a002,8,41 29 15,3,13,0,true,3,3,false,OK,True,trace at 3
+56,0xa8aaa2aa8aaa2a,24,17 29 15,1,5,0,true,0,0,false,FAIL,True,separate argument
+57,0x106402084100982,12,46 20,3,13,0,true,2,2,false,OK,True,trace at 2
+57,0x1b6db2db6d36db6,36,40 20,1,5,0,true,0,0,false,FAIL,True,separate argument
+57,0x1a60a0132014196,18,53,2,9,0,true,2,2,false,OK,True,trace at 2
+60,0x800000000000002,2,59,8,57,12,true,7,7,false,OK,True,trace at 7
+60,0x8000000a0000002,4,31 29,4,25,0,true,7,7,false,OK,True,trace at 7
+60,0x800020000080002,4,19 41,4,29,4,true,7,7,false,OK,True,trace at 7
+60,0x802802000802802,8,37 11,2,15,0,true,7,7,false,OK,True,trace at 7
+60,0x802000000000802,4,49 11,4,29,8,true,7,7,false,OK,True,trace at 7
+60,0x822080000020882,8,43 11,2,15,8,false,0,0,false,FAIL,False,separate argument
+60,0x8020200a0080802,8,49 41 31,2,13,0,true,7,7,false,OK,True,trace at 7
+60,0x8228a20a08a2882,16,37 41 31,1,7,0,true,0,0,false,FAIL,True,separate argument
+61,0x1005810120206802,12,32,5,16,0,true,2,2,false,OK,True,trace at 2
+61,0x1434026619900b0a,20,8,3,12,0,true,2,2,false,OK,True,trace at 2
+61,0x1713e6940a59f23a,30,4,2,8,0,true,2,2,false,OK,True,trace at 2
+61,0x1ffffffffffffffe,60,2,1,4,0,true,0,0,false,FAIL,True,separate argument
+63,0x40840a0420502102,12,41 55,3,13,2,true,2,2,false,OK,True,trace at 2
+63,0x4490014002800922,12,23 55,3,17,0,true,2,2,false,OK,True,trace at 2
+63,0x40a05020040a0502,12,10 8,3,17,0,true,2,2,false,OK,True,trace at 2
+63,0x6880800180010116,12,59 55,3,17,0,true,2,2,false,OK,True,trace at 2
+64,0x8002800280028002,8,49 63,4,13,5,true,3,0,false,OK,True,trace at 3
+64,0x8282828282828282,16,25 63,2,5,5,false,0,0,false,FAIL,False,separate argument
+64,0xaaaaaaaaaaaaaaaa,32,5 63,1,3,3,false,0,0,false,FAIL,False,separate argument
+66,0x20000080000800002,4,43 23,5,41,0,true,5,5,false,OK,True,trace at 5
+66,0x200020228a2020002,10,29,2,17,4,true,5,7,false,OK,True,trace at 5
+66,0x228228a28a28a20a2,20,13 23,1,9,0,true,7,7,false,OK,True,trace at 7
+68,0x80080800a00202002,8,13 35,4,25,0,true,3,3,false,OK,True,trace at 3
+68,0x808a2880a0228a202,16,9 35,2,13,0,true,3,3,false,OK,True,trace at 3
+68,0xaaaa2aaaaaaa8aaaa,32,37 35,1,7,0,true,7,7,false,OK,True,trace at 7
+69,0x1305b2104082136832,22,44,2,13,6,false,0,0,false,FAIL,False,separate argument
+72,0x800000002800000002,4,71 37,6,41,6,true,5,5,false,OK,True,trace at 5
+72,0x800002800002800002,6,47,4,25,12,false,0,0,false,FAIL,False,separate argument
+72,0x800020000000080002,4,71 53,6,49,10,true,5,5,false,OK,True,trace at 5
+72,0x800080000000020002,4,17 55,6,49,4,true,5,5,false,OK,True,trace at 5
+72,0x802802802802802802,12,47 37,2,9,6,false,0,0,false,FAIL,False,separate argument
+72,0x820082820082820082,12,65 55,2,13,4,true,5,0,false,OK,True,trace at 5
+72,0x880022880022880022,12,23 53,2,13,6,false,0,0,false,FAIL,False,separate argument
+72,0x8000a00028000a0002,8,17 37 55,3,21,2,true,5,5,false,OK,True,trace at 5
+72,0x8a28a28a28a28a28a2,24,65 37 55,1,5,2,false,0,0,false,FAIL,False,separate argument
+75,0x40028005000a0014002,10,59,4,17,8,false,0,0,false,FAIL,False,separate argument
+78,0x200020a2080822820002,12,43 53,2,21,0,true,5,5,false,OK,True,trace at 5
+78,0x20002080000000820002,6,23,4,41,0,true,5,5,false,OK,True,trace at 5
+78,0x228828a28a28a28a08a2,24,67 53,1,11,0,true,5,5,false,OK,True,trace at 5
+78,0x22000020800082000022,8,73 53,3,31,0,true,5,5,false,OK,True,trace at 5
+80,0xa2a8aa2a8aa2a8aa2a8a,32,17 21 31,1,7,0,true,0,0,false,FAIL,True,separate argument
+80,0x80a0280a0280a0280a02,16,21 49 31,2,13,0,true,3,3,false,OK,True,trace at 3
+80,0x82808202828280820282,16,17 41 31,2,15,0,true,3,3,false,OK,True,trace at 3
+80,0xa08800220aa08800220a,16,37 49 31,2,15,0,true,3,3,false,OK,True,trace at 3
+81,0x1028140a05028140a0502,18,8,3,10,4,true,2,2,false,OK,True,trace at 2
+81,0x1b6db6db6db6db6db6db6,54,2,1,4,2,false,0,0,false,FAIL,False,separate argument
+84,0x800000800802002000002,6,47,4,45,6,true,5,5,false,OK,True,trace at 5
+84,0x8000208a08020a2080002,12,31 29,2,23,4,true,5,5,false,OK,True,trace at 5
+84,0x802802800802002802802,12,73 71,2,23,0,true,5,5,false,OK,True,trace at 5
+84,0x8800808008a2002020022,12,17 43,2,21,2,true,5,5,false,OK,True,trace at 5
+84,0x8008000800a0020002002,8,13 29 43,3,31,0,true,5,5,false,OK,True,trace at 5
+84,0x8828a28a08a20a28a2822,24,73 29 43,1,11,0,true,0,0,false,FAIL,True,separate argument
+88,0x8282828202828082828282,20,57 23,2,19,0,true,3,3,false,OK,True,trace at 3
+88,0x8a8020802a28a8020802a2,20,79 45,2,17,0,true,3,3,false,OK,True,trace at 3
+88,0xa28808a80200802a20228a,20,7 21,2,19,2,true,3,3,false,OK,True,trace at 3
+88,0xaa8aaaaa2aaaa8aaaaa2aa,40,57 45 23,1,9,0,true,3,3,false,OK,True,trace at 3
+90,0x200000028000000a0000002,6,59,4,41,4,true,7,7,false,OK,True,trace at 7
+90,0x20000800000000000080002,4,19 89,6,77,4,true,7,7,false,OK,True,trace at 7
+90,0x200028000200020000a0002,8,53 89,3,39,0,true,7,7,false,OK,True,trace at 7
+90,0x200808028020200a0080802,12,79 89,2,21,4,true,7,7,false,OK,True,trace at 7
+90,0x208a28828228a20a08a2882,24,37 11,1,11,0,true,11,11,false,OK,True,trace at 11
+93,0x1b6db6db2db6db6d36db6db6,60,34 32,1,9,0,true,2,2,false,OK,True,trace at 2
+93,0x124c345b00221100368b0c92,30,53,2,17,0,true,2,2,false,OK,True,trace at 2
+96,0x800002800002800002800002,8,25 95,4,33,14,true,5,5,false,OK,True,trace at 5
+96,0x802802802802802802802802,16,37 95,2,17,6,true,5,5,false,OK,True,trace at 5
+96,0x820000000082820000000082,8,55 95,4,41,2,true,5,5,false,OK,True,trace at 5
+96,0x880022880022880022880022,16,43 95,2,17,10,false,0,0,false,FAIL,False,separate argument
+96,0x820082820082820082820082,16,25 65 31,2,17,2,true,5,5,false,OK,True,trace at 5
+96,0x8a28a28a28a28a28a28a28a2,32,37 65 31,1,9,2,true,0,0,false,FAIL,True,separate argument
+96,0x800080020002800080020002,8,49 65 31,4,41,2,true,5,5,false,OK,True,trace at 5
+98,0x2a2aa8aaa2aa8aaa2aa8aaa2a,42,3,1,7,2,true,0,0,false,FAIL,True,separate argument
+100,0x80a0280a0280a0280a0280a02,20,29 51,2,13,0,true,3,3,false,OK,True,trace at 3
+100,0xa2a8aa2a8aa2a8aa2a8aa2a8a,40,77 51,1,7,0,true,0,0,false,FAIL,True,separate argument
+102,0x200208200808a2880802082002,16,43 35,2,29,0,true,5,5,false,OK,True,trace at 5
+102,0x20020000080080800800002002,8,13 35,4,57,0,true,5,5,false,OK,True,trace at 5
+102,0x228a08a28a28a28a28a28828a2,32,37 35,1,15,0,true,5,5,false,OK,True,trace at 5
+108,0x8000a00028000a00028000a0002,12,89 55,3,28,6,true,5,5,false,OK,True,trace at 5
+108,0x802802802802802802802802802,18,23,2,22,10,true,5,5,false,OK,True,trace at 5
+112,0x88a80082002a2288a80082002a22,24,45 55,2,23,4,true,3,3,false,OK,True,trace at 3
+112,0xa08020aa08020aa08020aa08020a,24,59 55,2,21,6,true,3,3,false,OK,True,trace at 3
+112,0xa8aaa2aa8aaa2aa8aaa2aa8aaa2a,48,85 17 15,1,11,0,true,3,3,false,OK,True,trace at 3
+112,0x8082828282820280828282828202,24,9 41 15,2,23,0,true,3,3,false,OK,True,trace at 3
+114,0x208000220028228a20a0022000082,18,53,2,33,0,true,5,5,false,OK,True,trace at 5
+114,0x20880000820020002002080000882,12,103 77,3,49,0,true,5,5,false,OK,True,trace at 5
+114,0x228a20a28a28a28a28a28a28228a2,36,97 77,1,17,0,true,5,5,false,OK,True,trace at 5
+117,0x1208b0d104a41161a2094822c34412,36,82 92,2,21,4,true,2,2,false,OK,True,trace at 2
+117,0x1b6cb6d36db6d96da6db6db2db4db6,72,28 92,1,11,0,true,2,2,false,OK,True,trace at 2
+120,0x822080000020882822080000020882,16,7 71 61,2,33,16,false,0,0,false,FAIL,False,separate argument
+125,0x1294a5294a5294a5294a5294a5294a52,50,4,2,16,0,true,2,2,false,OK,True,trace at 2
+125,0x1ef7bdef7bdef7bdef7bdef7bdef7bde,100,2,1,8,0,true,2,2,false,OK,True,trace at 2
+128,0x82828282828282828282828282828282,32,25 127,2,17,13,false,0,0,false,FAIL,False,separate argument
+128,0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,64,5 127,1,9,5,false,0,0,false,FAIL,False,separate argument
+144,0x800002800002800002800002800002800002,12,121 71,4,57,28,false,0,5,false,OK,False,norm difference at 5
+144,0x802802802802802802802802802802802802,24,11 71,2,25,16,false,0,0,false,FAIL,False,separate argument
+144,0x880022880022880022880022880022880022,24,29 71,2,29,12,true,5,5,false,OK,True,trace at 5
+144,0x8000a00028000a00028000a00028000a0002,16,53 89 127,3,49,4,true,5,5,false,OK,True,trace at 5
+144,0x8a28a28a28a28a28a28a28a28a28a28a28a2,48,37 65 127,1,13,4,true,0,0,false,FAIL,True,separate argument
+144,0x820082820082820082820082820082820082,24,121 89 127,2,29,8,true,5,5,false,OK,True,trace at 5
+150,0x200000028000000a00000028000000a0000002,10,59,4,73,16,true,7,7,false,OK,True,trace at 7
+150,0x208a28828228a20a08a28828228a20a08a2882,40,127 101,1,19,0,true,7,7,false,OK,True,trace at 7
+150,0x200808028020200a00808028020200a0080802,20,79 101,2,37,0,true,7,7,false,OK,True,trace at 7
+160,0xa2a8aa2a8aa2a8aa2a8aa2a8aa2a8aa2a8aa2a8a,64,101 97 31,1,17,2,true,3,3,false,OK,True,trace at 3
+192,0x880022880022880022880022880022880022880022880022,32,91 191,2,41,26,false,0,0,false,FAIL,False,separate argument
+200,0xa2a8aa2a8aa2a8aa2a8aa2a8aa2a8aa2a8aa2a8aa2a8aa2a8a,80,177 101 151,1,19,0,true,3,3,false,OK,True,trace at 3
