@@ -22,6 +22,8 @@ modular. The axioms of every endpoint are `propext`, `Classical.choice` and `Quo
 | `H23.X0_23_full_aut` ([H23Full](../../Paper60/OpusBases/H23Full.lean)) | `Full 23 2 2` | Sextic, `f = η₁²η₂₃²`, `g = T₂ f` |
 | `Deck96Conj.fricke_conj_deck` ([Deck96Conj](../../Paper60/OpusBases/Deck96Conj.lean)) | Fricke conjugate of `deck96` is `half` (`τ ↦ τ + 1/2`) | `W M W⁻¹ = T⁻¹` in `SL₂(ℝ)`, `T² ∈ Γ₀(96)` |
 | `Deck96Conj.deck96_ne_half`, `Deck96Conj.not_normal` | `deck96 ≠ half`; `{1, deck96}` is not normal in the modular group | `M⁻¹T` has the entry `1/2` |
+| `Descent96.over_eq`, `Descent96.descends_of_commute` ([Descent96](../../Paper60/OpusBases/Descent96.lean)) | Automorphisms over X₀(48) are `1`, `deck96`; commuting ones descend | Port of `Row48Hecke/Cover` and `Row38/Cover` |
+| `Descent96.card_centralizer_le` | `#C(deck96) ≤ 96` | Descent and `X0Aut.X0_48_full_aut` (order 48) |
 
 ## Method
 
@@ -67,7 +69,7 @@ For a hyperelliptic `X₀(N)` of genus `g ≥ 2`:
 ## Files
 
 * General: `Branch`, `Lift`, `Hyper`, `Octic40` (supplied, unchanged), `All` (imports and axiom checks).
-* X₀(96): `Deck96Conj` (queue items N9602, N9603).
+* X₀(96): `Deck96Conj` (queue items N9602, N9603), `Descent96` (N9601, N9606, N9607, N9610).
 * Level 40: `Euler40`, `Rel40Data`, `Rel40Checks`, `Forms40`, `Curve40`, generated in part by
   `level40.py`.
 * Levels 22 and 28: `L22Data`, `L22Full`, `L28Data`, `L28Full` from `sextic.py N`.
@@ -91,7 +93,7 @@ python3 -B certificates/opusbases/hecke2.py 23
 git diff --stat -- Paper60/OpusBases   # the generators reproduce the checked-in files
 lake build Paper60.OpusBases.All
 for m in Octic40 Branch Lift Euler40 Rel40Data Rel40Checks Forms40 Curve40 Hyper L22Data L22Full \
-  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj All; do
+  L28Data L28Full O30Data O30Full O33Data O33Full O35Data O35Full H23Data H23Full Deck96Conj Descent96 All; do
   lake env leanchecker -v Paper60.OpusBases.$m
 done
 ```
@@ -102,15 +104,15 @@ weight-16 tables at Sturm length 97). The kernel replay of `Rel40Checks` peaks a
 ## Open
 
 * **X₀(96)** (Table 1 row 37). All 16 cusps form one orbit of the order-64 modular group, with
-  stabilizer `C₄` (translation by `1/4`). Elliptic elements of normalizers have order at most 4.
+  stabilizer `C₄` (translation by `1/4`), and elliptic elements of normalizers have order at most 4.
   So no modular element of order 8 has a fixed point, and `NearHurwitzWork.card_ne_of_fixed`
-  excludes none of 128, 192, 320, 384. Next: the centralizer of the deck involution
-  (descent to X₀(48), `|C_A(σ)| ≤ 96`) and explicit elliptic order-four elements for a
-  centralizer gap at 384. `Deck96Conj` certifies that the Fricke conjugate of `deck96` is the
-  different modular involution `half`, so descent along X₀(96) → X₀(48) applies only to the
-  centralizer. The next port is `deck_eq`, `fibre` and `descends_of_commute` of
-  `OpusFour/Row38/Cover.lean` (with `exists_deck_of_forget_eq` of `Row48Hecke/Cover.lean`) for
-  `Cover96.proj`, which gives `|C(deck96)| ≤ 2 · 48` from `X0_48_full_aut`.
+  excludes none of 128, 192, 320, 384. `Deck96Conj` certifies that the Fricke conjugate of
+  `deck96` is the different modular involution `half`, so descent along X₀(96) → X₀(48) applies
+  only to the centralizer; `Descent96.card_centralizer_le` gives `#C(deck96) ≤ 96`. Since `deck96`
+  has eight fixed points, the fixed-point count of an involution then forces `#C(deck96) ∈ {16, 64}`
+  at order 384 (signature `(2,3,8)`) and `∈ {16, 32}` at 320 (`(2,4,5)`). No order is excluded
+  yet. The next input is the explicit structure of the order-64 modular group (centralizers,
+  conjugacy classes, elliptic elements of order four) for a centralizer gap as at level 128.
 * **Genus two at 26, 29, 31, 50 and genus three at 39.** `S₂(Γ₀(N))` contains no eta quotient, and
   there are not even holomorphic weight-two eta quotients with trivial character (searched with
   exponents up to ±10). A basis would need weight-one Eisenstein products (Tau Ceti
