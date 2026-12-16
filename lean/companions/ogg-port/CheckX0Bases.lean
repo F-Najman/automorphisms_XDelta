@@ -1,3 +1,10 @@
+import Paper60.OpusBases.L22Full
+import Paper60.OpusBases.H23Full
+import Paper60.OpusBases.L28Full
+import Paper60.OpusBases.O30Full
+import Paper60.OpusBases.O33Full
+import Paper60.OpusBases.O35Full
+import Paper60.OpusBases.Curve40
 import CheckFourierClassification
 import Paper60.X0Aut.Level48
 import Paper60.X0Batch.Level64
@@ -21,6 +28,62 @@ private theorem to_fourier (N : ℕ) [NeZero N] (g m : ℕ) (ι : Qb →ₐ[ℚ]
   exact ⟨(Specialization.genusFF_eq_analyticGenus N ⊤).trans h.1,
     (card_fourierAut_eq_analytic N ⊤ h2).trans h.2.1,
     (fourier_all_modular_iff N ⊤ ι h2).mpr h.2.2⟩
+
+theorem X0_22_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 22 ⊤
+    genusFF Qb K = 2 ∧ Nat.card (K ≃ₐ[Qb] K) = 4 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 22 ⊤ ι a :=
+  to_fourier 22 2 4 ι (by decide) OpusBases.L22.X0_22_full_aut
+
+#print axioms X0_22_fourier_full_aut
+
+theorem X0_23_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 23 ⊤
+    genusFF Qb K = 2 ∧ Nat.card (K ≃ₐ[Qb] K) = 2 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 23 ⊤ ι a :=
+  to_fourier 23 2 2 ι (by decide) OpusBases.H23.X0_23_full_aut
+
+#print axioms X0_23_fourier_full_aut
+
+theorem X0_28_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 28 ⊤
+    genusFF Qb K = 2 ∧ Nat.card (K ≃ₐ[Qb] K) = 12 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 28 ⊤ ι a :=
+  to_fourier 28 2 12 ι (by decide) OpusBases.L28.X0_28_full_aut
+
+#print axioms X0_28_fourier_full_aut
+
+theorem X0_30_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 30 ⊤
+    genusFF Qb K = 3 ∧ Nat.card (K ≃ₐ[Qb] K) = 8 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 30 ⊤ ι a :=
+  to_fourier 30 3 8 ι (by decide) OpusBases.O30.X0_30_full_aut
+
+#print axioms X0_30_fourier_full_aut
+
+theorem X0_33_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 33 ⊤
+    genusFF Qb K = 3 ∧ Nat.card (K ≃ₐ[Qb] K) = 4 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 33 ⊤ ι a :=
+  to_fourier 33 3 4 ι (by decide) OpusBases.O33.X0_33_full_aut
+
+#print axioms X0_33_fourier_full_aut
+
+theorem X0_35_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 35 ⊤
+    genusFF Qb K = 3 ∧ Nat.card (K ≃ₐ[Qb] K) = 4 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 35 ⊤ ι a :=
+  to_fourier 35 3 4 ι (by decide) OpusBases.O35.X0_35_full_aut
+
+#print axioms X0_35_fourier_full_aut
+
+theorem X0_40_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 40 ⊤
+    genusFF Qb K = 3 ∧ Nat.card (K ≃ₐ[Qb] K) = 16 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 40 ⊤ ι a :=
+  to_fourier 40 3 16 ι (by decide) OpusBases.Level40.X0_40_full_aut
+
+#print axioms X0_40_fourier_full_aut
 
 theorem X0_48_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
     let K := xHFunctionFieldBar 48 ⊤
@@ -46,8 +109,7 @@ theorem X0_144_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
       ∀ a : K ≃ₐ[Qb] K, IsFourierModular 144 ⊤ ι a :=
   to_fourier 144 13 288 ι (by decide) X0_144_full_aut
 
-/-- Order 384 is still a possibility on the arithmetic field, just as on the
-compact analytic curve. -/
+/-- The earlier candidate bound at 128. CheckOpusFourOrders proves the exact order. -/
 theorem X0_128_fourier_candidates (ι : Qb →ₐ[ℚ] ℂ) :
     let K := xHFunctionFieldBar 128 ⊤
     let G := K ≃ₐ[Qb] K

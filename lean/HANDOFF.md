@@ -6,17 +6,19 @@
 
 ## Start here
 
+[Ordinary bases, both tables and the current estimate](notes/2026-12-16-bases-integration.md) integrate the 37 Opus commits through `990a2fa8dee8` with `f6e6b0e9ad4c`. Read [the exact §8(a) orders](companions/ogg-port/CheckSectionEightOrdinary.lean), [the three list counts](companions/ogg-port/CheckSectionEightCoverage.lean) and [all 70 table bounds](companions/ogg-port/CheckOpusFourBounds.lean). Full orders are proved in 50 of the 87 manuscript list entries, with Table 2 counted separately. The Opus shift has handed back its work.
+
 [Lemma 3.1(b), the intersection formula and the large-level application](notes/2026-12-16-conductor-intersections.md) extend `d21877e05a49`. Reuse [CheckConductorDescent](companions/ogg-port/CheckConductorDescent.lean) for the packet and every-lift arguments, [CheckIntersectionSingle](companions/ogg-port/CheckIntersectionSingle.lean) for the single trace and [CheckIntersectionApplications](companions/ogg-port/CheckIntersectionApplications.lean) for Proposition 4.1(a). In [SectionSevenModularity](companions/gonality/SectionSevenModularity.lean), `modular_above200_both` covers every signed subgroup outside the 58 levels, including the eleven pairs where point counting failed. The squarefree X₀ result covers every N > 200.
 
-Reuse the [real twist exclusion and Lemma 3.1(a)](notes/2026-12-16-real-twists.md), [self-twist count](companions/ogg-port/CheckPacketCMBasis.lean), [CM and non-CM sums](companions/ogg-port/CheckClassicalCMTrace.lean) and [general criteria](notes/2026-12-16-hecke-geometry.md). Leave `Paper60/OpusBases/` and `certificates/opusbases/` with the separate Opus shift.
+Reuse the [real twist exclusion and Lemma 3.1(a)](notes/2026-12-16-real-twists.md), [self-twist count](companions/ogg-port/CheckPacketCMBasis.lean), [CM and non-CM sums](companions/ogg-port/CheckClassicalCMTrace.lean) and [general criteria](notes/2026-12-16-hecke-geometry.md).
 
-[The 16 December integration](notes/2026-12-16-opus-integration.md) combines Opus through `517da48` with the general comparison proofs at `d59c4a8`. The [order lists for all 70 entries](companions/ogg-port/CheckOpusFourBounds.lean) give 26 exact Table 1 orders and 10 exact Table 2 orders. [X₀(128)](Paper60/OpusFour/X128Full.lean) has order 128. [The Fourier-field theorem](companions/ogg-port/CheckOpusFourOrders.lean) also gives the two new Table 2 orders at levels 98 and 162.
+The [earlier integration](notes/2026-12-16-opus-integration.md) included [X₀(128)](Paper60/OpusFour/X128Full.lean), of order 128, and Table 2 indices 5 and 15 at levels 98 and 162.
 
 [General arguments in §§3–5](notes/2026-12-16-general-galois.md) build on `4af5973`. Reuse [the gonality criterion](companions/ogg-port/CheckClassicalGonality.lean), [the squarefree X₀ theorem](companions/ogg-port/CheckSquarefreeGonality.lean) and [the two trace reductions](companions/ogg-port/CheckTraceModularity.lean). For the exclusion theorem one actual Frobenius lift suffices. For the full descent statement see [the all-lift criterion](companions/ogg-port/CheckGeneralDescent.lean).
 
 The nine Opus commits after `890c620` through `1d47115` are integrated. [Section 8(a)](Paper60/X0Batch/README.md) has all 37 genera and modular subgroup orders, and full orders 96 at level 64 and 288 at level 144. Use [the Fourier-field results](companions/ogg-port/CheckX0Bases.lean) for the corresponding arithmetic statements.
 
-[Five upper curves](companions/ogg-port/CheckOpusFourHecke.lean) now have unconditional analytic descent and [unique Fourier-field restriction](companions/ogg-port/CheckOpusFourDescent.lean). Prove modularity on the bases at 40, 42, 56, 60 and 120 for rows 15, 18, 28, 29 and 38 respectively. Reuse [the four other reductions](companions/ogg-port/CheckOpusFourRemaining.lean) when the cusp-space relations at 26, 28, 44 and 69 are proved. The three recent [cover calculations](companions/ogg-port/CheckX0Covers.lean) remain available.
+[Five upper curves](companions/ogg-port/CheckOpusFourHecke.lean) have analytic descent and [unique Fourier-field restriction](companions/ogg-port/CheckOpusFourDescent.lean). [Table 1 index 15 is settled](companions/ogg-port/CheckTableOneGeometric.lean). Prove base modularity at 42, 56, 60 and 120 for indices 18, 28, 29 and 38. At index 7 use [row7_of_hecke_tests](companions/ogg-port/CheckOpusFourRemaining.lean). The modularity of X₀(28) is already supplied.
 
 [Six more Table 1 groups and the remaining level-96 bound](notes/2026-12-15-table1-integration.md)
 
@@ -34,7 +36,7 @@ The earlier integration `e8ede3c` includes the seven Opus commits after `2eff455
 * [Two-form rigidity](companions/ogg-port/CheckTwoFormTwistRigidity.lean) and [Section 3](companions/ogg-port/CheckTwoFormTwistSectionThree.lean). The primitive quadratic conductor problem is closed for squarefree X₀. Corollary 3.4 on the arithmetic Fourier field and both analytic Picard versions of Proposition 3.5 are proved for this family.
 
 * [Ribet irreducibility](notes/2026-12-15-ribet-irreducibility.md). The good-prime theorem for trivial nebentypus gives strong irreducibility of every primitive constituent of squarefree X₀.
-* [Level 32](certificates/row32/README.md) and [level 40](certificates/row40/README.md). Rows 10 and 17 have genus five and full analytic order 32, all modular. The running total is [26 of 42](STATUS.md#table-1-at-levels-32-and-40).
+* [Level 32](certificates/row32/README.md) and [level 40](certificates/row40/README.md). Rows 10 and 17 have genus five and full analytic order 32, all modular. The running total is [27 of 42](STATUS.md#table-1-at-levels-32-and-40).
 
 * [CM newforms](notes/2026-12-15-ordinary.md). Propositions 6.1 and 6.3 are proved in the [FLT companion](companions/ogg-port/CheckRibetComplete.lean). The main project independently proves [exact newness](Paper60/CMBridgeWork/ThetaExactLevel.lean) for all primitive characters, including nonsquarefree levels.
 * [Level 33](certificates/row33/README.md). Table 1, zero-based row 11, has genus five and exactly eight analytic automorphisms, all modular.
@@ -64,7 +66,7 @@ After the [FLT replay](companions/ogg-port/README.md#replay), inspect `CheckProp
 
 Prove **|Aut X₀(96)| < 128** on the compact curve or on its Fourier field. The [base calculation](Paper60/X0Aut/Level96.lean) leaves 64, 128, 192, 320 and 384. Excluding the last four gives the exact order 64, and [the transfer to row 37](companions/ogg-port/CheckRow96.lean) gives 128 upstairs. The Frobenius argument at 5 is complete. Check for newer work before starting and use a separate file for the bound.
 
-For an independent target, see the [16 remaining indices](notes/2026-12-15-table1-integration.md#what-changed) or extend the primitive-block comparison to nontrivial nebentypus. At levels 28 and 54 [the refined Hurwitz bounds](Paper60/NearHurwitzWork/RefineHurwitz.lean) already exclude the largest candidate orders.
+For an independent target use the [remaining indices](notes/2026-12-16-bases-integration.md#remaining-cases). At 96 [the centralizer](Paper60/OpusBases/Descent96.lean) has order at most 96, but [Fricke conjugation](Paper60/OpusBases/Deck96Conj.lean) shows the deck group is not normal. At level 28 the base is settled for both covers.
 
 ## Independent work in priority order
 
@@ -73,17 +75,17 @@ For an independent target, see the [16 remaining indices](notes/2026-12-15-table
 | **CM comparison** | Apply the checked coefficients and dimensions to the remaining §8 cases. Coordinate the identification with the Jacobian before starting that comparison. | [Proposition 6.3](companions/ogg-port/CheckRibetComplete.lean) and [proof map](notes/2026-12-15-ordinary.md) |
 | **Large levels** | Both numerical branches are proved outside the CM list. Apply the remaining tests to individual levels on that list. | [Joint theorem](companions/gonality/SectionSevenModularity.lean) and [exact levels](Paper60/Levels.lean) |
 | **Galois and geometric comparisons** | Construct compatible positive adjoints for Proposition 4.1(b). Both parts of Lemma 3.1 and the finite-intersection trace formula are proved. | [Next proofs](notes/2026-12-16-conductor-intersections.md#next-independent-proofs) and [status](STATUS.md) |
-| **Further small levels and assembly** | Resolve ordinary X₀ cases, 16 Table 1 orders and 18 Table 2 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Inventory](notes/2026-12-12-section8-inventory.md) and [current refinements](STATUS.md) |
+| **Further small levels and assembly** | Resolve 22 ordinary cases, 15 Table 1 orders and 11 Table 2 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Current inventory](notes/2026-12-16-bases-integration.md#remaining-cases) and [theorem status](STATUS.md) |
 
 Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the CM estimate. The 979 of 1,449 checked §8 numerical alternatives and the manuscript's 1,362 full criteria also measure different statements. Coordinate any further shared model and Jacobian comparisons with the Ogg team.
 
 ## Remaining effort
 
-The [last historical estimate](notes/2026-12-16-real-twists.md#remaining-effort) predates the conductor and intersection proofs and omits the separate Opus shift.
+The [current planning estimate](notes/2026-12-16-bases-integration.md#planning-estimate) is **$280–380 before Ogg** and **$455–615 overall**, in historical API dollars.
 
 ## Verification and handback
 
-* The [focused Lake build](notes/2026-12-16-opus-integration.md#verification), full `Paper60.lean` import and [main audit](Audit.lean) passed **2,076** axiom checks, including 238 additional endpoints. The replay used cached dependencies including the large Section 6 scans. Earlier builds of the entire dependency tree saw memory pressure in `GenusEnumeration.Result`.
+* The [focused Lake builds](notes/2026-12-16-bases-integration.md#verification), full `Paper60.lean` import and [main audit](Audit.lean) passed **2,231** axiom checks including 155 for the new base and table results. The FLT companion passed **1,293** reports across 333 modules. The replay used cached dependencies including the large Section 6 scans.
 * The [conductor and intersection replay](notes/2026-12-16-conductor-intersections.md#replay) checked 1,278 reports across 331 FLT companion modules and 913 across 263 joint modules with cached dependencies. All 70 new modules and the joint application passed separate kernel replay. The standalone [gonality companion](companions/gonality/README.md#reusing-the-proofs) previously passed 135 reports against Paper 63 at `d545bab`.
 * [Earlier verification records](https://github.com/F-Najman/automorphisms_XDelta/blob/8597542e35704c793c98ea96c081711aded9df22/lean/HANDOFF.md#verification-and-handback) include the focused Brandt builds, sign arguments, and previous branch replays.
 * Build each changed module on its own pin. Inspect hypotheses and `#print axioms` for every endpoint. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. A theorem conditional on the target input remains conditional.

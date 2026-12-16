@@ -2,7 +2,7 @@
 
 16 December 2026 · `codex/paper60-real-twists` · based on `5a6a754f9829`
 
-**Later checkpoint.** [The conductor and intersection proofs](2026-12-16-conductor-intersections.md) settle the first two tasks below and cover all eleven pairs. The estimates here predate those results.
+**Later checkpoint.** [The conductor and intersection proofs](2026-12-16-conductor-intersections.md) settle the first two tasks below and cover all eleven pairs. The estimates here predate those results. See the [updated estimate](2026-12-16-bases-integration.md#planning-estimate).
 
 The [real-twist exclusion](../companions/ogg-port/CheckRealTwistExclusion.lean) is proved. So are [the newform CM criterion](../companions/ogg-port/CheckRealTwistCM.lean) and [both directions of Lemma 3.1(a)](../companions/ogg-port/CheckRealTwistRestriction.lean) for the primitive Tate representations in the paper’s normalization. These address the sign question in the [preceding proof map](2026-12-16-hecke-geometry.md). All declaration names below are in `Paper60.OggPort` unless stated otherwise.
 

@@ -1,0 +1,57 @@
+import CheckX0Bases
+import CheckOpusFourOrders
+import CheckFiveArithmetic
+
+/-! Full arithmetic orders for the checked part of the list in §8(a).
+Keep the modular order and the full order separate at 37, 63 and 108. -/
+
+set_option autoImplicit false
+set_option maxHeartbeats 3200000
+namespace Paper60.X0Batch
+
+open ModularCurve AlgebraicCurve OggPort X0Aut
+local notation "Qb" => AlgebraicClosure ℚ
+
+/-- Zero-based indices in the 37 ordinary curves of §8(a). -/
+def fullIndices : Finset (Fin 37) :=
+  {0, 1, 3, 5, 7, 9, 10, 13, 18, 25, 26, 27, 34, 35, 36}
+
+theorem card_fullIndices : fullIndices.card = 15 := by decide +kernel
+
+theorem section8a_remaining :
+    ((List.finRange 37).filter (· ∉ fullIndices)).map (fun i ↦ (section8a.get i).N) =
+      [26, 29, 31, 34, 38, 39, 42, 43, 44, 45, 50, 54, 56, 57, 60, 61, 80, 81, 84, 96, 98, 100] := by
+  decide +kernel
+
+/-- The order on the Fourier field, with the factor two exactly at the
+three exceptional ordinary levels. -/
+theorem section8a_full_order (i : Fin 37) (hi : i ∈ fullIndices) :
+    let r := section8a.get i
+    letI : NeZero r.N := ⟨r.pos.ne'⟩
+    let K := xHFunctionFieldBar r.N ⊤
+    Nat.card (K ≃ₐ[Qb] K) =
+      if r.N ∈ ({37, 63, 108} : Finset ℕ) then 2 * r.modular else r.modular := by
+  let ι : Qb →ₐ[ℚ] ℂ := IsAlgClosed.lift
+  simp only [fullIndices, Finset.mem_insert, Finset.mem_singleton] at hi
+  rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact (X0_22_fourier_full_aut ι).2.1
+  · exact (X0_23_fourier_full_aut ι).2.1
+  · exact (X0_28_fourier_full_aut ι).2.1
+  · exact (X0_30_fourier_full_aut ι).2.1
+  · exact (X0_33_fourier_full_aut ι).2.1
+  · exact (X0_35_fourier_full_aut ι).2.1
+  · exact (five_counts ι).1.2.1
+  · exact (X0_40_fourier_full_aut ι).2.1
+  · exact (X0_48_fourier_full_aut ι).2.1
+  · exact (five_counts ι).2.2.1.2.1
+  · exact (X0_64_fourier_full_aut ι).2.1
+  · exact (X0_72_fourier_full_aut ι).2.1
+  · exact (five_counts ι).2.2.2.2.2.1
+  · exact (OpusFour.X0_128_fourier_full_aut ι).2.1
+  · exact (X0_144_fourier_full_aut ι).2.1
+
+end Paper60.X0Batch
+
+#print axioms Paper60.X0Batch.card_fullIndices
+#print axioms Paper60.X0Batch.section8a_remaining
+#print axioms Paper60.X0Batch.section8a_full_order

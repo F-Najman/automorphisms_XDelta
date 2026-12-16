@@ -1,3 +1,4 @@
+import Paper60.OpusBases.L28Full
 import CheckDiamondRealization
 import Paper60.OpusFour.Row4Assembly
 import Paper60.OpusFour.Row7Assembly
@@ -5,8 +6,8 @@ import Paper60.OpusFour.Row19Assembly
 import Paper60.OpusFour.Row32.Assembly
 
 /-! The four remaining Frobenius arguments with explicit cusp-space
-inputs. These implications leave both Hecke tests and base modularity
-as hypotheses. All Tate, equivariance and deck conditions are supplied. -/
+inputs. At level 28 the base theorem leaves only the cusp tests.
+The other three rows also require base modularity. All Tate, equivariance and deck conditions are supplied. -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
@@ -62,6 +63,16 @@ theorem row7_of_cusp_tests
   simp only [Bool.false_eq_true, ite_false, Nat.cast_ofNat, mul_one] at hq
   exact Row7.row7_of_frobenius_realization hbase G H D ρ σ hf heq hGH hGD hHD hq hD hP hQ ha ha1 hρ
 
+/-- All base, Tate and descent inputs for row 7 are now discharged. -/
+theorem row7_of_hecke_tests
+    (ht : CuspTests 28 Ramified28.Da Row7.u5 3 (X + 2) X) :
+    let r := NormalizerLean.Table1.entries (7 : Fin 42)
+    letI : NeZero r.level := ⟨r.level_ne_zero⟩
+    Analytic.genus (gammaDelta r.level r.subgroup) = 4 ∧
+      Nat.card (Analytic.Aut (gammaDelta r.level r.subgroup)) = 8 ∧
+      ∀ a : Analytic.Aut (gammaDelta r.level r.subgroup), Analytic.IsModular a :=
+  row7_of_cusp_tests OpusBases.L28.X0_28_full_aut.2.2 ht
+
 theorem row19_of_cusp_tests
     (hbase : ∀ a : Analytic.Aut (gammaDelta 44 ⊤), Analytic.IsModular a)
     (ht : CuspTests 44 Ramified44.Da Row19.u3 3
@@ -105,6 +116,7 @@ theorem row32_of_cusp_tests
 
 #print axioms row4_of_cusp_tests
 #print axioms row7_of_cusp_tests
+#print axioms row7_of_hecke_tests
 #print axioms row19_of_cusp_tests
 #print axioms row32_of_cusp_tests
 

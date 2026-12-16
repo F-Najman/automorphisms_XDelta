@@ -1,0 +1,348 @@
+"""Table 2 rows whose top candidate is excluded by a translation fixing the cusp at infinity.
+
+Run from lean/ with `python3 -B certificates/opusbases/trans.py ROW`. Writes
+Paper60/OpusBases/T2Row<ROW>.lean. Python only writes Lean text.
+
+For level N and Δ such that translation by 1/k normalizes Γ_Δ(N) (k | N, k² | N, and the
+congruence check below holds in ZMod N), the modular automorphism t: τ ↦ τ + 1/k has order k and
+fixes the cusp ∞. If at the top candidate order n the only Riemann–Hurwitz signatures have no
+period divisible by k, `NearHurwitzWork.card_ne_of_fixed` excludes n.
+"""
+from itertools import combinations_with_replacement
+from pathlib import Path
+import sys
+
+CONFIG = {
+    24: dict(N=200, k=10, genus=37, mod=480, top=1440),
+    26: dict(N=200, k=10, genus=73, mod=960, top=2880),
+    # translation modules only (no top exclusion); used by stabinf.py
+    17: dict(N=175, k=5, genus=29, mod=120, top=None),
+    18: dict(N=175, k=5, genus=85, mod=360, top=None),
+    19: dict(N=175, k=5, genus=57, mod=240, top=None),
+    20: dict(N=175, k=5, genus=169, mod=720, top=None),
+    # X₀(96): translation by 1/4 (queue item N9612); interface module `OpusBases.G96`
+    96: dict(N=96, k=4, genus=9, mod=64, top=None, name="X96T", mod_ns="Paper60.OpusBases.G96",
+             title="`X₀(96)`: the translation by `1/4`",
+             used="Queue item N9612; `Sig96` lists the signature filters it is meant to be combined with."),
+    56: dict(N=56, k=2, genus=5, mod=16, top=None, name="X56T", mod_ns="Paper60.OpusBases.G56",
+             title="`X₀(56)`: the translation by `1/2`",
+             used="Queue item B5602: an explicit parabolic normalizer element with certified coset order and fixed point."),
+    60: dict(N=60, k=2, genus=7, mod=24, top=None, name="X60T", mod_ns="Paper60.OpusBases.G60",
+             title="`X₀(60)`: the translation by `1/2`",
+             used="Queue item B6002: an explicit parabolic normalizer element with certified coset order and fixed point."),
+    120: dict(N=120, k=2, genus=17, mod=32, top=None, name="X120T", mod_ns="Paper60.OpusBases.G120",
+             title="`X₀(120)`: the translation by `1/2`",
+             used="Queue item B12002: an explicit parabolic normalizer element with certified coset order and fixed point."),
+}
+ROW = int(sys.argv[1])
+C = CONFIG[ROW]
+N, k, g, m, n = C["N"], C["k"], C["genus"], C["mod"], C["top"]
+ONLY_T = n is None
+if ONLY_T:
+    n = 12 * (2 * g - 2) + 2
+K = 2 * g - 2
+assert N % (k * k) == 0
+r = N // k        # c/k = r c₀
+s = N // (k * k)  # c/k² = s c₀
+D = [d for d in range(2, n + 1) if n % d == 0]
+sigs = [t for t in combinations_with_replacement(D, 3) if sum(n // e for e in t) + K == n]
+per = sorted({e for t in sigs for e in t})
+assert ONLY_T or (6 * K < n and sigs and all(e % k for e in per)), (sigs, per)
+MODNS = C.get("mod_ns", f"Paper60.OpusFour.Table2Row{ROW}")
+NAME = C.get("name", f"T2Row{ROW}T")
+ns = "Paper60.OpusBases." + (NAME[:-1] if NAME.endswith("T") and "mod_ns" not in C else NAME) if ONLY_T else f"Paper60.OpusBases.T2Row{ROW}"
+half = n // 2
+dtop_block = "def Dtop : List ℕ := " + str(D) + "\n\n"
+dtop_block += ("theorem mem_Dtop_half : ∀ x < " + str(half + 1) + ", x ∣ " + str(n) +
+               " → x ≤ 1 ∨ x ∈ Dtop := by\n  decide +kernel\n\n")
+dtop_block += ("theorem mem_Dtop : ∀ x, 2 ≤ x → x ∣ " + str(n) + " → x ∈ Dtop := by\n"
+               "  intro x h2 hd\n"
+               "  rcases Nat.lt_or_ge x " + str(half + 1) + " with hx | hx\n"
+               "  · exact (mem_Dtop_half x hx hd).resolve_left (by omega)\n"
+               "  · obtain ⟨q, hq⟩ := hd\n"
+               "    have hq1 : q = 1 := by\n"
+               "      rcases Nat.lt_or_ge q 2 with h | h\n"
+               "      · interval_cases q <;> omega\n"
+               "      · nlinarith\n"
+               "    subst hq1\n"
+               "    rw [mul_one] at hq\n"
+               "    rw [← hq]\n"
+               "    decide\n\n")
+dtop_block += ("set_option maxRecDepth 100000 in\n"
+               "theorem triple_top : ∀ a ∈ Dtop, ∀ b ∈ Dtop, ∀ c ∈ Dtop,\n"
+               f"    {n} / a + {n} / b + {n} / c + {K} = {n} →\n"
+               f"      a ∈ ({per} : List ℕ) ∧ b ∈ ({per} : List ℕ) ∧ c ∈ ({per} : List ℕ) := by\n"
+               "  decide +kernel\n")
+primes = [q for q in range(2, k + 1) if k % q == 0 and all(q % r for r in range(2, q))]
+maxdiv = [k // q for q in primes]
+maxdiv_haves = "".join(
+    f"  have hn{d} : ¬ orderOf tAut ∣ {d} := fun h ↦\n"
+    f"    Sk_pow_not_mem (m := {d}) (by decide)\n"
+    f"      ((tAut_pow_eq_one_iff {d}).mp (orderOf_dvd_iff_pow_eq_one.mp h))\n" for d in maxdiv)
+maxdiv_names = " ".join(f"hn{d}" for d in maxdiv)
+src = f"""import Paper60.OpusFour.Table2Tgap
+import Paper60.OpusFour.Table2Degree
+import {MODNS}
+import Paper60.AutomorphismLiftingWork.L36Six
+import Paper60.NearHurwitzWork.Exclude
+import NormalizerLean.AtkinLehner
+
+/-! # Table 2, row {ROW}: exactly {m} automorphisms, all modular
+
+Generated by certificates/opusbases/trans.py {ROW}. `X_Δ({N})` (`{MODNS.removeprefix("Paper60.")}`) has genus
+{g} and `#Aut ∈ {{{m}, {n}}}` (`OpusFour.table2_row{ROW}_candidates`). Translation by `1/{k}`
+normalizes `Γ_Δ({N})`: for `γ = [[a, b], [{N}c₀, d]]` one has `a ≡ d (mod {k})` and
+`t γ t⁻¹ = [[a + {r}c₀, b + (d − a)/{k} − {s}c₀], [{N}c₀, d − {r}c₀]]` (`conj_mem`). The induced
+modular automorphism has order {k} (`orderOf_tAut`) and fixes the cusp `∞` (`tAut_x0`). At order
+{n} Riemann–Hurwitz forces the signatures {sigs} (`triple_top`), none with a period divisible by
+{k}, so {n} is impossible (`card_ne_top`). Hence `table2_row{ROW}_full`. -/
+
+namespace {ns}
+
+open Matrix Matrix.SpecialLinearGroup TauCeti TauCeti.RiemannSurface MeromorphicFunction
+open CongruenceSubgroup NormalizerLean {MODNS} Paper60.NearHurwitzWork
+open scoped MatrixGroups OnePoint
+
+noncomputable section
+
+abbrev X := Analytic.Curve H
+
+local instance : CompactSpace X := H.isCofinite_map_sl2zToPSL2R.compactSpace_compactifiedQuotient
+local instance : FiniteCWType X := H.isCofinite_map_sl2zToPSL2R.finiteCWType_compactifiedQuotient
+
+abbrev K0 : Subgroup SL(2, ℝ) := gammaDeltaReal {N} Da
+
+/-- The residues of `Δ`. -/
+abbrev RS : Finset (ZMod {N}) := {MODNS}.S
+
+theorem mem_K0_of (g : SL(2, ℝ)) (a b c d : ℤ) (hdet : a * d - b * c = 1)
+    (hg : (g : Matrix (Fin 2) (Fin 2) ℝ) = !![(a : ℝ), b; c, d])
+    (hc : ((c : ℤ) : ZMod {N}) = 0) (hd : ((d : ℤ) : ZMod {N}) ∈ RS) : g ∈ K0 := by
+  let h' : SL(2, ℤ) := ⟨!![a, b; c, d], by rw [det_fin_two_of]; exact hdet⟩
+  have h'10 : h' 1 0 = c := rfl
+  have h'11 : h' 1 1 = d := rfl
+  refine Subgroup.mem_map.mpr ⟨h', (mem_H_iff h').mpr ⟨by rw [h'10]; exact hc,
+    by rw [h'11]; exact hd⟩, ?_⟩
+  apply Subtype.ext
+  rw [hg]
+  ext i j
+  fin_cases i <;> fin_cases j <;> rfl
+
+theorem coe_map (h : SL(2, ℤ)) :
+    ((map (Int.castRingHom ℝ) h : SL(2, ℝ)) : Matrix (Fin 2) (Fin 2) ℝ) =
+      !![((h 0 0 : ℤ) : ℝ), (h 0 1 : ℝ); (h 1 0 : ℝ), (h 1 1 : ℝ)] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp
+
+set_option maxHeartbeats 4000000 in
+/-- Conjugation by `t^{{±1}}` preserves `Γ_Δ({N})`. -/
+theorem conj_mem {{γ : SL(2, ℝ)}} (hγ : γ ∈ K0) :
+    S {k} * γ * (S {k})⁻¹ ∈ K0 ∧ (S {k})⁻¹ * γ * S {k} ∈ K0 := by
+  obtain ⟨h, hh, rfl⟩ := Subgroup.mem_map.mp hγ
+  obtain ⟨h0, h1⟩ := (mem_H_iff h).mp hh
+  have hdetZ : h 0 0 * h 1 1 - h 0 1 * h 1 0 = 1 := by
+    have := h.det_coe
+    rwa [Matrix.det_fin_two] at this
+  have hdet := congrArg (Int.cast : ℤ → ZMod {N}) hdetZ
+  push_cast at hdet
+  have had : ((h 0 0 : ℤ) : ZMod {N}) * ((h 1 1 : ℤ) : ZMod {N}) = 1 := by
+    linear_combination hdet + ((h 0 1 : ℤ) : ZMod {N}) * h0
+  have check : ∀ d ∈ RS, ∀ a : ZMod {N}, a * d = 1 →
+      {r} * (d - a) = 0 ∧ ∀ x : ZMod {N}, d - {r} * x ∈ RS ∧ d + {r} * x ∈ RS := by
+    decide +kernel
+  obtain ⟨hae, hres⟩ := check _ h1 _ had
+  obtain ⟨c₀, hc₀⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ {N}).mp h0
+  have hae' : (({r} * (h 1 1 - h 0 0) : ℤ) : ZMod {N}) = 0 := by push_cast; exact hae
+  obtain ⟨k, hk⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ {N}).mp hae'
+  have hd : h 1 1 = h 0 0 + {k} * k := by push_cast at hk; omega
+  push_cast at hc₀
+  obtain ⟨e2, e4⟩ := hres ((c₀ : ℤ) : ZMod {N})
+  constructor
+  · refine mem_K0_of _ (h 0 0 + {r} * c₀) (h 0 1 + k - {s} * c₀) ({N} * c₀) (h 1 1 - {r} * c₀)
+      ?_ ?_ ?_ ?_
+    · linear_combination hdetZ + h 0 1 * hc₀ + {r} * c₀ * hd
+    · rw [coe_mul, coe_mul, coe_map, coe_S, coe_S_inv, hc₀, hd, mul_fin_two, mul_fin_two]
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+    · push_cast
+      rw [show ({N} : ZMod {N}) = 0 by decide]
+      ring
+    · push_cast
+      exact e2
+  · refine mem_K0_of _ (h 0 0 - {r} * c₀) (h 0 1 - k - {s} * c₀) ({N} * c₀) (h 1 1 + {r} * c₀)
+      ?_ ?_ ?_ ?_
+    · linear_combination hdetZ + h 0 1 * hc₀ - {r} * c₀ * hd
+    · rw [coe_mul, coe_mul, coe_map, coe_S, coe_S_inv, hc₀, hd, mul_fin_two, mul_fin_two]
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+    · push_cast
+      rw [show ({N} : ZMod {N}) = 0 by decide]
+      ring
+    · push_cast
+      exact e4
+
+theorem Sk_mem_normalizer : S {k} ∈ Subgroup.normalizer (K0 : Set SL(2, ℝ)) := by
+  rw [Subgroup.mem_normalizer_iff]
+  intro h
+  refine ⟨fun hh ↦ (conj_mem hh).1, fun hh ↦ ?_⟩
+  have := (conj_mem hh).2
+  simpa [mul_assoc] using this
+
+abbrev piZ : SL(2, ℝ) →* PSL(2, ℝ) := QuotientGroup.mk' (Subgroup.center SL(2, ℝ))
+
+theorem ker_piZ_le : piZ.ker ≤ K0 := by
+  rw [QuotientGroup.ker_mk']
+  intro g hg
+  rcases Matrix.SpecialLinearGroup.mem_center_iff_eq_one_or_eq_neg_one.mp hg with rfl | rfl
+  · exact K0.one_mem
+  · exact neg_one_mem_gammaDeltaReal {N} Da neg_one_mem_Da
+
+theorem image_K0 : K0.map piZ = Analytic.projectiveGroup H := by
+  change (gammaDeltaReal {N} Da).map piZ = _
+  rw [gammaDeltaReal, Subgroup.map_map]
+  rfl
+
+theorem comap_image_K0 : (K0.map piZ).comap piZ = K0 :=
+  Subgroup.comap_map_eq_self ker_piZ_le
+
+theorem piSk_mem : piZ (S {k}) ∈
+    Subgroup.normalizer (Analytic.projectiveGroup H : Set PSL(2, ℝ)) := by
+  rw [← image_K0]
+  change S {k} ∈
+    (Subgroup.normalizer ((K0.map piZ : Subgroup PSL(2, ℝ)) : Set PSL(2, ℝ))).comap piZ
+  rw [Subgroup.comap_normalizer_eq_of_surjective _ (QuotientGroup.mk'_surjective _),
+    comap_image_K0]
+  exact Sk_mem_normalizer
+
+abbrev gT : Subgroup.normalizer (Analytic.projectiveGroup H : Set PSL(2, ℝ)) :=
+  ⟨piZ (S {k}), piSk_mem⟩
+
+/-- The modular automorphism `τ ↦ τ + 1/{k}`. -/
+def tAut : Analytic.Aut H := Analytic.normalizerAut gT
+
+theorem tAut_isModular : Analytic.IsModular tAut := Analytic.normalizerAut_isModular gT
+
+theorem tAut_pow_eq_one_iff (m : ℕ) : tAut ^ m = 1 ↔ S {k} ^ m ∈ K0 := by
+  rw [tAut, ← L36.normalizerAut_pow, ← L36.normalizerAut_one,
+    Analytic.normalizerAut_eq_iff, QuotientGroup.mk_one, QuotientGroup.eq_one_iff,
+    Subgroup.mem_subgroupOf, ← comap_image_K0, image_K0]
+  rw [Subgroup.mem_comap, Subgroup.coe_pow, map_pow]
+
+theorem int_entry {{g : SL(2, ℝ)}} (hg : g ∈ K0) (i j : Fin 2) :
+    ∃ n : ℤ, (g : Matrix (Fin 2) (Fin 2) ℝ) i j = n := by
+  obtain ⟨h, -, rfl⟩ := Subgroup.mem_map.mp hg
+  exact ⟨h i j, by simp⟩
+
+theorem Sk_pow_not_mem {{m : ℕ}} (hm : ¬ ({k} : ℤ) ∣ m) : S {k} ^ m ∉ K0 := by
+  intro h
+  obtain ⟨n, hn⟩ := int_entry h 0 1
+  rw [coe_S_pow] at hn
+  simp at hn
+  apply hm
+  refine ⟨n, ?_⟩
+  have : ((m : ℤ) : ℝ) = (({k} * n : ℤ) : ℝ) := by
+    push_cast
+    rw [← hn]
+    field_simp
+  exact_mod_cast this
+
+theorem Sk_pow_mem : S {k} ^ {k} ∈ K0 := by
+  refine mem_K0_of _ 1 1 0 1 (by norm_num) ?_ (by simp) (by decide +kernel)
+  rw [coe_S_pow]
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num
+
+/-- **`t` has order {k} modulo `Γ_Δ({N})`.** -/
+theorem orderOf_tAut : orderOf tAut = {k} := by
+  have hk : tAut ^ {k} = 1 := (tAut_pow_eq_one_iff {k}).mpr Sk_pow_mem
+  have hd : orderOf tAut ∣ {k} := orderOf_dvd_of_pow_eq_one hk
+{maxdiv_haves}  generalize orderOf tAut = q at hd {maxdiv_names}
+  have hq : q ≤ {k} := Nat.le_of_dvd (by norm_num) hd
+  interval_cases q <;> first | rfl | (exfalso; revert hd {maxdiv_names}; decide)
+
+/-- The cusp `∞`. -/
+abbrev x0 : Analytic.Curve H := Subgroup.CompactifiedQuotient.ofCusp (H.cuspOrbitOfSL2Z 1)
+
+/-- **`t` fixes the cusp `∞`.** -/
+theorem tAut_x0 : tAut x0 = x0 := by
+  change Subgroup.compactifiedQuotientConj _
+    (Subgroup.CompactifiedQuotient.ofCusp (H.cuspOrbitOfSL2Z 1)) = _
+  rw [Subgroup.compactifiedQuotientConj_ofCusp]
+  unfold Subgroup.cuspOrbitOfSL2Z
+  rw [Subgroup.cuspOrbitConjEquiv_cuspOrbitMk]
+  congr 3
+  change (gT : PSL(2, ℝ)) • (sl2zToPSL2R 1 • (OnePoint.infty : OnePoint ℝ)) =
+    sl2zToPSL2R 1 • OnePoint.infty
+  simp only [map_one, one_smul]
+  exact (Matrix.ProjectiveSpecialLinearGroup.mk_smul_infty_eq_infty_iff (S {k})).mpr rfl
+
+/-! ### The exclusion of {n} -/
+
+{dtop_block}
+theorem k_genus : genus ℂ (MeromorphicFunction X) = {g} :=
+  MeromorphicComparison.genus_meromorphicFunction_eq_analyticGenus.trans
+    ((analyticGenus_eq_genus (X := X)).trans genus_H)
+
+instance finiteFieldAut : Finite (MeromorphicFunction X ≃ₐ[ℂ] MeromorphicFunction X) :=
+  finite_algEquiv_of_two_le_genus MeromorphicFunction.isFunctionField
+    isIntegrallyClosedIn_of_isAlgClosed (fun _ ↦ Nat.cast_injective.injOn)
+    (by rw [k_genus]; decide)
+
+instance finiteAut : Finite (Analytic.Aut H) :=
+  Finite.of_injective _ (MeromorphicComparison.comapEquiv (X := X) (Y := X)).injective
+
+theorem card_ne_top : Nat.card (Analytic.Aut H) ≠ {n} := by
+  rw [Nat.card_congr (MeromorphicComparison.comapEquiv (X := X) (Y := X))]
+  refine card_ne_of_fixed (X := X) ({per} : List ℕ) Dtop mem_Dtop triple_top (by norm_num)
+    (by norm_num) (by norm_num) (by rw [k_genus]; norm_num) tAut x0 tAut_x0
+    (by rw [orderOf_tAut]; norm_num) ?_
+  rw [orderOf_tAut]
+  decide
+
+/-- **Table 2, row {ROW}: genus {g}, exactly {m} automorphisms, all modular.** -/
+theorem table2_row{ROW}_full :
+    Analytic.genus H = {g} ∧ Nat.card (Analytic.Aut H) = {m} ∧
+      ∀ v : Analytic.Aut H, Analytic.IsModular v := by
+  have hmem := Paper60.OpusFour.table2_row{ROW}_candidates
+  have hc : Nat.card (Analytic.Aut H) = {m} := by
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
+    exact hmem.resolve_right card_ne_top
+  have hm : Nat.card {{v : Analytic.Aut H // Analytic.IsModular v}} = {m} :=
+    Paper60.OpusFour.table2_modularAutomorphisms ({ROW} : Fin 28)
+  refine ⟨genus_H, hc, fun v ↦ ?_⟩
+  by_contra hv
+  have h := Finite.card_subtype_lt (p := Analytic.IsModular) hv
+  omega
+
+end
+
+end {ns}
+
+#print axioms {ns}.orderOf_tAut
+#print axioms {ns}.tAut_x0
+#print axioms {ns}.card_ne_top
+#print axioms {ns}.table2_row{ROW}_full
+"""
+if ONLY_T:
+    i = src.index("/-! ### The exclusion of")
+    j = src.index("theorem k_genus")
+    src = src[:i] + src[j:]
+    i = src.index("theorem card_ne_top")
+    j = src.index("end\n\nend " + ns)
+    src = src[:i] + src[j:]
+    src = src.replace(f"#print axioms {ns}.card_ne_top\n", "").replace(
+        f"#print axioms {ns}.table2_row{ROW}_full\n", "")
+    i = src.index("/-! # Table 2, row")
+    j = src.index(" -/", i) + 3
+    TITLE = C.get("title", f"Table 2, row {ROW}: the translation by `1/{k}` on `X_Δ({N})`")
+    USED = C.get("used", f"Used by `T2Row{ROW}Inf`.")
+    src = src[:i] + f"""/-! # {TITLE}
+
+Generated by certificates/opusbases/trans.py {ROW} (translation module only). Translation by `1/{k}`
+normalizes `Γ_Δ({N})` (`conj_mem`); the induced modular automorphism `tAut` has order {k}
+(`orderOf_tAut`) and fixes the cusp `∞` (`tAut_x0`). {USED} -/""" + src[j:]
+    Path(f"Paper60/OpusBases/{NAME}.lean").write_text(src)
+    print("ok translation module", ROW)
+    sys.exit(0)
+Path(f"Paper60/OpusBases/T2Row{ROW}.lean").write_text(src)
+print("ok", ROW, "signatures at", n, sigs, "periods", per)

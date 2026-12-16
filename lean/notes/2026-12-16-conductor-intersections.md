@@ -40,7 +40,7 @@ After the joint build use `modular_above200_both` for the compact analytic curve
 
 * **Proposition 4.1(b)** still uses `proposition41b_of_adjoints`. Construct a common trace-preserving complex matrix realization in which B has Hermitian adjoint T and every automorphism has adjoint its inverse. The finite-intersection formula and conductor control are discharged.
 * **CM and small levels.** Apply the checked comparisons to the remaining cases, including the levels excluded from the general CM estimate. The comparison of the cusp-space CM dimension with the CM factor of the Jacobian and the marked algebraic moduli comparison remain separate.
-* Keep `Paper60/OpusBases/` and `certificates/opusbases/` with the Opus shift. The previous [cost table](2026-12-16-real-twists.md#remaining-effort) predates both proofs.
+* The [subsequent integration](2026-12-16-bases-integration.md) includes the Opus work and the updated cost table.
 
 ## Replay
 

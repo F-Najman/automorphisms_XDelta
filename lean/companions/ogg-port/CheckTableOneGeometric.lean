@@ -1,3 +1,5 @@
+import CheckOpusFourHecke
+import Paper60.OpusBases.Curve40
 import CheckFiniteAutComparison
 import CheckFourierLevel63
 import CheckRow16
@@ -22,18 +24,34 @@ import Paper60.NearHurwitzWork.Row39Full
 import Paper60.NearHurwitzWork.Level144
 import Paper60.NearHurwitzWork.Level192
 
-/-! Table 1. Transfer the twenty-six proved full orders to the
+/-! Table 1. Transfer the twenty-seven proved full orders to the
 Fourier fields, keeping the modular and total counts separate. -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
+namespace Paper60
+
+/-- At level 40 the base theorem and the Frobenius argument together
+settle the genus-seven double cover, Table 1 at index 15. -/
+theorem table1_row15_genus_full_aut :
+    let r := NormalizerLean.Table1.entries (15 : Fin 42)
+    letI : NeZero r.level := ⟨r.level_ne_zero⟩
+    Analytic.genus (gammaDelta r.level r.subgroup) = 7 ∧
+      Nat.card (Analytic.Aut (gammaDelta r.level r.subgroup)) = 8 ∧
+      ∀ a : Analytic.Aut (gammaDelta r.level r.subgroup), Analytic.IsModular a :=
+  table1_row15_genus_full_aut_of_base OpusBases.Level40.X0_40_all_modular
+
+#print axioms table1_row15_genus_full_aut
+
+end Paper60
+
 namespace Paper60.OggPort.TableOne
 
 open ModularCurve NormalizerLean.Table1
 
-def provedRows : Finset (Fin 42) := {0, 1, 2, 8, 10, 11, 13, 14, 16, 17, 20, 21, 22, 23, 24, 25, 26, 30, 31, 33, 34, 35, 36, 39, 40, 41}
+def provedRows : Finset (Fin 42) := {0, 1, 2, 8, 10, 11, 13, 14, 15, 16, 17, 20, 21, 22, 23, 24, 25, 26, 30, 31, 33, 34, 35, 36, 39, 40, 41}
 
-theorem card_provedRows : provedRows.card = 26 := by decide
+theorem card_provedRows : provedRows.card = 27 := by decide
 
 def fullOrder (i : Fin 42) : ℕ :=
   if i = 14 ∨ i = 30 then 2 * (entries i).modularCount else (entries i).modularCount
@@ -75,7 +93,7 @@ theorem analytic_orders (i : Fin 42) (hi : i ∈ provedRows) :
   simp only [provedRows, Finset.mem_insert, Finset.mem_singleton] at hi
   rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact table1_row0_full_aut.1
   · exact table1_row1_full_aut.1
   · exact table1_row2_full_aut.1
@@ -84,6 +102,7 @@ theorem analytic_orders (i : Fin 42) (hi : i ∈ provedRows) :
   · exact table1_row11_genus_full_aut.2.1
   · exact table1_row13_genus_full_aut.2.1
   · exact analytic14
+  · exact table1_row15_genus_full_aut.2.1
   · exact table1_row16_genus_full_aut.2.1
   · exact table1_row17_genus_full_aut.2.1
   · exact table1_row20_genus_full_aut.2.1
