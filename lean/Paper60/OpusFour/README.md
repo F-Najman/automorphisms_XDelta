@@ -4,7 +4,10 @@ Branch `claude/paper60-four-hours` from `4af5973`. Lean 4.37.0-rc1, Mathlib `31c
 manuscript `395e542` (with the uncommitted `rem:hurwitz` read, not edited). All statements are
 about the compact analytic curves of `gammaDelta N Δ` on the exact subgroups
 `NormalizerLean.Table1.entries i` / `Table2.entries i`. Every endpoint below has `#print axioms`
-equal to `propext`, `Classical.choice`, `Quot.sound` (two list identities use only `propext`).
+equal to `propext`, `Classical.choice`, `Quot.sound` (a few decidable list identities use only
+`propext`).
+
+The [integration note](../../notes/2026-12-16-opus-integration.md) records subsequent work in the separate FLT companion. In particular, all five available cusp-space calculations now give unconditional descent. The hypotheses below describe the analytic package in isolation.
 
 ## Full automorphism groups (unconditional)
 
@@ -14,6 +17,7 @@ equal to `propext`, `Classical.choice`, `Quot.sound` (two list identities use on
 | `hurwitz_remark` ([HurwitzRemark](HurwitzRemark.lean)) | The ten curves of `rem:hurwitz` (Table 1 indices 13, 24, 25, 26, 31, 35, 36, 39, 40, 41) have the stated genus and full order, all modular; levels, generators and modular counts checked against the remark |
 | `table2_row5_full`, `table2_row15_full` ([Table2Degree](Table2Degree.lean)) | Table 2 row 5: `X_Δ(98)` (genus 19) has exactly 336 automorphisms, all modular. Row 15: `X_Δ(162)` (genus 46) has exactly 648, all modular. Tgap leaves a single candidate, and `all_modular_of_card_eq` turns equal counts into modularity |
 | `table1_full` ([Table1Status](Table1Status.lean)) | 18 rows of Table 1 (0, 1, 2, 8, 10, 11, 17, 20 and the ten Hurwitz rows) with genus and full order, all modular, on the exact Table 1 subgroups, collected from the existing `table1_rowI_(genus_)full_aut`; each order equals the modular count |
+| `table1_covered` ([Table1Tgap](Table1Tgap.lean)) | Candidate lists for Table 1 rows 6, 16, 21, 22, 23, 27, 33, 34, 37 (genus from `Table1Genera`, Tgap). With `table1_full`, `TgapTable` and `Table1Mask`, every row of Table 1 has a full order or a candidate list in this batch. Rows 16, 21, 22, 23, 33, 34 have full orders in the FLT companion (`companions/ogg-port`), not imported here |
 | `table2_status` ([Table2Status](Table2Status.lean)) | Table 2 now has 10 full orders: the 8 of `FullLevel.TableTwo.provedRows` and rows 5, 15 (`card_full`) |
 
 `X0_128`: 384 is excluded as for row 39. Under `#Aut = 384` the signature is `(0; 2, 3, 8)`, the
@@ -50,7 +54,8 @@ points. The Hecke identities of the packet (`spectra.tsv`) enter as hypotheses: 
 
 Hypotheses of each `rowN_of_frobenius_realization`, to be instantiated by the integrator:
 
-* `hbase`: every automorphism of `X₀(N)` is modular (open for N = 40, 42, 56, 60, 69, 120);
+* `hbase`: every automorphism of `X₀(N)` is modular (open for N = 26, 28, 40, 42, 44, 56, 60, 69,
+  120);
 * a faithful representation `ρ` of `Aut(X)` with an operator `G` (Frobenius at p) equivariant up
   to an automorphism `σ`, and commuting `H`, `δ` with `G² − HG + pE = 0` (`E = 1` if `p ∈ Δ`,
   `E = δ` if not), `δ² = 1`, the plus and minus annihilators of the table on `δ = ±1`;
@@ -88,7 +93,7 @@ products of integer plus roots, minus trace zero; instances `row29/15/28/38_comm
 | [Cover96](Cover96.lean), [Deck96](Deck96.lean) | `X₀(96) → X₀(48)` has degree 2 and ramification degree 8 (`X₀(48)` has genus 3), so it is not a covering map; the handoff's remark that the genera force no ramification assumed genus 5 for the base. `Γ₀(48)` normalizes `Γ₀(96)`, and `[[1, 0], [48, 1]]` gives the deck involution `deck96` (over `X₀(48)`, modular, nontrivial, `deck96_sq`) |
 | [TgapBases](TgapBases.lean) | `X₀(69)`: 4 modular automorphisms, `#Aut` in a 30-element list; `X₀(120)`: 32 modular, a 15-element list. Not new upper bounds (`84(g − 1)` remains) |
 | [MobiusReduction](MobiusReduction.lean) | `ncard_images_le_reduction`: for an injective `ι : A → K` into a field and any `φ : A → F`, if `R ⊆ A` has distinct reductions then the Möbius permutations of `ι(R)` over `K` number at most `stabCountF (φ(R))`. No Möbius matrix is reduced: the cleared cross-ratio identities lie in `A`. This is the transfer of item G3; its instantiation for the seven sextics (integral roots in a splitting field, a prime above `p`) is not done |
-| [All](All.lean) | Imports all 95 modules of the batch (no name clashes) and prints the axioms of 36 main endpoints |
+| [All](All.lean) | Imports all 96 other modules of the batch (no name clashes) and prints the axioms of 37 main endpoints |
 | [Mobius](Mobius.lean), [MobiusCount](MobiusCount.lean) | Over any field: Möbius maps preserve cross ratios (`cross_mob`), a point is determined by its cross ratio with three distinct points (`eq_of_cross_eq`), and the number of Möbius permutations of a finite set is at most the cross-ratio triple count (`ncard_images_le`). For the seven sextics: at most 2, 1, 2, 6, 1, 1, 2 Möbius permutations of the six roots modulo p (`images22` … `images50`). Modulo p only |
 | [Sextics](Sextics.lean) | The seven genus-two sextics of the packet (N = 22, 23, 26, 28, 29, 31, 50): six distinct roots mod p, unit leading coefficient, and cross-ratio stabilizer counts 2, 1, 2, 6, 1, 1, 2, by kernel evaluation. Modulo p only: no identification of the sextic with `X₀(N)` and no transfer to characteristic zero |
 
@@ -108,8 +113,6 @@ The candidate lists are possible orders, not full orders.
   128, 192, 320, 384 (Tgap gives the same five orders as `X0Aut.L96.card_aut_mem`).
 * Deck normality and base modularity for the conditional `*_of_normal` and
   `*_of_frobenius_realization` theorems.
-* Stale docstring in the integrated `X0Batch/Ramified60.lean:201` (says `{4, 12}`, should be
-  `{2, 6, 10, 30}`); not edited (outside this directory).
 
 ## Replay
 
@@ -136,7 +139,7 @@ lake build Paper60.OpusFour.X128Full Paper60.OpusFour.HurwitzRemark Paper60.Opus
   Paper60.OpusFour.Row4Assembly Paper60.OpusFour.Row7Assembly Paper60.OpusFour.Row19Assembly \
   Paper60.OpusFour.Table2Decks Paper60.OpusFour.Cover96 Paper60.OpusFour.TgapBases \
   Paper60.OpusFour.MobiusCount Paper60.OpusFour.Deck96 Paper60.OpusFour.Table1Status \
-  Paper60.OpusFour.MobiusReduction Paper60.OpusFour.All
+  Paper60.OpusFour.MobiusReduction Paper60.OpusFour.Table1Tgap Paper60.OpusFour.All
 ```
 
 `Paper60.OpusFour.All` alone rebuilds everything. Each module was also replayed with

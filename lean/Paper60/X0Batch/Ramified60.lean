@@ -198,7 +198,7 @@ theorem mem_of_map_mem {g : SL(2, ℤ)} (h : sl2zToPSL2R g ∈ HR) : g ∈ H := 
 
 /-! ### Cusps -/
 
-/-- The cusps of `X₀(60)` over which `X_Δ(60)` is ramified: `gcd(60, c) ∈ {4, 12}`. -/
+/-- The cusps of `X₀(60)` over which `X_Δ(60)` is ramified: `gcd(60, c) ∈ {2, 6, 10, 30}`. -/
 def ramified (γ : SL(2, ℤ)) : Prop := (60 : ℕ).gcd (γ 1 0).natAbs ∈ ({2, 6, 10, 30} : Finset ℕ)
 
 instance (γ : SL(2, ℤ)) : Decidable (ramified γ) := by unfold ramified; infer_instance

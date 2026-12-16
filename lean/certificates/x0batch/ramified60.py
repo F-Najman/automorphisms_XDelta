@@ -54,6 +54,7 @@ rep("have h19 : (v : ZMod 48) = 19", "have h19 : (v : ZMod 48) = 43")
 rep("have h47 : (w : ZMod 48) = 47", "have h47 : (w : ZMod 48) = 11")
 rep("(19 : ZMod 48) ^ j * (47 : ZMod 48) ^ k = x", "(43 : ZMod 48) ^ j * (11 : ZMod 48) ^ k = x")
 rep("({4, 12} : Finset ℕ)", "({2, 6, 10, 30} : Finset ℕ)", s.count("({4, 12} : Finset ℕ)"))
+rep("`gcd(48, c) ∈ {4, 12}`", "`gcd(48, c) ∈ {2, 6, 10, 30}`")
 # the 5-adic coprimality condition
 rep('''    ¬ ((ZMod.castHom (by norm_num : 3 ∣ 48) (ZMod 3) a = 0) ∧
       ZMod.castHom (by norm_num : 3 ∣ 48) (ZMod 3) c = 0) →

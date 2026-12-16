@@ -3,11 +3,13 @@
 
 This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2). The build uses Paper 60’s Lean 4.37.0-rc1 and Mathlib `31ce06eaadf4`. The FLT release uses Lean 4.33.1. The compatibility patches apply to a separate FLT checkout and preserve the statements of the exported theorems below. They also update FLT’s scoped-attribute utility for Lean 4.37’s environment logging API.
 
-## Arithmetic automorphisms and Table 1
+## Arithmetic automorphisms and the two tables
+
+[The integration note](../../notes/2026-12-16-opus-integration.md) records the current scope. [Order lists on the Fourier fields](CheckOpusFourBounds.lean) give 26 singleton orders in Table 1 and 10 in Table 2. [Full orders](CheckOpusFourOrders.lean) include the ordinary X₀(128) and Table 2 indices 5 and 15. [Hecke separation](CheckOpusFourHecke.lean) gives centrality and descent in rows 15, 18, 28, 29 and 38. [Unique restriction](CheckOpusFourDescent.lean) holds on their Fourier fields. The [four remaining Hecke packages](CheckOpusFourRemaining.lean) still require cusp-space identities.
 
 [Proof map](../../notes/2026-12-15-geometric-hecke.md) · [Group comparison](CheckLevel63HeckeComparison.lean) · [Proposition 9.1](CheckProposition91.lean) · [Five exceptional pairs](CheckFiveArithmetic.lean) · [26 geometric orders and the classification criterion](CheckTableOneGeometric.lean) · [Tate realization](CheckFourierTateRealization.lean) · [Row 16 realization](CheckRow16Realization.lean) · [Row 16 classification](CheckRow16.lean)
 
-[The general comparison](CheckDiamondHeckeCompare.lean) and [Tate realization](CheckDiamondRealization.lean) complete [rows 21–23](CheckRows48.lean) and [rows 33–34](CheckRows72.lean). The [ordinary bases](CheckX0Bases.lean) at 48, 64, 72 and 144 have full orders 48, 96, 96 and 288. The same file gives the genus and modular order on every §8(a) row, and the two candidate orders at 128. [CheckX0Covers](CheckX0Covers.lean) proves the degree and ramification results for indices 29, 32 and 38, and both unramified deck group statements. [Row 37](CheckRow96.lean) needs the [level-96 bound](../../notes/2026-12-15-table1-integration.md#what-remains-at-level-96).
+[The general comparison](CheckDiamondHeckeCompare.lean) and [Tate realization](CheckDiamondRealization.lean) complete [rows 21–23](CheckRows48.lean) and [rows 33–34](CheckRows72.lean). The [ordinary bases](CheckX0Bases.lean) at 48, 64, 72 and 144 have full orders 48, 96, 96 and 288. The same file gives the genus and modular order on every §8(a) row. [CheckX0Covers](CheckX0Covers.lean) proves the degree and ramification results for indices 29, 32 and 38, and both unramified deck group statements. [Row 37](CheckRow96.lean) needs the [level-96 bound](../../notes/2026-12-15-table1-integration.md#what-remains-at-level-96).
 
 ## Good reduction and specialization
 
