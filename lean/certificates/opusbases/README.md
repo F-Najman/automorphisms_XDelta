@@ -6,9 +6,15 @@ and `lean/certificates/opusbases/`, namespace `Paper60.OpusBases`. Written by Cl
 
 ## Results
 
-All statements concern the compact analytic curve of `gammaDelta N ⊤ = Γ₀(N)`, using the
-existing target `X0Batch.Full N g m`: genus `g`, exactly `m` automorphisms, every automorphism
-modular. The axioms of every endpoint are `propext`, `Classical.choice` and `Quot.sound`.
+The statements concern compact analytic curves `X_Δ(N)` of `gammaDelta N Δ`. For `Δ = ⊤`
+(`X₀(N)`) they use the existing target `X0Batch.Full N g m`: genus `g`, exactly `m` automorphisms,
+every automorphism modular; Table 2 rows use the same three conclusions for `X_Δ(N)`. The axioms of
+every endpoint are `propext`, `Classical.choice` and `Quot.sound` (`All.lean` prints 43 of them).
+
+Summary: full groups of `X₀(N)` for N = 22, 23, 28, 30, 33, 35, 40; exact orders (all modular) for
+Table 2 rows 2, 7, 11, 12, 22, 24, 26; narrowed candidate lists for Table 2 rows 17–20, 23, 25, 27
+and Table 1 row 12; genus-two models at 26, 29, 31, 50 complete up to the forms; Table 1 rows 6, 7
+and 15 have their base hypotheses discharged.
 
 | Theorem | Statement | Method |
 |---|---|---|
