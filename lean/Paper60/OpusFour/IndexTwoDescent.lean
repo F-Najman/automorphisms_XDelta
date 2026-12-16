@@ -88,6 +88,7 @@ theorem forget_deckOf (d : (ZMod N)ˣ) (x : X D) :
     forget le_top' (deckOf D d x) = forget le_top' x :=
   deck_over le_top' (gOf d) x
 
+omit [NeZero N] in
 theorem gOf_not_mem (hs : (-1 : (ZMod N)ˣ) ∈ D) {d : (ZMod N)ˣ} (hd : d ∉ D) :
     (gOf d : PSL(2, ℝ)) ∉ Γ D := fun h ↦ bOf_not_mem hd (mem_of_map_mem hs h)
 
