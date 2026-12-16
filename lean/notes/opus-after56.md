@@ -54,10 +54,10 @@ combination `U` of two eta quotients. Lean needs no weight-two form at all. The 
   (`w₁₅`); the vertex `v` of the cone over E = X₀(60)/w₁₅ is the unique point where at least six
   canonical quadrics are singular, so `w₁₅` is central and the canonical action is block-diagonal
   with kernel `{1, w₁₅}`. Automorphisms permute the twelve branch points in the `w₁₅`-fixed
-  hyperplane `H ≅ P⁵` (coordinates in ℚ(√−3, √5)); of the 72 permutations preserving their hyperplane 6-subsets exactly 12 are
-  projective, so `#Aut ≤ 24` numerically. A Lean proof needs the Gröbner vertex certificate, the
-  twelve points over ℚ(√−3, √5) and the finite permutation checks (see the README). Not
-  formalized.
+  hyperplane `H ≅ P⁵` (coordinates in ℚ(√−3, √5)). Of the 72 permutations preserving their
+  hyperplane 6-subsets exactly 12 are projective, so `#Aut ≤ 24` numerically. A Lean proof needs
+  the Gröbner vertex certificate, the twelve points over ℚ(√−3, √5) and the finite permutation
+  checks (see the README). Not formalized.
 * **29, 31 (G29, G31).** Prime level: a degree-two function cannot be an eta quotient
   (`(η₁/η_N)^r` has degree `5r/4`). Needs Hecke translates or weight-one Eisenstein products.
 * **57 (B01–B04).** S₂(Γ₀(57)) has three quadrics (a net, not trigonal), but no weight-two or
@@ -83,6 +83,20 @@ combination `U` of two eta quotients. Lean needs no weight-two form at all. The 
   exponents, rank against the genus): 80: 7/7, 100: 7/7, 98: 6/7, 54: 4/4, 81: 3/4, 44: 3/4,
   38: 2/4, 61: 0/4. So the canonical coordinates at 54, 80 and 100 can be built as at 42 and 56;
   the open part there is the projective bound for ten (genus 7) or one (genus 4) quadrics.
+
+## What was checked
+
+* `lake build` of each module and of `Paper60.OpusBases.After56.All`; the umbrella `#check`s the
+  imported types (`X0Batch.Full 26 2 4`, `Full 50 2 4`, `Full 39 3 4`, …) and prints the axioms.
+  Compile times: `W26Data` 4 min, `W50Data` 36 min (39 GB), `W39Data` 54 min (70 GB); the other
+  modules take seconds.
+* `lake env leanchecker -v` exits 0 on `Reduce`, `Row4`, `Row5`, `Row29`, `W26Data`, `W26Full`,
+  `W50Data`, `W50Full`, `W39Full`, `All` (`W39Data`: the independent replay, started at 21:06, was still running at handback; its
+  `lake build` passed the kernel check).
+* The generators reproduce all six generated files byte for byte; `w4search.sage` re-derives the
+  pairs, the combinations `U` and the relations; `x60_vertex.sage` and `x60_branch.sage` rerun.
+* No `sorry`, `native_decide`, `axiom` or `unsafe` in `After56/`; `git diff --check` clean; all
+  changed files lie in the three owned paths.
 
 ## Replay
 
