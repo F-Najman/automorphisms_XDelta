@@ -189,7 +189,7 @@ leanchecker -v Joint
 
 [The mixed product search](../certificates/eighttrace/level63work/mixed.py)
 allows the second index to have gcd 7 with 63. Keep the first index a unit.
-Lean has checked the matrices, orbit data and the common cusp criterion.
+Lean has checked the matrices, orbit data and cuspidality of all 30 forms.
 The full coefficient and operator checks are in progress.
 
 | Mask | Generator | Dimension | Minor multiplier | Matrix trace |
@@ -198,7 +198,9 @@ The full coefficient and operator checks are in progress.
 | `0x40a05020040a0502` | 10 | 17 | 63504 | 45 |
 
 From `lean/` run `sage -python -B certificates/eighttrace/level63work/mixed.py`.
-Append one hexadecimal mask to print the 180 pairs, weights, coefficients
+Use `--check` to regenerate the two tables and compare them byte for byte
+with the Lean files. This check passed. Append one hexadecimal mask in
+place of `--check` to print the 180 pairs, weights, coefficients
 through degree 96 and matrices. Both runs checked the minor and the
 operator identities through degree 48. The characteristic polynomials
 of T₂ and ⟨2⟩⁻¹ T₂² agreed with an independent computation on the plus
@@ -233,6 +235,16 @@ From `lean/`, use the numerical environment above to compile
 `C`, `D`. In the classical environment with the numerical objects on
 `LEAN_PATH`, compile the suffixes `Constants` and `Cusp`. All reported
 axioms are among `propext`, `Classical.choice` and `Quot.sound`.
+
+[CBoundary](../companions/gonality/SectionEightEisen63CBoundary.lean)
+and [DBoundary](../companions/gonality/SectionEightEisen63DBoundary.lean)
+check both integer identities for every row and every residue with
+`decide +kernel`. Compile these two numerical modules and then
+[MixedBoundary](../companions/gonality/SectionEightEisen63MixedBoundary.lean)
+in the classical environment. The resulting `Level63C.cuspidal` and
+`Level63D.cuspidal` have no boundary hypotheses. They prove membership
+of `quad e (w i)` in the weight-two cusp submodule for Γ₁(63) for every
+`i : Fin 13` and `i : Fin 17`, respectively.
 
 ### Dimensions and trace comparison
 

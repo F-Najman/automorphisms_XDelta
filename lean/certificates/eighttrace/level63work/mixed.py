@@ -1,10 +1,13 @@
 """Numerical search for the other two level-63 masks, using mixed rows.
 
 Run with Sage's Python. Pass a mask in hex to print candidate Lean data.
-No Lean proof is claimed. In particular UnitRow.quad_cusp only covers units.
+Use --check to compare with the tables in SectionEightEisen63C and D.
+The proofs of the boundary conditions and matrix identities are in Lean.
 """
 
 import argparse
+from contextlib import redirect_stdout
+from io import StringIO
 from itertools import combinations_with_replacement
 from math import gcd
 from pathlib import Path
@@ -117,7 +120,7 @@ def candidate(mask, emit):
           f"  pivot {pivot}  candidate trace {(D*A*A).trace()}")
     if emit:
         rows = [[c*w for w in row for _ in range(6)] for row in weights]
-        print(f"def e : Fin {len(pairs)} → Pair 63 :=\n  {vec(pairs)}")
+        print(f"def e : Fin {len(pairs)} → Arithmetic63.Pair :=\n  {vec(pairs)}")
         print(f"def w : Fin {d} → Fin {len(pairs)} → ℤ :=\n  {mat(rows)}")
         print(f"def qTable : Fin {d} → List ℤ :=\n  {qrows(c*S)}")
         print(f"def q (i : Fin {d}) (n : ℕ) : ℤ := (qTable i).getD n 0")
@@ -126,9 +129,28 @@ def candidate(mask, emit):
             print(f"def {name} : Matrix (Fin {d}) (Fin {d}) ℤ :=\n  {mat(value)}")
 
 
+def check_table(mask):
+    tag = {0x40840a0420502102: "C", 0x40a05020040a0502: "D"}[mask]
+    path = (Path(__file__).resolve().parents[3] / "companions/gonality"
+            / f"SectionEightEisen63{tag}.lean")
+    output = StringIO()
+    with redirect_stdout(output):
+        candidate(mask, True)
+    summary, tables = output.getvalue().split("\n", 1)
+    source = path.read_text()
+    actual = source[source.index("def e :"):source.index("\ntheorem degree_bound")]
+    if actual != tables:
+        raise ValueError(f"{path.name} differs from regenerated tables")
+    print(f"{path.name} matches {summary}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
     parser.add_argument("mask", nargs="?", type=lambda s: int(s, 0), choices=MASKS[2:])
     args = parser.parse_args()
     for mask in MASKS[2:] if args.mask is None else [args.mask]:
-        candidate(mask, args.mask is not None)
+        if args.check:
+            check_table(mask)
+        else:
+            candidate(mask, args.mask is not None)
