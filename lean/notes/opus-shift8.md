@@ -130,3 +130,24 @@ All in [`Paper60/OpusBases/Genus4/`](../Paper60/OpusBases/Genus4/), namespace `P
   trigonal at 38 and 61 (modular groups of order 4 and 2), so the kernel and the branch analysis
   need the discriminant of the cubic instead of `t³ ∈ ℂ(w)`. The Möbius count also needs a
   branch polynomial over `O_K`.
+* **Plane quartics 34, 43, 45 and genus five 57** (Fable 5.2 exploration, Sage only, certificates
+  in the session scratchpad; to be copied into `certificates/` with the Lean work). Bounds
+  `#Aut ≤ 4, 2, 36, 4` (needed `< 8, 4, 48, 8`), all from the canonical action and explicit
+  polynomial certificates. Plane quartics: every model is even in `x₀`, so the conjugates of
+  `σ = diag(−1, 1, 1)` are involutive homologies; their centres `P` and axes `ℓ` satisfy
+  `P·∇F(w) = 0` on `ℓ` and `∇F(P) ∥ ℓ`, and ideal-membership certificates (43–152 terms) leave 3
+  (34), 1 (43) or 9 (45) centres; then a permutation/centraliser step. 57: a linear-algebra
+  argument on the net of quadrics (vertices of the rank-four members, the rank-one member of the
+  residual net, a Gram-determinant cubic) gives `#Aut ≤ 4`. Data: weight-two eta quotients span
+  `M₂(45)`; none at 34, 43, 57 (weight-four at 34, weight-six at 57, only level 129 for 43), so
+  only 45 has an easy denominator. X₀(45) is in progress (data and algebra subagents).
+* **Table 1 rows 3, 4, 5** (exploration): bounds 20 (row 3, needs a no-swap argument), 8, 12
+  with kernel 1, non-cyclic; but there is no weight-two eta quotient at level 26 (exponents up to
+  14), so the canonical coordinates need a denominator with a known divisor, i.e. new
+  infrastructure. Row 3 data is over `ℤ[ζ₂₀]`.
+* **X₀(38), X₀(44), X₀(61)** (exploration): non-Galois trigonal; bounds 4, 12, 2 with kernel 1
+  (the four coefficient cubics of `F` span all binary cubics); rational branch sextics/duodecics
+  after a Möbius change over `K`, counts 2 (p = 59699), 6 (p = 617), 1 (p = 3112295429). X₀(38)
+  data is done; its algebra is in progress (Fable 5.2 subagent); X₀(44) data in progress; X₀(61)
+  has no eta quotient.
+
