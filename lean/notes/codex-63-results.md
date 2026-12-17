@@ -26,6 +26,18 @@ For `Eisen.invariant_cycle` take r = 6 and use `Arithmetic63.forward`,
 the multiplier 63504, matrix W and inverse of 2 equal to 32. The trace
 of D A² is 30. This calculation alone gives no bound on the cusp space.
 
+[A cusp checks](../companions/gonality/SectionEightEisen63ABoundary.lean)
+and [B cusp checks](../companions/gonality/SectionEightEisen63BBoundary.lean)
+prove `atInfinity` and `atZero`. Together with `units` these give the three
+fields of `UnitRow.Boundary`. For `UnitRow.quad_cusp` the periods proof is
+`UnitRow.periods_pending.2.2.2.2.2.1`.
+
+[A operators](../companions/gonality/SectionEightEisen63AOperators.lean)
+and [B operators](../companions/gonality/SectionEightEisen63BOperators.lean)
+prove `heckeChecked` and `diamondChecked` for all twelve rows in degrees
+0 through 48. These identities use the supplied q tables. Identifying the
+tables with the original quadratic combinations is a separate check.
+
 ## Focused replay
 
 Use the main project's pinned Lake environment with
@@ -36,13 +48,13 @@ set -eu
 out=$(mktemp -d)
 export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
 cd companions/gonality
-for part in Arithmetic Masks A B; do
+for part in Arithmetic Masks A B ABoundary BBoundary AOperators BOperators; do
   m=SectionEightEisen63$part
   lean -j1 -s65536 -o "$out/$m.olean" "$m.lean"
 done
 ```
 
-All 20 printed axiom reports used a subset of `propext`, `Classical.choice`
+All 28 printed axiom reports used a subset of `propext`, `Classical.choice`
 and `Quot.sound`. A separate local check on the extracted definitions of
 the job lists and arithmetic functions verified both residual memberships
 and definitional equality of the specialized formulas. The joint FLT and
