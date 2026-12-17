@@ -90,7 +90,7 @@ lake build Paper60.OpusBases.Genus4.All
 lake env leanchecker -v Paper60.OpusBases.<Module>   # for every module, see below
 ```
 
-`lake env leanchecker -v` exits 0 on every module of `X81/` (12), `X54/` (12), `Genus4/` (9),
+`lake env leanchecker -v` exits 0 on every module of `X81/` (12), `X54/` (12), `Genus4/` (8),
 `T1R6/` (8), `T1R7/` (8), `X38/` (11), `X44/` (11) and `X45/` (9).
 
 ## Consumable by Codex
