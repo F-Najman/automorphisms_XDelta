@@ -102,7 +102,7 @@ def Strict63 (G : Subgroup (ZMod 63)ˣ) : Prop :=
       2 (by decide))
   ((2 : ℝ) + 1)^2 < z.re ∧ z.im = 0
 
-private theorem strict_of_bound {G : Subgroup (ZMod 63)ˣ}
+theorem strict_of_bound63 {G : Subgroup (ZMod 63)ˣ}
     (h : (30 : ℝ) ≤ normTrace63 G) : Strict63 G :=
   ⟨lt_of_lt_of_le (by norm_num : ((2 : ℝ) + 1)^2 < 30) h,
     (trace_le_sumSq (dvd_refl 63) (gamma1_le_gammaDelta 63 G)
@@ -122,7 +122,7 @@ theorem norm_trace : (30 : ℝ) ≤ normTrace63 (maskSub _ valid) :=
   bound63 valid sturm e w boundary (invariant valid) q expanded degrees degree_bound
     W A D pivots heckeChecked diamondChecked traceChecked
 
-theorem strict_trace : Strict63 (maskSub _ valid) := strict_of_bound norm_trace
+theorem strict_trace : Strict63 (maskSub _ valid) := strict_of_bound63 norm_trace
 
 #print axioms invariant
 #print axioms boundary
@@ -144,7 +144,7 @@ theorem norm_trace : (30 : ℝ) ≤ normTrace63 (maskSub _ valid) :=
   bound63 valid sturm e w boundary (invariant valid) q expanded degrees degree_bound
     W A D pivots heckeChecked diamondChecked traceChecked
 
-theorem strict_trace : Strict63 (maskSub _ valid) := strict_of_bound norm_trace
+theorem strict_trace : Strict63 (maskSub _ valid) := strict_of_bound63 norm_trace
 
 #print axioms invariant
 #print axioms boundary

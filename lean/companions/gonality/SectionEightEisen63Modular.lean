@@ -18,14 +18,14 @@ namespace Paper60.OggPort.Scan.Eisen
 open IndependentWork.GenusEnumeration Kernel
 open AlgebraicCurve ModularCurve
 
-private def rows63 := passed true 63 [(3,2),(7,1)] 0 unchanged
+def rows63 := passed true 63 [(3,2),(7,1)] 0 unchanged
 
 private theorem checked63 :
     certified true 63 [(3,2),(7,1)] 0 rows63.length unchanged = true := by
   decide +kernel
 
 /-- The good-prime trace branch of the modularity criterion at 2. -/
-private theorem apply63 {m : ℕ} (hv : validB 63 m = true) (hm : (m,12) ∈ rows63)
+theorem apply63 {m : ℕ} (hv : validB 63 m = true) (hm : (m,12) ∈ rows63)
     (ht : Strict63 (maskSub m hv)) :
     (∀ u : Analytic.Aut (gammaDelta 63 (maskSub m hv)), Analytic.IsModular u) ∧
     ∀ (ι : AlgebraicClosure ℚ →ₐ[ℚ] ℂ)

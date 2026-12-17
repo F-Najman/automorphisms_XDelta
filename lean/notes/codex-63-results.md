@@ -233,3 +233,19 @@ From `lean/`, use the numerical environment above to compile
 `C`, `D`. In the classical environment with the numerical objects on
 `LEAN_PATH`, compile the suffixes `Constants` and `Cusp`. All reported
 axioms are among `propext`, `Classical.choice` and `Quot.sound`.
+
+### Dimensions and trace comparison
+
+[SectionEightEisen63MixedTrace](../companions/gonality/SectionEightEisen63MixedTrace.lean)
+uses `SectionEightEisenExact` in the joint environment. The two
+`rank` theorems identify the complex dimensions as 13 and 17 via
+`Eisen.dimension` and `Kernel.genusB_eq`. The two `invariant` theorems
+give invariance under the respective subgroups, and `mem_rows` verifies
+membership in the level-63 CM enumeration.
+
+The theorem `mixed_trace63` converts a certificate of a basis and the
+two operator matrices into an equality for `normTrace63`. It uses
+`matrix_trace_exact`. The hypotheses include the mixed cusp identities,
+the Fourier coefficients through 96, the integral pivot identity and
+the two operator identities through 48. All seven axiom reports in
+this module use only the three standard axioms.
