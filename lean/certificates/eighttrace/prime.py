@@ -37,10 +37,8 @@ def qrows(m):
     return "![" + ",\n  ".join(vec(v)[1:] for v in m) + "]"
 
 
-def generate(N, mask):
+def product_matrices(N, mask):
     H = [k for k in range(N) if mask >> k & 1]
-    tag = str(N) if len(H) == 2 else f"{N}H{len(H)}"
-    saturated = tag in SATURATED
     r = (N - 1) // 2
     # Products are unchanged by simultaneous negation.
     m = len(H) // 2
@@ -51,7 +49,6 @@ def generate(N, mask):
     for p in prime_divisors(N):
         psi = psi // p * (p + 1)
     B = int(-(-(psi * euler_phi(N)) // (6 * len(H))))
-    composite = not is_prime(N)
     b = 2 * B
 
     def beta(i):
@@ -96,19 +93,27 @@ def generate(N, mask):
     # Discard redundant rows before computing combinations vanishing at all cusps.
     I = C.augment(A).pivot_rows()
     K = C[I, :].left_kernel().basis_matrix()
-    Q = K * A[I, :]
+    pairs = [p for k in I for p in orbit(reps[k])]
+    return g, orb, B, pairs, K, K * A[I, :], D[I, :]
+
+
+def generate(N, mask):
+    g, orb, B, pairs, K, Q, D = product_matrices(N, mask)
+    b = 2 * B
+    composite = not is_prime(N)
+    tag = str(N) if mask.bit_count() == 2 else f"{N}H{mask.bit_count()}"
+    saturated = tag in SATURATED
     S = Q.saturation().change_ring(QQ) if saturated else Q.change_ring(QQ).rref()
     J = S.pivots()
     d = len(J)
     sj = S[:, J].inverse()
     weights = S[:, J] * Q[:, J].change_ring(QQ).inverse() * K
     c = weights.denominator()
-    pairs = [p for k in I for p in orbit(reps[k])]
     rows = [[c * w for w in row for _ in orb] for row in weights]
 
     # Operators act on rows here. Lean uses columns, and needs the inverse
     # diamond for the adjoint, whereas the Hecke formula uses the direct one.
-    Y = weights * D[I, :]
+    Y = weights * D
     T = matrix(QQ, [[row[2*n] + (2 * Y[i, n//2] if n % 2 == 0 else 0)
                      for n in range(B + 1)] for i, row in enumerate(S.rows())])
     t = T[:, J] * sj

@@ -6,6 +6,8 @@
 
 ## Start here
 
+**Current assignments.** [Opus at X₀(60)](notes/opus-x60-handoff.md) owns the ordinary order and Table 1 index 29. [Codex at level 63](notes/codex-level63-handoff.md) owns the two promising trace masks. The integrator owns the joint imports, audit, global scans and manifest. These targets remain open pending checked proofs.
+
 [Remark 9.3 on the arithmetic Jacobian](notes/2026-12-17-arithmetic-cusps.md) is proved in the Fourier model. Import `CheckArithmeticCuspsRational` for `Paper60.OggPort.Cusps37.remark93_rational` with the Fricke labelling of the zero fibre. The [reduction theorem](companions/ogg-port/CheckArithmeticCuspsReduction.lean) gives exact order 21 at 5, 11 and 13. For other levels reuse the [place and Picard comparison](companions/ogg-port/CheckArithmeticCusps.lean). The four new modules passed kernel replay and 20 axiom checks.
 
 [Every signed subgroup above 200](notes/2026-12-16-all-large-levels.md) is settled. Import `SectionSevenModularity` in the joint environment. [The new trace proofs](notes/2026-12-17-eisenstein.md) raise the lower bound to **1,354 of 1,449** in both realizations. After the five positive cases, `Paper60.OggPort.theorem11_iff_after_eisen` reduces exclusion to [90 pairs on 36 levels](certificates/eightpairs/open-jobs.csv).
@@ -111,7 +113,7 @@ Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the unifo
 
 ## Remaining effort
 
-The [updated estimate](notes/2026-12-17-order-integration.md#planning-estimate) is **$155–230 before Ogg** and **$330–465 overall** in historical API-equivalent dollars, assuming reusable Ogg exports. The [previous Codex estimate](notes/2026-12-16-cm-scan.md#planning-estimate) was $385–525 overall.
+The [post-81 estimate](notes/2026-12-17-costs-after81.md) is **$145–220 before Ogg** and **$320–455 overall** in historical API-equivalent dollars, assuming reusable Ogg exports. The [previous Codex estimate](notes/2026-12-17-order-integration.md#planning-estimate) was $330–465 overall.
 
 ## Verification and handback
 
