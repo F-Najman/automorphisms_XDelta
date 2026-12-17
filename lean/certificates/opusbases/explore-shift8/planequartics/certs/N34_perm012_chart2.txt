@@ -1,0 +1,42 @@
+# N=34 perm=012 chart=2 ring QQ[be,p0,p2]
+# F = -x^4 - 6*x^2*y^2 + 8*y^4 - 8*x^2*z^2 + 6*y^2*z^2 + z^4
+# l = (0, 1, be), P = (p0, 1, p2)
+# IDENTITY: target = sum_i cofactor_i * gen_i   (verified exactly over QQ)
+# target: p0
+# size (cofactor terms, max cofactor degree, max coefficient bits) = (1, 0, 4), total degree 3
+gen0: -4*p0
+cofactor0: -1/4
+gen1: 12*be - 16*p2
+cofactor1: 0
+gen2: -12*be^2*p0 - 16*p0
+cofactor2: 0
+gen3: -32*be^3 + 12*be^2*p2 - 12*be + 4*p2
+cofactor3: 0
+gen4: -12*be*p0^2 + 16*p0^2*p2 + 12*be*p2^2 - 4*p2^3 + 32*be - 12*p2
+cofactor4: 0
+gen5: 4*be*p0^3 + 16*be*p0*p2^2 + 12*be*p0
+cofactor5: 0
+gen6: -4*p0^3 - 16*p0*p2^2 - 12*p0
+cofactor6: 0
+
+# N=34 perm=012 chart=2 ring QQ[be,p0,p2]
+# F = -x^4 - 6*x^2*y^2 + 8*y^4 - 8*x^2*z^2 + 6*y^2*z^2 + z^4
+# l = (0, 1, be), P = (p0, 1, p2)
+# IDENTITY: target = sum_i cofactor_i * gen_i   (verified exactly over QQ)
+# target: p2
+# size (cofactor terms, max cofactor degree, max coefficient bits) = (8, 2, 27), total degree 3
+gen0: -4*p0
+cofactor0: -828/7735*be*p0 + 1104/7735*p0*p2
+gen1: 12*be - 16*p2
+cofactor1: 162/7735*be^2 + 621/30940*be*p2 - 69/7735*p2^2 - 2701/30940
+gen2: -12*be^2*p0 - 16*p0
+cofactor2: 0
+gen3: -32*be^3 + 12*be^2*p2 - 12*be + 4*p2
+cofactor3: 243/30940
+gen4: -12*be*p0^2 + 16*p0^2*p2 + 12*be*p2^2 - 4*p2^3 + 32*be - 12*p2
+cofactor4: 276/7735
+gen5: 4*be*p0^3 + 16*be*p0*p2^2 + 12*be*p0
+cofactor5: 0
+gen6: -4*p0^3 - 16*p0*p2^2 - 12*p0
+cofactor6: 0
+
