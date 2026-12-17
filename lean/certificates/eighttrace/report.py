@@ -2,7 +2,7 @@
 
 Run from lean/ after certificates/eightpairs/report.py --check.
 Independent of all Lean proofs. All bit mask inclusions and the total
-numbers of jobs at both stages are checked again in Lean.
+numbers of jobs at each stage are checked again in Lean.
 """
 import argparse
 import csv
@@ -47,6 +47,14 @@ def trace_report():
     assert len(eta) == 4 and eta.issubset(basic)
     assert Counter(p for _, _, p in set(basic) - eta) == {2: 28, 3: 13, 5: 14, 7: 2}
 
+    source = (PROJECT / 'companions/gonality/SectionEightEisenReduction.lean').read_text()
+    table = source.split('def eisenJobs :', 1)[1].split(']', 1)[0]
+    eisen = {(int(n), int(m), int(p)) for n, m, p in
+             re.findall(r'\(\((\d+),(\d+),\d+\),(\d+)\)', table)}
+    assert len(eisen) == 16 and eisen.issubset(pending) and not eisen & eta
+    assert len(eisen.intersection(basic)) == 15
+    assert Counter(p for _, _, p in set(basic) - eta - eisen) == {2: 13, 3: 13, 5: 14, 7: 2}
+
     out = io.StringIO()
     w = csv.writer(out, lineterminator='\n')
     w.writerow(['N', 'mask_hex', 'generators', 'index', 'genus', 'paper_prime',
@@ -57,10 +65,19 @@ def trace_report():
             result = ['proved for every subgroup', n, '', '', solved[n]]
         elif job in eta:
             result = ['proved by eta quotients', n, hex(m), row['generators'], p]
+        elif job in eisen:
+            src = next(x for x in basic if x in eisen and covers(x, job))
+            if job != src:
+                status = 'proved by inclusion'
+            elif n == 37 and m.bit_count() == 18:
+                status = 'proved by products and theta'
+            else:
+                status = 'proved by Eisenstein products'
+            result = [status, n, hex(src[1]), jobs[src]['generators'], p]
         else:
             top = next(x for x in maximal if covers(x, job))
             source = next(x for x in basic if lifts(x, top))
-            assert lifts(source, job)
+            assert lifts(source, job) and source not in eta | eisen
             status = 'prove' if job in basic else (
                 'follows by inclusion' if n == source[0] else 'follows by level transfer')
             result = [status, source[0], hex(source[1]), jobs[source]['generators'], source[2]]

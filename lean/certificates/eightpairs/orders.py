@@ -84,9 +84,9 @@ if __name__ == '__main__':
     args = parser.parse_args()
     text, orders, pending = report()
     if args.lean:
-        print('import SectionEightOrders\nopen Paper60.OggPort.Scan')
+        print('import SectionEightEisenReduction\nopen Paper60.OggPort.Scan')
         print('set_option maxHeartbeats 12800000\nset_option maxRecDepth 14000')
-        for name, rows in [('remainingOrders', orders), ('afterOrders', pending)]:
+        for name, rows in [('remainingOrders', orders), ('afterEisen', pending)]:
             print(f'example : {name} = {rows} := by decide +kernel')
     elif args.check:
         if OUT.read_text() != text:

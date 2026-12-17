@@ -1,5 +1,5 @@
 import SectionSeven
-import SectionEightOrders
+import SectionEightEisenResults
 import CheckDeltaMargin
 import SectionScanOrdinary
 import CheckScanInertTransfer
@@ -14,7 +14,7 @@ import CheckSquarefreeGonality
 The strict trace branch uses the finite-intersection theorem. The imported
 subgroup estimates cover all 31 levels left by the preliminary sieve,
 so every signed subgroup is covered above 200 in both models. Section 8
-reduces the remaining exclusion to 170 specified subgroups.
+reduces the remaining exclusion to 91 specified subgroups.
 -/
 
 set_option autoImplicit false
@@ -370,6 +370,26 @@ theorem modular_above1440 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 1440 < N) : Scan
 #print axioms Paper60.OggPort.Scan.both_count_after_orders
 #print axioms Paper60.OggPort.theorem11_iff_after_orders
 #print axioms Paper60.OggPort.theorem11_iff_remaining_orders
+#print axioms Paper60.OggPort.Scan.Eisen.series_coeff
+#print axioms Paper60.OggPort.Scan.Eisen.constant_nonunit
+#print axioms Paper60.OggPort.Scan.Eisen.UnitRow.constant_unit
+#print axioms Paper60.OggPort.Scan.Eisen.UnitRow.quad_cusp
+#print axioms Paper60.OggPort.Scan.Eisen.UnitRow.periods_pending
+#print axioms Paper60.OggPort.Scan.Eisen.invariant_cycle
+#print axioms Paper60.OggPort.Scan.Eisen.quad_cusp
+#print axioms Paper60.OggPort.Scan.Eisen.coeff_diamond
+#print axioms Paper60.OggPort.Scan.Eisen.matrix_trace_bound
+#print axioms Paper60.OggPort.Scan.Eisen.certificate
+#print axioms Paper60.OggPort.Scan.Eisen.Level37H18.combined
+#print axioms Paper60.OggPort.Scan.eisen_partition
+#print axioms Paper60.OggPort.Scan.exceptional_and_eisen_count
+#print axioms Paper60.OggPort.Scan.eisen_trace
+#print axioms Paper60.OggPort.Scan.eisen_both
+#print axioms Paper60.OggPort.Scan.open_iff_residual
+#print axioms Paper60.OggPort.Scan.both_count_after_traces
+#print axioms Paper60.OggPort.Scan.both_count_after_eisen
+#print axioms Paper60.OggPort.theorem11_iff_after_eisen
+#print axioms Paper60.OggPort.theorem11_iff_residual_orders
 #print axioms Paper60.SectionEight.section8_checked_count
 #print axioms Paper60.OggPort.modular_above1440
 #print axioms Paper60.OggPort.xZero_modular_above200

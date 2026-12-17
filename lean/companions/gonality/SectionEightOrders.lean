@@ -142,12 +142,17 @@ private theorem positive_set (n : ℕ) [NeZero n] :
   intro H h
   simp [positive, isExceptionalLevel_iff, a, b, c] at h
 
-def afterOrdersAt (n : ℕ) := (afterOrders.filter fun x => x.1 == n).toFinset
+def atLevel (xs : List PairCode) (n : ℕ) := (xs.filter fun x => x.1 == n).toFinset
+
+def afterOrdersAt := atLevel afterOrders
 
 /-- Count subgroups via a cover of the complement. This avoids inferring
 a lower bound by adding together possibly overlapping proofs. -/
-theorem order_count_level {n : ℕ} [NeZero n] (h1 : 13 ≤ n) (h2 : n ≤ 200) :
-    genusTwoCount n ≤ countWith both n + (positiveCap n + (afterOrdersAt n).card) := by
+theorem count_level_of_cover (xs : List PairCode) {n : ℕ} [NeZero n] (h1 : 13 ≤ n) (h2 : n ≤ 200)
+    (keep : ∀ {m s}, (n,m,s) ∈ openPairs → ∀ hv : validB n m = true,
+      ¬ both n (maskSub m hv) → (n,m,s) ∈ xs) :
+    genusTwoCount n ≤ countWith both n +
+      (positiveCap n + (atLevel xs n).card) := by
   classical
   let G := Subgroup (ZMod n)ˣ
   let E := {H : G // (-1 : (ZMod n)ˣ) ∈ H ∧
@@ -156,23 +161,16 @@ theorem order_count_level {n : ℕ} [NeZero n] (h1 : 13 ≤ n) (h2 : n ≤ 200) 
   let B := {x : E // ¬ both n x.val}
   obtain ⟨C,hC,hpos⟩ := positive_set n
   let decode (t : PairCode) : G := if hv : validB n t.2.1 = true then maskSub _ hv else ⊤
-  let U := C ∪ (afterOrdersAt n).image decode
+  let U := C ∪ (atLevel xs n).image decode
   have covers (x : B) : x.val.val ∈ U := by
     apply Finset.mem_union.mpr
     by_cases he : positive n x.val.val
     · exact .inl (hpos _ he)
     right
     obtain ⟨m,s,hm,hv,hx⟩ := listed_of_not_both h1 h2 _ x.val.2.1 x.val.2.2.choose_spec he x.2
-    have hr := (List.mem_filter.mp (List.mem_filter.mp hm).1).1
-    have hk : knownOrder (n,m,s) ≠ true := by
-      intro hk
-      apply x.2
-      rw [← hx]
-      exact knownOrder_both hr hk hv
-    have hm' : (n,m,s) ∈ afterOrders := List.mem_filter.mpr ⟨hm,by simp [hk]⟩
     exact Finset.mem_image.mpr ⟨(n,m,s),List.mem_toFinset.mpr
-      (List.mem_filter.mpr ⟨hm',beq_self_eq_true _⟩), by simpa [decode,hv] using hx⟩
-  have hb : Nat.card B ≤ positiveCap n + (afterOrdersAt n).card := by
+      (List.mem_filter.mpr ⟨keep hm hv (by rw [hx]; exact x.2),beq_self_eq_true _⟩), by simpa [decode,hv] using hx⟩
+  have hb : Nat.card B ≤ positiveCap n + (atLevel xs n).card := by
     let f : B → ↥U := fun x => ⟨x.val.val,covers x⟩
     have hi : Function.Injective f := by
       intro x y he
@@ -192,6 +190,30 @@ theorem order_count_level {n : ℕ} [NeZero n] (h1 : 13 ≤ n) (h2 : n ≤ 200) 
   rw [Nat.card_congr (Equiv.sumCompl (fun x : E => both n x.val)).symm, Nat.card_sum]
   exact Nat.add_le_add ha hb
 
+theorem keep_after_orders {n m s : ℕ} [NeZero n] (hm : (n,m,s) ∈ openPairs)
+    (hv : validB n m = true) (hn : ¬ both n (maskSub m hv)) : (n,m,s) ∈ afterOrders := by
+  have hr := (List.mem_filter.mp (List.mem_filter.mp hm).1).1
+  have hk : knownOrder (n,m,s) ≠ true := fun hk => hn (knownOrder_both hr hk hv)
+  exact List.mem_filter.mpr ⟨hm, by simp [hk]⟩
+
+theorem count_of_cover (xs : List PairCode) (k : ℕ)
+    (keep : ∀ {n m s : ℕ} [NeZero n], (n,m,s) ∈ openPairs → ∀ hv : validB n m = true,
+      ¬ both n (maskSub m hv) → (n,m,s) ∈ xs)
+    (cost : (∑ n ∈ Finset.Icc 13 200, (positiveCap n + (atLevel xs n).card)) = k) :
+    1449 - k ≤ ∑ n ∈ Finset.Icc 13 200, countWith both n := by
+  have h : (∑ n ∈ Finset.Icc 13 200, genusTwoCount n) ≤
+      ∑ n ∈ Finset.Icc 13 200, (countWith both n + (positiveCap n + (atLevel xs n).card)) := by
+    refine Finset.sum_le_sum fun n hn => ?_
+    obtain ⟨h1,h2⟩ := Finset.mem_Icc.mp hn
+    let : NeZero n := ⟨by omega⟩
+    exact count_level_of_cover xs h1 h2 (fun h => keep h)
+  rw [pointCount_coverage.1, Finset.sum_add_distrib, cost] at h
+  omega
+
+theorem order_count_level {n : ℕ} [NeZero n] (h1 : 13 ≤ n) (h2 : n ≤ 200) :
+    genusTwoCount n ≤ countWith both n + (positiveCap n + (afterOrdersAt n).card) :=
+  count_level_of_cover afterOrders h1 h2 keep_after_orders
+
 theorem exceptional_and_open_count :
     (∑ n ∈ Finset.Icc 13 200, (positiveCap n + (afterOrdersAt n).card)) = 112 := by
   decide +kernel
@@ -199,15 +221,8 @@ theorem exceptional_and_open_count :
 /-- Of 1,449 eligible pairs, at least 1,337 have all automorphisms
 modular in both realizations. This includes separate order proofs. -/
 theorem both_count_after_orders :
-    1337 ≤ ∑ n ∈ Finset.Icc 13 200, countWith both n := by
-  have h : (∑ n ∈ Finset.Icc 13 200, genusTwoCount n) ≤
-      ∑ n ∈ Finset.Icc 13 200, (countWith both n + (positiveCap n + (afterOrdersAt n).card)) := by
-    refine Finset.sum_le_sum fun n hn => ?_
-    obtain ⟨h1,h2⟩ := Finset.mem_Icc.mp hn
-    let : NeZero n := ⟨by omega⟩
-    exact order_count_level h1 h2
-  rw [pointCount_coverage.1, Finset.sum_add_distrib, exceptional_and_open_count] at h
-  omega
+    1337 ≤ ∑ n ∈ Finset.Icc 13 200, countWith both n :=
+  count_of_cover afterOrders 112 keep_after_orders exceptional_and_open_count
 
 end Scan
 

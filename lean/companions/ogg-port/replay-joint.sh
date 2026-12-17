@@ -11,6 +11,9 @@ paper63=$(cd "$2" && pwd)
 joint="$flt/.lake/paper60-joint"
 cache=${OGG_PORT_OLEAN_DIR:-"$flt/.lake/paper60-flt/lib/lean"}
 ulimit -s 262144
+# The joint trace certificates use additional TauCeti cusp and weight-one modules.
+mapfile -t tau_targets < <(awk '/^import TauCeti\./ {print "+" $2}' "$port"/../gonality/*.lean | sort -u)
+(cd "$port/../.." && lake build "${tau_targets[@]}")
 cd "$flt"
 if [[ $(git rev-parse HEAD) != 6e837e75355538c7f80bab5b956861e86c4eacc2 ]]; then
   echo "Use the pinned FLT checkout from replay.sh." >&2
