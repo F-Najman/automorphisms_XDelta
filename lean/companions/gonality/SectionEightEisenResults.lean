@@ -3,6 +3,7 @@ import SectionEightEisenSmall
 import SectionEightEisenTheta37
 import SectionEightEisenLarge
 import SectionEightEisenPowers
+import SectionEightEisen81
 
 /-! # Prime-power levels of the individual Section 8 tests at 2 -/
 
@@ -34,7 +35,7 @@ theorem eisen_trace {n m s p : ℕ} [NeZero n] (h : ((n,m,s),p) ∈ traceJobs)
     ⟨⟨rfl,rfl,rfl⟩,rfl⟩ | ⟨⟨rfl,rfl,rfl⟩,rfl⟩ | ⟨⟨rfl,rfl,rfl⟩,rfl⟩ |
     ⟨⟨rfl,rfl,rfl⟩,rfl⟩ | ⟨⟨rfl,rfl,rfl⟩,rfl⟩ | ⟨⟨rfl,rfl,rfl⟩,rfl⟩ |
     ⟨⟨rfl,rfl,rfl⟩,rfl⟩ | ⟨⟨rfl,rfl,rfl⟩,rfl⟩ | ⟨⟨rfl,rfl,rfl⟩,rfl⟩ |
-    ⟨⟨rfl,rfl,rfl⟩,rfl⟩
+    ⟨⟨rfl,rfl,rfl⟩,rfl⟩ | ⟨⟨rfl,rfl,rfl⟩,rfl⟩
   · exact lt_of_lt_of_le (by norm_num) (Eisen.Level17.lower hv)
   · exact lt_of_lt_of_le (by norm_num) (Eisen.Level19.lower hv)
   · exact lt_of_lt_of_le (by norm_num) (Eisen.Level23.lower hv)
@@ -51,6 +52,7 @@ theorem eisen_trace {n m s p : ℕ} [NeZero n] (h : ((n,m,s),p) ∈ traceJobs)
   · exact lt_of_lt_of_le (by norm_num) (Eisen.Level61H12.lower hv)
   · exact lt_of_lt_of_le (by norm_num) (Eisen.Level61H20.lower hv)
   · exact lt_of_lt_of_le (by norm_num) (Eisen.Level61H30.lower hv)
+  · exact lt_of_lt_of_le (by norm_num) (Eisen.Level81H18.trace81 hv).symm.le
 
 theorem eisen_both {n m s : ℕ} [NeZero n] (h : (n,m,s) ∈ eisenJobs.map Prod.fst)
     (hv : validB n m = true) : both n (maskSub m hv) := by
@@ -70,16 +72,16 @@ theorem open_iff_residual : OpenTraces ↔ ResidualTraces := by
 
 /-- The scan alone, without the 59 separate order arguments. -/
 theorem both_count_after_traces :
-    1294 ≤ ∑ n ∈ Finset.Icc 13 200, countWith both n := by
-  refine count_of_cover afterEisenTraces 155 ?_ exceptional_and_trace_count
+    1295 ≤ ∑ n ∈ Finset.Icc 13 200, countWith both n := by
+  refine count_of_cover afterEisenTraces 154 ?_ exceptional_and_trace_count
   intro n m s _ hm hv hn
   exact List.mem_filter.mpr ⟨hm, decide_eq_true (fun hj => hn (eisen_both hj hv))⟩
 
-/-- At least 1,353 of the 1,449 eligible pairs have all automorphisms
+/-- At least 1,354 of the 1,449 eligible pairs have all automorphisms
 modular in both realizations. -/
 theorem both_count_after_eisen :
-    1353 ≤ ∑ n ∈ Finset.Icc 13 200, countWith both n := by
-  refine count_of_cover afterEisen 96 ?_ exceptional_and_eisen_count
+    1354 ≤ ∑ n ∈ Finset.Icc 13 200, countWith both n := by
+  refine count_of_cover afterEisen 95 ?_ exceptional_and_eisen_count
   intro n m s _ hm hv hn
   exact List.mem_filter.mpr ⟨keep_after_orders hm hv hn,
     decide_eq_true (fun hj => hn (eisen_both hj hv))⟩
@@ -88,7 +90,7 @@ end Scan
 
 open Scan
 
-/-- The outstanding part of the analytic theorem is exactly the exclusion on 91 pairs. -/
+/-- The outstanding part of the analytic theorem is exactly the exclusion on 90 pairs. -/
 theorem theorem11_iff_after_eisen (ι : Qb →ₐ[ℚ] ℂ) :
     AnalyticTheorem11 ↔ ExclusionOn afterEisen ι := by
   rw [theorem11_iff_after_orders ι]

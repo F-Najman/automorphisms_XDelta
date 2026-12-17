@@ -51,9 +51,9 @@ def trace_report():
     table = source.split('def eisenJobs :', 1)[1].split(']', 1)[0]
     eisen = {(int(n), int(m), int(p)) for n, m, p in
              re.findall(r'\(\((\d+),(\d+),\d+\),(\d+)\)', table)}
-    assert len(eisen) == 16 and eisen.issubset(pending) and not eisen & eta
-    assert len(eisen.intersection(basic)) == 15
-    assert Counter(p for _, _, p in set(basic) - eta - eisen) == {2: 13, 3: 13, 5: 14, 7: 2}
+    assert len(eisen) == 17 and eisen.issubset(pending) and not eisen & eta
+    assert len(eisen.intersection(basic)) == 16
+    assert Counter(p for _, _, p in set(basic) - eta - eisen) == {2: 12, 3: 13, 5: 14, 7: 2}
 
     out = io.StringIO()
     w = csv.writer(out, lineterminator='\n')

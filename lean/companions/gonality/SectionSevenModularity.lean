@@ -14,7 +14,7 @@ import CheckSquarefreeGonality
 The strict trace branch uses the finite-intersection theorem. The imported
 subgroup estimates cover all 31 levels left by the preliminary sieve,
 so every signed subgroup is covered above 200 in both models. Section 8
-reduces the remaining exclusion to 91 specified subgroups.
+reduces the remaining exclusion to 90 specified subgroups.
 -/
 
 set_option autoImplicit false
@@ -379,6 +379,10 @@ theorem modular_above1440 (hs : (-1 : (ZMod N)ˣ) ∈ Δ) (hn : 1440 < N) : Scan
 #print axioms Paper60.OggPort.Scan.Eisen.quad_cusp
 #print axioms Paper60.OggPort.Scan.Eisen.coeff_diamond
 #print axioms Paper60.OggPort.Scan.Eisen.matrix_trace_bound
+#print axioms Paper60.OggPort.Scan.Eisen.dimension
+#print axioms Paper60.OggPort.Scan.Eisen.matrix_trace_exact
+#print axioms Paper60.OggPort.Scan.Eisen.Level81H18.rank
+#print axioms Paper60.OggPort.Scan.Eisen.Level81H18.trace81_eq
 #print axioms Paper60.OggPort.Scan.Eisen.certificate
 #print axioms Paper60.OggPort.Scan.Eisen.Level37H18.combined
 #print axioms Paper60.OggPort.Scan.eisen_partition

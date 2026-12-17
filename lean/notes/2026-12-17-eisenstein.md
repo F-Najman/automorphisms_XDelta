@@ -6,21 +6,21 @@ below are in `Paper60.OggPort`.
 
 ## What remains
 
-* `Scan.both_count_after_traces` gives a lower bound of **1,294** from the scan.
-  This is 16 more than the previous 1,278. The paper's numerical target is 1,362.
-* `Scan.both_count_after_eisen` gives **at least 1,353 of 1,449** after the
+* `Scan.both_count_after_traces` gives a lower bound of **1,295** from the scan.
+  This is 17 more than the previous 1,278. The paper's numerical target is 1,362.
+* `Scan.both_count_after_eisen` gives **at least 1,354 of 1,449** after the
   [59 separate order proofs](2026-12-17-order-integration.md). Both counts concern
   modularity on the analytic curve and the arithmetic Fourier field. Each proof
   bounds the complement by a list of subgroups, so overlapping successes cannot
   inflate the count.
 * The five positive cases are separate. `theorem11_iff_after_eisen` reduces
   `AnalyticTheorem11` to `ExclusionOn Scan.afterEisen ι` for any embedding ι.
-  The [91 remaining pairs on 37 levels](../certificates/eightpairs/open-jobs.csv)
-  include 67 trace rows, one norm difference at 144 and 23 order questions.
+  The [90 remaining pairs on 36 levels](../certificates/eightpairs/open-jobs.csv)
+  include 66 trace rows, one norm difference at 144 and 23 order questions.
 * `Scan.open_iff_residual` reduces the old `Scan.OpenTraces` to
-  `Scan.ResidualTraces`. There are **42 independent tests** at the four primes
-  (13 at 2, 13 at 3, 14 at 5 and 2 at 7). The other 25 follow by subgroup
-  inclusion (21) or change of level (4). Given those 42 tests and
+  `Scan.ResidualTraces`. There are **41 independent tests** at the four primes
+  (12 at 2, 13 at 3, 14 at 5 and 2 at 7). The other 25 follow by subgroup
+  inclusion (21) or change of level (4). Given those 41 tests and
   `Scan.DifferenceInput`, `theorem11_iff_residual_orders` leaves precisely
   the 12 ordinary and 11 Table 1 orders.
 
@@ -29,7 +29,7 @@ below are in `Paper60.OggPort`.
 Each entry is a **lower bound** on the full trace of $T_2^*T_2$, sufficient
 when strictly greater than 9. The subgroup masks occur in
 [`Scan.eisenJobs`](../companions/gonality/SectionEightEisenReduction.lean).
-The list includes 15 direct tests and one application of inclusion.
+The list includes 16 direct tests and one application of inclusion.
 
 | Level | Subgroup orders | Lower bounds in the same order |
 |---|---|---|
@@ -43,6 +43,7 @@ The list includes 15 direct tests and one application of inclusion.
 | 37 | 4, 6, 18 | 32, 12, 12 |
 | 43 | 6, 14 | 26, 20 |
 | 61 | 12, 20, 30 | 33, 23, 23 |
+| 81 | 18 | 18 (exact) |
 
 [The series construction](../companions/gonality/SectionEightEisenstein.lean)
 sums TauCeti weight-one Eisenstein series over a row indexed by $i$ and
@@ -58,7 +59,7 @@ For nonunit $c$, the normalized constant is the average of
 $\\beta(ia+yc)$ over $y$ modulo $N$. The
 [period identities](../companions/gonality/SectionEightEisenPeriods.lean)
 check the simplification of this average at 25 and 27. The same file proves
-`Eisen.UnitRow.periods_pending` for all seven remaining composite levels at 2. For prime levels,
+`Eisen.UnitRow.periods_pending` for 81 and the six other composite levels at 2. For prime levels,
 [the shorter criterion](../companions/gonality/SectionEightEisenBoundary.lean)
 uses just the two types of cusp.
 
@@ -76,27 +77,29 @@ adjoins the existing [theta combination](../Paper60/Exceptional37Work/Relation37
 $2f_{37a}$. A four-coefficient minor proves independence and the enlarged
 space gives 12. The order-six subgroup inherits this bound by inclusion.
 
+## Exact trace at level 81
+
+[The level-81 proof](../companions/gonality/SectionEightEisen81.lean)
+gives `Scan.Eisen.Level81H18.trace81_eq` with no hypotheses. The subgroup
+has order 18, generator 8 and mask `0x1028140a05028140a0502`. Its trace
+of $T_2^*T_2$ is **18**, strictly greater than 9.
+
+[The dimension argument](../companions/gonality/SectionEightEisenExact.lean)
+compares the two copies of the cusp space with the Tate module. The genus
+formula gives dimension 10. The ten [invariant combinations](../companions/gonality/SectionEightEisen81Orbit.lean)
+are cuspidal by [the boundary check](../companions/gonality/SectionEightEisen81Boundary.lean).
+Their coefficient minor is 78732 times the identity, so they form a basis.
+Lean checks the coefficients through degree 108 in three blocks, then checks
+[the two operators](../companions/gonality/SectionEightEisen81Operators.lean)
+through the Sturm bound 54. The general theorems `Scan.Eisen.dimension`
+and `Scan.Eisen.matrix_trace_exact` are available for other levels.
+
 ## Next calculations
 
 Filter the CSV to `job = trace` and `prime = 2`. The open levels are
-33, 35, 39, 45, 57, 63 and 81. Use the full mask to distinguish the four
+33, 35, 39, 45, 57 and 63. Use the full mask to distinguish the four
 order-12 subgroups at 63. The order-four subgroup at 25 is a separate
-Table 1 task. A promising next calculation is 81, followed by 63.
-For composite levels only use unit indices with the present cusp lemma.
-At level 81 the generator finds a ten-dimensional candidate with trace 18.
-To reproduce it with SageMath's Python in `certificates/eighttrace`, run
-
-```python
-from prime import generate
-name, witness = generate(81, 0x1028140a05028140a0502)
-```
-
-[The checked orbit proof](../companions/gonality/SectionEightEisen81Orbit.lean)
-proves mask validity and invariance for all ten combinations under generator
-8 with signed period 9. Import it and reuse `Eisen.Level81Orbit.invariant`
-with the same 234 product terms and weights. The cusp and trace checks remain.
-Use Sturm bound 54 and pivot multiplier 78732. The period lemma above supplies the cusp arithmetic.
-Add the result to the list only after the trace bound passes.
+Table 1 task. At composite levels the current cusp criterion needs unit indices.
 
 ## Verification
 
@@ -115,14 +118,14 @@ python3 -B certificates/eightpairs/orders.py --check
 python3 -B certificates/eighttrace/prime.py --check
 ```
 
-The last command needs SageMath's Python. It regenerates all 15 data modules
+The last command needs SageMath's Python. It regenerates all 16 data modules
 in memory. Lean independently verifies the data with `decide +kernel`.
 With the joint objects on `LEAN_PATH`, run
 `python3 -B certificates/eightpairs/orders.py --lean | lean -s65536 --stdin`
 to compare the two lists of triples with `Scan.remainingOrders` and
 `Scan.afterEisen`.
 
-The focused run rebuilt the 15 numerical modules and their supporting proofs
+The initial run rebuilt the first 15 numerical modules and their supporting proofs
 in the existing joint environment. The largest numerical check used about
 52 GiB of resident memory. Allow headroom above this for a serial replay.
 The main audit checked 2,318 axiom reports, the 30 affected companion modules
@@ -131,3 +134,10 @@ The new endpoints use only `propext`, `Classical.choice` and `Quot.sound`.
 A separate kernel replay checked the supporting arguments, the reduction
 and the joint entry point. The numerical data were checked during compilation.
 The four consistency scripts and the Lean comparison of both lists passed.
+
+The level-81 update passed all 126 reports at the joint entry point. Its
+exact trace depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The dimension, matrix data, trace assembly, subgroup counts and joint entry
+point also passed a separate kernel replay. The full coefficient, operator
+and boundary checks ran during compilation with `decide +kernel`. All four
+consistency scripts and the new ordered-list comparison passed.

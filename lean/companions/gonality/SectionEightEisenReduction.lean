@@ -32,7 +32,8 @@ def eisenJobs : List Job :=
    ((43,7185620863254,14),2),
    ((61,1154470721324345346,12),2),
    ((61,1455791217086302986,20),2),
-   ((61,1662926210933060154,30),2)]
+   ((61,1662926210933060154,30),2),
+   ((81,1220754839376024763499778,18),2)]
 
 def residualJobs := openJobs.filter fun j => decide (j ∉ eisenJobs)
 def afterEisenTraces := openPairs.filter fun x => decide (x ∉ eisenJobs.map Prod.fst)
@@ -41,11 +42,11 @@ def afterEisen := afterOrders.filter fun x => decide (x ∉ eisenJobs.map Prod.f
 /-- Verify both the direct subgroups and the dependent row. -/
 theorem eisen_partition :
     eisenJobs.Nodup ∧ (eisenJobs.all fun j => decide (j ∈ traceJobs ∧ j.1 ∈ afterOrders)) = true ∧
-    residualJobs.Nodup ∧ residualJobs.length = 42 ∧
-    ([2,3,5,7].map fun q => (residualJobs.filter fun x => x.2 == q).length) = [13,13,14,2] ∧
+    residualJobs.Nodup ∧ residualJobs.length = 41 ∧
+    ([2,3,5,7].map fun q => (residualJobs.filter fun x => x.2 == q).length) = [12,13,14,2] ∧
     (residualJobs.all fun j => decide (j.2 ≠ 2 ∨ ¬ j.1.1.Prime)) = true ∧
-    afterEisen.Nodup ∧ afterEisen.length = 91 ∧
-    (afterEisen.map Prod.fst).eraseDups.length = 37 := by
+    afterEisen.Nodup ∧ afterEisen.length = 90 ∧
+    (afterEisen.map Prod.fst).eraseDups.length = 36 := by
   decide +kernel
 
 theorem eisen_job {j : Job} (hj : j ∈ eisenJobs) : j ∈ traceJobs :=
@@ -56,11 +57,11 @@ def ResidualTraces : Prop :=
     ((n,m,s),p) ∈ residualJobs → ∀ hv : validB n m = true, TraceTest h hv
 
 theorem exceptional_and_trace_count :
-    (∑ n ∈ Finset.Icc 13 200, (positiveCap n + (atLevel afterEisenTraces n).card)) = 155 := by
+    (∑ n ∈ Finset.Icc 13 200, (positiveCap n + (atLevel afterEisenTraces n).card)) = 154 := by
   decide +kernel
 
 theorem exceptional_and_eisen_count :
-    (∑ n ∈ Finset.Icc 13 200, (positiveCap n + (atLevel afterEisen n).card)) = 96 := by
+    (∑ n ∈ Finset.Icc 13 200, (positiveCap n + (atLevel afterEisen n).card)) = 95 := by
   decide +kernel
 
 #print axioms eisen_partition
