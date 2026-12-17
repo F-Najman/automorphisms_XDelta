@@ -1,4 +1,4 @@
-import SectionEightEisen63Norm
+import SectionEightEisen63Modular
 import SectionEightEisenReduction
 
 /-! # Joint replay of the two level-63 Hecke tests at 2
@@ -21,19 +21,11 @@ theorem residual : ((63,0x4490014002800922,12),2) ∈ residualJobs := by decide 
 
 theorem job : ((63,0x4490014002800922,12),2) ∈ traceJobs := by decide +kernel
 
-theorem lower (hv : validB 63 0x4490014002800922 = true) :
-    (30 : ℝ) ≤ fullTrace (maskSub _ hv) 2 (by decide) := by
-  rw [trace_comparison]
-  exact norm_trace
-
-theorem trace_bound : (30 : ℝ) ≤ fullTrace (maskSub _ valid) 2 (by decide) :=
-  lower valid
-
 theorem trace_test : TraceTest job valid := by
   exact lt_of_lt_of_le (by norm_num) trace_bound
 
 theorem modular : both 63 (maskSub _ valid) :=
-  both_of_trace_job job valid trace_test
+  ⟨modular_analytic, modular_fourier⟩
 
 #print axioms residual
 #print axioms job
@@ -49,19 +41,11 @@ theorem residual : ((63,0x6880800180010116,12),2) ∈ residualJobs := by decide 
 
 theorem job : ((63,0x6880800180010116,12),2) ∈ traceJobs := by decide +kernel
 
-theorem lower (hv : validB 63 0x6880800180010116 = true) :
-    (30 : ℝ) ≤ fullTrace (maskSub _ hv) 2 (by decide) := by
-  rw [trace_comparison]
-  exact norm_trace
-
-theorem trace_bound : (30 : ℝ) ≤ fullTrace (maskSub _ valid) 2 (by decide) :=
-  lower valid
-
 theorem trace_test : TraceTest job valid := by
   exact lt_of_lt_of_le (by norm_num) trace_bound
 
 theorem modular : both 63 (maskSub _ valid) :=
-  both_of_trace_job job valid trace_test
+  ⟨modular_analytic, modular_fourier⟩
 
 #print axioms residual
 #print axioms job

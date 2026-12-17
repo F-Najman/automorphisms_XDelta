@@ -1,9 +1,8 @@
 # Level 63, two Hecke tests at 2
 
 Based on [the level 63 handoff](codex-level63-handoff.md) at `5482953`.
-The two classical trace bounds are proved. The applications to modularity
-in the joint environment remain open. Keep both in `Scan.residualJobs` until the analytic
-trace bounds are proved in the joint environment.
+Both trace tests and both modularity conclusions passed a focused joint
+Lean replay. The global list still contains the two jobs pending integration.
 
 | Family | Mask | Generator | Dimension of candidate subspace | Matrix trace |
 | --- | --- | --- | --- | --- |
@@ -75,8 +74,7 @@ lean -j1 -s65536 "$out/Compat.lean"
 All 31 combined axiom reports used a subset of `propext`, `Classical.choice`
 and `Quot.sound`. A separate local check on the extracted definitions of
 the job lists and arithmetic functions verified both residual memberships
-and definitional equality of the specialized formulas. The joint FLT and
-Tau Ceti companion build was unavailable on this machine.
+and definitional equality of the specialized formulas.
 
 ### Replay on the classical cusp spaces
 
@@ -111,33 +109,81 @@ dependencies compiled in a private directory. The kernel replay of
 including `invariant`, `boundary`, `norm_trace` and `strict_trace` for each
 mask. All used only the three standard axioms above or a subset.
 
-## Joint replay still needed
+## Modularity and the two trace jobs
 
-[Joint.lean](../certificates/eighttrace/level63work/Joint.lean) applies
-`Scan.trace_comparison` to the proved classical bounds, then uses
-`Scan.both_of_trace_job`. This file has not been compiled here. Follow the [joint setup](2026-12-17-eisenstein.md#verification) and
-add the directory containing the ten numerical objects to the joint
-`LEAN_PATH`. From `lean/` run
+[SectionEightEisen63Modular](../companions/gonality/SectionEightEisen63Modular.lean)
+imports `SectionEightEisen63Norm`, `CheckScanCriterion` and `CheckEightScan`.
+For each subgroup, `lower` applies `Scan.trace_comparison` to `norm_trace`.
+The proof checks the factorization 3² · 7 and both entries in the level-63
+enumeration with the trivial character bound 0. The theorem
+`Kernel.passes_of_mem` gives the genus and CM inequalities without a
+global count. Since 30 exceeds (2 + 1)², the first branch of
+`modularityCriterion_analytic` and `modularityCriterion` applies.
+
+[Joint.lean](../certificates/eighttrace/level63work/Joint.lean) imports this
+module and `SectionEightEisenReduction`. For both A and B the checked
+conclusions, with `G = maskSub _ valid`, are
+
+| Declaration | Conclusion |
+| --- | --- |
+| `trace_bound` | `(30 : ℝ) ≤ fullTrace G 2 (by decide)` |
+| `modular_analytic` | `∀ u : Analytic.Aut (gammaDelta 63 G), Analytic.IsModular u` |
+| `modular_fourier` | `∀ (ι : AlgebraicClosure ℚ →ₐ[ℚ] ℂ) (a : xHFunctionFieldBar 63 G ≃ₐ[AlgebraicClosure ℚ] xHFunctionFieldBar 63 G), IsFourierModular 63 G ι a` |
+| `trace_test` | `TraceTest job valid` |
+| `modular` | `both 63 G` |
+
+The integrator can add `((63,4940450165656914210,12),2)` and
+`((63,7530159320894341398,12),2)` to `eisenJobs` and use the two
+`trace_test` proofs. Each `job` proves membership in `traceJobs`.
+Move the two `residual` checks out of the replay at that point. They
+certify membership in the pre-integration list. The scan, public counts,
+CSV files and manifest are unchanged here.
+
+### Joint verification
+
+The local replay used the pinned FLT and Tau Ceti sources together.
+All 6,577 required FLT modules were built or current. To avoid the cost
+of unrelated levels, the replay used the two classical prefixes above and
+the private sources produced by
+[joint_focus.py](../certificates/eighttrace/level63work/joint_focus.py).
+This includes the original job definitions, `both`, `TraceTest` and the
+proofs used to form the tests. It omits unrelated results such as the
+scan above level 200. No additional hypotheses were introduced. The
+private sources can be inspected with
+`python3 -B certificates/eighttrace/level63work/joint_focus.py "$(mktemp -d)"`.
+Keep these files and objects separate from the complete companion build.
+
+The focused joint run passed the `compat.py --joint` checks. Independent
+kernel replay with `leanchecker -v` passed for `SectionEightEisen63Modular`
+and `Joint`. The [combined audit](../certificates/eighttrace/level63work/Endpoints.lean)
+checked 55 axiom reports, each using a subset of `propext`,
+`Classical.choice` and `Quot.sound`. The two `modular` declarations
+each use exactly these three. The run did not rebuild the full project.
+
+On this host the large imports reached the Linux limit on memory
+mappings. A local allocation shim made Lean use its built-in read and
+relocate fallback for some object files. This changed how the files
+were loaded and left the kernel and source files unchanged.
+
+For integration, follow the [joint setup](2026-12-17-eisenstein.md#verification)
+with the complete companion modules and the ten numerical objects in
+`$out`. From `lean/` run
 
 ```bash
+set -eu
 work=certificates/eighttrace/level63work
 joint63=$(mktemp -d)
 export LEAN_PATH="$joint63:$out:$LEAN_PATH"
-lean -j2 -s65536 -R companions/gonality -o "$joint63/SectionEightEisen63Norm.olean" \
-  companions/gonality/SectionEightEisen63Norm.lean
-python3 -B "$work/compat.py" --joint > "$out/JointCompat.lean"
-lean -j1 -s65536 "$out/JointCompat.lean"
-lean -j1 -s65536 "$work/Joint.lean"
+for m in SectionEightEisen63Norm SectionEightEisen63Modular; do
+  lean -j2 -s65536 -R companions/gonality -o "$joint63/$m.olean" "companions/gonality/$m.lean"
+done
+python3 -B "$work/compat.py" --joint > "$joint63/JointCompat.lean"
+lean -j1 -s65536 "$joint63/JointCompat.lean"
+lean -j2 -s65536 -R "$work" -o "$joint63/Joint.olean" "$work/Joint.lean"
+lean -j2 -s65536 "$work/Endpoints.lean"
+leanchecker -v SectionEightEisen63Modular
+leanchecker -v Joint
 ```
-
-Check the reports for `trace_bound`, `trace_test` and `modular` for both
-families. The targets are `(30 : ℝ) ≤ fullTrace (maskSub _ valid) 2 (by decide)`,
-`TraceTest job valid` and `both 63 (maskSub _ valid)`. Since the threshold
-is 9, the bound suffices. The exact trace on the full genus-17 space is
-not required. After a successful replay the integrator can add the
-corresponding `((63,mask,12),2)` entries to `eisenJobs`. Move the two
-`residual` checks out of the replay at that point, since membership
-changes when the jobs are removed from the residual list.
 
 ## Numerical candidates for the other two masks
 
