@@ -86,9 +86,18 @@ The forms themselves still have to be constructed at each level:
 
 ## Status of the target levels (at the time of writing)
 
-* **29, 31.** The algebra is done (`S29/S31.full_of_relation`, sextic models). What is missing
-  is the data: `f, g ∈ S₂` from theta differences and a weight-six `W = f·Dg − g·Df` with
-  `W² = sexZ` (Sturm bound in weight 12). An Opus subagent is working on these.
+* **29, 31: proved** (commit `0da2ea9`, Opus 5.5 subagent).
+  * Endpoints: `Paper60.OpusBases.W29.X0_29_full_aut : X0Batch.Full 29 2 2` and
+    `W31.X0_31_full_aut : Full 31 2 2`, with standard axioms only.
+  * Forms: `f`, `g` are differences of the three Brandt theta series (`CountedGram` counts to
+    `q³⁰`/`q³²`), and `W = f·∂g − g·∂f` comes from Mathlib's `serreDerivativeMF`.
+  * Relation: `W² = Σ Fᵢ gⁱ f⁶⁻ⁱ` by the Sturm bound (31, 33).
+  * On the curve: `x = W2.rho g f`, `y = W2.ratioK 2 _ W g³`, then
+    `S29/S31.full_of_relation`.
+  * Checks: generator `certificates/opusbases/w29/brandt_sextic.py {29,31}` reproduces the four
+    files (MD5 checked); leanchecker exit 0 on all four modules; `lake build` of both `Full`
+    modules.
+  * Not yet imported from `Paper60.lean`/`Audit.lean`.
 * **43, 34.** Plane quartics. The X45 centre argument does not transfer directly: 43 has one
   homology centre followed by a Möbius count on the quotient, and 34 has three centres followed
   by a centraliser step (exploration certificates in
