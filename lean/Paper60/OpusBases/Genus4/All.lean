@@ -1,0 +1,37 @@
+import Paper60.OpusBases.X81.All
+import Paper60.OpusBases.X54.All
+import Paper60.OpusBases.Genus4.Segre
+import Paper60.OpusBases.Genus4.Disc
+import Paper60.OpusBases.Genus4.CheckX54
+import Paper60.OpusBases.T1R6.Classification
+import Paper60.OpusBases.T1R7.Classification
+import Paper60.OpusBases.X38.Sections
+import Paper60.OpusBases.X44.Sections
+
+/-! # Genus-four trigonal curves (Opus eight-hour shift, 16–17 December 2026): umbrella
+
+Endpoints:
+* `X81.full81 : X0Batch.Full 81 4 18`, `X54.full54 : X0Batch.Full 54 4 36`;
+* `T1R6.table1_row6_full_aut` (Table 1 row 6, 36 automorphisms, all modular) and
+  `T1R7.table1_row7_full_aut` (Table 1 row 7, 8 automorphisms, all modular);
+* the generic tools `Genus4.segre`, `Genus4.ruling`, `Genus4.card_le_cone7`,
+  `Genus4.card_le_bicyclic`, `Genus4.card_le_bicyclic_gen`, `Genus4.root_of_transform`;
+* canonical coordinates for X₀(38) and X₀(44) (`X38.Sections`, `X44.Sections`). -/
+
+#check (Paper60.OpusBases.X81.full81 : Paper60.X0Batch.Full 81 4 18)
+#check (Paper60.OpusBases.X54.full54 : Paper60.X0Batch.Full 54 4 36)
+#check @Paper60.OpusBases.T1R6.table1_row6_full_aut
+#check @Paper60.OpusBases.T1R7.table1_row7_full_aut
+
+#print axioms Paper60.OpusBases.X81.full81
+#print axioms Paper60.OpusBases.X54.full54
+#print axioms Paper60.OpusBases.T1R6.table1_row6_full_aut
+#print axioms Paper60.OpusBases.T1R7.table1_row7_full_aut
+#print axioms Paper60.OpusBases.Genus4.segre
+#print axioms Paper60.OpusBases.Genus4.ruling
+#print axioms Paper60.OpusBases.Genus4.card_le_cone7
+#print axioms Paper60.OpusBases.Genus4.card_le_bicyclic
+#print axioms Paper60.OpusBases.Genus4.card_le_bicyclic_gen
+#print axioms Paper60.OpusBases.Genus4.root_of_transform
+#print axioms Paper60.OpusBases.X38.cubic_r_independent
+#print axioms Paper60.OpusBases.X44.cubic_r_independent
