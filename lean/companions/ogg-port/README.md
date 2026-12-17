@@ -3,6 +3,10 @@
 
 This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2). The build uses Paper 60’s Lean 4.37.0-rc1 and Mathlib `31ce06eaadf4`. The FLT release uses Lean 4.33.1. The compatibility patches apply to a separate FLT checkout and preserve the statements of the exported theorems below. They also update FLT’s scoped-attribute utility for Lean 4.37’s environment logging API.
 
+## Cuspidal differences
+
+[Remark 9.3](../../notes/2026-12-17-arithmetic-cusps.md) holds on the Fourier Jacobian. Import [CheckArithmeticCusps](CheckArithmeticCusps.lean) for the general place and order comparisons, [CheckArithmeticCusps37](CheckArithmeticCusps37.lean) for the two fibres, [CheckArithmeticCuspsRational](CheckArithmeticCuspsRational.lean) for the Fricke-labelled rational classes and [CheckArithmeticCuspsReduction](CheckArithmeticCuspsReduction.lean) for the order after reduction.
+
 ## General modularity tests
 
 [The joint application](../../notes/2026-12-16-all-large-levels.md) gives modularity and the full automorphism order at **every level above 200 for every signed subgroup**. [CheckDeltaWeight](CheckDeltaWeight.lean) combines the genus inequality with the sum of character scores. [CheckDeltaUnits](CheckDeltaUnits.lean) sharpens the bounds at discriminants −3 and −4. [CheckDeltaSeventy](CheckDeltaSeventy.lean) and [CheckDeltaOdd](CheckDeltaOdd.lean) supply inert-prime witnesses at 23 and 11. For §8 see [the CM calculation and proof map](../../notes/2026-12-16-section-eight-cm.md). [CheckEightMasks](CheckEightMasks.lean) bounds the CM contribution by subgroup. [CheckEightInert](CheckEightInert.lean), [CheckEightTransfer](CheckEightTransfer.lean) and [CheckEightMixed](CheckEightMixed.lean) supply the trace witnesses. [Fourteen further level certificates](../../notes/2026-12-16-individual-traces.md) prove 40 trace jobs. Use [the 61 remaining trace inputs](../gonality/SectionEightTraceFinal.lean) for the next proofs.

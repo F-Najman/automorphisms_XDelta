@@ -6,7 +6,7 @@ For parallel work, take one bounded target in a dedicated branch or worktree. As
 
 | Assignment | Suggested file scope |
 | --- | --- |
-| Remark 9.3 | The [analytic theorem](Paper60/Yang37Exact.lean) is complete. Coordinate algebraic Jacobian comparisons with the Ogg project. |
+| Remark 9.3 | The [analytic theorem](Paper60/Yang37Exact.lean) and [rational Fourier result](notes/2026-12-17-arithmetic-cusps.md) are complete. Reuse `CheckArithmeticCusps` for arithmetic places. Coordinate the remaining marked moduli comparison with the Ogg project. |
 | Geometric comparisons | Start with [the proof map](notes/2026-12-15-geometric-hecke.md). Use `fourierAutEquiv` and `fourierForget_commutes_iff` in the FLT companion. Reuse [the completed row 16](companions/ogg-port/CheckRow16.lean) for a diamond separated by Frobenius. For a deck involution use [the general Tate realization](companions/ogg-port/CheckDiamondRealization.lean). Rows 20–23 and 33–34 are complete. Row 37 needs the [X₀(96) base bound](Paper60/X0Aut/Level96.lean). |
 | Good reduction | Reuse [the models, injectivity and Picard faithfulness](notes/2026-12-15-specialization.md). Frobenius commutation at 127 is proved for both level-63 curves. For another row, isolate its Hecke relations and certify any needed finite enumeration. |
 | Primitive irreducibility and twists | Reuse [Lemma 3.1(a)](companions/ogg-port/CheckRealTwistRestriction.lean), the [CM criterion](companions/ogg-port/CheckRealTwistCM.lean) and [Lemma 3.1(b)](companions/ogg-port/CheckConductorDescent.lean). Reuse the [positive adjoints, Proposition 4.1 and the §5 modularity criterion](notes/2026-12-16-positive-adjoints.md) via `CheckPositiveCriterion`. |

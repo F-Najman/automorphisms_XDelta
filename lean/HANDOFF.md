@@ -6,6 +6,8 @@
 
 ## Start here
 
+[Remark 9.3 on the arithmetic Jacobian](notes/2026-12-17-arithmetic-cusps.md) is proved in the Fourier model. Import `CheckArithmeticCuspsRational` for `Paper60.OggPort.Cusps37.remark93_rational` with the Fricke labelling of the zero fibre. The [reduction theorem](companions/ogg-port/CheckArithmeticCuspsReduction.lean) gives exact order 21 at 5, 11 and 13. For other levels reuse the [place and Picard comparison](companions/ogg-port/CheckArithmeticCusps.lean). The four new modules passed kernel replay and 20 axiom checks.
+
 [Every signed subgroup above 200](notes/2026-12-16-all-large-levels.md) is settled. Import `SectionSevenModularity` in the joint environment. [The order comparison](notes/2026-12-17-order-integration.md) raises the proved count to **1,337 of 1,449** in both realizations. After the five positive cases, `Paper60.OggPort.theorem11_iff_after_orders` reduces exclusion to [107 pairs on 42 levels](certificates/eightpairs/open-jobs.csv).
 
 For numerical work filter that CSV to `job = trace`. The good primes and CM inequalities are checked. The 83 trace rows reduce to 57 independent tests by inclusion and transfer. The conditional reduction [`theorem11_iff_remaining_orders`](companions/gonality/SectionEightOrders.lean) uses `Scan.OpenTraces` and the level-144 `Scan.DifferenceInput` to leave 12 ordinary and 11 Table 1 orders.
