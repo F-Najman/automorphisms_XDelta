@@ -1,7 +1,8 @@
 # Level 63, two Hecke tests at 2
 
 Based on [the level 63 handoff](codex-level63-handoff.md) at `5482953`.
-The numerical work is complete. Both analytic applications are open. Keep both in `Scan.residualJobs` until the analytic
+The two classical trace bounds are proved. The applications to modularity
+in the joint environment remain open. Keep both in `Scan.residualJobs` until the analytic
 trace bounds are proved in the joint environment.
 
 | Family | Mask | Generator | Dimension of candidate subspace | Matrix trace |
@@ -40,6 +41,18 @@ and [B coefficients](../companions/gonality/SectionEightEisen63BCoefficients.lea
 prove `expanded (i : Fin 12) (n : Fin 97) : Arithmetic63.jet e (w i) n = q i n`.
 This checks all 2,328 coefficients used in the two certificates.
 
+## Classical trace bounds
+
+[SectionEightEisen63Norm](../companions/gonality/SectionEightEisen63Norm.lean)
+proves `Level63A.norm_trace` and `Level63B.norm_trace` without hypotheses.
+In each case the real part of the trace of ⟨2⟩⁻¹ T₂² on the full weight-two
+cusp space for ΓΔ(63) is at least 30. The two `strict_trace` theorems also
+give zero imaginary part and strict inequality against (2 + 1)² = 9.
+The proof constructs twelve cusp forms in each space. The pivot matrix
+certifies independence and the Sturm bound proves stability under T₂
+and the inverse diamond. The Petersson trace inequality on their span
+gives the lower bound on the full space.
+
 ## Focused replay
 
 Use the main project's pinned Lake environment with
@@ -65,16 +78,53 @@ the job lists and arithmetic functions verified both residual memberships
 and definitional equality of the specialized formulas. The joint FLT and
 Tau Ceti companion build was unavailable on this machine.
 
+### Replay on the classical cusp spaces
+
+Continue from `lean/` with the numerical objects in `$out`. The two
+[temporary prefixes](../certificates/eighttrace/level63work/focused.py)
+isolate the eta coefficient lemmas and `matrix_trace_bound` from the FLT
+imports. They contain the original proofs and introduce no assumptions.
+Use a private directory for these objects because the joint build uses
+the complete modules with the same names.
+
+```bash
+lake build Paper60.IndependentWork.HeckeInclusion.Result \
+  TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightOne.ConstantTerm
+focus=$(mktemp -d)
+python3 -B certificates/eighttrace/level63work/focused.py "$focus"
+(
+  export LEAN_PATH="$focus:$out:$(lake env printenv LEAN_PATH)"
+  for part in Eta Eisenstein EisenUnit EisenBoundary EisenForms EisenCycle \
+              EisenTrace EisenPeriods Eisen63Norm; do
+    m=SectionEight$part
+    src=companions/gonality
+    if test -f "$focus/$m.lean"; then src=$focus; fi
+    lean -j2 -s65536 -R "$src" -o "$focus/$m.olean" "$src/$m.lean"
+  done
+  leanchecker -v SectionEightEisen63Norm
+)
+```
+
+Local verification used the pinned Tau Ceti sources with the missing
+dependencies compiled in a private directory. The kernel replay of
+`SectionEightEisen63Norm` passed. The combined audit covered 39 declarations,
+including `invariant`, `boundary`, `norm_trace` and `strict_trace` for each
+mask. All used only the three standard axioms above or a subset.
+
 ## Joint replay still needed
 
-[Joint.lean](../certificates/eighttrace/level63work/Joint.lean) is the proposed
-application of `Eisen.certificate` to both families. It has not been compiled
-here. Follow the [joint setup](2026-12-17-eisenstein.md#verification) and
+[Joint.lean](../certificates/eighttrace/level63work/Joint.lean) applies
+`Scan.trace_comparison` to the proved classical bounds, then uses
+`Scan.both_of_trace_job`. This file has not been compiled here. Follow the [joint setup](2026-12-17-eisenstein.md#verification) and
 add the directory containing the ten numerical objects to the joint
 `LEAN_PATH`. From `lean/` run
 
 ```bash
 work=certificates/eighttrace/level63work
+joint63=$(mktemp -d)
+export LEAN_PATH="$joint63:$out:$LEAN_PATH"
+lean -j2 -s65536 -R companions/gonality -o "$joint63/SectionEightEisen63Norm.olean" \
+  companions/gonality/SectionEightEisen63Norm.lean
 python3 -B "$work/compat.py" --joint > "$out/JointCompat.lean"
 lean -j1 -s65536 "$out/JointCompat.lean"
 lean -j1 -s65536 "$work/Joint.lean"
