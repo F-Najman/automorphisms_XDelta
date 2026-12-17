@@ -1,4 +1,4 @@
-# Paper 60 · genus-four trigonal curves: X₀(81), X₀(54), Table 1 rows 6 and 7 (Opus eight-hour shift)
+# Paper 60 · X₀(81), X₀(54), X₀(45), Table 1 rows 6 and 7 (Opus eight-hour shift)
 
 16–17 December 2026 · branch `claude/paper60-x81` (from `claude/paper60-x0-42` at `6920178`) ·
 Claude Code (Claude Opus 5.5; Opus 5.5 and Fable 5.2 subagents, see below) · Lean `v4.37.0-rc1`
@@ -18,6 +18,8 @@ import, audit, manifest, companion or the manuscript was changed.
 
 | `T1R6.table1_row6_full_aut` ([Classification](../Paper60/OpusBases/T1R6/Classification.lean)) | Table 1 row 6: `X_Δ(28)`, `Δ = {±1, ±13}`, genus 4, exactly 36 automorphisms, all modular | quadric `r₂r₃ = r₀² + 3r₁²`, cubic `r₀³ − 9r₀r₁² + (1+3ω)r₂³ + (1+3ω̄)r₃³ = 0` from eta quotients and weight-one Eisenstein products (Fable 5.2 subagent); split coordinates over ℚ(√−3) and `μ³ = −(1+3ω)/14` give `t³(w³ − 28) + β(w³ − 1) = 0`; `w⁶ − 29w³ + 28` has 6 Möbius maps mod 61: `≤ 2·3·6` |
 | `T1R7.table1_row7_full_aut` ([Classification](../Paper60/OpusBases/T1R7/Classification.lean)) | Table 1 row 7: `X_Δ(28)`, `Δ = ⟨−1, 19⟩`, genus 4, exactly 8 automorphisms, all modular | cone `r₀r₂ = r₁²`, cubic `r₃³ + 5r₁²r₃ = r₁(7r₂² − r₀²)`, all four coordinates eta quotients (two with character χ₋₄χ₋₇; Opus subagent); `Genus4.card_le_cone7` |
+
+| `X45.full45` ([Classification](../Paper60/OpusBases/X45/Classification.lean)) | `X0Batch.Full 45 3 24` | plane quartic `x₀⁴ − 21x₀²x₁² + 9x₁⁴ + 7x₀²x₂² + 3x₁²x₂² + x₂⁴` (eta quotients; the newform cuspidal by the quartic; Opus subagent); every automorphism is linear and transports the homology `diag(1, 1, −1)`; ideal-membership certificates leave nine homology centres; a matrix fixing the centre `e₃` is `diag(±1, ±1, 1)`: `#Aut ≤ 9 · 4 = 36 < 48` (Fable 5.2 subagent) |
 
 All endpoints have only `propext`, `Classical.choice` and `Quot.sound`. Rows 6 and 7 no longer need
 the normality of the deck group (row 6, `TripleCovers.row6_of_normal`) or the Hecke tests at 3
@@ -150,4 +152,10 @@ All in [`Paper60/OpusBases/Genus4/`](../Paper60/OpusBases/Genus4/), namespace `P
   after a Möbius change over `K`, counts 2 (p = 59699), 6 (p = 617), 1 (p = 3112295429). X₀(38)
   data is done; its algebra is in progress (Fable 5.2 subagent); X₀(44) data in progress; X₀(61)
   has no eta quotient.
+* **The missing infrastructure.** Levels 34, 43, 57, 61 and Table 1 rows 3, 4, 5 all fail at the
+  same point: no weight-two eta quotient exists, so there is no denominator with a known divisor
+  for the canonical coordinates `fᵢ/f`. Identifying `f(τ)dτ` with a holomorphic one-form
+  (`TauCeti.RiemannSurface.holomorphicOneForms`) and taking `D = div(f dτ)` (effective, degree
+  `2g − 2`) would remove it for all of them; the algebra for 34, 43 and 57 is then the X₀(45)
+  argument with the exploration's certificates.
 
