@@ -103,12 +103,18 @@ The forms themselves still have to be constructed at each level:
   by a centraliser step (exploration certificates in
   `certificates/opusbases/explore-shift8/planequartics/`). New algebra is needed.
 * **57.** A net of quadrics; the algebra is exploration only (`n57b.sage`).
-* **61, Table 1 rows 4 and 5.** Genus four on a quadric that splits over a quadratic field
-  (`ℚ(i)` at 61; `ℚ(√−3)` for row 5). The (3,3) curve is not cyclic: for row 5 the cubic
-  `(x₀+x₁)(5x₀²+x₀x₁+5x₁²)` is `−2u³ − 9ω u²v + 9(ω+1) uv² − 2v³` in the split coordinates
-  `u, v = x₀ + ω x₁, x₀ + ω² x₁`. So the generic non-cyclic bound `X38.Bidegree.card_le` (used
-  for X₀(38) and X₀(44)) applies, with the X44 data template (`SplitData`, `Tensor`, `Complete`).
-  Exploration models: `explore-shift8/genus4-irrational/models_data.txt` (61: Möbius count 1
-  modulo 3112295429) and `explore-shift8/table1-genus4/`. What is missing is the data: Brandt
-  thetas at 61, forms with the quadratic or cubic character modulo 26 for rows 4 and 5.
+* **61: proved** (commit `a471749`, Opus 5.5 subagent).
+  * Endpoint: `Paper60.OpusBases.X61.full61 : X0Batch.Full 61 4 2`, with standard axioms only.
+  * Forms: five Brandt theta series, with differences spanning S₂ (counts to `q³¹`).
+  * Canonical coordinates: `rᵢ = W2.rho y₃ yᵢ` in `L(W2.canDiv)`; quadric and cubic by the
+    Sturm bound.
+  * Bound: split over `ℚ(i)`, then `X38.Bidegree.card_le`, with exactly one Möbius map on the 12
+    branch roots modulo 3112295429, so `#Aut ≤ 2`.
+  * Checks: generators `certificates/opusbases/x61/{forms,split}.py` reproduce the files;
+    leanchecker exit 0 on all nine modules.
+* **Table 1 rows 4 and 5.** These are non-cyclic (3,3) curves on a split quadric. For row 5 the
+  cubic `(x₀+x₁)(5x₀²+x₀x₁+5x₁²)` has `u²v` and `uv²` terms in the split coordinates, so the model
+  is not bicyclic. The same route as 61 applies (`X38.Bidegree.card_le`). The modular counts are
+  `table1_modularAutomorphisms 4/5` (8 and 12). What is missing is the forms with character
+  modulo 26; the same subagent is working on them.
 * **Table 1 row 3.** Needs a no-swap argument; data over `ℤ[ζ₂₀]`.
