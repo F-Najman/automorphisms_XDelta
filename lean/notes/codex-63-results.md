@@ -1,7 +1,7 @@
 # Level 63, two Hecke tests at 2
 
 Based on [the level 63 handoff](codex-level63-handoff.md) at `5482953`.
-Both tests are open. Keep both in `Scan.residualJobs` until the analytic
+The numerical work is complete. Both analytic applications are open. Keep both in `Scan.residualJobs` until the analytic
 trace bounds are proved in the joint environment.
 
 | Family | Mask | Generator | Dimension of candidate subspace | Matrix trace |
@@ -35,8 +35,10 @@ fields of `UnitRow.Boundary`. For `UnitRow.quad_cusp` the periods proof is
 [A operators](../companions/gonality/SectionEightEisen63AOperators.lean)
 and [B operators](../companions/gonality/SectionEightEisen63BOperators.lean)
 prove `heckeChecked` and `diamondChecked` for all twelve rows in degrees
-0 through 48. These identities use the supplied q tables. Identifying the
-tables with the original quadratic combinations is a separate check.
+0 through 48. [A coefficients](../companions/gonality/SectionEightEisen63ACoefficients.lean)
+and [B coefficients](../companions/gonality/SectionEightEisen63BCoefficients.lean)
+prove `expanded (i : Fin 12) (n : Fin 97) : Arithmetic63.jet e (w i) n = q i n`.
+This checks all 2,328 coefficients used in the two certificates.
 
 ## Focused replay
 
@@ -48,14 +50,41 @@ set -eu
 out=$(mktemp -d)
 export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
 cd companions/gonality
-for part in Arithmetic Masks A B ABoundary BBoundary AOperators BOperators; do
+for part in Arithmetic Masks A B ABoundary BBoundary AOperators BOperators ACoefficients BCoefficients; do
   m=SectionEightEisen63$part
   lean -j1 -s65536 -o "$out/$m.olean" "$m.lean"
 done
+cd ../..
+python3 -B certificates/eighttrace/level63work/compat.py > "$out/Compat.lean"
+lean -j1 -s65536 "$out/Compat.lean"
 ```
 
-All 28 printed axiom reports used a subset of `propext`, `Classical.choice`
+All 31 combined axiom reports used a subset of `propext`, `Classical.choice`
 and `Quot.sound`. A separate local check on the extracted definitions of
 the job lists and arithmetic functions verified both residual memberships
 and definitional equality of the specialized formulas. The joint FLT and
 Tau Ceti companion build was unavailable on this machine.
+
+## Joint replay still needed
+
+[Joint.lean](../certificates/eighttrace/level63work/Joint.lean) is the proposed
+application of `Eisen.certificate` to both families. It has not been compiled
+here. Follow the [joint setup](2026-12-17-eisenstein.md#verification) and
+add the directory containing the ten numerical objects to the joint
+`LEAN_PATH`. From `lean/` run
+
+```bash
+work=certificates/eighttrace/level63work
+python3 -B "$work/compat.py" --joint > "$out/JointCompat.lean"
+lean -j1 -s65536 "$out/JointCompat.lean"
+lean -j1 -s65536 "$work/Joint.lean"
+```
+
+Check the reports for `trace_bound`, `trace_test` and `modular` for both
+families. The targets are `(30 : ℝ) ≤ fullTrace (maskSub _ valid) 2 (by decide)`,
+`TraceTest job valid` and `both 63 (maskSub _ valid)`. Since the threshold
+is 9, the bound suffices. The exact trace on the full genus-17 space is
+not required. After a successful replay the integrator can add the
+corresponding `((63,mask,12),2)` entries to `eisenJobs`. Move the two
+`residual` checks out of the replay at that point, since membership
+changes when the jobs are removed from the residual list.
