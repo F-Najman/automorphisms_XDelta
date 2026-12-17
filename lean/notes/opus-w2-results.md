@@ -94,9 +94,12 @@ The forms themselves still have to be constructed at each level:
   by a centraliser step (exploration certificates in
   `certificates/opusbases/explore-shift8/planequartics/`). New algebra is needed.
 * **57.** A net of quadrics; the algebra is exploration only (`n57b.sage`).
-* **61.** Genus four, non-cyclic trigonal; the algebra is open.
-* **Table 1 row 5.** The model `x₂x₃ = x₀² − x₀x₁ + x₁²` with
-  `(x₀+x₁)(5x₀²+x₀x₁+5x₁²) = A x₂³ + B x₃³` is bicyclic, so `Genus4.card_le_bicyclic_gen`
-  should apply as for row 6. Needs data with the cubic character mod 26.
-* **Table 1 row 4.** Non-cyclic.
-* **Table 1 row 3.** Needs a no-swap argument.
+* **61, Table 1 rows 4 and 5.** Genus four on a quadric that splits over a quadratic field
+  (`ℚ(i)` at 61; `ℚ(√−3)` for row 5). The (3,3) curve is not cyclic: for row 5 the cubic
+  `(x₀+x₁)(5x₀²+x₀x₁+5x₁²)` is `−2u³ − 9ω u²v + 9(ω+1) uv² − 2v³` in the split coordinates
+  `u, v = x₀ + ω x₁, x₀ + ω² x₁`. So the generic non-cyclic bound `X38.Bidegree.card_le` (used
+  for X₀(38) and X₀(44)) applies, with the X44 data template (`SplitData`, `Tensor`, `Complete`).
+  Exploration models: `explore-shift8/genus4-irrational/models_data.txt` (61: Möbius count 1
+  modulo 3112295429) and `explore-shift8/table1-genus4/`. What is missing is the data: Brandt
+  thetas at 61, forms with the quadratic or cubic character modulo 26 for rows 4 and 5.
+* **Table 1 row 3.** Needs a no-swap argument; data over `ℤ[ζ₂₀]`.
