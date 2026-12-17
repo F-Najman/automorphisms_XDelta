@@ -1,4 +1,4 @@
-# Paper 60 · X₀(81), X₀(54), X₀(45), Table 1 rows 6 and 7 (Opus eight-hour shift)
+# Paper 60 · X₀(81), X₀(54), X₀(45), X₀(38), Table 1 rows 6 and 7 (Opus eight-hour shift)
 
 16–17 December 2026 · branch `claude/paper60-x81` (from `claude/paper60-x0-42` at `6920178`) ·
 Claude Code (Claude Opus 5.5; Opus 5.5 and Fable 5.2 subagents, see below) · Lean `v4.37.0-rc1`
@@ -20,6 +20,8 @@ import, audit, manifest, companion or the manuscript was changed.
 | `T1R7.table1_row7_full_aut` ([Classification](../Paper60/OpusBases/T1R7/Classification.lean)) | Table 1 row 7: `X_Δ(28)`, `Δ = ⟨−1, 19⟩`, genus 4, exactly 8 automorphisms, all modular | cone `r₀r₂ = r₁²`, cubic `r₃³ + 5r₁²r₃ = r₁(7r₂² − r₀²)`, all four coordinates eta quotients (two with character χ₋₄χ₋₇; Opus subagent); `Genus4.card_le_cone7` |
 
 | `X45.full45` ([Classification](../Paper60/OpusBases/X45/Classification.lean)) | `X0Batch.Full 45 3 24` | plane quartic `x₀⁴ − 21x₀²x₁² + 9x₁⁴ + 7x₀²x₂² + 3x₁²x₂² + x₂⁴` (eta quotients; the newform cuspidal by the quartic; Opus subagent); every automorphism is linear and transports the homology `diag(1, 1, −1)`; ideal-membership certificates leave nine homology centres; a matrix fixing the centre `e₃` is `diag(±1, ±1, 1)`: `#Aut ≤ 9 · 4 = 36 < 48` (Fable 5.2 subagent) |
+
+| `X38.full38` ([Classification](../Paper60/OpusBases/X38/Classification.lean)) | `X0Batch.Full 38 4 4` | non-Galois trigonal curve on a smooth quadric with rulings over ℚ(√−3); data from eta quotients, `T₃` and `U₂` (Opus subagent); split coordinates by ω-certificates, quadratic and cubic completeness from 9 and 15 independent products, the dichotomy from bidegree-(2,2) independence, `Disc.root_of_transform` for the branch points, kernel trivial because the four coefficient cubics span; `g` monic of degree 12 with Möbius count 2 mod 59699: `#Aut ≤ 2 · 2` (`X38.Bidegree.card_le`, generic; Fable 5.2 subagent) |
 
 All endpoints have only `propext`, `Classical.choice` and `Quot.sound`. Rows 6 and 7 no longer need
 the normality of the deck group (row 6, `TripleCovers.row6_of_normal`) or the Hecke tests at 3
