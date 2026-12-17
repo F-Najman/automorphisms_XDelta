@@ -64,4 +64,52 @@ import Joint
 #check Paper60.OggPort.Scan.Eisen.Level63B.trace_bound
 #check Paper60.OggPort.Scan.Eisen.Level63B.trace_test
 #check Paper60.OggPort.Scan.Eisen.Level63B.modular
+#print axioms Paper60.OggPort.Scan.Mixed63.cycle
+#print axioms Paper60.OggPort.Scan.Mixed63.partner_inv
+#print axioms Paper60.OggPort.Scan.Mixed63.fiber
+#print axioms Paper60.OggPort.Scan.Mixed63.seven
+#print axioms Paper60.OggPort.Scan.Mixed63.odd
+#print axioms Paper60.OggPort.Scan.Eisen.MixedCusp.constant_of_not_dvd
+#print axioms Paper60.OggPort.Scan.Eisen.MixedCusp.constant_mixed
+#print axioms Paper60.OggPort.Scan.Eisen.MixedCusp.quad_cusp
+#print axioms Paper60.OggPort.Scan.Eisen.mixed_trace63
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.valid
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.size
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.sturm
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.degree_bound
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.pivots
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.traceChecked
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.generates
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.rotates
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.weights
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.rows
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.paired
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.pairedWeights
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.rank
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.invariant
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.mem_rows
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.atInfinity
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.atZero
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.expanded
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.heckeChecked
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.diamondChecked
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.boundary
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.cuspidal
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.norm_trace
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.strict_trace
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.trace_eq
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.trace_bound
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.modular_analytic
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.modular_fourier
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.residual
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.job
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.trace_test
+#print axioms Paper60.OggPort.Scan.Eisen.Level63C.modular
+#check Paper60.OggPort.Scan.Eisen.Level63C.rank
+#check Paper60.OggPort.Scan.Eisen.Level63C.norm_trace
+#check Paper60.OggPort.Scan.Eisen.Level63C.trace_eq
+#check Paper60.OggPort.Scan.Eisen.Level63C.modular_analytic
+#check Paper60.OggPort.Scan.Eisen.Level63C.modular_fourier
+#check Paper60.OggPort.Scan.Eisen.Level63C.trace_test
+#check Paper60.OggPort.Scan.Eisen.Level63C.modular
 #print Paper60.OggPort.Scan.both

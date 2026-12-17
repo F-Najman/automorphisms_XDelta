@@ -1,8 +1,11 @@
-# Level 63, two Hecke tests at 2
+# Level 63, Hecke tests at 2
 
 Based on [the level 63 handoff](codex-level63-handoff.md) at `5482953`.
-Both trace tests and both modularity conclusions passed a focused joint
-Lean replay. The global list still contains the two jobs pending integration.
+Families A and B have trace at least 30. Family C has exact trace 33.
+Their trace tests and modularity conclusions passed a focused joint
+Lean replay. The global list still contains these jobs pending integration.
+
+## Families A and B
 
 | Family | Mask | Generator | Dimension of candidate subspace | Matrix trace |
 | --- | --- | --- | --- | --- |
@@ -109,7 +112,7 @@ dependencies compiled in a private directory. The kernel replay of
 including `invariant`, `boundary`, `norm_trace` and `strict_trace` for each
 mask. All used only the three standard axioms above or a subset.
 
-## Modularity and the two trace jobs
+## Modularity for A and B
 
 [SectionEightEisen63Modular](../companions/gonality/SectionEightEisen63Modular.lean)
 imports `SectionEightEisen63Norm`, `CheckScanCriterion` and `CheckEightScan`.
@@ -156,8 +159,8 @@ Keep these files and objects separate from the complete companion build.
 The focused joint run passed the `compat.py --joint` checks. Independent
 kernel replay with `leanchecker -v` passed for `SectionEightEisen63Modular`
 and `Joint`. The [combined audit](../certificates/eighttrace/level63work/Endpoints.lean)
-checked 55 axiom reports, each using a subset of `propext`,
-`Classical.choice` and `Quot.sound`. The two `modular` declarations
+checked 96 axiom reports, each using a subset of `propext`,
+`Classical.choice` and `Quot.sound`. The `modular` declarations
 each use exactly these three. The run did not rebuild the full project.
 
 On this host the large imports reached the Linux limit on memory
@@ -165,8 +168,8 @@ mappings. A local allocation shim made Lean use its built-in read and
 relocate fallback for some object files. This changed how the files
 were loaded and left the kernel and source files unchanged.
 
-For integration, follow the [joint setup](2026-12-17-eisenstein.md#verification)
-with the complete companion modules and the ten numerical objects in
+For integration of the checked families, follow the [joint setup](2026-12-17-eisenstein.md#verification)
+with the complete companion modules and the ten A and B numerical objects in
 `$out`. From `lean/` run
 
 ```bash
@@ -174,7 +177,13 @@ set -eu
 work=certificates/eighttrace/level63work
 joint63=$(mktemp -d)
 export LEAN_PATH="$joint63:$out:$LEAN_PATH"
-for m in SectionEightEisen63Norm SectionEightEisen63Modular; do
+for suffix in Mixed MixedMasks Fiber C D CBoundary DBoundary CCoefficients COperators; do
+  m=SectionEightEisen63$suffix
+  lean -j1 -s65536 -R companions/gonality -o "$joint63/$m.olean" "companions/gonality/$m.lean"
+done
+for m in SectionEightEisen63Norm SectionEightEisen63Modular SectionEightEisenExact \
+         SectionEightEisen63Constants SectionEightEisen63Cusp SectionEightEisen63MixedBoundary \
+         SectionEightEisen63MixedTrace SectionEightEisen63CResult; do
   lean -j2 -s65536 -R companions/gonality -o "$joint63/$m.olean" "companions/gonality/$m.lean"
 done
 python3 -B "$work/compat.py" --joint > "$joint63/JointCompat.lean"
@@ -182,6 +191,7 @@ lean -j1 -s65536 "$joint63/JointCompat.lean"
 lean -j2 -s65536 -R "$work" -o "$joint63/Joint.olean" "$work/Joint.lean"
 lean -j2 -s65536 "$work/Endpoints.lean"
 leanchecker -v SectionEightEisen63Modular
+leanchecker -v SectionEightEisen63CResult
 leanchecker -v Joint
 ```
 
@@ -190,12 +200,13 @@ leanchecker -v Joint
 [The mixed product search](../certificates/eighttrace/level63work/mixed.py)
 allows the second index to have gcd 7 with 63. Keep the first index a unit.
 Lean has checked the matrices, orbit data and cuspidality of all 30 forms.
-All 2,910 coefficients are checked. The operator checks are in progress.
+All 2,910 coefficients are checked. The operator checks for C passed.
+The operator checks for D are in progress.
 
-| Mask | Generator | Dimension | Minor multiplier | Matrix trace |
-| --- | ---: | ---: | ---: | ---: |
-| `0x40840a0420502102` | 13 | 13 | 206388 | 33 |
-| `0x40a05020040a0502` | 10 | 17 | 63504 | 45 |
+| Family | Mask | Generator | Dimension | Minor multiplier | Matrix trace |
+| --- | --- | ---: | ---: | ---: | ---: |
+| C | `0x40840a0420502102` | 13 | 13 | 206388 | 33 |
+| D | `0x40a05020040a0502` | 10 | 17 | 63504 | 45 |
 
 From `lean/` run `sage -python -B certificates/eighttrace/level63work/mixed.py`.
 Use `--check` to regenerate the two tables and compare them byte for byte
@@ -271,3 +282,14 @@ prove `Mixed63.jet e (w i) n = q i n` for every basis index and every
 by T₂ through degree 48. Both `expanded` declarations use only the three
 standard axioms. The largest of the two serial kernel checks used about
 13 GiB of resident memory on the original run.
+
+### Exact trace for C
+
+[COperators](../companions/gonality/SectionEightEisen63COperators.lean)
+verifies both operator identities for the thirteen forms through degree 48.
+[CResult](../companions/gonality/SectionEightEisen63CResult.lean) proves
+`Level63C.trace_eq : fullTrace (maskSub _ valid) 2 (by decide) = 33`,
+`modular_analytic` and `modular_fourier`. The module passed an independent
+kernel replay. The joint check proves `trace_test` and `modular` with
+the same statements as for A and B. The job for integration is
+`((63,4648851728191463682,12),2)`.
