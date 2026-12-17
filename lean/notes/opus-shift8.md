@@ -1,6 +1,6 @@
-# Paper 60 · X₀(81), X₀(54), X₀(45), X₀(38), Table 1 rows 6 and 7 (Opus eight-hour shift)
+# Paper 60 · X₀(38), X₀(44), X₀(45), X₀(54), X₀(81), Table 1 rows 6 and 7 (Opus eight-hour shift)
 
-16–17 December 2026 · branch `claude/paper60-x81` (from `claude/paper60-x0-42` at `6920178`) ·
+16–17 December 2026 (22:46–01:15 and, after a usage-limit pause, 07:00–08:30) · branch `claude/paper60-x81` (from `claude/paper60-x0-42` at `6920178`) ·
 Claude Code (Claude Opus 5.5; Opus 5.5 and Fable 5.2 subagents, see below) · Lean `v4.37.0-rc1`
 
 New Lean files are in [`Paper60/OpusBases/X81/`](../Paper60/OpusBases/X81/All.lean) and
@@ -22,6 +22,8 @@ import, audit, manifest, companion or the manuscript was changed.
 | `X45.full45` ([Classification](../Paper60/OpusBases/X45/Classification.lean)) | `X0Batch.Full 45 3 24` | plane quartic `x₀⁴ − 21x₀²x₁² + 9x₁⁴ + 7x₀²x₂² + 3x₁²x₂² + x₂⁴` (eta quotients; the newform cuspidal by the quartic; Opus subagent); every automorphism is linear and transports the homology `diag(1, 1, −1)`; ideal-membership certificates leave nine homology centres; a matrix fixing the centre `e₃` is `diag(±1, ±1, 1)`: `#Aut ≤ 9 · 4 = 36 < 48` (Fable 5.2 subagent) |
 
 | `X38.full38` ([Classification](../Paper60/OpusBases/X38/Classification.lean)) | `X0Batch.Full 38 4 4` | non-Galois trigonal curve on a smooth quadric with rulings over ℚ(√−3); data from eta quotients, `T₃` and `U₂` (Opus subagent); split coordinates by ω-certificates, quadratic and cubic completeness from 9 and 15 independent products, the dichotomy from bidegree-(2,2) independence, `Disc.root_of_transform` for the branch points, kernel trivial because the four coefficient cubics span; `g` monic of degree 12 with Möbius count 2 mod 59699: `#Aut ≤ 2 · 2` (`X38.Bidegree.card_le`, generic; Fable 5.2 subagent) |
+
+| `X44.full44` ([Classification](../Paper60/OpusBases/X44/Classification.lean)) | `X0Batch.Full 44 4 12` | as X₀(38) over ℚ(√−2): data from three eta quotients and the newform `η(2τ)η(22τ)E₁(χ₋₁₁)(2τ)` (Hecke translates stay in the level-11 oldspace; Opus subagent); branch duodecic `67¹¹g(u/67)` with Möbius count 6 mod 617: `#Aut ≤ 2 · 6` (`X38.Bidegree.card_le`; Fable 5.2 subagent) |
 
 All endpoints have only `propext`, `Classical.choice` and `Quot.sound`. Rows 6 and 7 no longer need
 the normality of the deck group (row 6, `TripleCovers.row6_of_normal`) or the Hecke tests at 3
@@ -74,58 +76,38 @@ roots is 6 modulo 19 and over ℂ, but 12 modulo 7 and 24 modulo 13, so the prim
 
 ## Replay
 
-From `lean/`:
+From `lean/` (the generators need Sage's Python; `quartic_certs.sage` needs `sage`):
 
 ```bash
 export PATH="$HOME/.elan/bin:$PATH"; ulimit -s 262144; export LEAN_NUM_THREADS=3
-python3 -I -B certificates/opusbases/x81/forms.py
-python3 -I -B certificates/opusbases/x54/forms.py
-git diff --exit-code -- Paper60/OpusBases/X81 Paper60/OpusBases/X54
-lake build Paper60.OpusBases.X81.All Paper60.OpusBases.X54.All
-for m in Data RankData Forms Poles Sections Cubic Conic Count Model Action Classification All; do
-  lake env leanchecker -v Paper60.OpusBases.X81.$m
+for g in x81/forms.py x54/forms.py x38/forms.py x38/split.py x38/tensor.py x44/forms.py \
+         x44/split.py x44/tensor.py x45/forms.py t1r6/forms.py t1r7/forms.py; do
+  python3 -I -B certificates/opusbases/$g
 done
-for m in Data RankData Forms Poles Sections Cyclic Count Ruling Dichotomy Model Classification All; do
-  lake env leanchecker -v Paper60.OpusBases.X54.$m
-done
+sage certificates/opusbases/x45/quartic_certs.sage
+git status --short          # the generated files are unchanged
+lake build Paper60.OpusBases.Genus4.All
+lake env leanchecker -v Paper60.OpusBases.<Module>   # for every module, see below
 ```
+
+`lake env leanchecker -v` exits 0 on every module of `X81/` (12), `X54/` (12), `Genus4/` (9),
+`T1R6/` (8), `T1R7/` (8), `X38/` (11), `X44/` (11) and `X45/` (9).
 
 ## Consumable by Codex
 
-* §8(a), levels 54 and 81, for the Fourier-field transfer in `CheckX0Bases`:
-  `to_fourier 54 4 36 ι (by decide) OpusBases.X54.full54` and
-  `to_fourier 81 4 18 ι (by decide) OpusBases.X81.full81`. The zero-based indices in
-  `section8aLevels` are 20 (54) and 29 (81). Import `Paper60.OpusBases.X54.All` and
-  `Paper60.OpusBases.X81.All`. I have not written or replayed these companion lines, nor touched
-  `Paper60.lean`, `Audit.lean` or the manifest.
+Import `Paper60.OpusBases.Genus4.All` (it imports every endpoint below).
 
-## Generic genus-four tools (after X₀(54))
-
-All in [`Paper60/OpusBases/Genus4/`](../Paper60/OpusBases/Genus4/), namespace `Paper60.OpusBases.Genus4`:
-
-* `Segre.segre`: on any curve on the quadric `y₀y₃ = y₁y₂` (with `1, t, t²` independent over
-  `ℂ(w)`), an automorphism acting projectively on `(1, t, w, tw)` exchanges the rulings or acts by
-  Möbius maps with constant coefficients on both.
-* `Bicyclic.ruling`, `Bicyclic.mobAct_of`: the X₀(54) argument for every curve
-  `t³(w³ − α) + β(w³ − γ) = 0` (`β ≠ 0`, `γ ≠ 0`, `α ≠ γ`).
-* `Cone7.action7`, `Cone7.card_le_eight`: the cone curve `y³ + 5t²y = t(7t⁴ − 1)` (Table 1
-  row 7). Irreducibility over `ℂ(t)` is elementary (a root would be a polynomial vanishing at 0);
-  the vertex is fixed; the cubic forces `σ(t) = ct` (`c⁴ = 1`) or `c/t` (`49c⁴ = 1`); an
-  automorphism fixing `t` is the identity. So `#Aut ≤ 8` with no reduction modulo a prime.
-* `Classify.card_le_cone7`, `Classify.card_le_bicyclic`: the bounds `8` and `2·3·s` for any
-  genus-four function field with four independent sections of a degree-six divisor, nine
-  independent products, one constant coordinate and the model relations. A new level only has to
-  supply these data.
-* `Disc.root_of_transform`: covariance of the discriminant of a binary cubic; a pair of Möbius
-  maps transforming a `(3, 3)` polynomial into a multiple of itself permutes the roots of
-  `disc_W F(T, ·)` (degree twelve). For non-cyclic trigonal curves.
-
-## Data for the next cases
-
-* `X38/{Data,RankData,Forms,Poles,Sections}` (Opus 5.5 subagent): S₂(Γ₀(38)) from the two eta
-  quotients `η₂³η₁₉³/(η₁η₃₈)`, `η₁³η₃₈³/(η₂η₁₉)`, the Hecke translate `T₃` and `U₂` (good-prime
-  translates span only three dimensions), with the quadric, the cubic, and independence of the
-  four forms, nine products and fifteen cubic products.
+* §8(a), Fourier-field transfers in `CheckX0Bases`: `to_fourier 38 4 4 ι (by decide)
+  OpusBases.X38.full38`, `to_fourier 44 4 12 … OpusBases.X44.full44`, `to_fourier 45 3 24 …
+  OpusBases.X45.full45`, `to_fourier 54 4 36 … OpusBases.X54.full54`, `to_fourier 81 4 18 …
+  OpusBases.X81.full81`. Zero-based indices in `section8aLevels`: 11 (38), 16 (44), 17 (45),
+  20 (54), 29 (81); `fullIndices` goes from 20 to 25 of 37.
+* Table 1 indices 6 and 7: `OpusBases.T1R6.table1_row6_full_aut` and
+  `OpusBases.T1R7.table1_row7_full_aut`, in the form of `table1_row1_full_aut` (genus from
+  `Table1Genera`). Index 6 no longer needs `TripleCovers.row6_of_normal`, index 7 no longer needs
+  the Hecke tests at 3.
+* I have not written or replayed these companion lines, nor touched `Paper60.lean`,
+  `Audit.lean` or the manifest.
 
 ## Open
 
