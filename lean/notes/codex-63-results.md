@@ -185,13 +185,14 @@ leanchecker -v SectionEightEisen63Modular
 leanchecker -v Joint
 ```
 
-## Numerical candidates for the other two masks
+## Mixed products for the other two masks
 
 [The mixed product search](../certificates/eighttrace/level63work/mixed.py)
 allows the second index to have gcd 7 with 63. Keep the first index a unit.
-These two candidates still need Lean proofs.
+Lean has checked the matrices, orbit data and the common cusp criterion.
+The full coefficient and operator checks are in progress.
 
-| Mask | Generator | Dimension | Minor multiplier | Candidate trace |
+| Mask | Generator | Dimension | Minor multiplier | Matrix trace |
 | --- | ---: | ---: | ---: | ---: |
 | `0x40840a0420502102` | 13 | 13 | 206388 | 33 |
 | `0x40a05020040a0502` | 10 | 17 | 63504 | 45 |
@@ -203,13 +204,32 @@ operator identities through degree 48. The characteristic polynomials
 of T₂ and ⟨2⟩⁻¹ T₂² agreed with an independent computation on the plus
 part of the cuspidal modular symbols in Sage.
 
-The new issue is the boundary formula. For a unit lower-left entry,
-replace the polynomial using the inverse of the index by the sum of
-the beta coefficients over each fiber of multiplication by the index,
-with the same sign convention on both factors. For a lower-left entry
-of gcd 7, pair the first three products in each mixed orbit with the
-last three. Both generators cube to 55 modulo 63. This fixes the
-second index and negates the first modulo 7, so the two beta factors
-from the first index cancel. Formalize this cancellation before trying
-to apply the trace argument. The existing `UnitRow.quad_cusp` requires
-both indices to be units.
+### Mixed boundary criterion
+
+The namespaces `Level63C` and `Level63D` correspond to the rows above,
+in order. [C](../companions/gonality/SectionEightEisen63C.lean) and
+[D](../companions/gonality/SectionEightEisen63D.lean) check each pivot
+identity, the matrix traces and the six-element orbits, including the
+pairing by multiplication by 55. The [mask checks](../companions/gonality/SectionEightEisen63MixedMasks.lean)
+include the order 12 and Sturm bound 48 for each subgroup.
+
+[MixedCusp.quad_cusp](../companions/gonality/SectionEightEisen63Cusp.lean)
+proves that `MixedCusp.Boundary e w` implies
+`quad e w ∈ cuspFormSubmodule _ _`. For a unit lower-left entry, the
+[constant term calculation](../companions/gonality/SectionEightEisen63Constants.lean)
+uses the sum of the signed coefficients over each fiber of multiplication
+by the second index. [Mixed63.fiber](../companions/gonality/SectionEightEisen63Fiber.lean)
+verifies the lookup formula for those sums, including the nonunit indices.
+
+If the lower-left residue is a nonunit and does not divide the second
+index, only the beta sum contributes. In the remaining case the residue
+divides 56. Both generators cube to 55 modulo 63. Pairing opposite
+positions of the six-element orbit fixes the second index and negates
+the first beta sum by a change of variables. This cancels the extra
+term without having to compute it.
+
+From `lean/`, use the numerical environment above to compile
+`SectionEightEisen63` followed by each suffix `Mixed`, `MixedMasks`, `Fiber`,
+`C`, `D`. In the classical environment with the numerical objects on
+`LEAN_PATH`, compile the suffixes `Constants` and `Cusp`. All reported
+axioms are among `propext`, `Classical.choice` and `Quot.sound`.
