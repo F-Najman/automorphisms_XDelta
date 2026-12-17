@@ -190,7 +190,7 @@ leanchecker -v Joint
 [The mixed product search](../certificates/eighttrace/level63work/mixed.py)
 allows the second index to have gcd 7 with 63. Keep the first index a unit.
 Lean has checked the matrices, orbit data and cuspidality of all 30 forms.
-The full coefficient and operator checks are in progress.
+All 2,910 coefficients are checked. The operator checks are in progress.
 
 | Mask | Generator | Dimension | Minor multiplier | Matrix trace |
 | --- | ---: | ---: | ---: | ---: |
@@ -261,3 +261,13 @@ two operator matrices into an equality for `normTrace63`. It uses
 the Fourier coefficients through 96, the integral pivot identity and
 the two operator identities through 48. All seven axiom reports in
 this module use only the three standard axioms.
+
+### Fourier expansions
+
+[CCoefficients](../companions/gonality/SectionEightEisen63CCoefficients.lean)
+and [DCoefficients](../companions/gonality/SectionEightEisen63DCoefficients.lean)
+prove `Mixed63.jet e (w i) n = q i n` for every basis index and every
+`n : Fin 97`. This includes the constant terms and the even indices needed
+by T₂ through degree 48. Both `expanded` declarations use only the three
+standard axioms. The largest of the two serial kernel checks used about
+13 GiB of resident memory on the original run.
