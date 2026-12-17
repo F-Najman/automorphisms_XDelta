@@ -1,16 +1,16 @@
 # Paper 60 handoff for Codex and Claude Code
 
-16 December 2026 · `codex/paper60-intersection-conductor` · working manuscript `395e542`
+17 December 2026 · `codex/paper60-intersection-conductor` · working manuscript `395e542`
 
 **Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. [All five positive cases](companions/ogg-port/CheckFiveArithmetic.lean) and [Proposition 9.1](companions/ogg-port/CheckProposition91.lean) hold on the Fourier fields over the algebraic closure of ℚ. The general exclusion is open. The comparison with a marked moduli model remains separate. Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a theorem.
 
 ## Start here
 
-[Every signed subgroup above 200](notes/2026-12-16-all-large-levels.md) is settled. Import `SectionSevenModularity` in the joint environment. [The Section 8 calculation](notes/2026-12-16-signed-eta.md) proves both modularity conclusions for at least **1,278 of 1,449 pairs**. Removing the five positive cases leaves 166 candidates on 54 levels. Use `Paper60.OggPort.theorem11_iff_open` for the reduction.
+[Every signed subgroup above 200](notes/2026-12-16-all-large-levels.md) is settled. Import `SectionSevenModularity` in the joint environment. [The order comparison](notes/2026-12-17-order-integration.md) raises the proved count to **1,337 of 1,449** in both realizations. After the five positive cases, `Paper60.OggPort.theorem11_iff_after_orders` reduces exclusion to [107 pairs on 42 levels](certificates/eightpairs/open-jobs.csv).
 
-For numerical work start with [SectionEightEtaResults](companions/gonality/SectionEightEtaResults.lean). Of 127 trace jobs, 44 are proved. The remaining 83 reduce to 57 inequalities by `pendingTraces_iff_basic` and `Scan.basic_iff_open`. Filter the [trace table](certificates/eighttrace/trace-jobs.csv) to `status = prove`. The good primes and CM inequalities are checked. The conditional reduction `theorem11_iff_other_after_eta` needs `Scan.OpenTraces` and one norm difference at 144 to leave the 82 cases for separate arguments.
+For numerical work filter that CSV to `job = trace`. The good primes and CM inequalities are checked. The 83 trace rows reduce to 57 independent tests by inclusion and transfer. The conditional reduction [`theorem11_iff_remaining_orders`](companions/gonality/SectionEightOrders.lean) uses `Scan.OpenTraces` and the level-144 `Scan.DifferenceInput` to leave 12 ordinary and 11 Table 1 orders.
 
-Keep the Opus work on small models and ordinary levels separate. [The after-56 integration](notes/2026-12-16-after56-integration.md) merges this branch at `5114f97` with Opus through `3650b43`: X₀(26), X₀(39) and X₀(50) are proved, Table 1 rows 4 and 5 lose their base hypothesis, and the three lists reach 57 of 87.
+Opus work through `ed4928503ad2` is integrated, including the [first three ordinary cases](notes/2026-12-16-after56-integration.md), five more ordinary cases and both level-28 Table 1 rows. The [three lists](companions/ogg-port/CheckSectionEightCoverage.lean) reach **64 of 87**. Coordinate with Opus before taking any [remaining model or order task](notes/2026-12-17-order-integration.md#remaining-cases).
 
 [All three parts of Proposition 4.1 and the §5 modularity criterion](notes/2026-12-16-positive-adjoints.md) are proved. Import `CheckPositiveCriterion` for `Paper60.OggPort.proposition41b_arithmetic`, `proposition41`, `modular_of_norm_difference` and `modularityCriterion`. For part (b) supply the strict difference of the two classical sums. No matrix or adjoint hypotheses remain.
 
@@ -32,7 +32,7 @@ lake build Paper60.X0Aut.Signature96
 
 The general modular subgroup and full-diamond count are now in [ModularSubgroup](Paper60/ModularSubgroup.lean) and [ModularCount](Paper60/X0Aut/ModularCount.lean). The original modules still import them. This avoids rebuilding the level-63 canonical equations for level 96. This checkpoint used the focused Lake build and audit only.
 
-[Ordinary bases, both tables and the current estimate](notes/2026-12-16-bases-integration.md) integrate the 37 Opus commits through `990a2fa8dee8` with `f6e6b0e9ad4c`. Read [the exact §8(a) orders](companions/ogg-port/CheckSectionEightOrdinary.lean), [the three list counts](companions/ogg-port/CheckSectionEightCoverage.lean) and [all 70 table bounds](companions/ogg-port/CheckOpusFourBounds.lean). Full orders are proved in 57 of the 87 manuscript list entries, with Table 2 counted separately. The Opus shift has handed back its work.
+[Ordinary bases, both tables and an earlier estimate](notes/2026-12-16-bases-integration.md) integrate the 37 Opus commits through `990a2fa8dee8` with `f6e6b0e9ad4c`. Read [the exact §8(a) orders](companions/ogg-port/CheckSectionEightOrdinary.lean), [the three list counts](companions/ogg-port/CheckSectionEightCoverage.lean) and [all 70 table bounds](companions/ogg-port/CheckOpusFourBounds.lean). Full orders are proved in 64 of the 87 manuscript list entries, with Table 2 counted separately. The Opus shift has handed back its work.
 
 [Lemma 3.1(b), the intersection formula and the large-level application](notes/2026-12-16-conductor-intersections.md) extend `d21877e05a49`. Reuse [CheckConductorDescent](companions/ogg-port/CheckConductorDescent.lean) for the packet and every-lift arguments, [CheckIntersectionSingle](companions/ogg-port/CheckIntersectionSingle.lean) for the single trace and [CheckIntersectionApplications](companions/ogg-port/CheckIntersectionApplications.lean) for Proposition 4.1(a). In [SectionSevenModularity](companions/gonality/SectionSevenModularity.lean), `modular_above200_both` covers every signed subgroup outside the 58 levels, including the eleven pairs where point counting failed. The squarefree X₀ result covers every N > 200.
 
@@ -44,7 +44,7 @@ The [earlier integration](notes/2026-12-16-opus-integration.md) included [X₀(1
 
 The nine Opus commits after `890c620` through `1d47115` are integrated. [Section 8(a)](Paper60/X0Batch/README.md) has all 37 genera and modular subgroup orders, and full orders 96 at level 64 and 288 at level 144. Use [the Fourier-field results](companions/ogg-port/CheckX0Bases.lean) for the corresponding arithmetic statements.
 
-[Five upper curves](companions/ogg-port/CheckOpusFourHecke.lean) have analytic descent and [unique Fourier-field restriction](companions/ogg-port/CheckOpusFourDescent.lean). [Table 1 indices 15, 18 and 28 are settled](companions/ogg-port/CheckTableOneGeometric.lean). Prove base modularity at 60 and 120 for indices 29 and 38. At index 7 use [row7_of_hecke_tests](companions/ogg-port/CheckOpusFourRemaining.lean). The modularity of X₀(28) is already supplied.
+[Five upper curves](companions/ogg-port/CheckOpusFourHecke.lean) have analytic descent and [unique Fourier-field restriction](companions/ogg-port/CheckOpusFourDescent.lean). [Table 1 indices 15, 18 and 28 are settled](companions/ogg-port/CheckTableOneGeometric.lean). Prove base modularity at 60 and 120 for indices 29 and 38. Both level-28 cases, indices 6 and 7, now follow from [the explicit models](Paper60/OpusBases/Genus4/All.lean).
 
 [Six more Table 1 groups and the remaining level-96 bound](notes/2026-12-15-table1-integration.md)
 
@@ -62,7 +62,7 @@ The earlier integration `e8ede3c` includes the seven Opus commits after `2eff455
 * [Two-form rigidity](companions/ogg-port/CheckTwoFormTwistRigidity.lean) and [Section 3](companions/ogg-port/CheckTwoFormTwistSectionThree.lean). The primitive quadratic conductor problem is closed for squarefree X₀. Corollary 3.4 on the arithmetic Fourier field and both analytic Picard versions of Proposition 3.5 are proved for this family.
 
 * [Ribet irreducibility](notes/2026-12-15-ribet-irreducibility.md). The good-prime theorem for trivial nebentypus gives strong irreducibility of every primitive constituent of squarefree X₀.
-* [Level 32](certificates/row32/README.md) and [level 40](certificates/row40/README.md). Rows 10 and 17 have genus five and full analytic order 32, all modular. The running total is [29 of 42](STATUS.md#table-1-at-levels-32-and-40).
+* [Level 32](certificates/row32/README.md) and [level 40](certificates/row40/README.md). Rows 10 and 17 have genus five and full analytic order 32, all modular. The running total is [31 of 42](STATUS.md#table-1-at-levels-32-and-40).
 
 * [CM newforms](notes/2026-12-15-ordinary.md). Propositions 6.1 and 6.3 are proved in the [FLT companion](companions/ogg-port/CheckRibetComplete.lean). The main project independently proves [exact newness](Paper60/CMBridgeWork/ThetaExactLevel.lean) for all primitive characters, including nonsquarefree levels.
 * [Level 33](certificates/row33/README.md). Table 1, zero-based row 11, has genus five and exactly eight analytic automorphisms, all modular.
@@ -94,24 +94,26 @@ Prove **|Aut X₀(96)| < 128** on the compact curve or on its Fourier field. The
 
 For order 192, study the conjugation action on the [order-32 core](Paper60/X0Aut/Core96.lean). The modular group has index three and the core has index six in the full group. Every order-three element must move the half translation by [`centralizer_half`](Paper60/X0Aut/Exclude320.lean). The [explicit witnesses](Paper60/X0Aut/Fricke96.lean) are the squares of the quarter translation, its Fricke conjugate and the product of the translation with Fricke. Use `six_fixed` to investigate which core involutions can occur as the cube of an order-six stabilizer generator. Such an involution has a noncuspidal fixed point and is centralized by an element of order three. The half translation and its modular conjugates fail these tests.
 
-For an independent target use the [remaining indices](notes/2026-12-16-x0-42-56-integration.md#remaining-cases). At 96 [the centralizer](Paper60/OpusBases/Descent96.lean) has order at most 96, but [Fricke conjugation](Paper60/OpusBases/Deck96Conj.lean) shows the deck group is not normal. At level 28 the base is settled for both covers.
+For an independent target use the [remaining indices](notes/2026-12-17-order-integration.md#remaining-cases). At 96 [the centralizer](Paper60/OpusBases/Descent96.lean) has order at most 96, but [Fricke conjugation](Paper60/OpusBases/Deck96Conj.lean) shows the deck group is not normal. At level 28 the base is settled for both covers.
 
 ## Independent work in priority order
 
 | Assignment | First deliverable | Where to work |
 |---|---|---|
 | **Level 144** | Use 5 for the index-four subgroup generated by 121 and 71. Prove `Scan.DifferenceInput` via the strict difference bound of 36. | [Scan comparison](companions/ogg-port/CheckScanCriterion.lean) and [numerical targets](companions/gonality/SectionEightTraceJobs.lean) |
-| **Individual Hecke traces** | Start with the 29 cases at 2 in `Scan.basicJobs`. Prove `TraceTest` on each indicated subgroup. The input CM bounds are checked. | [Proof map](notes/2026-12-16-individual-traces.md) and [list](certificates/eighttrace/trace-jobs.csv) |
+| **Individual Hecke traces** | Start with the 28 cases at 2 in `Scan.openJobs`. Prove `TraceTest` on each indicated subgroup. The input CM bounds are checked. | [Proof map](notes/2026-12-16-individual-traces.md) and [list](certificates/eighttrace/trace-jobs.csv) |
 | **Galois and geometric comparisons** | Apply the combined criterion to the §8 certificates. Both parts of Lemma 3.1 and all of Proposition 4.1 are proved. | [Next proofs](notes/2026-12-16-positive-adjoints.md#next-work) and [status](STATUS.md) |
-| **Further small levels and assembly** | Resolve 17 ordinary cases, 13 Table 1 orders and 11 Table 2 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Current inventory](notes/2026-12-16-x0-42-56-integration.md#remaining-cases) and [theorem status](STATUS.md) |
+| **Further small levels and assembly** | Resolve 12 ordinary cases, 11 Table 1 orders and 11 Table 2 orders. Connect the numerical alternatives to the geometric theorem and audit the corollaries. | [Current inventory](notes/2026-12-17-order-integration.md#remaining-cases) and [theorem status](STATUS.md) |
 
-Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the uniform CM estimate. All 58 are covered by 17 original character bounds, 13 sharper bounds and 28 common inert-prime arguments. The §8 lower bound is 1,278 pairs satisfying both criteria. The manuscript reports 1,362. Coordinate shared model and Jacobian comparisons with the Ogg team.
+Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the uniform CM estimate. All 58 are covered by 17 original character bounds, 13 sharper bounds and 28 common inert-prime arguments. The numerical scan gives 1,278 of the manuscript’s 1,362. Adding the separate order results gives at least 1,337 pairs satisfying both conclusions. Coordinate shared model and Jacobian comparisons with the Ogg team.
 
 ## Remaining effort
 
-The [current estimate](notes/2026-12-16-after56-integration.md#planning-estimate) is **$185–265 before Ogg** and **$360–500 overall** in historical API dollars (midpoint $430, down from $455 at [`ef6ab78`](notes/2026-12-16-cm-scan.md#planning-estimate)). It assumes reusable exports for the deferred comparisons and lists the ordinary and Table 1 cases individually.
+The [updated estimate](notes/2026-12-17-order-integration.md#planning-estimate) is **$155–230 before Ogg** and **$330–465 overall** in historical API-equivalent dollars, assuming reusable Ogg exports. The [previous Codex estimate](notes/2026-12-16-cm-scan.md#planning-estimate) was $385–525 overall.
 
 ## Verification and handback
+
+* [The order integration](notes/2026-12-17-order-integration.md#verification) passed 2,318 main, 1,704 FLT and 1,712 joint axiom checks. The FLT and joint audits overlap. The new joint results also passed kernel replay.
 
 * [Individual traces and the reduction to 61 tests](notes/2026-12-16-individual-traces.md#verification) passed 1,695 ordinary reports and 1,585 joint reports, including 84 at the joint root. The audits overlap.
 * [Section 8, subgroup list and remaining numerical inputs](notes/2026-12-16-section-eight-cm.md#verification) passed 1,681 ordinary reports and 1,529 joint reports, including 66 at the joint root. The audits overlap. The new proofs and revised joint root also passed separate kernel replay.

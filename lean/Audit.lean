@@ -2635,3 +2635,22 @@ end
 #print axioms Paper60.OpusBases.After56.table1_row4_of_frobenius_realization
 #print axioms Paper60.OpusBases.After56.table1_row5_of_normal
 #print axioms Paper60.OpusBases.After56.table1_row29_of_full60
+
+-- Trigonal curves at levels 28, 38, 44, 54 and 81, and the plane quartic at 45.
+#print axioms Paper60.OpusBases.X81.full81
+#print axioms Paper60.OpusBases.X54.full54
+#print axioms Paper60.OpusBases.T1R6.table1_row6_full_aut
+#print axioms Paper60.OpusBases.T1R7.table1_row7_full_aut
+#print axioms Paper60.OpusBases.X45.full45
+#print axioms Paper60.OpusBases.X38.full38
+#print axioms Paper60.OpusBases.X44.full44
+#print axioms Paper60.OpusBases.X38.Bidegree.card_le
+#print axioms Paper60.OpusBases.Genus4.segre
+#print axioms Paper60.OpusBases.Genus4.ruling
+#print axioms Paper60.OpusBases.Genus4.card_le_cone7
+#print axioms Paper60.OpusBases.Genus4.card_le_bicyclic
+#print axioms Paper60.OpusBases.Genus4.card_le_bicyclic_gen
+#print axioms Paper60.OpusBases.Genus4.root_of_transform
+#print axioms Paper60.OpusBases.X38.cubic_r_independent
+#print axioms Paper60.OpusBases.X44.cubic_r_independent
+#print axioms Paper60.OpusBases.T1R7.card_aut_le_eight

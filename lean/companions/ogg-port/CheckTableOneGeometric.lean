@@ -1,3 +1,5 @@
+import Paper60.OpusBases.T1R6.Classification
+import Paper60.OpusBases.T1R7.Classification
 import Paper60.OpusBases.X42.Row18
 import Paper60.OpusBases.X56.Row28
 import CheckOpusFourHecke
@@ -26,7 +28,7 @@ import Paper60.NearHurwitzWork.Row39Full
 import Paper60.NearHurwitzWork.Level144
 import Paper60.NearHurwitzWork.Level192
 
-/-! Table 1. Transfer the twenty-nine proved full orders to the
+/-! Table 1. Transfer the thirty-one proved full orders to the
 Fourier fields, keeping the modular and total counts separate. -/
 
 set_option autoImplicit false
@@ -73,9 +75,9 @@ namespace Paper60.OggPort.TableOne
 
 open ModularCurve NormalizerLean.Table1
 
-def provedRows : Finset (Fin 42) := {0, 1, 2, 8, 10, 11, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 28, 30, 31, 33, 34, 35, 36, 39, 40, 41}
+def provedRows : Finset (Fin 42) := {0, 1, 2, 6, 7, 8, 10, 11, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 28, 30, 31, 33, 34, 35, 36, 39, 40, 41}
 
-theorem card_provedRows : provedRows.card = 29 := by decide
+theorem card_provedRows : provedRows.card = 31 := by decide
 
 def fullOrder (i : Fin 42) : ℕ :=
   if i = 14 ∨ i = 30 then 2 * (entries i).modularCount else (entries i).modularCount
@@ -115,12 +117,15 @@ private theorem analytic30 :
 theorem analytic_orders (i : Fin 42) (hi : i ∈ provedRows) :
     Nat.card (Analytic.Aut (gammaDelta (entries i).level (entries i).subgroup)) = fullOrder i := by
   simp only [provedRows, Finset.mem_insert, Finset.mem_singleton] at hi
-  rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact table1_row0_full_aut.1
   · exact table1_row1_full_aut.1
   · exact table1_row2_full_aut.1
+  · exact OpusBases.T1R6.table1_row6_full_aut.1
+  · exact OpusBases.T1R7.table1_row7_full_aut.1
   · exact table1_row8_genus_full_aut.2.1
   · exact table1_row10_genus_full_aut.2.1
   · exact table1_row11_genus_full_aut.2.1

@@ -307,4 +307,6 @@ import Paper60.CMBridgeWork.TraceUnit
 import Paper60.OpusFour.All
 import Paper60.OpusBases.All
 import Paper60.OpusBases.After56.All
+import Paper60.OpusBases.Genus4.All
+import Paper60.OpusBases.T1R7.All
 import Paper60.BasesIntegration

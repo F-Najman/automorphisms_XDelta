@@ -1,3 +1,8 @@
+import Paper60.OpusBases.X81.Classification
+import Paper60.OpusBases.X54.Classification
+import Paper60.OpusBases.X45.Classification
+import Paper60.OpusBases.X44.Classification
+import Paper60.OpusBases.X38.Classification
 import Paper60.OpusBases.X42.Classification
 import Paper60.OpusBases.X56.Classification
 import Paper60.OpusBases.L22Full
@@ -90,6 +95,14 @@ theorem X0_35_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
 
 #print axioms X0_35_fourier_full_aut
 
+theorem X0_38_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 38 ⊤
+    genusFF Qb K = 4 ∧ Nat.card (K ≃ₐ[Qb] K) = 4 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 38 ⊤ ι a :=
+  to_fourier 38 4 4 ι (by decide) OpusBases.X38.full38
+
+#print axioms X0_38_fourier_full_aut
+
 theorem X0_39_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
     let K := xHFunctionFieldBar 39 ⊤
     genusFF Qb K = 3 ∧ Nat.card (K ≃ₐ[Qb] K) = 4 ∧
@@ -122,6 +135,22 @@ theorem X0_56_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
 
 #print axioms X0_56_fourier_full_aut
 
+theorem X0_44_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 44 ⊤
+    genusFF Qb K = 4 ∧ Nat.card (K ≃ₐ[Qb] K) = 12 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 44 ⊤ ι a :=
+  to_fourier 44 4 12 ι (by decide) OpusBases.X44.full44
+
+#print axioms X0_44_fourier_full_aut
+
+theorem X0_45_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 45 ⊤
+    genusFF Qb K = 3 ∧ Nat.card (K ≃ₐ[Qb] K) = 24 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 45 ⊤ ι a :=
+  to_fourier 45 3 24 ι (by decide) OpusBases.X45.full45
+
+#print axioms X0_45_fourier_full_aut
+
 theorem X0_48_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
     let K := xHFunctionFieldBar 48 ⊤
     genusFF Qb K = 3 ∧ Nat.card (K ≃ₐ[Qb] K) = 48 ∧
@@ -136,6 +165,14 @@ theorem X0_50_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
 
 #print axioms X0_50_fourier_full_aut
 
+theorem X0_54_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 54 ⊤
+    genusFF Qb K = 4 ∧ Nat.card (K ≃ₐ[Qb] K) = 36 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 54 ⊤ ι a :=
+  to_fourier 54 4 36 ι (by decide) OpusBases.X54.full54
+
+#print axioms X0_54_fourier_full_aut
+
 theorem X0_72_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
     let K := xHFunctionFieldBar 72 ⊤
     genusFF Qb K = 5 ∧ Nat.card (K ≃ₐ[Qb] K) = 96 ∧
@@ -147,6 +184,14 @@ theorem X0_64_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
     genusFF Qb K = 3 ∧ Nat.card (K ≃ₐ[Qb] K) = 96 ∧
       ∀ a : K ≃ₐ[Qb] K, IsFourierModular 64 ⊤ ι a :=
   to_fourier 64 3 96 ι (by decide) X0_64_full_aut
+
+theorem X0_81_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
+    let K := xHFunctionFieldBar 81 ⊤
+    genusFF Qb K = 4 ∧ Nat.card (K ≃ₐ[Qb] K) = 18 ∧
+      ∀ a : K ≃ₐ[Qb] K, IsFourierModular 81 ⊤ ι a :=
+  to_fourier 81 4 18 ι (by decide) OpusBases.X81.full81
+
+#print axioms X0_81_fourier_full_aut
 
 theorem X0_144_fourier_full_aut (ι : Qb →ₐ[ℚ] ℂ) :
     let K := xHFunctionFieldBar 144 ⊤
