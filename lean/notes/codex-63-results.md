@@ -138,3 +138,32 @@ not required. After a successful replay the integrator can add the
 corresponding `((63,mask,12),2)` entries to `eisenJobs`. Move the two
 `residual` checks out of the replay at that point, since membership
 changes when the jobs are removed from the residual list.
+
+## Numerical candidates for the other two masks
+
+[The mixed product search](../certificates/eighttrace/level63work/mixed.py)
+allows the second index to have gcd 7 with 63. Keep the first index a unit.
+These two candidates still need Lean proofs.
+
+| Mask | Generator | Dimension | Minor multiplier | Candidate trace |
+| --- | ---: | ---: | ---: | ---: |
+| `0x40840a0420502102` | 13 | 13 | 206388 | 33 |
+| `0x40a05020040a0502` | 10 | 17 | 63504 | 45 |
+
+From `lean/` run `sage -python -B certificates/eighttrace/level63work/mixed.py`.
+Append one hexadecimal mask to print the 180 pairs, weights, coefficients
+through degree 96 and matrices. Both runs checked the minor and the
+operator identities through degree 48. The characteristic polynomials
+of T₂ and ⟨2⟩⁻¹ T₂² agreed with an independent computation on the plus
+part of the cuspidal modular symbols in Sage.
+
+The new issue is the boundary formula. For a unit lower-left entry,
+replace the polynomial using the inverse of the index by the sum of
+the beta coefficients over each fiber of multiplication by the index,
+with the same sign convention on both factors. For a lower-left entry
+of gcd 7, pair the first three products in each mixed orbit with the
+last three. Both generators cube to 55 modulo 63. This fixes the
+second index and negates the first modulo 7, so the two beta factors
+from the first index cancel. Formalize this cancellation before trying
+to apply the trace argument. The existing `UnitRow.quad_cusp` requires
+both indices to be units.
