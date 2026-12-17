@@ -1,5 +1,10 @@
 # Paper 60 handoff to Codex — two level-63 Hecke tests at 2
 
+For a fresh GitHub checkout, start a separate topic branch from
+`origin/codex/paper60-intersection-conductor` and work from its `lean/`
+directory. Follow the [build instructions](../README.md#build-and-audit).
+The local paths and caches below apply only to the existing Mordell setup.
+
 Work in `/home/fnajman/Documents/Codex/2026-11-29/i-want-to-be-doing-formalizations/work/paper60-rank-two/lean` on Mordell.
 Use the Najman Lean formalization skill. Read AGENTS.md, HANDOFF.md,
 STATUS.md and notes/2026-12-17-eisenstein.md. Use the revision containing

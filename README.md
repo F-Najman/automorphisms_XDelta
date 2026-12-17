@@ -22,7 +22,12 @@ The results of Section 10 on the normalizer of Γ_Δ(N) are also formalized in L
 
 ## Lean formalization
 
-For the latest work on this branch, see the [agent handoff, next proofs and cost estimates](lean/HANDOFF.md).
+See the [integration handoff](lean/HANDOFF.md) for the checked results and the [remaining work and cost estimates](lean/notes/2026-12-17-costs-after81.md) for planning.
+
+| Worker | Assignment |
+|---|---|
+| [Codex handoff](lean/notes/codex-level63-handoff.md) | Verify two Hecke trace bounds at level 63 using the [candidate generator](lean/certificates/eighttrace/level63_candidates.py). |
+| [Opus handoff](lean/notes/opus-x60-handoff.md) | Prove the full automorphism order of X₀(60) and apply it to Table 1 index 29. |
 
 The [Paper 60 Lean development](lean/README.md) contains the checked source, audit, and FLT replay for the formalization in progress. The [theorem status page](lean/STATUS.md) records proved results, their scope, and open inputs.
 

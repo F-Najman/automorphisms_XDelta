@@ -1,5 +1,10 @@
 # Paper 60 handoff to Opus — X₀(60) and Table 1 index 29
 
+For a fresh GitHub checkout, start a separate topic branch from
+`origin/codex/paper60-intersection-conductor` and work from its `lean/`
+directory. Follow the [build instructions](../README.md#build-and-audit).
+The local paths and caches below apply only to the existing Mordell setup.
+
 Work autonomously in `/home/fnajman/automorphisms_XDelta_hecke127/lean` on
 Mordell. Read CLAUDE.md and AGENTS.md. At handoff this checkout was clean
 at `ed4928503ad2` on `claude/paper60-x81`. The integrator has everything
