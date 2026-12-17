@@ -91,9 +91,11 @@ from prime import generate
 name, witness = generate(81, 0x1028140a05028140a0502)
 ```
 
-This candidate still needs a Lean check. Use `Eisen.invariant_cycle` with
-generator 8, signed period 9, 234 product terms, Sturm bound 54 and pivot
-multiplier 78732. The period lemma above supplies the cusp arithmetic.
+[The checked orbit proof](../companions/gonality/SectionEightEisen81Orbit.lean)
+proves mask validity and invariance for all ten combinations under generator
+8 with signed period 9. Import it and reuse `Eisen.Level81Orbit.invariant`
+with the same 234 product terms and weights. The cusp and trace checks remain.
+Use Sturm bound 54 and pivot multiplier 78732. The period lemma above supplies the cusp arithmetic.
 Add the result to the list only after the trace bound passes.
 
 ## Verification
