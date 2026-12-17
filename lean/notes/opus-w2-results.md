@@ -112,9 +112,42 @@ The forms themselves still have to be constructed at each level:
     branch roots modulo 3112295429, so `#Aut ≤ 2`.
   * Checks: generators `certificates/opusbases/x61/{forms,split}.py` reproduce the files;
     leanchecker exit 0 on all nine modules.
-* **Table 1 rows 4 and 5.** These are non-cyclic (3,3) curves on a split quadric. For row 5 the
-  cubic `(x₀+x₁)(5x₀²+x₀x₁+5x₁²)` has `u²v` and `uv²` terms in the split coordinates, so the model
-  is not bicyclic. The same route as 61 applies (`X38.Bidegree.card_le`). The modular counts are
-  `table1_modularAutomorphisms 4/5` (8 and 12). What is missing is the forms with character
-  modulo 26; the same subagent is working on them.
+* **Table 1 rows 4 and 5: proved** (commit after `93ba461`, Opus 5.5 subagent).
+  * Endpoints, with standard axioms only and in the form of `table1_row6_full_aut`:
+    * `Paper60.OpusBases.T1R4.table1_row4_full_aut`: order 8, all modular;
+    * `T1R5.table1_row5_full_aut`: order 12, all modular.
+  * Forms: products of Tau Ceti weight-one Eisenstein series, plus `E₂(τ) − 2E₂(2τ)`.
+    * Row 4 uses the quartic character mod 13, row 5 the character of order 12.
+    * `correctedE2` and `E2/Bounds` are vendored in `T1R4/Vendor/` from Tau Ceti `0f7badd6`,
+      because they are unbuilt in the replay checkout.
+    * Cuspidality: row 4 via squares equal to eta combinations; row 5 via an ideal-membership
+      argument on the slashes.
+  * Coordinates: W2 canonical coordinates.
+  * Bound: split over `ℚ` (row 4) and `ℚ(√−3)` (row 5), then `X38.Bidegree.card_le`.
+    * Row 4: degree-8 branch polynomial, 4 Möbius maps modulo 43.
+    * Row 5: degree-12 branch polynomial, 6 Möbius maps modulo 109.
+  * Checks: I rebuilt both endpoints and checked their axioms. The subagent ran leanchecker
+    (exit 0 on all new modules; row 5 `Data`: 150 s, 15 GB) and the byte-for-byte generator
+    check, which I did not rerun.
+  * Superseded, but left untouched: `UnramifiedDecks.row5_of_normal` and
+    `Row4Assembly.row4_of_frobenius_realization`.
 * **Table 1 row 3.** Needs a no-swap argument; data over `ℤ[ζ₂₀]`.
+
+## Wrap-up (17 December 2026)
+
+* **Proved in this task:**
+  * W2 (`a0787e0`);
+  * X₀(29) and X₀(31) (`0da2ea9`);
+  * X₀(61) (`a471749`);
+  * Table 1 rows 4 and 5.
+* **Not done:**
+  * none of these is imported from `Paper60.lean` or `Audit.lean`, and no companion lines are
+    written: this is integration work for Codex or a later session;
+  * the linter warnings in W2 are cosmetic, and I left them.
+* **Still open:**
+  * 34 and 43, plane quartics: homology centres, then a Möbius or centraliser step; the
+    certificates are in `explore-shift8/planequartics/`;
+  * 57, a net of quadrics;
+  * Table 1 row 3, which needs a no-swap argument.
+
+  All of these need new algebra. The W2 data side would now be routine.
