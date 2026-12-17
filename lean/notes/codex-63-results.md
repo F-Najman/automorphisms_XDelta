@@ -1,9 +1,11 @@
 # Level 63, Hecke tests at 2
 
 Based on [the level 63 handoff](codex-level63-handoff.md) at `5482953`.
-Families A and B have trace at least 30. Family C has exact trace 33.
-Their trace tests and modularity conclusions passed a focused joint
-Lean replay. The global list still contains these jobs pending integration.
+The four level-63 trace tests and modularity conclusions passed a focused
+joint Lean replay. Families A and B have trace at least 30. The traces
+for C and D are exactly 33 and 45, respectively. All four values exceed
+the strict threshold 9. The global list still contains these jobs pending
+integration.
 
 ## Families A and B
 
@@ -112,35 +114,45 @@ dependencies compiled in a private directory. The kernel replay of
 including `invariant`, `boundary`, `norm_trace` and `strict_trace` for each
 mask. All used only the three standard axioms above or a subset.
 
-## Modularity for A and B
+## Modularity and integration
 
 [SectionEightEisen63Modular](../companions/gonality/SectionEightEisen63Modular.lean)
 imports `SectionEightEisen63Norm`, `CheckScanCriterion` and `CheckEightScan`.
-For each subgroup, `lower` applies `Scan.trace_comparison` to `norm_trace`.
-The proof checks the factorization 3² · 7 and both entries in the level-63
+For A and B, `lower` applies `Scan.trace_comparison` to `norm_trace`.
+The proof checks the factorization 3² · 7 and membership in the level-63
 enumeration with the trivial character bound 0. The theorem
 `Kernel.passes_of_mem` gives the genus and CM inequalities without a
 global count. Since 30 exceeds (2 + 1)², the first branch of
 `modularityCriterion_analytic` and `modularityCriterion` applies.
 
 [Joint.lean](../certificates/eighttrace/level63work/Joint.lean) imports this
-module and `SectionEightEisenReduction`. For both A and B the checked
-conclusions, with `G = maskSub _ valid`, are
+module, the two result modules for C and D and `SectionEightEisenReduction`.
+With `G = maskSub _ valid`, the checked conclusions are
 
 | Declaration | Conclusion |
 | --- | --- |
-| `trace_bound` | `(30 : ℝ) ≤ fullTrace G 2 (by decide)` |
+| `trace_bound` for A and B | `(30 : ℝ) ≤ fullTrace G 2 (by decide)` |
+| `trace_eq` for C | `fullTrace G 2 (by decide) = 33` |
+| `trace_eq` for D | `fullTrace G 2 (by decide) = 45` |
 | `modular_analytic` | `∀ u : Analytic.Aut (gammaDelta 63 G), Analytic.IsModular u` |
 | `modular_fourier` | `∀ (ι : AlgebraicClosure ℚ →ₐ[ℚ] ℂ) (a : xHFunctionFieldBar 63 G ≃ₐ[AlgebraicClosure ℚ] xHFunctionFieldBar 63 G), IsFourierModular 63 G ι a` |
 | `trace_test` | `TraceTest job valid` |
 | `modular` | `both 63 G` |
 
-The integrator can add `((63,4940450165656914210,12),2)` and
-`((63,7530159320894341398,12),2)` to `eisenJobs` and use the two
-`trace_test` proofs. Each `job` proves membership in `traceJobs`.
-Move the two `residual` checks out of the replay at that point. They
-certify membership in the pre-integration list. The scan, public counts,
-CSV files and manifest are unchanged here.
+The integrator can add the following four jobs to `eisenJobs` and use the
+corresponding `trace_test` proofs under `Paper60.OggPort.Scan.Eisen`.
+
+| Namespace | Job |
+| --- | --- |
+| `Level63A` | `((63,4940450165656914210,12),2)` |
+| `Level63B` | `((63,7530159320894341398,12),2)` |
+| `Level63C` | `((63,4648851728191463682,12),2)` |
+| `Level63D` | `((63,4656810113138033922,12),2)` |
+
+Each `job` proves membership in `traceJobs`. Move the four `residual`
+checks out of the replay at that point. They certify membership in the
+pre-integration list. The scan, public counts, CSV files and manifest
+are unchanged here.
 
 ### Joint verification
 
@@ -157,9 +169,10 @@ private sources can be inspected with
 Keep these files and objects separate from the complete companion build.
 
 The focused joint run passed the `compat.py --joint` checks. Independent
-kernel replay with `leanchecker -v` passed for `SectionEightEisen63Modular`
-and `Joint`. The [combined audit](../certificates/eighttrace/level63work/Endpoints.lean)
-checked 96 axiom reports, each using a subset of `propext`,
+kernel replay with `leanchecker -v` passed for `SectionEightEisen63Modular`,
+the mixed constants and cusp criterion, the mixed boundary and trace
+modules, both new result modules and `Joint`. The [combined audit](../certificates/eighttrace/level63work/Endpoints.lean)
+checked 128 axiom reports, each using a subset of `propext`,
 `Classical.choice` and `Quot.sound`. The `modular` declarations
 each use exactly these three. The run did not rebuild the full project.
 
@@ -177,13 +190,14 @@ set -eu
 work=certificates/eighttrace/level63work
 joint63=$(mktemp -d)
 export LEAN_PATH="$joint63:$out:$LEAN_PATH"
-for suffix in Mixed MixedMasks Fiber C D CBoundary DBoundary CCoefficients COperators; do
+for suffix in Mixed MixedMasks Fiber C D CBoundary DBoundary \
+              CCoefficients DCoefficients COperators DOperators; do
   m=SectionEightEisen63$suffix
   lean -j1 -s65536 -R companions/gonality -o "$joint63/$m.olean" "companions/gonality/$m.lean"
 done
 for m in SectionEightEisen63Norm SectionEightEisen63Modular SectionEightEisenExact \
          SectionEightEisen63Constants SectionEightEisen63Cusp SectionEightEisen63MixedBoundary \
-         SectionEightEisen63MixedTrace SectionEightEisen63CResult; do
+         SectionEightEisen63MixedTrace SectionEightEisen63CResult SectionEightEisen63DResult; do
   lean -j2 -s65536 -R companions/gonality -o "$joint63/$m.olean" "companions/gonality/$m.lean"
 done
 python3 -B "$work/compat.py" --joint > "$joint63/JointCompat.lean"
@@ -192,6 +206,7 @@ lean -j2 -s65536 -R "$work" -o "$joint63/Joint.olean" "$work/Joint.lean"
 lean -j2 -s65536 "$work/Endpoints.lean"
 leanchecker -v SectionEightEisen63Modular
 leanchecker -v SectionEightEisen63CResult
+leanchecker -v SectionEightEisen63DResult
 leanchecker -v Joint
 ```
 
@@ -200,8 +215,7 @@ leanchecker -v Joint
 [The mixed product search](../certificates/eighttrace/level63work/mixed.py)
 allows the second index to have gcd 7 with 63. Keep the first index a unit.
 Lean has checked the matrices, orbit data and cuspidality of all 30 forms.
-All 2,910 coefficients are checked. The operator checks for C passed.
-The operator checks for D are in progress.
+All 2,910 coefficients and both operator identities for each form are checked.
 
 | Family | Mask | Generator | Dimension | Minor multiplier | Matrix trace |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -283,13 +297,15 @@ by T₂ through degree 48. Both `expanded` declarations use only the three
 standard axioms. The largest of the two serial kernel checks used about
 13 GiB of resident memory on the original run.
 
-### Exact trace for C
+### Exact traces for C and D
 
 [COperators](../companions/gonality/SectionEightEisen63COperators.lean)
-verifies both operator identities for the thirteen forms through degree 48.
-[CResult](../companions/gonality/SectionEightEisen63CResult.lean) proves
-`Level63C.trace_eq : fullTrace (maskSub _ valid) 2 (by decide) = 33`,
-`modular_analytic` and `modular_fourier`. The module passed an independent
-kernel replay. The joint check proves `trace_test` and `modular` with
-the same statements as for A and B. The job for integration is
-`((63,4648851728191463682,12),2)`.
+and [DOperators](../companions/gonality/SectionEightEisen63DOperators.lean)
+verify the Hecke and inverse diamond identities for all thirty forms
+through degree 48. [CResult](../companions/gonality/SectionEightEisen63CResult.lean)
+and [DResult](../companions/gonality/SectionEightEisen63DResult.lean) apply
+`mixed_trace63` to obtain the exact real traces. In both namespaces
+`strict_trace` also gives vanishing of the imaginary part. The identity
+`Scan.trace_comparison` gives the corresponding equality `trace_eq` for
+`fullTrace`. The declarations `modular_analytic` and `modular_fourier`
+then use the same level-63 criterion as for A and B.
