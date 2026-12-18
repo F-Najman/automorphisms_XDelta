@@ -15,19 +15,38 @@ modularity for every embedding of the algebraic closure of ℚ into ℂ.
 | Tag | Subgroup mask | Order | Genus | Trace | Proof |
 | --- | --- | ---: | ---: | ---: | --- |
 | 26 | `0x2000002` | 2 | 10 | 28 | Basis |
+| 28 | `0x8000002` | 2 | 10 | 22 | Basis |
 | 32 | `0x80000002` | 2 | 17 | 48 | Basis |
+| 34H2 | `0x200000002` | 2 | 21 | ≥ 20 | Inclusion from 34 |
+| 34H4 | `0x200202002` | 4 | 9 | ≥ 20 | Inclusion from 34 |
 | 34 | `0x20228a202` | 8 | 5 | 20 | Basis |
-| 34H2 | `0x200000002` | 2 | 21 | ≥ 20 | Inclusion |
-| 34H4 | `0x200202002` | 4 | 9 | ≥ 20 | Inclusion |
 | 38 | `0x2088000882` | 6 | 10 | 40 | Basis |
 | 40A | `0x8020000802` | 4 | 13 | ≥ 24 | Rank 8 |
+| 40H4 | `0x8080000202` | 4 | 13 | ≥ 24 | Inclusion from 40B |
+| 40B | `0x8280820282` | 8 | 7 | 24 | Basis |
+| 50 | `0x2080000000082` | 4 | 22 | 62 | Basis |
+
+The [reduction](../certificates/eighttrace/three/PrimeThree.lean)
+combines these results with the level-63 and other prime-2 certificates.
+Apply `Three.reduce_residual` to a goal of type `Scan.ResidualTraces`.
+The remaining premise concerns only `Three.outstanding`. The theorem
+`Three.partition` checks the list in Lean. It leaves 21 jobs,
+with 5 at 3, 14 at 5 and 2 at 7. These counts refer to the base
+revision and do not subtract the dependent cases a second time.
 
 ## Proof
 
-At these even levels the second Eisenstein index may have gcd 2 with
-the level. The identity multiplier fixes that index and acts by negation
-modulo 2. Thus the first beta sum vanishes at the problematic cusps.
-The existing `Eisen.Paired.quad_cusp` applies with partner `id`.
+When the second Eisenstein index has gcd 2 with the level, the
+identity multiplier acts by negation modulo 2. Thus the first beta sum
+vanishes at the problematic cusps. The existing `Eisen.Paired.quad_cusp`
+applies with partner `id`.
+
+The [fiber criterion](../companions/gonality/SectionEightThreeCusp.lean)
+also allows a third gcd. Group the terms by second index j. The extra
+term at a nonunit cusp can occur only when the lower-left residue c
+divides j. The first beta sum then involves a multiple of an annihilator
+of c, hence of j. Check vanishing of the weighted beta sums on this
+finite set.
 
 [The general trace proof](../companions/gonality/SectionEightThreeTrace.lean)
 works at any good prime `p`. It checks the Hecke and inverse diamond
@@ -43,7 +62,7 @@ checks a product of series through degree `k-1` by evaluating at
 `R = 2^80` modulo `R^k`. Bounds on the input coefficients, the weights
 and the claimed coefficients force each difference to have absolute
 value less than `R`. Successive division by `R` then recovers every
-coefficient equality. Levels 32 and 40A use this method.
+coefficient equality. The longer computations use this method.
 
 ## Replay
 
@@ -62,7 +81,7 @@ This restores the original theorem
 `cm_inequality_gammaDelta_of_character_bounds` alongside its private
 lemmas. The complete companion build already has this theorem.
 
-With the joint environment and the previous mixed modules available,
+With the joint environment, the mixed modules and `PrimeTwo` available,
 compile from `lean/` as follows.
 
 ```bash
@@ -70,16 +89,24 @@ set -eu
 out=$(mktemp -d)
 export LEAN_PATH="$out:$LEAN_PATH"
 cd companions/gonality
-for part in Packed CM Trace; do
+for part in Packed Fiber Circular CM Trace Cusp Perm; do
   m=SectionEightThree$part
   lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
 done
-for tag in 26 32 34 38 40A; do
-  for part in "Level${tag%A}" "$tag" "${tag}Expansion" "${tag}Result"; do
+for tag in 26 28 32 34 38 40A 40B 50; do
+  case "$tag" in
+    28|40B|44|56A|56B|100) level=Multi${tag%[AB]} ;;
+    *) level=Level${tag%[AB]} ;;
+  esac
+  for part in "$level" "$tag" "${tag}Expansion" "${tag}Result"; do
     m=SectionEightThree$part
-    lean -j1 -s65536 -o "$out/$m.olean" "$m.lean"
+    if test ! -f "$out/$m.olean"; then
+      lean -j1 -s65536 -o "$out/$m.olean" "$m.lean"
+    fi
   done
 done
 cd ../../certificates/eighttrace/three
-lean -j2 -s65536 -o "$out/JointThree.olean" JointThree.lean
+for m in JointThree PrimeThree; do
+  lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
+done
 ```

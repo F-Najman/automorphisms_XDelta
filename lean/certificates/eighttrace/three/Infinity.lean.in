@@ -1,0 +1,8 @@
+private theorem infinityBlock (r : Fin $blocks) :
+    ∀ i (a : ZMod $N), a.val / 5 = r.val →
+    ∑ t, w i t * (beta ((e t).1 * a) * beta ((e t).2 * a)) = 0 := by
+  fin_cases r <;> decide +kernel
+
+theorem atInfinity (i : Fin $d) (a : ZMod $N) :
+    ∑ t, w i t * (beta ((e t).1 * a) * beta ((e t).2 * a)) = 0 :=
+  infinityBlock ⟨a.val / 5, by have := a.val_lt; omega⟩ i a rfl

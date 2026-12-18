@@ -28,18 +28,26 @@ CASES = {
     "32": (32, 0x80000002, 1),
     "50": (50, 0x2080000000082, 7),
     "64": (64, 0x8002800280028002, 49),
+    "28": (28, 0x8000002, 1),
+    "40B": (40, 0x8280820282, 7),
+    "44": (44, 0x80000A00002, 21),
+    "56A": (56, 0x80828282828202, 17),
+    "56B": (56, 0x800A002800A002, 13),
+    "100": (100, 0x80A0280A0280A0280A0280A02, 9),
 }
 
 
-def products(N, orbit, bound):
+EXTRA = {"28": 7, "40B": 5, "44": 11, "56A": 7, "56B": 7, "100": 4}
+
+
+def products(N, orbit, bound, p):
     # For even N we allow second indices of gcd 2. At a cusp
     # of gcd 2 the first beta sum vanishes by oddness.
-    p = 2
 
     def beta(k):
         return N - 2 * (k % N) if k % N else 0
 
-    indices = [i for i in range(1, N) if gcd(i, N) in (1, p)]
+    indices = [i for i in range(1, N) if gcd(i, N) in (1, 2, p)]
     power = PowerSeriesRing(ZZ, "q")
     poly = PolynomialRing(ZZ, "t")
     modulus = poly.gen()**N - 1
@@ -60,7 +68,7 @@ def products(N, orbit, bound):
         return min(i % N, -i % N)
 
     def canonical(i, j):
-        if gcd(i, N) == p:
+        if gcd(i, N) != 1:
             i, j = j, i
         pairs = [(signed(h*i), signed(h*j)) for h in orbit]
         if gcd(j, N) == 1:
@@ -68,8 +76,13 @@ def products(N, orbit, bound):
         return min(pairs)
 
     reps = sorted({canonical(i, j) for i, j in combinations_with_replacement(indices, 2)
-                   if i < (N + 1) // 2 and j < (N + 1) // 2 and (i % p or j % p)})
+                   if i < (N + 1) // 2 and j < (N + 1) // 2 and (gcd(i, N) == 1 or gcd(j, N) == 1)})
     blocks = [[(i*h % N, j*h % N) for h in orbit] for i, j in reps]
+
+    if p != 2:
+        # Simultaneous negation keeps the product unchanged. Orient
+        # nonunit second indices consistently before summing by fibers.
+        blocks = [[(N-i, N-j) if 2*j > N else (i, j) for i, j in block] for block in blocks]
 
     def totals(f):
         return matrix(ZZ, [[sum(col) for col in zip(*(f(i, j) for i, j in block))]
@@ -77,7 +90,12 @@ def products(N, orbit, bound):
 
     def cusp(i, j):
         c = boundary[i] * boundary[j] % modulus
-        return ([beta(k*i) * beta(k*j) for k in range(1, (N + 1) // 2)] +
+        # For each second index j, the weighted sum of the first
+        # beta values must vanish on the annihilator of j.
+        extra = [beta(i*x) if j == v else 0
+                 for v in range(1, N//2) if p != 2 and gcd(v, N) == p
+                 for x in range(N//p, N, N//p)]
+        return (extra + [beta(k*i) * beta(k*j) for k in range(1, (N + 1) // 2)] +
                 [c[k] for k in range(N // 2+1)])
 
     C = totals(cusp)
@@ -102,10 +120,13 @@ def generate(tag):
     H = [i for i in range(N) if mask >> i & 1]
     length = len(H) // 2
     orbit = [pow(g, k, N) for k in range(length)]
+    if tag == "56B":
+        orbit = [1, 13, 15, 27]
     assert {i*sign % N for i in orbit for sign in (-1, 1)} == set(H)
     group = GammaH(N, H)
     B = int((group.index() + 5) // 6)
-    pairs, K, Q, D = products(N, orbit, B)
+    p = EXTRA.get(tag, 2)
+    pairs, K, Q, D = products(N, orbit, B, p)
     J0 = Q.pivots()
     base = Q[:, J0].change_ring(QQ).inverse() * K
     S = Q.change_ring(QQ).rref()
@@ -167,15 +188,33 @@ def generate(tag):
         trace_name, statement = "trace_bound", f"({trace} : ℝ) ≤ {value}"
         conclusion, strict = "h.1", "lt_of_lt_of_le (by norm_num) trace_bound"
     factors = list(ZZ(N).factor())
-    if N in (26, 34, 38, 50):
+    if N in (26, 34, 38, 44, 50):
         cm = (f"uniform_cm valid (by decide) (by decide)\n"
               f"    (Small69.cand_small (fs := {factors}) (Fac69.facB_sound (by decide +kernel))\n"
               "      (by decide) (by decide +kernel)) (by decide +kernel)")
     else:
-        t = {40: 0, 32: 1, 64: 3}[N]
+        t = {32: 1, 64: 3}.get(N, 0)
         cm = (f"individual_cm valid (by decide) (by decide) {factors} {t} {len(H)}\n"
               "    (by decide +kernel) (by decide +kernel)")
-    fields = dict(cm=cm, genus=M.dimension(), traceName=trace_name, statement=statement,
+    if p == 2:
+        level = "Level"
+        second = "fiberCoeff 2"
+        rows = ""
+        grouped = ""
+        cusp = (f"exact Eisen.Paired.quad_cusp (partner := id) Eisen.Paired.three{N}\n"
+                "    ⟨rows, fun _ => rfl, fun t => by simp [Eisen.dilate], fun _ => rfl,\n"
+                "      atInfinity i, atZero i⟩")
+    else:
+        level = "Multi"
+        second = "fiber"
+        rows = f" ∨ (e t).2.val.gcd {N} = {p}"
+        group_file = "Sparse.lean.in" if N in (44, 56, 100) else "Grouped.lean.in"
+        grouped = Template((HERE / group_file).read_text()).substitute(
+            d=d, N=N, p=p, blocks=(N+4)//5)
+        cusp = (f"exact Eisen.fiber_cusp Eisen.fiberLevel{N} rows (grouped i)\n"
+                "    (atInfinity i) (atZero i)")
+    fields = dict(importFiber="\nimport SectionEightThreeFiber" if p != 2 else "",
+                  p=p, level=level, second=second, rows=rows, grouped=grouped, cusp=cusp, cm=cm, genus=M.dimension(), traceName=trace_name, statement=statement,
                   conclusion=conclusion, strict=strict, tag=tag, bound=bound,
                   N=N, mask=hex(mask), d=d, g=g, r=length, s=len(pairs),
                   back=length-1, tr=trace, inv=pow(3, -1, N), pivot=pivot,
@@ -183,12 +222,40 @@ def generate(tag):
                   blocks=(N+4)//5, eb=(3*bound)//4+1, hb=bound//10+1,
                   db=bound//6+1, tables="\n".join(tables)+"\n")
     print(f"{tag}  {hex(mask)}  dim {d}  pairs {len(pairs)}  bound {bound}  pivot {pivot}  trace {trace}")
+    if p != 2 and tag != "56B":
+        level_file = Template((HERE / "MultipleLevel.lean.in").read_text())
+        yield DEST / f"SectionEightThreeMulti{N}.lean", level_file.substitute(fields)
     for source, suffix in [("Data", ""), ("Expansion", "Expansion"), ("Result", "Result")]:
-        if source == "Expansion" and N in (32, 40, 50, 64):
+        if source == "Expansion" and (p != 2 or N in (32, 40, 50, 64)):
             source = "PackedExpansion"
             short = bound // 3 + 1
             fields.update(short=short, aux=qrows(c*Y[:, :short]))
         text = (HERE / f"{source}.lean.in").read_text()
+        if source == "Data" and N in (44, 56, 64, 100):
+            if N == 64:
+                text = "import SectionEightThreeCircular\n" + text
+            else:
+                fields["importFiber"] = "\nimport SectionEightThreeCircular"
+            proof = "CircularTwo.lean.in" if N == 64 else "Circular.lean.in"
+            text = (text[:text.index("private theorem convolution")] +
+                    (HERE / proof).read_text() + "\n" +
+                    text[text.index("#print axioms pivots"):])
+        if tag == "56B" and source == "Data":
+            text = (text[:text.index("theorem generates")] +
+                    (HERE / "Klein.lean.in").read_text() + "\n" +
+                    text[text.index("theorem rows"):])
+        if tag == "56B" and source == "Result":
+            text = ("import SectionEightThreePerm\n" +
+                    text[:text.index("  Eisen.invariant_cycle")] +
+                    "  Eisen.invariant_perms valid e (w i) perm rotates (weights i)\n\n" +
+                    text[text.index("theorem cuspidal"):])
+        if tag == "100" and source == "Data":
+            text = text.replace("theorem weights : ∀ i t,", "theorem weights (i : Fin $d) : ∀ t,")
+            text = text.replace("= w i t := by decide +kernel", "= w i t := by\n  fin_cases i <;> decide +kernel")
+
+            text = (text[:text.index("theorem atInfinity")] +
+                    (HERE / "Infinity.lean.in").read_text() + "\n" +
+                    text[text.index("private theorem polyBound"):])
         template = Template(text)
         yield DEST / f"SectionEightThree{tag}{suffix}.lean", template.substitute(fields)
 

@@ -1,6 +1,6 @@
 import SectionEightThreeTrace
 import SectionEightThreeCM
-import SectionEightThreeLevel$N
+import SectionEightThree${level}$N
 import SectionEightThree${tag}Expansion
 
 /-! # Hecke trace and modularity at level $N for subgroup $mask -/
@@ -28,9 +28,7 @@ theorem invariant (i : Fin $d) : Eisen.Invariant (maskSub _ valid) e (w i) :=
 
 theorem cuspidal (i : Fin $d) : Eisen.quad e (w i) ∈ ModularForm.cuspFormSubmodule _ _ := by
   let : Nontrivial (ZMod $N) := ⟨⟨0, 1, by decide⟩⟩
-  exact Eisen.Paired.quad_cusp (partner := id) Eisen.Paired.three$N
-    ⟨rows, fun _ => rfl, fun t => by simp [Eisen.dilate], fun _ => rfl,
-      atInfinity i, atZero i⟩
+  $cusp
 
 theorem $traceName : $statement := by
   have h := Eisen.span_at_prime (p := 3) (b := $bound) (tr := $tr) valid (by decide) $inv (by decide)

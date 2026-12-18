@@ -1,4 +1,4 @@
-import SectionEightMixedArithmetic
+import SectionEightMixedArithmetic$importFiber
 
 /-! # Mixed Eisenstein family at level $N for subgroup $mask
 
@@ -32,18 +32,18 @@ theorem rotates : ∀ t, e (shift $r 1 t) = dilate e $g t ∨
 theorem weights : ∀ i t, w i (shift $r 1 t) = w i t := by decide +kernel
 
 theorem rows : ∀ t, (e t).1 * (e t).1⁻¹ = 1 ∧ (e t).2 ≠ 0 ∧
-    ((e t).2 * (e t).2⁻¹ = 1 ∨ (e t).2.val.gcd $N = 2) := by decide +kernel
+    ((e t).2 * (e t).2⁻¹ = 1 ∨ (e t).2.val.gcd $N = 2$rows) := by decide +kernel
 
-theorem atInfinity : ∀ i (a : ZMod $N),
+${grouped}theorem atInfinity : ∀ i (a : ZMod $N),
     ∑ t, w i t * (beta ((e t).1 * a) * beta ((e t).2 * a)) = 0 := by
   decide +kernel
 
 private theorem convolution (r : Fin $blocks) : ∀ i (k : ZMod $N), k.val / 5 = r.val →
-    ∑ t, w i t * conv (poly (e t).1) (fiberCoeff 2 (e t).2) k = 0 := by
+    ∑ t, w i t * conv (poly (e t).1) ($second (e t).2) k = 0 := by
   fin_cases r <;> decide +kernel
 
 theorem atZero (i : Fin $d) (k : ZMod $N) :
-    ∑ t, w i t * conv (poly (e t).1) (fiberCoeff 2 (e t).2) k = 0 :=
+    ∑ t, w i t * conv (poly (e t).1) ($second (e t).2) k = 0 :=
   convolution ⟨k.val / 5, by have := k.val_lt; omega⟩ i k rfl
 
 #print axioms pivots

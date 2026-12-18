@@ -1,0 +1,15 @@
+private theorem groupBlock (r : Fin $blocks) : ∀ j x : ZMod $N, j.val / 5 = r.val →
+    j ≠ 0 → x ≠ 0 → j*x = 0 →
+    (j * j⁻¹ = 1 ∨ j.val.gcd $N = 2 ∨ j.val.gcd $N = $p) → ∀ i,
+    ∑ t, (if (e t).2 = j then w i t * beta ((e t).1*x) else 0) = 0 := by
+  fin_cases r <;> decide +kernel
+
+theorem grouped (i : Fin $d) (j x : ZMod $N) (hj : j ≠ 0) (hx : j*x = 0) :
+    ∑ t, (if (e t).2 = j then w i t * beta ((e t).1*x) else 0) = 0 := by
+  by_cases hz : x = 0
+  · simp [hz, beta]
+  by_cases hs : j * j⁻¹ = 1 ∨ j.val.gcd $N = 2 ∨ j.val.gcd $N = $p
+  · exact groupBlock ⟨j.val / 5, by have := j.val_lt; omega⟩ j x rfl hj hz hx hs i
+  apply Finset.sum_eq_zero
+  intro t _
+  exact if_neg (fun h => hs (h ▸ (rows t).2.2))
