@@ -7,8 +7,9 @@ in `ea89f4c`. Public imports, the scan and its counts remain with the integrator
 
 In `Paper60.OggPort.Scan.Three.Level<tag>` the quantity being tested is
 `fullTrace (maskSub _ valid) 3 (by decide)`. The test requires a value
-strictly greater than 16. The [joint file](../certificates/eighttrace/three/JointThree.lean)
-checks each entry in `traceJobs`, proves `TraceTest` and gives `both_modular`.
+strictly greater than 16. Together the [joint file](../certificates/eighttrace/three/JointThree.lean)
+and the [level transfer](../certificates/eighttrace/three/ThreeTransfer.lean)
+check membership in `traceJobs` for each row below, prove `TraceTest` and give `both_modular`.
 This includes modularity of every analytic automorphism and Fourier
 modularity for every embedding of the algebraic closure of ℚ into ℂ.
 
@@ -29,6 +30,7 @@ modularity for every embedding of the algebraic closure of ℚ into ℂ.
 | 56A | `0x80828282828202` | 12 | 11 | 40 | Basis |
 | 56H6 | `0x80800082000202` | 6 | 21 | ≥ 40 | Inclusion from 56A |
 | 64 | `0x8002800280028002` | 8 | 13 | 24 | Basis |
+| 80 | `0x82808202828280820282` | 16 | 15 | ≥ 24 | Transfer from 40B |
 
 The [reduction](../certificates/eighttrace/three/PrimeThree.lean)
 combines these results with the level-63 and other prime-2 certificates.
@@ -84,6 +86,9 @@ on the focused source tree and compile the resulting
 This restores the original theorem
 `cm_inequality_gammaDelta_of_character_bounds` alongside its private
 lemmas. The complete companion build already has this theorem.
+The script also writes a private `ThreeTransfer.lean` with the original
+proof of `fullTrace_of_dvd` from `SectionEightTraceDivisor`. For a focused
+replay, use this copy for the `ThreeTransfer` step below.
 
 With the joint environment, the mixed modules and `PrimeTwo` available,
 compile from `lean/` as follows.
@@ -110,7 +115,7 @@ for tag in 26 28 32 34 38 40A 40B 44 50 56A 64; do
   done
 done
 cd ../../certificates/eighttrace/three
-for m in JointThree PrimeThree; do
+for m in JointThree ThreeTransfer PrimeThree; do
   lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
 done
 ```

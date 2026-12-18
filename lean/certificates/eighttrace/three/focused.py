@@ -21,3 +21,14 @@ prefix, end = base.rsplit("end Paper60.SectionSeven", 1)
 dest = args.out / target
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text(prefix + cm[start:stop] + "\nend Paper60.SectionSeven" + end)
+
+# The focused reduction omits the intermediate proof of level transfer.
+# Replay it verbatim in the private copy of the level-80 module.
+divisor = (ROOT / "companions/gonality/SectionEightTraceDivisor.lean").read_text()
+start = divisor.index("set_option autoImplicit")
+stop = divisor.index("#print axioms fullTrace_of_dvd", start)
+transfer = Path(__file__).with_name("ThreeTransfer.lean").read_text()
+imports, body = transfer.split("\n\n", 1)
+(args.out / "ThreeTransfer.lean").write_text(
+    imports + "\n\n" + divisor[start:stop] + "end Paper60.OggPort.Scan\n\n" + body
+)
