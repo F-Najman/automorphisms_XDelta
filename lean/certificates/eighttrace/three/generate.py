@@ -35,6 +35,7 @@ def products(N, orbit, bound):
     # For even N we allow second indices of gcd 2. At a cusp
     # of gcd 2 the first beta sum vanishes by oddness.
     p = 2
+
     def beta(k):
         return N - 2 * (k % N) if k % N else 0
 
@@ -183,6 +184,10 @@ def generate(tag):
                   db=bound//6+1, tables="\n".join(tables)+"\n")
     print(f"{tag}  {hex(mask)}  dim {d}  pairs {len(pairs)}  bound {bound}  pivot {pivot}  trace {trace}")
     for source, suffix in [("Data", ""), ("Expansion", "Expansion"), ("Result", "Result")]:
+        if source == "Expansion" and N in (32, 40, 50, 64):
+            source = "PackedExpansion"
+            short = bound // 3 + 1
+            fields.update(short=short, aux=qrows(c*Y[:, :short]))
         text = (HERE / f"{source}.lean.in").read_text()
         template = Template(text)
         yield DEST / f"SectionEightThree{tag}{suffix}.lean", template.substitute(fields)

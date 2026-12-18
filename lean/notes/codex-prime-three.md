@@ -15,10 +15,12 @@ modularity for every embedding of the algebraic closure of ℚ into ℂ.
 | Tag | Subgroup mask | Order | Genus | Trace | Proof |
 | --- | --- | ---: | ---: | ---: | --- |
 | 26 | `0x2000002` | 2 | 10 | 28 | Basis |
+| 32 | `0x80000002` | 2 | 17 | 48 | Basis |
 | 34 | `0x20228a202` | 8 | 5 | 20 | Basis |
 | 34H2 | `0x200000002` | 2 | 21 | ≥ 20 | Inclusion |
 | 34H4 | `0x200202002` | 4 | 9 | ≥ 20 | Inclusion |
 | 38 | `0x2088000882` | 6 | 10 | 40 | Basis |
+| 40A | `0x8020000802` | 4 | 13 | ≥ 24 | Rank 8 |
 
 ## Proof
 
@@ -35,6 +37,13 @@ bound, with equality if its dimension equals the genus.
 [The CM estimates](../companions/gonality/SectionEightThreeCM.lean)
 use the uniform character score for levels passing the small-level
 test and a separate mask check at flagged levels.
+
+[The integer evaluation proof](../companions/gonality/SectionEightThreePacked.lean)
+checks a product of series through degree `k-1` by evaluating at
+`R = 2^80` modulo `R^k`. Bounds on the input coefficients, the weights
+and the claimed coefficients force each difference to have absolute
+value less than `R`. Successive division by `R` then recovers every
+coefficient equality. Levels 32 and 40A use this method.
 
 ## Replay
 
@@ -61,11 +70,11 @@ set -eu
 out=$(mktemp -d)
 export LEAN_PATH="$out:$LEAN_PATH"
 cd companions/gonality
-for part in CM Trace; do
+for part in Packed CM Trace; do
   m=SectionEightThree$part
   lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
 done
-for tag in 26 34 38; do
+for tag in 26 32 34 38 40A; do
   for part in "Level${tag%A}" "$tag" "${tag}Expansion" "${tag}Result"; do
     m=SectionEightThree$part
     lean -j1 -s65536 -o "$out/$m.olean" "$m.lean"

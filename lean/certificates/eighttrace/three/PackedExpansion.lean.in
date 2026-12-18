@@ -1,0 +1,61 @@
+import SectionEightThree$tag
+import SectionEightThreePacked
+
+/-! # Packed coefficient and operator checks at level $N, subgroup $mask -/
+
+set_option autoImplicit false
+set_option maxHeartbeats 0
+set_option maxRecDepth 20000
+
+namespace Paper60.OggPort.Scan.Three.Level$tag
+open Mixed Packed
+
+private def radius : ℤ := 2^80
+
+private theorem digits : ∀ (i : ZMod $N) (n : Fin $count), |fourier i n| ≤ 65536 :=
+  by decide +kernel
+
+theorem expanded (i : Fin $d) : ∀ n : Fin $count, jet e (w i) n = q i n := by
+  apply verify (R := radius) (W := 2^30) (Q := 2^50) e (w i) (q i)
+    (fun j => pack radius $count (fourier j)) (by decide) (by decide) (by decide) digits
+    _ _ (by decide) (fun _ => rfl)
+  all_goals revert i; decide +kernel
+
+private def auxTable : Fin $d → List ℤ :=
+  $aux
+
+private def aux (i : Fin $d) (n : ℕ) : ℤ := (auxTable i).getD n 0
+
+private theorem inverseSeries (i : Fin $d) :
+    ∀ n : Fin $short, jet (dilate e $inv) (w i) n = aux i n := by
+  apply verify (k := $short) (R := radius) (B := 65536) (W := 2^30) (Q := 2^50)
+    (dilate e $inv) (w i) (aux i)
+    (fun j => pack radius $short (fourier j)) (by decide) (by decide) (by decide)
+    (fun j n => digits j ⟨n, by omega⟩) _ _ (by decide) (fun _ => rfl)
+  all_goals revert i; decide +kernel
+
+private theorem act : ∀ i (n : Fin $limit),
+    q i (3 * n.val) + (if 3 ∣ n.val then 3 * aux i (n.val / 3) else 0) =
+      ∑ j, A j i * q j n := by decide +kernel
+
+theorem heckeChecked (i : Fin $d) (n : Fin $limit) :
+    q i (3 * n.val) + (if 3 ∣ n.val then 3 * jet (dilate e $inv) (w i) (n.val / 3) else 0) =
+      ∑ j, A j i * q j n := by
+  have h : jet (dilate e $inv) (w i) (n.val / 3) = aux i (n.val / 3) :=
+    inverseSeries i ⟨n.val / 3, by omega⟩
+  rw [h, act]
+
+theorem diamondChecked (i : Fin $d) :
+    ∀ n : Fin $limit, jet (dilate e 3) (w i) n = ∑ j, D j i * q j n := by
+  apply verify (k := $limit) (R := radius) (B := 65536) (W := 2^30) (Q := 2^50)
+    (dilate e 3) (w i)
+    (fun n => ∑ j, D j i * q j n) (fun j => pack radius $limit (fourier j))
+    (by decide) (by decide) (by decide)
+    (fun j n => digits j ⟨n, by omega⟩) _ _ (by decide) (fun _ => rfl)
+  all_goals revert i; decide +kernel
+
+#print axioms expanded
+#print axioms heckeChecked
+#print axioms diamondChecked
+
+end Paper60.OggPort.Scan.Three.Level$tag
