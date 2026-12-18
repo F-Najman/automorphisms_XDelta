@@ -89,7 +89,13 @@ The focused build checked all 128 reports in
 [Endpoints.lean](../certificates/eighttrace/five/Endpoints.lean) against
 the allowed axioms `propext`, `Classical.choice` and `Quot.sound`.
 
-## Next candidates
+## Level 72 in progress
+
+[SectionEightFiveMulti72](../companions/gonality/SectionEightFiveMulti72.lean)
+proves `Eisen.periods72` and `Eisen.fibers72`. These give the common
+period and fiber identities for second indices of gcd 1, 2, 3 or 9.
+Compile this module after `SectionEightThreeCusp`. The two direct
+trace calculations and the resulting inclusions and transfers are in progress.
 
 Sage experiments at level 72 give full rank with the extra gcds 3 and 9.
 For mask `0x820082820082820082` use the powers of 7 modulo sign.
