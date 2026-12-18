@@ -2,9 +2,11 @@ import SectionEightFive36Result
 import SectionEightFive42Result
 import SectionEightFive48AResult
 import SectionEightFive48BResult
+import SectionEightFive72AResult
+import SectionEightFive72BResult
 import PrimeThree
 
-/-! # Prime-5 tests at levels 36, 42 and 48 with their consequences -/
+/-! # Prime-5 tests at levels 36, 42, 48 and 72 with their consequences -/
 
 set_option autoImplicit false
 set_option quotPrecheck false
@@ -64,6 +66,30 @@ theorem both_modular : both 48 (maskSub _ valid) :=
   modular
 
 end Level48B
+
+namespace Level72A
+
+theorem job : ((72,0x820082820082820082,12),5) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_eq.ge
+
+theorem both_modular : both 72 (maskSub _ valid) :=
+  modular
+
+end Level72A
+
+namespace Level72B
+
+theorem job : ((72,0x8000a00028000a0002,8),5) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_eq.ge
+
+theorem both_modular : both 72 (maskSub _ valid) :=
+  modular
+
+end Level72B
 
 namespace Level42H2
 
@@ -156,5 +182,181 @@ theorem both_modular : both 84 (maskSub _ valid) :=
   modular_at_prime (p := 5) valid (by decide) (by rw [genus]; decide) small_cm trace_test
 
 end Level84H8
+
+namespace Level72H4A
+
+theorem valid : validB 72 0x800000002800000002 = true := by decide +kernel
+
+theorem genus : Analytic.genus (gammaDelta 72 (maskSub _ valid)) = 41 := by
+  rw [← Kernel.genusB_eq valid]
+  decide +kernel
+
+theorem trace_bound : (84 : ℝ) ≤ fullTrace (maskSub _ valid) 5 (by decide) := by
+  refine Level72B.trace_eq.ge.trans (fullTrace_antitone (by decide) ?_)
+  rw [Kernel.le_mask_iff]
+  decide +kernel
+
+theorem small_cm :
+    2 * Module.finrank ℂ (cmSubspaceDelta 72 (maskSub _ valid)) + 1 <
+      Analytic.genus (gammaDelta 72 (maskSub _ valid)) :=
+  individual_cm valid (by decide) (by decide) [(2, 3), (3, 2)] 2 4
+    (by decide +kernel) (by decide +kernel)
+
+theorem job : ((72,0x800000002800000002,4),5) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_bound
+
+theorem both_modular : both 72 (maskSub _ valid) :=
+  modular_at_prime (p := 5) valid (by decide) (by rw [genus]; decide) small_cm trace_test
+
+end Level72H4A
+
+namespace Level72H4B
+
+theorem valid : validB 72 0x800020000000080002 = true := by decide +kernel
+
+theorem genus : Analytic.genus (gammaDelta 72 (maskSub _ valid)) = 49 := by
+  rw [← Kernel.genusB_eq valid]
+  decide +kernel
+
+theorem trace_bound : (84 : ℝ) ≤ fullTrace (maskSub _ valid) 5 (by decide) := by
+  refine Level72B.trace_eq.ge.trans (fullTrace_antitone (by decide) ?_)
+  rw [Kernel.le_mask_iff]
+  decide +kernel
+
+theorem small_cm :
+    2 * Module.finrank ℂ (cmSubspaceDelta 72 (maskSub _ valid)) + 1 <
+      Analytic.genus (gammaDelta 72 (maskSub _ valid)) :=
+  individual_cm valid (by decide) (by decide) [(2, 3), (3, 2)] 2 4
+    (by decide +kernel) (by decide +kernel)
+
+theorem job : ((72,0x800020000000080002,4),5) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_bound
+
+theorem both_modular : both 72 (maskSub _ valid) :=
+  modular_at_prime (p := 5) valid (by decide) (by rw [genus]; decide) small_cm trace_test
+
+end Level72H4B
+
+namespace Level72H4C
+
+theorem valid : validB 72 0x800080000000020002 = true := by decide +kernel
+
+theorem genus : Analytic.genus (gammaDelta 72 (maskSub _ valid)) = 49 := by
+  rw [← Kernel.genusB_eq valid]
+  decide +kernel
+
+theorem trace_bound : (52 : ℝ) ≤ fullTrace (maskSub _ valid) 5 (by decide) := by
+  refine Level72A.trace_eq.ge.trans (fullTrace_antitone (by decide) ?_)
+  rw [Kernel.le_mask_iff]
+  decide +kernel
+
+theorem small_cm :
+    2 * Module.finrank ℂ (cmSubspaceDelta 72 (maskSub _ valid)) + 1 <
+      Analytic.genus (gammaDelta 72 (maskSub _ valid)) :=
+  individual_cm valid (by decide) (by decide) [(2, 3), (3, 2)] 2 4
+    (by decide +kernel) (by decide +kernel)
+
+theorem job : ((72,0x800080000000020002,4),5) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_bound
+
+theorem both_modular : both 72 (maskSub _ valid) :=
+  modular_at_prime (p := 5) valid (by decide) (by rw [genus]; decide) small_cm trace_test
+
+end Level72H4C
+
+namespace Level144H16
+
+theorem valid : validB 144 0x8000a00028000a00028000a00028000a0002 = true := by decide +kernel
+
+theorem genus : Analytic.genus (gammaDelta 144 (maskSub _ valid)) = 49 := by
+  rw [← Kernel.genusB_eq valid]
+  decide +kernel
+
+theorem trace_bound : (84 : ℝ) ≤ fullTrace (maskSub _ valid) 5 (by decide) := by
+  have hm : (List.range 144).all (fun i =>
+      decide ((0x8000a00028000a00028000a00028000a0002 : ℕ).testBit i = true →
+        (0x8000a00028000a0002 : ℕ).testBit (i % 72) = true)) = true := by decide +kernel
+  refine Level72B.trace_eq.ge.trans (fullTrace_of_dvd (by decide) ?_ (by decide))
+  rintro _ ⟨u,hu,rfl⟩
+  rw [mem_maskSub, ZMod.unitsMap_val, ZMod.cast_eq_val, ZMod.val_natCast]
+  exact of_decide_eq_true (List.all_eq_true.mp hm _ (List.mem_range.mpr (ZMod.val_lt _)))
+    (mem_maskSub.mp hu)
+
+theorem small_cm :
+    2 * Module.finrank ℂ (cmSubspaceDelta 144 (maskSub _ valid)) + 1 <
+      Analytic.genus (gammaDelta 144 (maskSub _ valid)) :=
+  individual_cm valid (by decide) (by decide) [(2, 4), (3, 2)] 4 16
+    (by decide +kernel) (by decide +kernel)
+
+theorem job : ((144,0x8000a00028000a00028000a00028000a0002,16),5) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_bound
+
+theorem both_modular : both 144 (maskSub _ valid) :=
+  modular_at_prime (p := 5) valid (by decide) (by rw [genus]; decide) small_cm trace_test
+
+end Level144H16
+
+namespace Level144H24
+
+theorem valid : validB 144 0x820082820082820082820082820082820082 = true := by decide +kernel
+
+theorem genus : Analytic.genus (gammaDelta 144 (maskSub _ valid)) = 29 := by
+  rw [← Kernel.genusB_eq valid]
+  decide +kernel
+
+theorem trace_bound : (52 : ℝ) ≤ fullTrace (maskSub _ valid) 5 (by decide) := by
+  have hm : (List.range 144).all (fun i =>
+      decide ((0x820082820082820082820082820082820082 : ℕ).testBit i = true →
+        (0x820082820082820082 : ℕ).testBit (i % 72) = true)) = true := by decide +kernel
+  refine Level72A.trace_eq.ge.trans (fullTrace_of_dvd (by decide) ?_ (by decide))
+  rintro _ ⟨u,hu,rfl⟩
+  rw [mem_maskSub, ZMod.unitsMap_val, ZMod.cast_eq_val, ZMod.val_natCast]
+  exact of_decide_eq_true (List.all_eq_true.mp hm _ (List.mem_range.mpr (ZMod.val_lt _)))
+    (mem_maskSub.mp hu)
+
+theorem small_cm :
+    2 * Module.finrank ℂ (cmSubspaceDelta 144 (maskSub _ valid)) + 1 <
+      Analytic.genus (gammaDelta 144 (maskSub _ valid)) :=
+  individual_cm valid (by decide) (by decide) [(2, 4), (3, 2)] 4 24
+    (by decide +kernel) (by decide +kernel)
+
+theorem job : ((144,0x820082820082820082820082820082820082,24),5) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_bound
+
+theorem both_modular : both 144 (maskSub _ valid) :=
+  modular_at_prime (p := 5) valid (by decide) (by rw [genus]; decide) small_cm trace_test
+
+end Level144H24
+
+/-- The scan has no further trace tests at level 72. -/
+theorem level72 {m s p : ℕ} (h : ((72,m,s),p) ∈ traceJobs) :
+    ∃ hv : validB 72 m = true, TraceTest h hv ∧ both 72 (maskSub _ hv) := by
+  have cases72 : (traceJobs.filter fun j => j.1.1 == 72) =
+      [((72,0x800000002800000002,4),5), ((72,0x800020000000080002,4),5),
+       ((72,0x800080000000020002,4),5), ((72,0x820082820082820082,12),5),
+       ((72,0x8000a00028000a0002,8),5)] := by decide +kernel
+  have hj : ((72,m,s),p) ∈ traceJobs.filter (fun j => j.1.1 == 72) :=
+    List.mem_filter.mpr ⟨h, rfl⟩
+  rw [cases72] at hj
+  simp only [List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hj
+  rcases hj with ⟨⟨_,rfl,rfl⟩,rfl⟩ | ⟨⟨_,rfl,rfl⟩,rfl⟩ | ⟨⟨_,rfl,rfl⟩,rfl⟩ |
+    ⟨⟨_,rfl,rfl⟩,rfl⟩ | ⟨⟨_,rfl,rfl⟩,rfl⟩
+  · exact ⟨Level72H4A.valid, Level72H4A.trace_test, Level72H4A.both_modular⟩
+  · exact ⟨Level72H4B.valid, Level72H4B.trace_test, Level72H4B.both_modular⟩
+  · exact ⟨Level72H4C.valid, Level72H4C.trace_test, Level72H4C.both_modular⟩
+  · exact ⟨Level72A.valid, Level72A.trace_test, Level72A.both_modular⟩
+  · exact ⟨Level72B.valid, Level72B.trace_test, Level72B.both_modular⟩
+
+#print axioms level72
 
 end Paper60.OggPort.Scan.Five

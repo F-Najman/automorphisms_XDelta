@@ -1,8 +1,8 @@
 # Prime 5 in the Section 8 Hecke tests
 
 Branch `codex/paper60-five` starts at [the prime-3 reduction](codex-prime-three.md)
-in `fe837a4`. Work here concerns the residual tests at 5, starting with
-levels 36, 42 and 48. The public scan and its imports stay with the integrator.
+in `fe837a4`. Work here concerns the residual tests at 5, covering
+levels 36, 42, 48 and 72. The public scan and its imports stay with the integrator.
 
 For each selected subgroup the goal is
 `(36 : ℝ) < fullTrace (maskSub _ valid) 5 (by decide)`.
@@ -29,7 +29,7 @@ The two series lemmas passed Lean 4.37.0-rc1 and kernel replay.
 ## Results
 
 In `Paper60.OggPort.Scan.Five.Level<tag>` the direct certificates prove
-`trace_eq`. The other three prove `trace_bound`. For all seven,
+`trace_eq`. Eight dependent cases use `trace_bound`. For all 14,
 [JointFive.lean](../certificates/eighttrace/five/JointFive.lean) checks
 membership in `traceJobs`, proves `TraceTest` and supplies `both_modular`.
 
@@ -41,13 +41,25 @@ membership in `traceJobs`, proves `TraceTest` and supplies `both_modular`.
 | 48A | `0x800080020002` | 4 | 19 | 84 | Basis |
 | 48B | `0x820000000082` | 4 | 19 | 84 | Basis |
 | 48H2 | `0x800000000002` | 2 | 37 | ≥ 84 | Inclusion from 48A |
+| 72A | `0x820082820082820082` | 12 | 13 | 52 | Basis |
+| 72B | `0x8000a00028000a0002` | 8 | 21 | 84 | Basis |
+| 72H4A | `0x800000002800000002` | 4 | 41 | ≥ 84 | Inclusion from 72B |
+| 72H4B | `0x800020000000080002` | 4 | 49 | ≥ 84 | Inclusion from 72B |
+| 72H4C | `0x800080000000020002` | 4 | 49 | ≥ 52 | Inclusion from 72A |
 | 84H8 | `0x8008000800a0020002002` | 8 | 31 | ≥ 48 | Transfer from 42 |
+| 144H16 | `0x8000a00028000a00028000a00028000a0002` | 16 | 49 | ≥ 84 | Transfer from 72B |
+| 144H24 | `0x820082820082820082820082820082820082` | 24 | 29 | ≥ 52 | Transfer from 72A |
+
+`Five.level72` takes just membership of a level-72 entry in `traceJobs`.
+It verifies the complete list of five entries and supplies mask validity,
+the trace test and both modularity conclusions. At level 144 the two
+transfers leave the independent trace and the separate norm difference open.
 
 [PrimeFive.lean](../certificates/eighttrace/five/PrimeFive.lean) gives
 `Five.reduce_residual` for the `Scan.ResidualTraces` premise. The remaining
 hypothesis concerns `Five.outstanding`. The partition theorem checks that
-four independent tests have been removed from `Three.outstanding`, leaving
-ten at 5 and two at 7. The dependent cases do not change this count.
+six independent tests have been removed from `Three.outstanding`, leaving
+eight at 5 and two at 7. The dependent cases do not change this count.
 
 ## Proof and replay
 
@@ -58,8 +70,17 @@ at level 48. The [row criterion](../companions/gonality/SectionEightThreeCusp.le
 `Eisen.fiber_cusp_of_rows` takes the fiber identity separately for each
 row. The original `fiber_cusp` follows by specialization.
 
+The level-72 calculations share [the period and fiber identities](../companions/gonality/SectionEightFiveMulti72.lean)
+for gcds 1, 2, 3 and 9. In [72A](../companions/gonality/SectionEightFive72AResult.lean)
+the powers of 7 generate the subgroup modulo sign. The Sturm bound
+is 48 and the proof uses coefficients through degree 240. In
+[72B](../companions/gonality/SectionEightFive72BResult.lean) the quotient
+by sign is a Klein four group. The classes 1, 17, 19, 35 act on each
+block by involutions, checked with `Eisen.invariant_perms`. The bound is
+72 and the proof goes through degree 360.
+
 Run `sage -python -B certificates/eighttrace/three/generate.py --check`
-from `lean/` to reproduce all 13 prime-3 and four prime-5 certificates.
+from `lean/` to reproduce all 13 prime-3 and six prime-5 certificates.
 Sage also compares the characteristic polynomials with modular symbols.
 Lean checks the numerical data with `decide +kernel`.
 
@@ -72,9 +93,10 @@ set -eu
 out=$(mktemp -d)
 export LEAN_PATH="$out:$LEAN_PATH"
 cd companions/gonality
-for part in Series Multi36 Multi42 Multi48 \
+for part in Series Multi36 Multi42 Multi48 Multi72 \
     36 36Expansion 36Result 42 42Expansion 42Result \
-    48A 48AExpansion 48AResult 48B 48BExpansion 48BResult; do
+    48A 48AExpansion 48AResult 48B 48BExpansion 48BResult \
+    72A 72AExpansion 72AResult 72B 72BExpansion 72BResult; do
   m=SectionEightFive$part
   lean -j1 -s65536 -o "$out/$m.olean" "$m.lean"
 done
@@ -85,21 +107,8 @@ done
 lean -j2 -s65536 Endpoints.lean
 ```
 
-The focused build checked all 128 reports in
+On this host the largest single step was the order-eight basis check,
+about 20 minutes. Its separate expansion check used about 27 GiB at peak.
+The focused build checked all 212 reports in
 [Endpoints.lean](../certificates/eighttrace/five/Endpoints.lean) against
 the allowed axioms `propext`, `Classical.choice` and `Quot.sound`.
-
-## Level 72 in progress
-
-[SectionEightFiveMulti72](../companions/gonality/SectionEightFiveMulti72.lean)
-proves `Eisen.periods72` and `Eisen.fibers72`. These give the common
-period and fiber identities for second indices of gcd 1, 2, 3 or 9.
-Compile this module after `SectionEightThreeCusp`.
-
-[Level72A.trace_eq and Level72A.modular](../companions/gonality/SectionEightFive72AResult.lean)
-give trace 52 and both modularity conclusions at mask `0x820082820082820082`.
-The 13 forms use powers of 7 modulo sign and coefficients through degree 240.
-Replay with `sage -python -B certificates/eighttrace/three/generate.py --check 72A`
-from `lean/` and compile the `SectionEightFive` modules with suffixes
-`Multi72`, `72A`, `72AExpansion` and `72AResult` in that order.
-The second subgroup, inclusions, transfers and combined reduction are in progress.

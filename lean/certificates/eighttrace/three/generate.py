@@ -46,12 +46,13 @@ FIVE = {
     "48A": (48, 0x800080020002, 17),
     "48B": (48, 0x820000000082, 7),
     "72A": (72, 0x820082820082820082, 7),
+    "72B": (72, 0x8000A00028000A0002, 17),
 }
 FIVE_EXTRA = {"36": (4,), "42": (3, 7), "48A": (3,), "48B": (3,),
-              "72A": (3, 9)}
+              "72A": (3, 9), "72B": (3, 9)}
 
 # Representatives modulo sign, ordered so that multiplication acts by XOR.
-KLEIN = {"56B": [1, 13, 15, 27]}
+KLEIN = {"56B": [1, 13, 15, 27], "72B": [1, 17, 19, 35]}
 
 
 def products(N, orbit, bound, extra_gcds, prime):
