@@ -9,8 +9,8 @@ set_option autoImplicit false
 set_option maxHeartbeats 0
 set_option maxRecDepth 10000
 
-namespace Paper60.OggPort.Scan.Three.Level$tag
-open Mixed
+namespace Paper60.OggPort.Scan.$family.Level$tag
+open Mixed${extraOpen}
 
 $tables
 theorem degree_bound : ∀ i, degrees i ≤ $top := by decide +kernel
@@ -51,4 +51,4 @@ theorem atZero (i : Fin $d) (k : ZMod $N) :
 #print axioms atInfinity
 #print axioms atZero
 
-end Paper60.OggPort.Scan.Three.Level$tag
+end Paper60.OggPort.Scan.$family.Level$tag

@@ -1,4 +1,4 @@
-"""Build the numerical certificates for the even levels at 3.
+"""Build the numerical certificates for the even levels at 3 and 5.
 
 Run with Sage's Python. Use --check for a read-only comparison. The
 matrices act on columns. Compare characteristic polynomials with modular
@@ -40,25 +40,29 @@ CASES = {
 EXTRA = {"28": 7, "40B": 5, "44": 11, "56A": 7, "56B": 7, "100": 4}
 
 
-def products(N, orbit, bound, p):
+FIVE = {"36": (36, 0x800000002, 1)}
+FIVE_EXTRA = {"36": (4,)}
+
+
+def products(N, orbit, bound, extra_gcds, prime):
     # For even N we allow second indices of gcd 2. At a cusp
     # of gcd 2 the first beta sum vanishes by oddness.
 
     def beta(k):
         return N - 2 * (k % N) if k % N else 0
 
-    indices = [i for i in range(1, N) if gcd(i, N) in (1, 2, p)]
+    indices = [i for i in range(1, N) if gcd(i, N) in (1, 2, *extra_gcds)]
     power = PowerSeriesRing(ZZ, "q")
     poly = PolynomialRing(ZZ, "t")
     modulus = poly.gen()**N - 1
     series, boundary = {}, {}
     for i in indices:
         coeff = [beta(i)]
-        for n in range(1, 3 * bound + 1):
+        for n in range(1, prime * bound + 1):
             coeff.append(2 * N * sum(int(d % N == i) - int(-d % N == i) for d in divisors(n)))
         series[i] = power(coeff)
         # Push the beta coefficients forward under multiplication by i.
-        # This also makes sense for the indices of gcd p.
+        # This also makes sense for the extra gcd classes.
         b = [0] * N
         for r in range(N):
             b[i*r % N] += beta(r)
@@ -79,7 +83,7 @@ def products(N, orbit, bound, p):
                    if i < (N + 1) // 2 and j < (N + 1) // 2 and (gcd(i, N) == 1 or gcd(j, N) == 1)})
     blocks = [[(i*h % N, j*h % N) for h in orbit] for i, j in reps]
 
-    if p != 2:
+    if extra_gcds:
         # Simultaneous negation keeps the product unchanged. Orient
         # nonunit second indices consistently before summing by fibers.
         blocks = [[(N-i, N-j) if 2*j > N else (i, j) for i, j in block] for block in blocks]
@@ -93,30 +97,31 @@ def products(N, orbit, bound, p):
         # For each second index j, the weighted sum of the first
         # beta values must vanish on the annihilator of j.
         extra = [beta(i*x) if j == v else 0
-                 for v in range(1, N//2) if p != 2 and gcd(v, N) == p
-                 for x in range(N//p, N, N//p)]
+                 for v in range(1, N//2) if gcd(v, N) in extra_gcds
+                 for x in range(N//gcd(v, N), N, N//gcd(v, N))]
         return (extra + [beta(k*i) * beta(k*j) for k in range(1, (N + 1) // 2)] +
                 [c[k] for k in range(N // 2+1)])
 
     C = totals(cusp)
 
     def product(i, j, a=1):
-        return (series[a*i % N] * series[a*j % N]).padded_list(3 * bound + 1)
+        return (series[a*i % N] * series[a*j % N]).padded_list(prime * bound + 1)
 
     Q = totals(product)
-    Y = totals(lambda i, j: product(i, j, pow(3, -1, N)))
+    Y = totals(lambda i, j: product(i, j, pow(prime, -1, N)))
     rows = C.augment(Q).pivot_rows()
     K = C[rows, :].left_kernel().basis_matrix()
     return [pair for k in rows for pair in blocks[k]], K, K * Q[rows, :], Y[rows, :]
 
 
-def hecke(S, Y, B):
-    return matrix(QQ, [[row[3*n] + (3*Y[i, n//3] if n % 3 == 0 else 0)
+def hecke(S, Y, B, prime):
+    return matrix(QQ, [[row[prime*n] + (prime*Y[i, n//prime] if n % prime == 0 else 0)
                         for n in range(B + 1)] for i, row in enumerate(S.rows())])
 
 
-def generate(tag):
-    N, mask, g = CASES[tag]
+def generate(tag, prime=3):
+    family = {3: "Three", 5: "Five"}[prime]
+    N, mask, g = (CASES if prime == 3 else FIVE)[tag]
     H = [i for i in range(N) if mask >> i & 1]
     length = len(H) // 2
     orbit = [pow(g, k, N) for k in range(length)]
@@ -125,8 +130,9 @@ def generate(tag):
     assert {i*sign % N for i in orbit for sign in (-1, 1)} == set(H)
     group = GammaH(N, H)
     B = int((group.index() + 5) // 6)
-    p = EXTRA.get(tag, 2)
-    pairs, K, Q, D = products(N, orbit, B, p)
+    extra_gcds = FIVE_EXTRA[tag] if prime == 5 else ((EXTRA[tag],) if tag in EXTRA else ())
+    classes = " ∨ ".join(f"j.val.gcd {N} = {x}" for x in extra_gcds)
+    pairs, K, Q, D = products(N, orbit, B, extra_gcds, prime)
     J0 = Q.pivots()
     base = Q[:, J0].change_ring(QQ).inverse() * K
     S = Q.change_ring(QQ).rref()
@@ -136,7 +142,7 @@ def generate(tag):
         J = S.pivots()
         assert max(J) <= B
         Y = S[:, J0] * base * D
-        T = hecke(S, Y, B)
+        T = hecke(S, Y, B, prime)
         err = (Y - Y[:, J]*S).augment(T - T[:, J]*S[:, :B+1])
         if err.is_zero():
             break
@@ -148,7 +154,7 @@ def generate(tag):
     J = S.pivots()
     inv = S[:, J].inverse()
     Y = weights * D
-    T = hecke(S, Y, B)
+    T = hecke(S, Y, B, prime)
     diamond = Y[:, J] * inv
     t = T[:, J] * inv
     assert Y == diamond*S and T == t*S[:, :B+1]
@@ -163,12 +169,12 @@ def generate(tag):
     assert S.denominator() == A.denominator() == D.denominator() == W.denominator() == 1
     assert W * (c*S[:, J]).transpose() == pivot * matrix.identity(ZZ, d)
     M = ModularSymbols(group, 2, sign=1).cuspidal_subspace()
-    U, V = M.hecke_matrix(3), M.diamond_bracket_matrix(3)
+    U, V = M.hecke_matrix(prime), M.diamond_bracket_matrix(prime)
     assert d == M.dimension() or tag == "40A"
     assert A.charpoly().divides(U.charpoly())
     assert (D*A*A).charpoly().divides((V.inverse()*U*U).charpoly())
     trace = (D*A*A).trace()
-    assert trace > 16
+    assert trace > (prime + 1)**2
     rows = [[c*w for w in row for _ in range(length)] for row in weights]
     tables = [
         f"def e : Fin {len(pairs)} → Pair {N} :=\n  {vec(pairs)}",
@@ -179,7 +185,7 @@ def generate(tag):
     ]
     for name, value in [("A", A), ("D", D), ("W", W)]:
         tables.append(f"def {name} : Matrix (Fin {d}) (Fin {d}) ℤ :=\n  {mat(value)}")
-    value = "fullTrace (maskSub _ valid) 3 (by decide)"
+    value = f"fullTrace (maskSub _ valid) {prime} (by decide)"
     if d == M.dimension():
         trace_name, statement = "trace_eq", f"{value} = {trace}"
         conclusion = "h.2 (by rw [Eisen.dimension, genus])"
@@ -193,10 +199,10 @@ def generate(tag):
               f"    (Small69.cand_small (fs := {factors}) (Fac69.facB_sound (by decide +kernel))\n"
               "      (by decide) (by decide +kernel)) (by decide +kernel)")
     else:
-        t = {32: 1, 64: 3}.get(N, 0)
+        t = {32: 1, 36: 1, 64: 3}.get(N, 0)
         cm = (f"individual_cm valid (by decide) (by decide) {factors} {t} {len(H)}\n"
               "    (by decide +kernel) (by decide +kernel)")
-    if p == 2:
+    if not extra_gcds:
         level = "Level"
         second = "fiberCoeff 2"
         rows = ""
@@ -207,31 +213,51 @@ def generate(tag):
     else:
         level = "Multi"
         second = "fiber"
-        rows = f" ∨ (e t).2.val.gcd {N} = {p}"
-        group_file = "Sparse.lean.in" if N in (44, 56, 100) else "Grouped.lean.in"
+        rows = " ∨ " + classes.replace("j.val", "(e t).2.val")
+        group_file = "Sparse.lean.in" if prime == 5 or N in (44, 56, 100) else "Grouped.lean.in"
         grouped = Template((HERE / group_file).read_text()).substitute(
-            d=d, N=N, p=p, blocks=(N+4)//5)
+            d=d, N=N, classes=classes, blocks=(N+4)//5)
         cusp = (f"exact Eisen.fiber_cusp Eisen.fiberLevel{N} rows (grouped i)\n"
                 "    (atInfinity i) (atZero i)")
-    fields = dict(importFiber="\nimport SectionEightThreeFiber" if p != 2 else "",
-                  p=p, level=level, second=second, rows=rows, grouped=grouped, cusp=cusp, cm=cm, genus=M.dimension(), traceName=trace_name, statement=statement,
+        if len(extra_gcds) > 1:
+            cusp = (f"exact Eisen.fiber_cusp_of_rows Eisen.periods{N}\n"
+                    f"    (fun t => ⟨(rows t).1, (rows t).2.1, Eisen.fibers{N} _ (rows t).2.2⟩)\n"
+                    "    (grouped i) (atInfinity i) (atZero i)")
+    prime_fact = "local instance : Fact (Nat.Prime 5) := ⟨by decide⟩\n\n" if prime == 5 else ""
+    fields = dict(primeFact=prime_fact, prime=prime, family=family, extraOpen=" Three" if prime == 5 else "",
+                  importFiber="\nimport SectionEightThreeFiber" if extra_gcds else "",
+                  p=" or ".join(map(str, extra_gcds)), classes=classes, level=level, second=second, rows=rows, grouped=grouped, cusp=cusp, cm=cm, genus=M.dimension(), traceName=trace_name, statement=statement,
                   conclusion=conclusion, strict=strict, tag=tag, bound=bound,
                   N=N, mask=hex(mask), d=d, g=g, r=length, s=len(pairs),
-                  back=length-1, tr=trace, inv=pow(3, -1, N), pivot=pivot,
-                  limit=bound+1, count=3*bound+1, top=3*bound,
-                  blocks=(N+4)//5, eb=(3*bound)//4+1, hb=bound//10+1,
+                  back=length-1, tr=trace, inv=pow(prime, -1, N), pivot=pivot,
+                  limit=bound+1, count=prime*bound+1, top=prime*bound,
+                  blocks=(N+4)//5, eb=(prime*bound)//4+1, hb=bound//10+1,
                   db=bound//6+1, tables="\n".join(tables)+"\n")
     print(f"{tag}  {hex(mask)}  dim {d}  pairs {len(pairs)}  bound {bound}  pivot {pivot}  trace {trace}")
-    if p != 2 and tag != "56B":
-        level_file = Template((HERE / "MultipleLevel.lean.in").read_text())
-        yield DEST / f"SectionEightThreeMulti{N}.lean", level_file.substitute(fields)
+    if extra_gcds and tag != "56B":
+        source = (HERE / "MultipleLevel.lean.in").read_text()
+        if len(extra_gcds) > 1:
+            source = (source[:source.index("theorem fiberLevel")] +
+                      (HERE.parent / "five/SeveralLevel.lean.in").read_text())
+        level_file = Template(source)
+        yield DEST / f"SectionEight{family}Multi{N}.lean", level_file.substitute(fields)
     for source, suffix in [("Data", ""), ("Expansion", "Expansion"), ("Result", "Result")]:
-        if source == "Expansion" and (p != 2 or N in (32, 40, 50, 64)):
+        if source == "Expansion" and (extra_gcds or N in (32, 40, 50, 64)):
             source = "PackedExpansion"
-            short = bound // 3 + 1
+            short = bound // prime + 1
             fields.update(short=short, aux=qrows(c*Y[:, :short]))
+            fields["seriesModule"] = "FiveSeries" if prime == 5 else "ThreePacked"
+            fields["digitProof"] = "Five.digits (by decide)" if prime == 5 else "by decide +kernel"
+            for key in ("count", "short", "limit"):
+                k = fields[key]
+                if prime == 5:
+                    fields[key + "Series"] = f"(series radius {k-1})"
+                    fields[key + "Proof"] = f"(series_eq radius {k-1})"
+                else:
+                    fields[key + "Series"] = f"(fun j => pack radius {k} (fourier j))"
+                    fields[key + "Proof"] = "(fun _ => rfl)"
         text = (HERE / f"{source}.lean.in").read_text()
-        if source == "Data" and N in (44, 56, 64, 100):
+        if source == "Data" and (prime == 5 or N in (44, 56, 64, 100)):
             if N == 64:
                 text = "import SectionEightThreeCircular\n" + text
             else:
@@ -260,16 +286,16 @@ def generate(tag):
                     (HERE / "Infinity.lean.in").read_text() + "\n" +
                     text[text.index("private theorem polyBound"):])
         template = Template(text)
-        yield DEST / f"SectionEightThree{tag}{suffix}.lean", template.substitute(fields)
+        yield DEST / f"SectionEight{family}{tag}{suffix}.lean", template.substitute(fields)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("tag", nargs="?", choices=CASES)
+    parser.add_argument("tag", nargs="?", choices=[*CASES, *FIVE])
     args = parser.parse_args()
-    for tag in [args.tag] if args.tag else CASES:
-        for path, text in generate(tag):
+    for tag in [args.tag] if args.tag else [*CASES, *FIVE]:
+        for path, text in generate(tag, 5 if tag in FIVE else 3):
             if args.check:
                 if path.read_text() != text:
                     raise ValueError(f"{path.name} differs from regenerated file")

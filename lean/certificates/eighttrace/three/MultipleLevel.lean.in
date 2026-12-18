@@ -17,7 +17,7 @@ private theorem periods (r : Fin $blocks) :
 
 private theorem fibers (r : Fin $blocks) :
     ∀ j : ZMod $N, j.val / 5 = r.val →
-      (j * j⁻¹ = 1 ∨ j.val.gcd $N = 2 ∨ j.val.gcd $N = $p) → ∀ k,
+      (j * j⁻¹ = 1 ∨ j.val.gcd $N = 2 ∨ $classes) → ∀ k,
       Three.fiber j k = ∑ r : ZMod $N, if r*j = k then UnitRow.offset r - $N else 0 := by
   fin_cases r <;> decide +kernel
 

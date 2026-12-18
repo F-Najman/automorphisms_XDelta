@@ -28,9 +28,13 @@ structure FiberLevel (N p : ℕ) [NeZero N] : Prop where
 
 variable {N s p : ℕ} [NeZero N] {e : Fin s → Pair N} {w : Fin s → ℤ}
 
-theorem fiber_cusp [Nontrivial (ZMod N)] (data : FiberLevel N p)
+/-- The extra second indices may come from several gcd classes. -/
+theorem fiber_cusp_of_rows [Nontrivial (ZMod N)]
+    (per : ∀ c : ZMod N, c * c⁻¹ ≠ 1 → ∃ (d : ℤ) (k : ZMod N), c*k = 0 ∧
+      ∀ x : ZMod N, (∑ y, beta (x+y*c)) = d * beta (x*k))
     (rows : ∀ t, (e t).1 * (e t).1⁻¹ = 1 ∧ (e t).2 ≠ 0 ∧
-      ((e t).2 * (e t).2⁻¹ = 1 ∨ (e t).2.val.gcd N = 2 ∨ (e t).2.val.gcd N = p))
+      ∀ k, Three.fiber (e t).2 k =
+        ∑ r : ZMod N, if r*(e t).2 = k then offset r - N else 0)
     (grouped : ∀ j x : ZMod N, j ≠ 0 → j*x = 0 →
       ∑ t, (if (e t).2 = j then w t * beta ((e t).1*x) else 0) = 0)
     (atInfinity : ∀ a : ZMod N, ∑ t, w t * (beta ((e t).1 * a) * beta ((e t).2 * a)) = 0)
@@ -46,7 +50,7 @@ theorem fiber_cusp [Nontrivial (ZMod N)] (data : FiberLevel N p)
   by_cases hc : ¬ IsUnit (γ 1 0 : ZMod N)
   · let c := (γ 1 0 : ZMod N)
     let a := (γ 0 0 : ZMod N)
-    obtain ⟨d,k,hck,hk⟩ := data.per c (fun h => hc (IsUnit.of_mul_eq_one _ h))
+    obtain ⟨d,k,hck,hk⟩ := per c (fun h => hc (IsUnit.of_mul_eq_one _ h))
     let r := (N : ℂ)⁻¹ * d
     let b (i : ZMod N) := (N : ℂ)⁻¹ * (betaSum i a c : ℂ)
     let err (j : ZMod N) := constantTermAt γ (series j) - b j
@@ -99,7 +103,7 @@ theorem fiber_cusp [Nontrivial (ZMod N)] (data : FiberLevel N p)
         (w t : ℂ) * (constantTermAt γ (series (e t).1) * constantTermAt γ (series (e t).2)) =
         a ^ 2 * ∑ k, ((w t * f t k : ℤ) : ℂ) * ZMod.stdAddChar (k * x) := by
       rw [constant_unit _ (hu t) _ hc,
-        MixedCusp.constant_of_fiber _ (rows t).2.1 _ (data.fiber _ (rows t).2.2) _ hc]
+        MixedCusp.constant_of_fiber _ (rows t).2.1 _ (rows t).2.2 _ hc]
       change _ * (a * eval x _ * (a * eval x _)) = _
       rw [mul_mul_mul_comm a _ a, ← eval_conv, eval]
       simp only [f, Int.cast_mul, Finset.mul_sum]
@@ -112,6 +116,19 @@ theorem fiber_cusp [Nontrivial (ZMod N)] (data : FiberLevel N p)
       rw [← Int.cast_sum, show ∑ t, w t * f t k = 0 from atZero k, Int.cast_zero]
     simp only [← Finset.sum_mul, hz, zero_mul, Finset.sum_const_zero, mul_zero]
 
+theorem fiber_cusp [Nontrivial (ZMod N)] (data : FiberLevel N p)
+    (rows : ∀ t, (e t).1 * (e t).1⁻¹ = 1 ∧ (e t).2 ≠ 0 ∧
+      ((e t).2 * (e t).2⁻¹ = 1 ∨ (e t).2.val.gcd N = 2 ∨ (e t).2.val.gcd N = p))
+    (grouped : ∀ j x : ZMod N, j ≠ 0 → j*x = 0 →
+      ∑ t, (if (e t).2 = j then w t * beta ((e t).1*x) else 0) = 0)
+    (atInfinity : ∀ a : ZMod N, ∑ t, w t * (beta ((e t).1 * a) * beta ((e t).2 * a)) = 0)
+    (atZero : ∀ k : ZMod N, ∑ t, w t * conv (poly (e t).1) (Three.fiber (e t).2) k = 0) :
+    quad e w ∈ cuspFormSubmodule _ _ :=
+  fiber_cusp_of_rows data.per
+    (fun t => ⟨(rows t).1, (rows t).2.1, data.fiber _ (rows t).2.2⟩)
+    grouped atInfinity atZero
+
+#print axioms fiber_cusp_of_rows
 #print axioms fiber_cusp
 
 end
