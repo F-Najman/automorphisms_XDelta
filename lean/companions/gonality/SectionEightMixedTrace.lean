@@ -3,7 +3,7 @@ import SectionEightMixedCM
 import SectionEightEisenExact
 import SectionEightEisenCycle
 
-/-! # Exact traces at 2 from a basis of paired Eisenstein products -/
+/-! # Trace bounds and exact traces at 2 from mixed Eisenstein products -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency.types false
@@ -16,14 +16,12 @@ open CongruenceSubgroup Eta
 
 /-- Identify the operator matrices through the Sturm bound. The selected
 Fourier coefficients prove independence and the genus proves spanning. -/
-theorem paired_trace {N m d s b p : ℕ} [NeZero N] [Nontrivial (ZMod N)]
-    {u : ZMod N} {partner : Fin s → Fin s} {pivot : ℤ} {tr : ℝ}
+theorem span_trace {N m d s b : ℕ} [NeZero N]
+    {pivot : ℤ} {tr : ℝ}
     (hv : validB N m = true) (hp2 : ¬ 2 ∣ N) (inv : ZMod N) (hinv : 2 * inv = 1)
-    (level : Paired.Level N p u)
     (hb : psiB N * (Nat.totient N / sizeB N m) ≤ 6 * b)
     (e : Fin s → Pair N) (w : Fin d → Fin s → ℤ)
-    (hrank : Module.finrank ℂ (Space (maskSub m hv)) = d)
-    (bc : ∀ i, Paired.Boundary p u partner e (w i))
+    (cusp_mem : ∀ i, quad e (w i) ∈ ModularForm.cuspFormSubmodule _ _)
     (hi : ∀ i, Invariant (maskSub m hv) e (w i))
     (q : Fin d → ℕ → ℤ) (hq : ∀ i (n : Fin (2*b+1)), jet e (w i) n = q i n)
     (degrees : Fin d → ℕ) (hdeg : ∀ i, degrees i ≤ 2*b)
@@ -35,10 +33,10 @@ theorem paired_trace {N m d s b p : ℕ} [NeZero N] [Nontrivial (ZMod N)]
         ∑ j, A j i * q j n)
     (hD : ∀ i (n : Fin (b+1)), jet (dilate e 2) (w i) n = ∑ j, D j i * q j n)
     (htrace : (((D * A * A).trace : ℤ) : ℝ) = tr) :
-    fullTrace (maskSub m hv) 2 hp2 = tr := by
+    tr ≤ fullTrace (maskSub m hv) 2 hp2 ∧
+    (Module.finrank ℂ (Space (maskSub m hv)) = d → fullTrace (maskSub m hv) 2 hp2 = tr) := by
   rw [trace_comparison]
   let G := maskSub m hv
-  have cusp_mem (i : Fin d) := Paired.quad_cusp level (bc i)
   let F (i : Fin d) : Space G := Eisen.form (cusp_mem i) (hi i)
   have he (i : Fin d) (n : ℕ) (hn : n ≤ 2*b) : coeff G n (F i) = (q i n : ℂ) :=
     (Eisen.coeff_form (cusp_mem i) (hi i) n).trans (congrArg Int.cast (hq i ⟨n, by omega⟩))
@@ -55,10 +53,7 @@ theorem paired_trace {N m d s b p : ℕ} [NeZero N] [Nontrivial (ZMod N)]
     apply u.isUnit.mul_right_inj.mp
     rw [Units.mul_inv, hu]
     exact hinv.symm
-  have hd : Fintype.card (Fin d) = Module.finrank ℂ (Space G) := by
-    rw [hrank, Fintype.card_fin]
-  refine (matrix_trace_exact hcop F hli hd D A ?_ ?_).trans htrace
-  · intro i
+  have act (i : Fin d) : hecke G 2 (F i) = ∑ j, (A j i : ℂ) • F j := by
     apply eq_of_coeff hbound
     intro n hn
     rw [coeff_hecke Nat.prime_two hcop, he i _ (by omega)]
@@ -69,7 +64,7 @@ theorem paired_trace {N m d s b p : ℕ} [NeZero N] [Nontrivial (ZMod N)]
     rw [hd, map_sum]
     simp only [map_smul, smul_eq_mul, he _ n (by omega)]
     exact_mod_cast hA i ⟨n, by omega⟩
-  · intro i
+  have dia (i : Fin d) : diamond G u⁻¹ (F i) = ∑ j, (D j i : ℂ) • F j := by
     apply eq_of_coeff hbound
     intro n hn
     have hd : coeff G n (diamond G u⁻¹ (F i)) = (jet (dilate e 2) (w i) n : ℂ) := by
@@ -78,7 +73,11 @@ theorem paired_trace {N m d s b p : ℕ} [NeZero N] [Nontrivial (ZMod N)]
     rw [hd, map_sum]
     simp only [map_smul, smul_eq_mul, he _ n (by omega)]
     exact_mod_cast hD i ⟨n, by omega⟩
+  refine ⟨htrace ▸ matrix_trace_bound hcop F hli D A act dia, fun hrank => ?_⟩
+  have hd : Fintype.card (Fin d) = Module.finrank ℂ (Space G) := by
+    rw [hrank, Fintype.card_fin]
+  exact (matrix_trace_exact hcop F hli hd D A act dia).trans htrace
 
-#print axioms paired_trace
+#print axioms span_trace
 
 end Paper60.OggPort.Scan.Eisen

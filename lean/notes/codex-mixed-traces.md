@@ -4,7 +4,7 @@ This work continues the [level 63 proofs](codex-63-results.md) on
 `codex/paper60-mixed-traces`, based on `075cf20`. The joint imports,
 global lists and published counts remain with the integrator.
 
-## First checked cases
+## Verified traces
 
 In `Paper60.OggPort.Scan.Mixed.Level<tag>`, the theorem `trace_eq`
 computes `fullTrace (maskSub _ valid) 2 (by decide)`. Each `modular`
@@ -13,9 +13,25 @@ embedding of the algebraic closure of ℚ into ℂ.
 
 | Tag | Mask | Subgroup order | Genus | Trace |
 | --- | --- | ---: | ---: | ---: |
+| 33 | `0x100800402` | 4 | 11 | 29 |
 | 35A | `0x428402142` | 8 | 7 | 21 |
 | 35B | `0x4a5090a52` | 12 | 5 | 17 |
+| 39A | `0x4482004122` | 8 | 9 | 27 |
 | 39B | `0x4822c34412` | 12 | 5 | 13 |
+
+The [joint checks](../certificates/eighttrace/mixed/JointMixed.lean)
+include `TraceTest` and `both` for the four direct subgroups at 35 and 39
+and the four subgroups below. Each row has its own CM estimate.
+The trace lower bounds follow by `fullTrace_antitone`.
+
+| Tag | Mask | Genus | Source | Lower bound |
+| --- | --- | ---: | --- | ---: |
+| 35H6 | `0x401090802` | 9 | 35B | 17 |
+| 35H4 | `0x420000042` | 13 | 35A | 21 |
+| 39H6 | `0x4000c30002` | 9 | 39B | 13 |
+| 39H4 | `0x4002004002` | 17 | 39A | 27 |
+
+## Construction
 
 [The generator](../certificates/eighttrace/mixed/generate.py) computes
 a basis using paired products with the second index possibly noninvertible.
@@ -48,16 +64,23 @@ set -eu
 out=$(mktemp -d)
 export LEAN_PATH="$out:$LEAN_PATH"
 cd companions/gonality
-for part in Arithmetic Constants Cusp Levels CM Trace; do
+for part in Arithmetic Constants Cusp Levels Balanced 57Level CM Trace; do
   m=SectionEightMixed$part
   lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
 done
-for tag in 35A 35B 39B; do
+for tag in 33 35A 35B 39A 39B; do
   for suffix in '' Expansion Result; do
     m=SectionEightMixed$tag$suffix
     lean -j1 -s65536 -o "$out/$m.olean" "$m.lean"
   done
 done
+cd ../../certificates/eighttrace/mixed
+lean -j2 -s65536 -o "$out/JointMixed.olean" JointMixed.lean
 ```
+
+For the focused build, `python3 -B certificates/eighttrace/mixed/focused.py OUT`
+from `lean/` writes the job-list excerpt including `fullTrace_antitone` to
+a private source directory. Compile it there as `SectionEightEisenReduction`.
+The normal joint build uses the full module.
 
 All reported axioms are among `propext`, `Classical.choice` and `Quot.sound`.

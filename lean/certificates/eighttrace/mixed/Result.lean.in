@@ -1,7 +1,7 @@
 import SectionEightMixedTrace
-import SectionEightMixed${tag}Expansion
+${extra}import SectionEightMixed${tag}Expansion
 
-/-! # Exact trace and modularity at level $N for subgroup $mask -/
+/-! # Hecke trace and modularity at level $N for subgroup $mask -/
 
 set_option autoImplicit false
 set_option quotPrecheck false
@@ -15,7 +15,7 @@ open AlgebraicCurve ModularCurve
 
 theorem valid : validB $N $mask = true := by decide +kernel
 
-theorem genus : Analytic.genus (gammaDelta $N (maskSub _ valid)) = $d := by
+theorem genus : Analytic.genus (gammaDelta $N (maskSub _ valid)) = $genus := by
   rw [← Kernel.genusB_eq valid]
   decide +kernel
 
@@ -23,16 +23,16 @@ theorem invariant (i : Fin $d) : Eisen.Invariant (maskSub _ valid) e (w i) :=
   Eisen.invariant_cycle (r := $r) valid e (w i) $g (shift $r 1) (shift $r $back)
     generates cycle rotates (weights i)
 
-theorem boundary (i : Fin $d) :
-    Eisen.Paired.Boundary $p $u (shift $r $half) e (w i) :=
-  ⟨rows, involution, paired, pairedWeights i, atInfinity i, atZero i⟩
-
-theorem trace_eq : fullTrace (maskSub _ valid) 2 (by decide) = $tr := by
+theorem cuspidal (i : Fin $d) : Eisen.quad e (w i) ∈ ModularForm.cuspFormSubmodule _ _ := by
   let : Nontrivial (ZMod $N) := ⟨⟨0, 1, by decide⟩⟩
-  exact Eisen.paired_trace (b := $bound) valid (by decide) $inv (by decide)
-    Eisen.Paired.level$N (by decide +kernel) e w (by rw [Eisen.dimension, genus])
-    boundary invariant q expanded degrees degree_bound W A D (by decide : ($pivot : ℤ) ≠ 0)
-    pivots heckeChecked diamondChecked (by rw [traceChecked]; norm_num)
+  $cusp
+
+theorem $traceName : $statement := by
+  have h := Eisen.span_trace (b := $bound) (tr := $tr) valid (by decide) $inv (by decide)
+    (by decide +kernel) e w cuspidal invariant q expanded degrees degree_bound W A D
+    (by decide : ($pivot : ℤ) ≠ 0) pivots heckeChecked diamondChecked
+    (by rw [traceChecked]; norm_num)
+  exact $conclusion
 
 theorem small_cm :
     2 * Module.finrank ℂ (cmSubspaceDelta $N (maskSub _ valid)) + 1 <
@@ -45,13 +45,13 @@ theorem modular :
       (a : xHFunctionFieldBar $N (maskSub _ valid) ≃ₐ[AlgebraicClosure ℚ]
         xHFunctionFieldBar $N (maskSub _ valid)), IsFourierModular $N (maskSub _ valid) ι a :=
   modular_of_trace valid (by decide) (by rw [genus]; decide) small_cm
-    (by rw [trace_eq]; norm_num)
+    ($strict)
 
 #print axioms valid
 #print axioms genus
 #print axioms invariant
-#print axioms boundary
-#print axioms trace_eq
+#print axioms cuspidal
+#print axioms $traceName
 #print axioms small_cm
 #print axioms modular
 

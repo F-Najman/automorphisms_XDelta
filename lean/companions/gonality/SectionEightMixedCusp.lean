@@ -96,7 +96,17 @@ private theorem cancellation (data : Level N p u) (h : Boundary p u partner e w)
   rw [← Finset.sum_sub_distrib]
   simpa only [err, mul_sub] using hz
 
-theorem quad_cusp [Nontrivial (ZMod N)] (data : Level N p u) (h : Boundary p u partner e w) :
+/-- The nonunit cusps only require cancellation in the weighted sum. -/
+theorem cusp_of_cancel [Nontrivial (ZMod N)] (data : Level N p u)
+    (rows : ∀ t, (e t).1 * (e t).1⁻¹ = 1 ∧ (e t).2 ≠ 0 ∧
+    ((e t).2 * (e t).2⁻¹ = 1 ∨ (e t).2.val.gcd N = p))
+    (atInfinity : ∀ a : ZMod N, ∑ t, w t * (beta ((e t).1 * a) * beta ((e t).2 * a)) = 0)
+    (atZero : ∀ k : ZMod N,
+    ∑ t, w t * conv (poly (e t).1) (Mixed.fiberCoeff p (e t).2) k = 0)
+    (cancel : ∀ γ : SL(2, ℤ), ¬ IsUnit (γ 1 0 : ZMod N) →
+    ∑ t, (w t : ℂ) * (constantTermAt γ (series (e t).1) * constantTermAt γ (series (e t).2)) =
+    ∑ t, (w t : ℂ) * (((N : ℂ)⁻¹ * betaSum (e t).1 (γ 0 0) (γ 1 0)) *
+      ((N : ℂ)⁻¹ * betaSum (e t).2 (γ 0 0) (γ 1 0)))) :
     quad e w ∈ cuspFormSubmodule _ _ := by
   have per := data.per
   rw [mem_cuspFormSubmodule_iff_constantTermAt_eq_zero]
@@ -105,9 +115,9 @@ theorem quad_cusp [Nontrivial (ZMod N)] (data : Level N p u) (h : Boundary p u p
       constantTermAt γ (series i) * constantTermAt γ (series j) :=
     constantTermAt_mul γ _ _
   simp only [quad, map_sum, map_smul, smul_eq_mul, hm]
-  have hu (t : Fin s) : IsUnit (e t).1 := IsUnit.of_mul_eq_one _ (h.rows t).1
+  have hu (t : Fin s) : IsUnit (e t).1 := IsUnit.of_mul_eq_one _ (rows t).1
   by_cases hc : ¬ IsUnit (γ 1 0 : ZMod N)
-  · rw [cancellation data h γ hc]
+  · rw [cancel γ hc]
     obtain ⟨d,k,hk⟩ := per _ hc
     let a := (γ 0 0 : ZMod N)
     let r := (N : ℂ)⁻¹ * d
@@ -122,7 +132,7 @@ theorem quad_cusp [Nontrivial (ZMod N)] (data : Level N p u) (h : Boundary p u p
       simp only [Int.cast_mul]
       ring
     refine (Finset.sum_congr rfl (fun t _ => he t)).trans ?_
-    rw [← Finset.mul_sum, ← Int.cast_sum, h.atInfinity, Int.cast_zero, mul_zero]
+    rw [← Finset.mul_sum, ← Int.cast_sum, atInfinity, Int.cast_zero, mul_zero]
   · replace hc := not_not.mp hc
     let x := -(γ 1 0 : ZMod N)⁻¹
     let a := -(N : ℂ)⁻¹
@@ -131,7 +141,7 @@ theorem quad_cusp [Nontrivial (ZMod N)] (data : Level N p u) (h : Boundary p u p
         (w t : ℂ) * (constantTermAt γ (series (e t).1) * constantTermAt γ (series (e t).2)) =
         a ^ 2 * ∑ k, ((w t * f t k : ℤ) : ℂ) * ZMod.stdAddChar (k * x) := by
       rw [constant_unit _ (hu t) _ hc,
-        MixedCusp.constant_of_fiber _ (h.rows t).2.1 _ (data.fiber _ (h.rows t).2.2) _ hc]
+        MixedCusp.constant_of_fiber _ (rows t).2.1 _ (data.fiber _ (rows t).2.2) _ hc]
       change _ * (a * eval x _ * (a * eval x _)) = _
       rw [mul_mul_mul_comm a _ a, ← eval_conv, eval]
       simp only [f, Int.cast_mul, Finset.mul_sum]
@@ -141,9 +151,14 @@ theorem quad_cusp [Nontrivial (ZMod N)] (data : Level N p u) (h : Boundary p u p
     simp_rw [he]
     rw [← Finset.mul_sum, Finset.sum_comm]
     have hz (k : ZMod N) : ∑ t, ((w t * f t k : ℤ) : ℂ) = 0 := by
-      rw [← Int.cast_sum, show ∑ t, w t * f t k = 0 from h.atZero k, Int.cast_zero]
+      rw [← Int.cast_sum, show ∑ t, w t * f t k = 0 from atZero k, Int.cast_zero]
     simp only [← Finset.sum_mul, hz, zero_mul, Finset.sum_const_zero, mul_zero]
 
+theorem quad_cusp [Nontrivial (ZMod N)] (data : Level N p u) (h : Boundary p u partner e w) :
+    quad e w ∈ cuspFormSubmodule _ _ := by
+  exact cusp_of_cancel data h.rows h.atInfinity h.atZero (cancellation data h)
+
+#print axioms cusp_of_cancel
 #print axioms quad_cusp
 
 end

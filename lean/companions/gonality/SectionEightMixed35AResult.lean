@@ -1,7 +1,7 @@
 import SectionEightMixedTrace
 import SectionEightMixed35AExpansion
 
-/-! # Exact trace and modularity at level 35 for subgroup 0x428402142 -/
+/-! # Hecke trace and modularity at level 35 for subgroup 0x428402142 -/
 
 set_option autoImplicit false
 set_option quotPrecheck false
@@ -23,16 +23,17 @@ theorem invariant (i : Fin 7) : Eisen.Invariant (maskSub _ valid) e (w i) :=
   Eisen.invariant_cycle (r := 4) valid e (w i) 8 (shift 4 1) (shift 4 3)
     generates cycle rotates (weights i)
 
-theorem boundary (i : Fin 7) :
-    Eisen.Paired.Boundary 5 29 (shift 4 2) e (w i) :=
-  ⟨rows, involution, paired, pairedWeights i, atInfinity i, atZero i⟩
+theorem cuspidal (i : Fin 7) : Eisen.quad e (w i) ∈ ModularForm.cuspFormSubmodule _ _ := by
+  let : Nontrivial (ZMod 35) := ⟨⟨0, 1, by decide⟩⟩
+  exact Eisen.Paired.quad_cusp (partner := shift 4 2) Eisen.Paired.level35
+    ⟨rows, involution, paired, pairedWeights i, atInfinity i, atZero i⟩
 
 theorem trace_eq : fullTrace (maskSub _ valid) 2 (by decide) = 21 := by
-  let : Nontrivial (ZMod 35) := ⟨⟨0, 1, by decide⟩⟩
-  exact Eisen.paired_trace (b := 24) valid (by decide) 18 (by decide)
-    Eisen.Paired.level35 (by decide +kernel) e w (by rw [Eisen.dimension, genus])
-    boundary invariant q expanded degrees degree_bound W A D (by decide : (4900 : ℤ) ≠ 0)
-    pivots heckeChecked diamondChecked (by rw [traceChecked]; norm_num)
+  have h := Eisen.span_trace (b := 24) (tr := 21) valid (by decide) 18 (by decide)
+    (by decide +kernel) e w cuspidal invariant q expanded degrees degree_bound W A D
+    (by decide : (4900 : ℤ) ≠ 0) pivots heckeChecked diamondChecked
+    (by rw [traceChecked]; norm_num)
+  exact h.2 (by rw [Eisen.dimension, genus])
 
 theorem small_cm :
     2 * Module.finrank ℂ (cmSubspaceDelta 35 (maskSub _ valid)) + 1 <
@@ -50,7 +51,7 @@ theorem modular :
 #print axioms valid
 #print axioms genus
 #print axioms invariant
-#print axioms boundary
+#print axioms cuspidal
 #print axioms trace_eq
 #print axioms small_cm
 #print axioms modular

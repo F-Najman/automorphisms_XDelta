@@ -28,6 +28,8 @@ CASES = {
     "39A": (39, 13, 0x4482004122, 5),
     "39B": (39, 13, 0x4822C34412, 4),
     "45": (45, 5, 0x1020140A0102, 8),
+    "57A": (57, 3, 0x106402084100982, 11),
+    "57B": (57, 3, 0x1A60A0132014196, 4),
 }
 
 
@@ -37,7 +39,8 @@ def products(N, p, g, length, bound):
 
     orbit = [pow(g, k, N) for k in range(length)]
     half = length // 2
-    assert (orbit[half] + 1) % p == 0 and (orbit[half] - 1) % (N // p) == 0
+    if length % 2 == 0:
+        assert (orbit[half] + 1) % p == 0 and (orbit[half] - 1) % (N // p) == 0
     indices = [i for i in range(1, N) if gcd(i, N) in (1, p)]
     power = PowerSeriesRing(ZZ, "q")
     poly = PolynomialRing(ZZ, "t")
@@ -68,6 +71,12 @@ def products(N, p, g, length, bound):
 
     reps = sorted({canonical(i, j) for i, j in combinations_with_replacement(indices, 2)
                    if i < (N + 1) // 2 and j < (N + 1) // 2 and (i % p or j % p)})
+    if length % 2:
+        # At 57 the order-nine signed orbit has no half-turn. Align
+        # nonunit second indices and choose the first index to be 1 mod 3.
+        assert N == 57 and p == 3 and length == 9
+        reps = sorted([(i, j) for i, j in reps if j % p] +
+                      [(i, p) for i in indices if i % p == 1])
     blocks = [[(i*h % N, j*h % N) for h in orbit] for i, j in reps]
 
     def totals(f):
@@ -76,13 +85,17 @@ def products(N, p, g, length, bound):
 
     def cusp(i, j):
         c = boundary[i] * boundary[j] % modulus
-        return ([beta(k*i) * beta(k*j) for k in range(1, (N + 1) // 2)] +
+        extra = [int(j % p == 0)] if length % 2 else []
+        return (extra + [beta(k*i) * beta(k*j) for k in range(1, (N + 1) // 2)] +
                 [c[k] for k in range((N + 1) // 2)])
 
     # For gcd(c,N) = p a mixed term has a cotangent contribution.
     # The second index is fixed by the half turn and the first changes sign mod p.
     for block in blocks:
         if block[0][1] % p == 0:
+            if length % 2:
+                assert all(i % p == 1 for i, j in block)
+                continue
             for (i, j), (u, v) in zip(block[:half], block[half:]):
                 assert (u + i) % p == 0 and j == v
     C = totals(cusp)
@@ -95,7 +108,6 @@ def products(N, p, g, length, bound):
     rows = C.augment(Q).pivot_rows()
     K = C[rows, :].left_kernel().basis_matrix()
     return [pair for k in rows for pair in blocks[k]], K, K * Q[rows, :], Y[rows, :]
-
 
 
 def generate(tag):
@@ -126,8 +138,13 @@ def generate(tag):
 
     M = ModularSymbols(group, 2, sign=1).cuspidal_subspace()
     U, V = M.hecke_matrix(2), M.diamond_bracket_matrix(2)
-    assert M.dimension() == d and A.charpoly() == U.charpoly()
-    assert (D*A*A).charpoly() == (V.inverse()*U*U).charpoly()
+    if N == 57:
+        assert M.dimension() == d + 1
+        assert A.charpoly().divides(U.charpoly())
+        assert (D*A*A).charpoly().divides((V.inverse()*U*U).charpoly())
+    else:
+        assert M.dimension() == d and A.charpoly() == U.charpoly()
+        assert (D*A*A).charpoly() == (V.inverse()*U*U).charpoly()
 
     trace = (D*A*A).trace()
     assert trace > 9
@@ -147,14 +164,38 @@ def generate(tag):
         factors = list(ZZ(N).factor())
         cm = (f"cm_checked valid (by decide) (by decide) {factors} {len(H)}"
               "\n    (by decide +kernel) (by decide +kernel)")
-    fields = dict(tag=tag, bound=bound, cm=cm, N=N, p=p, mask=hex(mask), d=d, g=g, r=length, s=len(pairs),
+    extra = "import SectionEightMixed57Level\n" if N == 57 else ""
+    if tag == "57B":
+        extra += "import SectionEightMixedBalanced\n"
+        cusp = ("exact Eisen.Paired.balanced_cusp Eisen.Paired.level57 rows aligned (balanced i)"
+                "\n    (atInfinity i) (atZero i)")
+    else:
+        cusp = (f"exact Eisen.Paired.quad_cusp (partner := shift {length} {length//2}) "
+                f"Eisen.Paired.level{N}\n"
+                "    ⟨rows, involution, paired, pairedWeights i, atInfinity i, atZero i⟩")
+    value = "fullTrace (maskSub _ valid) 2 (by decide)"
+    if N == 57:
+        trace_name, statement = "trace_bound", f"({trace} : ℝ) ≤ {value}"
+        conclusion, strict = "h.1", "lt_of_lt_of_le (by norm_num) trace_bound"
+    else:
+        trace_name, statement = "trace_eq", f"{value} = {trace}"
+        conclusion, strict = "h.2 (by rw [Eisen.dimension, genus])", "by rw [trace_eq]; norm_num"
+    fields = dict(family="family" if N == 57 else "basis",
+                  extra=extra, cusp=cusp, genus=M.dimension(), traceName=trace_name,
+                  statement=statement, conclusion=conclusion, strict=strict,
+                  tag=tag, bound=bound, cm=cm, N=N, p=p, mask=hex(mask),
+                  d=d, g=g, r=length, s=len(pairs),
                   u=pow(g, length//2, N), half=length//2, back=length-1, tr=trace,
                   inv=pow(2, -1, N), pivot=pivot, limit=bound+1, count=2*bound+1,
                   top=2*bound, blocks=(N+4)//5, eb=bound//2+1, hb=bound//10+1,
                   db=bound//6+1, tables="\n".join(tables)+"\n")
     print(f"{tag}  {hex(mask)}  dim {d}  pairs {len(pairs)}  bound {bound}  pivot {pivot}  trace {trace}")
     for source, suffix in [("Data", ""), ("Expansion", "Expansion"), ("Result", "Result")]:
-        template = Template((HERE / f"{source}.lean.in").read_text())
+        text = (HERE / f"{source}.lean.in").read_text()
+        if tag == "57B" and source == "Data":
+            text = (text[:text.index("theorem involution")] +
+                    (HERE / "Balanced.lean.in").read_text() + "\n" + text[text.index("theorem atInfinity"):])
+        template = Template(text)
         yield DEST / f"SectionEightMixed{tag}{suffix}.lean", template.substitute(fields)
 
 
@@ -169,4 +210,5 @@ if __name__ == "__main__":
                 if path.read_text() != text:
                     raise ValueError(f"{path.name} differs from regenerated file")
             else:
-                path.write_text(text)
+                if not path.exists() or path.read_text() != text:
+                    path.write_text(text)
