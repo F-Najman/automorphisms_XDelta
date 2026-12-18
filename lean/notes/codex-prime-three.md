@@ -29,16 +29,22 @@ modularity for every embedding of the algebraic closure of ℚ into ℂ.
 | 50 | `0x2080000000082` | 4 | 22 | 62 | Basis |
 | 56A | `0x80828282828202` | 12 | 11 | 40 | Basis |
 | 56H6 | `0x80800082000202` | 6 | 21 | ≥ 40 | Inclusion from 56A |
+| 56B | `0x800a002800a002` | 8 | 13 | 40 | Basis |
 | 64 | `0x8002800280028002` | 8 | 13 | 24 | Basis |
 | 80 | `0x82808202828280820282` | 16 | 15 | ≥ 24 | Transfer from 40B |
+| 100 | `0x80a0280a0280a0280a0280a02` | 20 | 13 | 28 | Basis |
 
 The [reduction](../certificates/eighttrace/three/PrimeThree.lean)
 combines these results with the level-63 and other prime-2 certificates.
+`Three.prime_three` proves both conclusions for every prime-3 entry of
+`residualJobs`. These 13 independent cases account for 18 rows of the
+[work list](../certificates/eightpairs/open-jobs.csv) after four
+subgroup inclusions and one level transfer.
+
 Apply `Three.reduce_residual` to a goal of type `Scan.ResidualTraces`.
-The remaining premise concerns only `Three.outstanding`. The theorem
-`Three.partition` checks the list in Lean. It leaves 18 jobs,
-with 2 at 3, 14 at 5 and 2 at 7. These counts refer to the base
-revision and do not subtract the dependent cases a second time.
+The remaining premise concerns only `Three.outstanding`. The theorems
+`Three.partition` and `Three.remaining_primes` check that 16 independent
+jobs remain on this branch, 14 at 5 and two at 7.
 
 ## Proof
 
@@ -70,10 +76,21 @@ and the claimed coefficients force each difference to have absolute
 value less than `R`. Successive division by `R` then recovers every
 coefficient equality. The longer computations use this method.
 
+[The cyclic convolution proof](../companions/gonality/SectionEightThreeCircular.lean)
+uses the modulus `R^N - 1` at the zero cusp to encode addition modulo
+the level. For 56B the subgroup modulo sign is a Klein four group.
+[The permutation lemma](../companions/gonality/SectionEightThreePerm.lean)
+proves invariance by reindexing with the involution for each element.
+
 ## Replay
 
-From `lean/` run `sage -python -B certificates/eighttrace/three/generate.py --check 34`
-and similarly for the other direct tags.
+[Endpoints.lean](../certificates/eighttrace/three/Endpoints.lean) checks the
+theorem statements and prints the definition of `Scan.both`. The axiom
+check from `verify.sh`, applied to this file, returned 376 reports using
+only `propext`, `Classical.choice` and `Quot.sound`. This was a focused
+build. The public scan still needs integration.
+
+From `lean/` run `sage -python -B certificates/eighttrace/three/generate.py --check`.
 The [generator](../certificates/eighttrace/three/generate.py) compares
 characteristic polynomials with modular symbols. Lean verifies the
 certificates independently using `decide +kernel`.
@@ -90,6 +107,10 @@ The script also writes a private `ThreeTransfer.lean` with the original
 proof of `fullTrace_of_dvd` from `SectionEightTraceDivisor`. For a focused
 replay, use this copy for the `ThreeTransfer` step below.
 
+Allow enough memory for the level-100 proofs. On this host the
+expansion used about 32 GiB at peak and took 12 minutes. The preceding
+data file took about 35 minutes. Replay these sequentially.
+
 With the joint environment, the mixed modules and `PrimeTwo` available,
 compile from `lean/` as follows.
 
@@ -102,7 +123,7 @@ for part in Packed Fiber Circular CM Trace Cusp Perm; do
   m=SectionEightThree$part
   lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
 done
-for tag in 26 28 32 34 38 40A 40B 44 50 56A 64; do
+for tag in 26 28 32 34 38 40A 40B 44 50 56A 56B 64 100; do
   case "$tag" in
     28|40B|44|56A|56B|100) level=Multi${tag%[AB]} ;;
     *) level=Level${tag%[AB]} ;;
@@ -118,4 +139,5 @@ cd ../../certificates/eighttrace/three
 for m in JointThree ThreeTransfer PrimeThree; do
   lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
 done
+lean -j2 -s65536 Endpoints.lean
 ```

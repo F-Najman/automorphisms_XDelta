@@ -1,7 +1,7 @@
-import JointThree
+import ThreeTransfer
 import PrimeTwo
 
-/-! # Section 8 residual trace tests after the first even levels at 3 -/
+/-! # Section 8 residual trace tests after the tests at 2 and 3 -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 12800000
@@ -22,15 +22,17 @@ def provedAtThree : List Job :=
    ((44,0x80000a00002,4),3),
    ((50,0x2080000000082,4),3),
    ((56,0x80828282828202,12),3),
-   ((64,0x8002800280028002,8),3)]
+   ((56,0x800a002800a002,8),3),
+   ((64,0x8002800280028002,8),3),
+   ((100,0x80a0280a0280a0280a0280a02,20),3)]
 
 def outstanding : List Job :=
   residualJobs.filter fun j => decide (j.2 ≠ 2 ∧ j ∉ provedAtThree)
 
 theorem partition :
     provedAtThree.Nodup ∧ (provedAtThree.all fun j => decide (j ∈ residualJobs)) = true ∧
-    outstanding.Nodup ∧ outstanding.length = 18 ∧
-    ([3,5,7].map fun p => (outstanding.filter fun j => j.2 == p).length) = [2,14,2] := by
+    outstanding.Nodup ∧ outstanding.length = 16 ∧
+    ([3,5,7].map fun p => (outstanding.filter fun j => j.2 == p).length) = [0,14,2] := by
   decide +kernel
 
 private def Checked : Job → Prop
@@ -39,7 +41,7 @@ private def Checked : Job → Prop
 
 private theorem checked {j : Job} (hj : j ∈ provedAtThree) : Checked j := by
   simp only [provedAtThree, List.mem_cons, List.not_mem_nil, or_false] at hj
-  rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact fun _ _ => ⟨Level26.trace_test, Level26.both_modular⟩
   · exact fun _ _ => ⟨Level28.trace_test, Level28.both_modular⟩
   · exact fun _ _ => ⟨Level32.trace_test, Level32.both_modular⟩
@@ -50,12 +52,27 @@ private theorem checked {j : Job} (hj : j ∈ provedAtThree) : Checked j := by
   · exact fun _ _ => ⟨Level44.trace_test, Level44.both_modular⟩
   · exact fun _ _ => ⟨Level50.trace_test, Level50.both_modular⟩
   · exact fun _ _ => ⟨Level56A.trace_test, Level56A.both_modular⟩
+  · exact fun _ _ => ⟨Level56B.trace_test, Level56B.both_modular⟩
   · exact fun _ _ => ⟨Level64.trace_test, Level64.both_modular⟩
+  · exact fun _ _ => ⟨Level100.trace_test, Level100.both_modular⟩
 
 theorem solved {n m s : ℕ} [NeZero n] (h : ((n,m,s),3) ∈ traceJobs)
     (hj : ((n,m,s),3) ∈ provedAtThree) (hv : validB n m = true) :
     TraceTest h hv ∧ both n (maskSub _ hv) :=
   checked hj h hv
+
+/-- All independent prime-3 tests in this reduction give both modularity conclusions. -/
+theorem prime_three {n m s : ℕ} [NeZero n] (h : ((n,m,s),3) ∈ traceJobs)
+    (hj : ((n,m,s),3) ∈ residualJobs) (hv : validB n m = true) :
+    TraceTest h hv ∧ both n (maskSub _ hv) := by
+  have hall : ((residualJobs.filter fun j => j.2 == 3).all
+      fun j => decide (j ∈ provedAtThree)) = true := by decide +kernel
+  refine solved h ?_ hv
+  exact of_decide_eq_true (List.all_eq_true.mp hall _ (List.mem_filter.mpr ⟨hj, rfl⟩))
+
+theorem remaining_primes {j : Job} (hj : j ∈ outstanding) : j.2 = 5 ∨ j.2 = 7 := by
+  have hall : (outstanding.all fun x => decide (x.2 = 5 ∨ x.2 = 7)) = true := by decide +kernel
+  exact of_decide_eq_true (List.all_eq_true.mp hall _ hj)
 
 /-- Apply directly to the residual trace premise of the Section 8 reduction. -/
 theorem reduce_residual
@@ -70,6 +87,8 @@ theorem reduce_residual
 
 #print axioms partition
 #print axioms solved
+#print axioms prime_three
+#print axioms remaining_primes
 #print axioms reduce_residual
 
 end Paper60.OggPort.Scan.Three

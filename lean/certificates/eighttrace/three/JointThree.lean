@@ -8,7 +8,9 @@ import SectionEightThree40BResult
 import SectionEightThree44Result
 import SectionEightThree50Result
 import SectionEightThree56AResult
+import SectionEightThree56BResult
 import SectionEightThree64Result
+import SectionEightThree100Result
 import SectionEightEisenReduction
 
 /-! # Prime-3 trace tests and modularity, including smaller subgroups -/
@@ -280,6 +282,20 @@ theorem both_modular : both 56 (maskSub _ valid) :=
 
 end Level56H6
 
+namespace Level56B
+
+theorem residual : ((56,0x800a002800a002,8),3) ∈ residualJobs := by decide +kernel
+
+theorem job : ((56,0x800a002800a002,8),3) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_eq.ge
+
+theorem both_modular : both 56 (maskSub _ valid) :=
+  modular
+
+end Level56B
+
 namespace Level64
 
 theorem residual : ((64,0x8002800280028002,8),3) ∈ residualJobs := by decide +kernel
@@ -293,5 +309,19 @@ theorem both_modular : both 64 (maskSub _ valid) :=
   modular
 
 end Level64
+
+namespace Level100
+
+theorem residual : ((100,0x80a0280a0280a0280a0280a02,20),3) ∈ residualJobs := by decide +kernel
+
+theorem job : ((100,0x80a0280a0280a0280a0280a02,20),3) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_eq.ge
+
+theorem both_modular : both 100 (maskSub _ valid) :=
+  modular
+
+end Level100
 
 end Paper60.OggPort.Scan.Three
