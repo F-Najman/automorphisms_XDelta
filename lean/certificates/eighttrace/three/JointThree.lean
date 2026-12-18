@@ -1,4 +1,6 @@
+import SectionEightThree26Result
 import SectionEightThree34Result
+import SectionEightThree38Result
 import SectionEightEisenReduction
 
 /-! # Prime-3 trace tests with the two inclusions at level 34 -/
@@ -11,6 +13,20 @@ set_option backward.isDefEq.respectTransparency.types false
 
 namespace Paper60.OggPort.Scan.Three
 open IndependentWork.GenusEnumeration SectionSeven FullScanWork
+
+namespace Level26
+
+theorem residual : ((26,0x2000002,2),3) ∈ residualJobs := by decide +kernel
+
+theorem job : ((26,0x2000002,2),3) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_eq.ge
+
+theorem both_modular : both 26 (maskSub _ valid) :=
+  modular
+
+end Level26
 
 namespace Level34H2
 
@@ -85,5 +101,19 @@ theorem both_modular : both 34 (maskSub _ valid) :=
   modular
 
 end Level34
+
+namespace Level38
+
+theorem residual : ((38,0x2088000882,6),3) ∈ residualJobs := by decide +kernel
+
+theorem job : ((38,0x2088000882,6),3) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_eq.ge
+
+theorem both_modular : both 38 (maskSub _ valid) :=
+  modular
+
+end Level38
 
 end Paper60.OggPort.Scan.Three

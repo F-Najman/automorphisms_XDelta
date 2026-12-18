@@ -14,9 +14,11 @@ modularity for every embedding of the algebraic closure of ℚ into ℂ.
 
 | Tag | Subgroup mask | Order | Genus | Trace | Proof |
 | --- | --- | ---: | ---: | ---: | --- |
+| 26 | `0x2000002` | 2 | 10 | 28 | Basis |
 | 34 | `0x20228a202` | 8 | 5 | 20 | Basis |
 | 34H2 | `0x200000002` | 2 | 21 | ≥ 20 | Inclusion |
 | 34H4 | `0x200202002` | 4 | 9 | ≥ 20 | Inclusion |
+| 38 | `0x2088000882` | 6 | 10 | 40 | Basis |
 
 ## Proof
 
@@ -36,7 +38,8 @@ test and a separate mask check at flagged levels.
 
 ## Replay
 
-From `lean/` run `sage -python -B certificates/eighttrace/three/generate.py --check 34`.
+From `lean/` run `sage -python -B certificates/eighttrace/three/generate.py --check 34`
+and similarly for the other direct tags.
 The [generator](../certificates/eighttrace/three/generate.py) compares
 characteristic polynomials with modular symbols. Lean verifies the
 certificates independently using `decide +kernel`.
@@ -62,7 +65,7 @@ for part in CM Trace; do
   m=SectionEightThree$part
   lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
 done
-for tag in 34; do
+for tag in 26 34 38; do
   for part in "Level${tag%A}" "$tag" "${tag}Expansion" "${tag}Result"; do
     m=SectionEightThree$part
     lean -j1 -s65536 -o "$out/$m.olean" "$m.lean"
