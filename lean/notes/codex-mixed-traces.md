@@ -32,6 +32,15 @@ The trace lower bounds follow by `fullTrace_antitone`.
 | 39H6 | `0x4000c30002` | 9 | 39B | 13 |
 | 39H4 | `0x4002004002` | 17 | 39A | 27 |
 
+## Subgroup of order 18 at level 57
+
+The theorem `Level57B.trace_bound` gives a trace of at least 13 on the
+genus-9 space for mask `0x1a60a0132014196`. The rank-8 invariant family
+suffices to prove `Level57B.modular` since 13 exceeds 9. The orbit length
+modulo sign is 9. Group the terms by nonunit second index and use
+[cancellation of the weights](../companions/gonality/SectionEightMixedBalanced.lean)
+in each group.
+
 ## Construction
 
 [The generator](../certificates/eighttrace/mixed/generate.py) computes
@@ -52,7 +61,7 @@ The [CM estimates](../companions/gonality/SectionEightMixedCM.lean) at
 From `lean/` run `sage -python -B certificates/eighttrace/mixed/generate.py --check 35A`
 and similarly for each checked tag. The Sage calculation also compares
 characteristic polynomials with the plus part of the cuspidal modular
-symbols. The Lean proofs check the integer data independently.
+symbols, checking divisibility at 57. The Lean proofs check the integer data independently.
 
 The local Lean 4.37.0-rc1 replay uses the [focused joint setup](codex-63-results.md#joint-verification),
 with `SectionEightEisen63Constants`, `SectionEightEisenExact`,
@@ -69,7 +78,7 @@ for part in Arithmetic Constants Cusp Levels Balanced 57Level CM Trace; do
   m=SectionEightMixed$part
   lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
 done
-for tag in 33 35A 35B 39A 39B 45; do
+for tag in 33 35A 35B 39A 39B 45 57B; do
   for suffix in '' Expansion Result; do
     m=SectionEightMixed$tag$suffix
     lean -j1 -s65536 -o "$out/$m.olean" "$m.lean"
