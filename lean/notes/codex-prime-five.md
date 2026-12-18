@@ -26,17 +26,74 @@ In the [prime-3 environment](codex-prime-three.md#replay) compile
 `SectionEightFiveSeries.lean` after `SectionEightThreePacked.lean`.
 The two series lemmas passed Lean 4.37.0-rc1 and kernel replay.
 
-## Checked at level 36
+## Results
 
-For the order-two subgroup with mask `0x800000002`, the trace is 50.
-[Level36.trace_eq and Level36.modular](../companions/gonality/SectionEightFive36Result.lean)
-use a basis of 17 forms, with Sturm bound 72 and coefficients through 360.
-The second Eisenstein indices have gcd 1, 2 or 4 with the level.
-The more general [fiber_cusp_of_rows](../companions/gonality/SectionEightThreeCusp.lean)
-permits arbitrary second indices with a proof of the required fiber
-identity for each row. The original `fiber_cusp` follows by specialization.
+In `Paper60.OggPort.Scan.Five.Level<tag>` the direct certificates prove
+`trace_eq`. The other three prove `trace_bound`. For all seven,
+[JointFive.lean](../certificates/eighttrace/five/JointFive.lean) checks
+membership in `traceJobs`, proves `TraceTest` and supplies `both_modular`.
 
-Reproduce the certificate with
-`sage -python -B certificates/eighttrace/three/generate.py --check 36`
-from `lean/`. In the joint environment compile the modules with prefix
-`SectionEightFive` in order `Series`, `Multi36`, `36`, `36Expansion`, `36Result`.
+| Tag | Subgroup mask | Order | Genus | Trace at 5 | Proof |
+| --- | --- | ---: | ---: | ---: | --- |
+| 36 | `0x800000002` | 2 | 17 | 50 | Basis |
+| 42 | `0x20020002002` | 4 | 13 | 48 | Basis |
+| 42H2 | `0x20000000002` | 2 | 25 | ≥ 48 | Inclusion from 42 |
+| 48A | `0x800080020002` | 4 | 19 | 84 | Basis |
+| 48B | `0x820000000082` | 4 | 19 | 84 | Basis |
+| 48H2 | `0x800000000002` | 2 | 37 | ≥ 84 | Inclusion from 48A |
+| 84H8 | `0x8008000800a0020002002` | 8 | 31 | ≥ 48 | Transfer from 42 |
+
+[PrimeFive.lean](../certificates/eighttrace/five/PrimeFive.lean) gives
+`Five.reduce_residual` for the `Scan.ResidualTraces` premise. The remaining
+hypothesis concerns `Five.outstanding`. The partition theorem checks that
+four independent tests have been removed from `Three.outstanding`, leaving
+ten at 5 and two at 7. The dependent cases do not change this count.
+
+## Proof and replay
+
+At levels 36, 42 and 48 respectively the Sturm bounds are 72, 48 and 64.
+All products use a unit first index. For the second index the possible
+gcds beyond 1 and 2 are 4 at level 36, both 3 and 7 at level 42, and 3
+at level 48. The [row criterion](../companions/gonality/SectionEightThreeCusp.lean)
+`Eisen.fiber_cusp_of_rows` takes the fiber identity separately for each
+row. The original `fiber_cusp` follows by specialization.
+
+Run `sage -python -B certificates/eighttrace/three/generate.py --check`
+from `lean/` to reproduce all 13 prime-3 and four prime-5 certificates.
+Sage also compares the characteristic polynomials with modular symbols.
+Lean checks the numerical data with `decide +kernel`.
+
+Use the focused environment from the [prime-3 replay](codex-prime-three.md#replay)
+with the updated `SectionEightThreeCusp` and the path containing `PrimeThree`
+on `LEAN_PATH`. From `lean/` run
+
+```bash
+set -eu
+out=$(mktemp -d)
+export LEAN_PATH="$out:$LEAN_PATH"
+cd companions/gonality
+for part in Series Multi36 Multi42 Multi48 \
+    36 36Expansion 36Result 42 42Expansion 42Result \
+    48A 48AExpansion 48AResult 48B 48BExpansion 48BResult; do
+  m=SectionEightFive$part
+  lean -j1 -s65536 -o "$out/$m.olean" "$m.lean"
+done
+cd ../../certificates/eighttrace/five
+for m in JointFive PrimeFive; do
+  lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
+done
+lean -j2 -s65536 Endpoints.lean
+```
+
+The focused build checked all 128 reports in
+[Endpoints.lean](../certificates/eighttrace/five/Endpoints.lean) against
+the allowed axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+## Next candidates
+
+Sage experiments at level 72 give full rank with the extra gcds 3 and 9.
+For mask `0x820082820082820082` use the powers of 7 modulo sign.
+The candidate rank is 13 with trace 52. For mask `0x8000a00028000a0002`
+use representatives 1, 17, 19, 35 and adapt the permutation proof for
+56B. The candidate rank is 21 with trace 84. Both are still open in Lean.
+Each would also allow subgroup inclusions and transfer to level 144.
