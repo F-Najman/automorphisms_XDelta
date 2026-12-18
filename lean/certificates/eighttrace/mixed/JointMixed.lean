@@ -1,7 +1,9 @@
+import SectionEightMixed33Result
 import SectionEightMixed35AResult
 import SectionEightMixed35BResult
 import SectionEightMixed39AResult
 import SectionEightMixed39BResult
+import SectionEightMixed45Result
 import SectionEightEisenReduction
 
 /-! # Prime-2 trace tests and modularity for the mixed Eisenstein families
@@ -18,6 +20,20 @@ set_option backward.isDefEq.respectTransparency.types false
 
 namespace Paper60.OggPort.Scan.Mixed
 open IndependentWork.GenusEnumeration SectionSeven
+
+namespace Level33
+
+theorem residual : ((33,0x100800402,4),2) ∈ residualJobs := by decide +kernel
+
+theorem job : ((33,0x100800402,4),2) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_eq.ge
+
+theorem both_modular : both 33 (maskSub _ valid) :=
+  modular
+
+end Level33
 
 namespace Level35H6
 
@@ -188,5 +204,19 @@ theorem both_modular : both 39 (maskSub _ valid) :=
   modular
 
 end Level39B
+
+namespace Level45
+
+theorem residual : ((45,0x1020140a0102,8),2) ∈ residualJobs := by decide +kernel
+
+theorem job : ((45,0x1020140a0102,8),2) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_eq.ge
+
+theorem both_modular : both 45 (maskSub _ valid) :=
+  modular
+
+end Level45
 
 end Paper60.OggPort.Scan.Mixed

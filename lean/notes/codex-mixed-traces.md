@@ -18,9 +18,10 @@ embedding of the algebraic closure of ℚ into ℂ.
 | 35B | `0x4a5090a52` | 12 | 5 | 17 |
 | 39A | `0x4482004122` | 8 | 9 | 27 |
 | 39B | `0x4822c34412` | 12 | 5 | 13 |
+| 45 | `0x1020140a0102` | 8 | 11 | 27 |
 
 The [joint checks](../certificates/eighttrace/mixed/JointMixed.lean)
-include `TraceTest` and `both` for the four direct subgroups at 35 and 39
+include `TraceTest` and `both` for the six direct subgroups above
 and the four subgroups below. Each row has its own CM estimate.
 The trace lower bounds follow by `fullTrace_antitone`.
 
@@ -68,7 +69,7 @@ for part in Arithmetic Constants Cusp Levels Balanced 57Level CM Trace; do
   m=SectionEightMixed$part
   lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
 done
-for tag in 33 35A 35B 39A 39B; do
+for tag in 33 35A 35B 39A 39B 45; do
   for suffix in '' Expansion Result; do
     m=SectionEightMixed$tag$suffix
     lean -j1 -s65536 -o "$out/$m.olean" "$m.lean"

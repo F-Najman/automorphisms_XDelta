@@ -14,7 +14,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     source = (ROOT / "companions/gonality/SectionEightTraceMax.lean").read_text()
     order = excerpt(source, "namespace Paper60.OggPort.Scan", "abbrev Job")
+    reduction = (ROOT / "companions/gonality/SectionEightEisenReduction.lean").read_text()
+    residual = excerpt(reduction, "def ResidualTraces", "theorem exceptional_and_trace_count")
     args.out.mkdir(exist_ok=True, parents=True)
     (args.out / "SectionEightEisenReduction.lean").write_text(
-        jobs() + "\n" + order + "end Paper60.OggPort.Scan\n"
+        jobs() + "\n" + order + residual + "end Paper60.OggPort.Scan\n"
     )
