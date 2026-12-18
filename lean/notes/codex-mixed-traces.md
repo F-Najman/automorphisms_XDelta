@@ -1,0 +1,63 @@
+# Mixed Eisenstein tests at 2
+
+This work continues the [level 63 proofs](codex-63-results.md) on
+`codex/paper60-mixed-traces`, based on `075cf20`. The joint imports,
+global lists and published counts remain with the integrator.
+
+## First checked cases
+
+In `Paper60.OggPort.Scan.Mixed.Level<tag>`, the theorem `trace_eq`
+computes `fullTrace (maskSub _ valid) 2 (by decide)`. Each `modular`
+concludes both analytic modularity and Fourier modularity for every
+embedding of the algebraic closure of ℚ into ℂ.
+
+| Tag | Mask | Subgroup order | Genus | Trace |
+| --- | --- | ---: | ---: | ---: |
+| 35A | `0x428402142` | 8 | 7 | 21 |
+| 35B | `0x4a5090a52` | 12 | 5 | 17 |
+| 39B | `0x4822c34412` | 12 | 5 | 13 |
+
+[The generator](../certificates/eighttrace/mixed/generate.py) computes
+a basis using paired products with the second index possibly noninvertible.
+At a cusp where the lower-left residue divides the second index, the
+half-turn fixes that index and negates the first beta sum. The resulting
+[cancellation](../companions/gonality/SectionEightMixedCusp.lean) reduces
+cuspidality to two finite identities. At unit cusps use the
+[pushforward over fibers](../companions/gonality/SectionEightMixedConstants.lean).
+
+The [trace theorem](../companions/gonality/SectionEightMixedTrace.lean)
+uses the pivot minor and the genus to prove that the forms give a basis.
+The [CM estimates](../companions/gonality/SectionEightMixedCM.lean) at
+35 use the uniform score. For flagged levels we check individual masks.
+
+## Replay
+
+From `lean/` run `sage -python -B certificates/eighttrace/mixed/generate.py --check 35A`
+and similarly for each checked tag. The Sage calculation also compares
+characteristic polynomials with the plus part of the cuspidal modular
+symbols. The Lean proofs check the integer data independently.
+
+The local Lean 4.37.0-rc1 replay uses the [focused joint setup](codex-63-results.md#joint-verification),
+with `SectionEightEisen63Constants`, `SectionEightEisenExact`,
+`SectionEightEisenCycle`, `SectionEightEisenPeriods`, `CheckScanCriterion`,
+`CheckScanPerDelta` and `CheckEightScan` available. In a complete joint
+environment compile from `lean/` with the following commands.
+
+```bash
+set -eu
+out=$(mktemp -d)
+export LEAN_PATH="$out:$LEAN_PATH"
+cd companions/gonality
+for part in Arithmetic Constants Cusp Levels CM Trace; do
+  m=SectionEightMixed$part
+  lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
+done
+for tag in 35A 35B 39B; do
+  for suffix in '' Expansion Result; do
+    m=SectionEightMixed$tag$suffix
+    lean -j1 -s65536 -o "$out/$m.olean" "$m.lean"
+  done
+done
+```
+
+All reported axioms are among `propext`, `Classical.choice` and `Quot.sound`.
