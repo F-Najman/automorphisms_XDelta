@@ -24,14 +24,18 @@ modularity for every embedding of the algebraic closure of ℚ into ℂ.
 | 40A | `0x8020000802` | 4 | 13 | ≥ 24 | Rank 8 |
 | 40H4 | `0x8080000202` | 4 | 13 | ≥ 24 | Inclusion from 40B |
 | 40B | `0x8280820282` | 8 | 7 | 24 | Basis |
+| 44 | `0x80000a00002` | 4 | 16 | 46 | Basis |
 | 50 | `0x2080000000082` | 4 | 22 | 62 | Basis |
+| 56A | `0x80828282828202` | 12 | 11 | 40 | Basis |
+| 56H6 | `0x80800082000202` | 6 | 21 | ≥ 40 | Inclusion from 56A |
+| 64 | `0x8002800280028002` | 8 | 13 | 24 | Basis |
 
 The [reduction](../certificates/eighttrace/three/PrimeThree.lean)
 combines these results with the level-63 and other prime-2 certificates.
 Apply `Three.reduce_residual` to a goal of type `Scan.ResidualTraces`.
 The remaining premise concerns only `Three.outstanding`. The theorem
-`Three.partition` checks the list in Lean. It leaves 21 jobs,
-with 5 at 3, 14 at 5 and 2 at 7. These counts refer to the base
+`Three.partition` checks the list in Lean. It leaves 18 jobs,
+with 2 at 3, 14 at 5 and 2 at 7. These counts refer to the base
 revision and do not subtract the dependent cases a second time.
 
 ## Proof
@@ -93,7 +97,7 @@ for part in Packed Fiber Circular CM Trace Cusp Perm; do
   m=SectionEightThree$part
   lean -j2 -s65536 -o "$out/$m.olean" "$m.lean"
 done
-for tag in 26 28 32 34 38 40A 40B 50; do
+for tag in 26 28 32 34 38 40A 40B 44 50 56A 64; do
   case "$tag" in
     28|40B|44|56A|56B|100) level=Multi${tag%[AB]} ;;
     *) level=Level${tag%[AB]} ;;

@@ -5,7 +5,10 @@ import SectionEightThree34Result
 import SectionEightThree38Result
 import SectionEightThree40AResult
 import SectionEightThree40BResult
+import SectionEightThree44Result
 import SectionEightThree50Result
+import SectionEightThree56AResult
+import SectionEightThree64Result
 import SectionEightEisenReduction
 
 /-! # Prime-3 trace tests and modularity, including smaller subgroups -/
@@ -206,6 +209,20 @@ theorem both_modular : both 40 (maskSub _ valid) :=
 
 end Level40B
 
+namespace Level44
+
+theorem residual : ((44,0x80000a00002,4),3) ∈ residualJobs := by decide +kernel
+
+theorem job : ((44,0x80000a00002,4),3) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_eq.ge
+
+theorem both_modular : both 44 (maskSub _ valid) :=
+  modular
+
+end Level44
+
 namespace Level50
 
 theorem residual : ((50,0x2080000000082,4),3) ∈ residualJobs := by decide +kernel
@@ -219,5 +236,62 @@ theorem both_modular : both 50 (maskSub _ valid) :=
   modular
 
 end Level50
+
+namespace Level56A
+
+theorem residual : ((56,0x80828282828202,12),3) ∈ residualJobs := by decide +kernel
+
+theorem job : ((56,0x80828282828202,12),3) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_eq.ge
+
+theorem both_modular : both 56 (maskSub _ valid) :=
+  modular
+
+end Level56A
+
+namespace Level56H6
+
+theorem valid : validB 56 0x80800082000202 = true := by decide +kernel
+
+theorem genus : Analytic.genus (gammaDelta 56 (maskSub _ valid)) = 21 := by
+  rw [← Kernel.genusB_eq valid]
+  decide +kernel
+
+theorem trace_bound : (40 : ℝ) ≤ fullTrace (maskSub _ valid) 3 (by decide) := by
+  refine Level56A.trace_eq.ge.trans (fullTrace_antitone (by decide) ?_)
+  rw [Kernel.le_mask_iff]
+  decide +kernel
+
+theorem small_cm :
+    2 * Module.finrank ℂ (cmSubspaceDelta 56 (maskSub _ valid)) + 1 <
+      Analytic.genus (gammaDelta 56 (maskSub _ valid)) :=
+  individual_cm valid (by decide) (by decide) [(2, 3), (7, 1)] 0 6
+    (by decide +kernel) (by decide +kernel)
+
+theorem job : ((56,0x80800082000202,6),3) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_bound
+
+theorem both_modular : both 56 (maskSub _ valid) :=
+  modular_at_prime (p := 3) valid (by decide) (by rw [genus]; decide) small_cm trace_test
+
+end Level56H6
+
+namespace Level64
+
+theorem residual : ((64,0x8002800280028002,8),3) ∈ residualJobs := by decide +kernel
+
+theorem job : ((64,0x8002800280028002,8),3) ∈ traceJobs := by decide +kernel
+
+theorem trace_test : TraceTest job valid :=
+  lt_of_lt_of_le (by norm_num) trace_eq.ge
+
+theorem both_modular : both 64 (maskSub _ valid) :=
+  modular
+
+end Level64
 
 end Paper60.OggPort.Scan.Three

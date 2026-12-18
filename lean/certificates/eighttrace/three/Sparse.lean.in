@@ -12,4 +12,9 @@ theorem grouped (i : Fin $d) (j x : ZMod $N) (hj : j ≠ 0) (hx : j*x = 0) :
   · exact groupBlock ⟨j.val / 5, by have := j.val_lt; omega⟩ j x rfl hj hz hx hs i
   apply Finset.sum_eq_zero
   intro t _
-  exact if_neg (fun h => hs (h ▸ (rows t).2.2))
+  have hne : (e t).2 ≠ j := by
+    intro h
+    apply hs
+    rw [← h]
+    exact (rows t).2.2
+  simp [hne]

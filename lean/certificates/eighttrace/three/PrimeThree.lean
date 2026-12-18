@@ -19,15 +19,18 @@ def provedAtThree : List Job :=
    ((38,0x2088000882,6),3),
    ((40,0x8020000802,4),3),
    ((40,0x8280820282,8),3),
-   ((50,0x2080000000082,4),3)]
+   ((44,0x80000a00002,4),3),
+   ((50,0x2080000000082,4),3),
+   ((56,0x80828282828202,12),3),
+   ((64,0x8002800280028002,8),3)]
 
 def outstanding : List Job :=
   residualJobs.filter fun j => decide (j.2 ≠ 2 ∧ j ∉ provedAtThree)
 
 theorem partition :
     provedAtThree.Nodup ∧ (provedAtThree.all fun j => decide (j ∈ residualJobs)) = true ∧
-    outstanding.Nodup ∧ outstanding.length = 21 ∧
-    ([3,5,7].map fun p => (outstanding.filter fun j => j.2 == p).length) = [5,14,2] := by
+    outstanding.Nodup ∧ outstanding.length = 18 ∧
+    ([3,5,7].map fun p => (outstanding.filter fun j => j.2 == p).length) = [2,14,2] := by
   decide +kernel
 
 private def Checked : Job → Prop
@@ -36,7 +39,7 @@ private def Checked : Job → Prop
 
 private theorem checked {j : Job} (hj : j ∈ provedAtThree) : Checked j := by
   simp only [provedAtThree, List.mem_cons, List.not_mem_nil, or_false] at hj
-  rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  rcases hj with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact fun _ _ => ⟨Level26.trace_test, Level26.both_modular⟩
   · exact fun _ _ => ⟨Level28.trace_test, Level28.both_modular⟩
   · exact fun _ _ => ⟨Level32.trace_test, Level32.both_modular⟩
@@ -44,7 +47,10 @@ private theorem checked {j : Job} (hj : j ∈ provedAtThree) : Checked j := by
   · exact fun _ _ => ⟨Level38.trace_test, Level38.both_modular⟩
   · exact fun _ _ => ⟨Level40A.trace_test, Level40A.both_modular⟩
   · exact fun _ _ => ⟨Level40B.trace_test, Level40B.both_modular⟩
+  · exact fun _ _ => ⟨Level44.trace_test, Level44.both_modular⟩
   · exact fun _ _ => ⟨Level50.trace_test, Level50.both_modular⟩
+  · exact fun _ _ => ⟨Level56A.trace_test, Level56A.both_modular⟩
+  · exact fun _ _ => ⟨Level64.trace_test, Level64.both_modular⟩
 
 theorem solved {n m s : ℕ} [NeZero n] (h : ((n,m,s),3) ∈ traceJobs)
     (hj : ((n,m,s),3) ∈ provedAtThree) (hv : validB n m = true) :

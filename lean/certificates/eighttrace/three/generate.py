@@ -237,6 +237,9 @@ def generate(tag):
             else:
                 fields["importFiber"] = "\nimport SectionEightThreeCircular"
             proof = "CircularTwo.lean.in" if N == 64 else "Circular.lean.in"
+            if N == 100:
+                proof = "CircularBlock.lean.in"
+                fields["parts"] = (d + 2) // 3
             text = (text[:text.index("private theorem convolution")] +
                     (HERE / proof).read_text() + "\n" +
                     text[text.index("#print axioms pivots"):])

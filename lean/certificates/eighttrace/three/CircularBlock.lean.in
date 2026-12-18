@@ -1,0 +1,13 @@
+private theorem polyBound : ∀ i k : ZMod $N, |poly i k| ≤ $N := by decide +kernel
+private theorem fiberBound : ∀ i k : ZMod $N, |fiber i k| ≤ $N := by decide +kernel
+
+private theorem zeroBlock (r : Fin $parts) : ∀ i : Fin $d, i.val / 3 = r.val →
+    (2^80 : ℤ)^$N - 1 ∣ ∑ t, w i t *
+      (Circular.encode (2^80) (poly (e t).1) * Circular.encode (2^80) (fiber (e t).2)) := by
+  fin_cases r <;> decide +kernel
+
+theorem atZero (i : Fin $d) :
+    ∀ x, ∑ t, w i t * conv (poly (e t).1) (fiber (e t).2) x = 0 := by
+  exact Circular.verify (R := 2^80) (B := $N) (W := 2^30) e (w i)
+    (by decide) (by decide) (by decide) (by decide) (by revert i; decide +kernel)
+    polyBound fiberBound (zeroBlock ⟨i.val / 3, by omega⟩ i rfl)
