@@ -94,12 +94,12 @@ the allowed axioms `propext`, `Classical.choice` and `Quot.sound`.
 [SectionEightFiveMulti72](../companions/gonality/SectionEightFiveMulti72.lean)
 proves `Eisen.periods72` and `Eisen.fibers72`. These give the common
 period and fiber identities for second indices of gcd 1, 2, 3 or 9.
-Compile this module after `SectionEightThreeCusp`. The two direct
-trace calculations and the resulting inclusions and transfers are in progress.
+Compile this module after `SectionEightThreeCusp`.
 
-Sage experiments at level 72 give full rank with the extra gcds 3 and 9.
-For mask `0x820082820082820082` use the powers of 7 modulo sign.
-The candidate rank is 13 with trace 52. For mask `0x8000a00028000a0002`
-use representatives 1, 17, 19, 35 and adapt the permutation proof for
-56B. The candidate rank is 21 with trace 84. Both are still open in Lean.
-Each would also allow subgroup inclusions and transfer to level 144.
+[Level72A.trace_eq and Level72A.modular](../companions/gonality/SectionEightFive72AResult.lean)
+give trace 52 and both modularity conclusions at mask `0x820082820082820082`.
+The 13 forms use powers of 7 modulo sign and coefficients through degree 240.
+Replay with `sage -python -B certificates/eighttrace/three/generate.py --check 72A`
+from `lean/` and compile the `SectionEightFive` modules with suffixes
+`Multi72`, `72A`, `72AExpansion` and `72AResult` in that order.
+The second subgroup, inclusions, transfers and combined reduction are in progress.

@@ -45,8 +45,13 @@ FIVE = {
     "36": (36, 0x800000002, 1),
     "48A": (48, 0x800080020002, 17),
     "48B": (48, 0x820000000082, 7),
+    "72A": (72, 0x820082820082820082, 7),
 }
-FIVE_EXTRA = {"36": (4,), "42": (3, 7), "48A": (3,), "48B": (3,)}
+FIVE_EXTRA = {"36": (4,), "42": (3, 7), "48A": (3,), "48B": (3,),
+              "72A": (3, 9)}
+
+# Representatives modulo sign, ordered so that multiplication acts by XOR.
+KLEIN = {"56B": [1, 13, 15, 27]}
 
 
 def products(N, orbit, bound, extra_gcds, prime):
@@ -130,8 +135,10 @@ def generate(tag, prime=3):
     H = [i for i in range(N) if mask >> i & 1]
     length = len(H) // 2
     orbit = [pow(g, k, N) for k in range(length)]
-    if tag == "56B":
-        orbit = [1, 13, 15, 27]
+    if tag in KLEIN:
+        orbit = KLEIN[tag]
+        assert all(min(a*b % N, -a*b % N) == orbit[i ^ j]
+                   for i, a in enumerate(orbit) for j, b in enumerate(orbit))
     assert {i*sign % N for i in orbit for sign in (-1, 1)} == set(H)
     group = GammaH(N, H)
     B = int((group.index() + 5) // 6)
@@ -204,7 +211,7 @@ def generate(tag, prime=3):
               f"    (Small69.cand_small (fs := {factors}) (Fac69.facB_sound (by decide +kernel))\n"
               "      (by decide) (by decide +kernel)) (by decide +kernel)")
     else:
-        t = {32: 1, 36: 1, 64: 3}.get(N, 0)
+        t = {32: 1, 36: 1, 64: 3, 72: 2}.get(N, 0)
         cm = (f"individual_cm valid (by decide) (by decide) {factors} {t} {len(H)}\n"
               "    (by decide +kernel) (by decide +kernel)")
     if not extra_gcds:
@@ -274,16 +281,17 @@ def generate(tag, prime=3):
             text = (text[:text.index("private theorem convolution")] +
                     (HERE / proof).read_text() + "\n" +
                     text[text.index("#print axioms pivots"):])
-        if tag == "56B" and source == "Data":
+        if tag in KLEIN and source == "Data":
+            fields.update(a1=orbit[1], a2=orbit[2], a3=orbit[3])
             text = (text[:text.index("theorem generates")] +
                     (HERE / "Klein.lean.in").read_text() + "\n" +
                     text[text.index("theorem rows"):])
-        if tag == "56B" and source == "Result":
+        if tag in KLEIN and source == "Result":
             text = ("import SectionEightThreePerm\n" +
                     text[:text.index("  Eisen.invariant_cycle")] +
                     "  Eisen.invariant_perms valid e (w i) perm rotates (weights i)\n\n" +
                     text[text.index("theorem cuspidal"):])
-        if tag == "100" and source == "Data":
+        if N in (72, 100) and source == "Data":
             text = text.replace("theorem weights : ∀ i t,", "theorem weights (i : Fin $d) : ∀ t,")
             text = text.replace("= w i t := by decide +kernel", "= w i t := by\n  fin_cases i <;> decide +kernel")
 
