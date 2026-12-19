@@ -2680,3 +2680,7 @@ end
 -- X₀(43): plane quartic, unique homology centre (W2 coordinates, Brandt thetas).
 #print axioms Paper60.OpusBases.X43.full43
 #print axioms Paper60.OpusBases.X43.field_bound
+
+-- X₀(34): plane quartic, three homology centres (W2 coordinates, Eichler-order thetas).
+#print axioms Paper60.OpusBases.X34.full34
+#print axioms Paper60.OpusBases.X34.field_bound

@@ -111,3 +111,23 @@ Results:
 * **Not done.** The companion transfer `X0_43_fourier_full_aut` and §8(a) index 15 still need to
   be added: one more `to_fourier 43 3 2 … OpusBases.X43.full43` line in `CheckX0Bases`, and index
   15 in the list patch.
+
+## Addendum: X₀(34) (19 December 2026, Opus 5.5 subagent)
+
+`Paper60.OpusBases.X34.full34 : X0Batch.Full 34 3 4`, standard axioms. It is imported in
+`Paper60.lean`; `Audit.lean` now gives 2,341 reports, all standard.
+
+* **Forms.** Theta series of an Eichler order of level 2 in the quaternion algebra ramified at 17
+  and ∞, through the repository's composite-level framework (`CountedLevelGram`, `IsoCert`,
+  `thetaDiffL`). Counts are certified to `q³⁶`; the coordinates are W2 coordinates.
+* **Model.** `F34 = −y₀⁴ − 6y₀²y₁² + 8y₁⁴ − 8y₀²y₂² + 6y₁²y₂² + y₂⁴`, even in each variable.
+* **Bound.**
+  * Every column of `A` is the centre of an involutive homology preserving `F`. One ideal
+    certificate gives the centres `e₀, e₁, e₂`, so `A` is monomial.
+  * A case split with small certificates excludes the five non-identity permutations, so `A` is
+    diagonal with entries `±1` up to a scalar.
+  * Hence `#Aut ≤ 4 < 8`.
+* **Checks.** Generators `certificates/opusbases/x34/{forms.py, quartic_certs.sage}` reproduce
+  the files; leanchecker exits 0 on all 8 modules.
+* **Not done.** The companion transfer `to_fourier 34 3 4 … OpusBases.X34.full34` and §8(a)
+  index 8 still need to be added to the list patch.
