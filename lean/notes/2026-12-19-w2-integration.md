@@ -198,3 +198,20 @@ gives 2,345 reports, all standard.
 * **Checks.** Subagent: leanchecker exit 0 on all 14 modules; the generators in
   `certificates/opusbases/x100/` reproduce the four generated files (MD5). Mine: the grep for
   forbidden keywords, `lake build Paper60` and the audit.
+
+## Addendum: X₀(80) (19 December 2026, Opus 5.5 subagent)
+
+`Paper60.OpusBases.X80.full80 : X0Batch.Full 80 7 48`, standard axioms. It is imported in
+`Paper60.lean`; `Audit.lean` now gives 2,350 reports, all standard.
+
+* **Forms.** The seven toric coordinates are again single eta quotients (centre `η₄²η₂₀²`); the
+  curve quadric is diagonal, `C = 2z₀² − z₁² + z₂² + z₃² − z₄² + z₅² + z₆²`. Weight-four Sturm bound
+  (index 144, length 49).
+* **Bound.** `DP6/` unchanged.
+  * Step 1: `C = g₁ = g₂ = 0` has no nonzero solution on `S` (torus certificate with cofactors of
+    degree ≤ 3; boundary by explicit `linear_combination`s).
+  * `hspan` from three rational boundary points of the curve.
+  * The torus kernel is `{(±1, ±1)}` (`kernel80`), so `#Aut ≤ 12 · 4 = 48`.
+* **Checks.** Subagent: leanchecker exit 0 on all 8 modules; `forms.py` and `curve.sage` in
+  `certificates/opusbases/x80/` reproduce the three generated files (MD5). Mine: the grep for
+  forbidden keywords, `lake build Paper60` and the audit.

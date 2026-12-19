@@ -2697,3 +2697,7 @@ end
 #print axioms Paper60.OpusBases.X100.full100
 #print axioms Paper60.OpusBases.X100.field_bound
 #print axioms Paper60.OpusBases.DP6.classify
+
+-- X₀(80): the same surface argument (DP6), torus kernel of order 4.
+#print axioms Paper60.OpusBases.X80.full80
+#print axioms Paper60.OpusBases.X80.field_bound
