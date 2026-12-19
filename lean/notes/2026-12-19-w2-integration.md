@@ -280,3 +280,31 @@ gives 2,357 reports, all standard.
 * **Checks.** Subagent: leanchecker exit 0 on all 8 modules; `certificates/opusbases/t1r27/sextics.py`
   reproduces `SexticData.lean` (MD5). Mine: the grep for forbidden keywords, `lake build Paper60`
   and the audit.
+
+## Addendum: Table 1 row 9 (19 December 2026, Opus 5.5 subagent)
+
+`Paper60.OpusBases.T1R9.table1_row9_full_aut`: X_Δ(31), `Δ = ⟨26⟩ = {1, 5, 6, 25, 26, 30}`,
+genus 6, exactly 10 automorphisms, all modular; standard axioms. It is imported in `Paper60.lean`;
+`Audit.lean` now gives 2,359 reports, all standard. The full argument is in
+`certificates/opusbases/t1r9/README.md`.
+
+* **Surface.** Five of the six quadrics cut out a smooth quintic del Pezzo surface `S`. They are
+  the `4 × 4` Pfaffians of a skew `5 × 5` matrix `Ω(x)` of linear forms. The Lie algebra is
+  trivial here, so the DP6 route does not apply.
+* **Argument.**
+  * An evaluation certificate shows that the rows of `Ω` span the linear syzygies and that the
+    residual quadric `q_C` occurs in none of them. So `A` preserves the quadrics of `S` (the X₀(98)
+    syzygy trick), and the unique skew structure gives `Ω(Ax) = c P Ω(x) Pᵀ`.
+  * The decomposable forms in the annihilator of `{Ω(x)}` are exactly five points, over the
+    quintic subfield of `ℚ(ζ₃₁)`. So `A` induces `π ∈ S₅`.
+  * Ten lines, fifteen points. The invariant `Σv²/(Σv)²` of `q_C` on the three points of a line
+    is `19/49` on the five edges of a pentagon and `19/25` on the diagonals, so `π` preserves the
+    pentagon.
+  * `σ ↦ (π0, π1)` is injective into the ten ordered edges, so `#Aut ≤ 10`.
+* **Forms.** `g = θ(x² + xy + 8y²) − θ(2x² + xy + 4y²)`, a weight-one cusp form with nebentypus
+  `(·/31)`. Its products with `g`, `θ₁` and four weight-one Eisenstein series span `S₂`; the
+  quadrics hold by the weight-four Sturm bound 54.
+* **Superseded, untouched:** the alternative `UnramifiedDecks.row9_of_normal`.
+* **Checks.** Subagent: leanchecker exit 0 on all 21 modules; `certificates/opusbases/t1r9/run_all.sh`
+  reproduces the five generated files (MD5 in the README). Mine: the grep for forbidden
+  keywords, `lake build Paper60` and the audit.

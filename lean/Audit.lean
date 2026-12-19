@@ -2714,3 +2714,6 @@ end
 #print axioms Paper60.OpusBases.T1R27.table1_row27_full_aut
 #print axioms Paper60.OpusBases.T1R27.field_bound
 #print axioms Paper60.OpusBases.T1R27.bound_of_normal
+-- Table 1 row 9: X_Δ(31), quintic del Pezzo; skew Pfaffian structure, five points, pentagon invariant 19/49 vs 19/25.
+#print axioms Paper60.OpusBases.T1R9.table1_row9_full_aut
+#print axioms Paper60.OpusBases.T1R9.field_bound

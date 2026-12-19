@@ -325,6 +325,7 @@ import Paper60.OpusBases.X80.Classification
 import Paper60.OpusBases.X98.Classification
 import Paper60.OpusBases.T1R12.Classification
 import Paper60.OpusBases.T1R27.Classification
+import Paper60.OpusBases.T1R9.Classification
 import Paper60.X0Aut.CoreInvolution96
 import Paper60.X0Aut.Grid96.Result
 import Paper60.BasesIntegration
