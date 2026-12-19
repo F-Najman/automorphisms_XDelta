@@ -2709,3 +2709,8 @@ end
 -- Table 1 row 12: X_Δ(36), toric sextic del Pezzo over ℚ(√−3) (DP6), torus kernel of order 3.
 #print axioms Paper60.OpusBases.T1R12.table1_row12_full_aut
 #print axioms Paper60.OpusBases.T1R12.field_bound
+
+-- Table 1 row 27: X_Δ(54), Sylow argument and two genus-2 quotients, descent to X₀(54).
+#print axioms Paper60.OpusBases.T1R27.table1_row27_full_aut
+#print axioms Paper60.OpusBases.T1R27.field_bound
+#print axioms Paper60.OpusBases.T1R27.bound_of_normal

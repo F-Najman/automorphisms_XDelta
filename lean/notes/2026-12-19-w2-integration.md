@@ -258,3 +258,25 @@ gives 2,354 reports, all standard.
 * **Checks.** Subagent: leanchecker exit 0 on all 9 modules; `certificates/opusbases/t1r12/forms.py`
   reproduces the three generated files (MD5). Mine: the grep for forbidden keywords,
   `lake build Paper60` and the audit.
+
+## Addendum: Table 1 row 27 (19 December 2026, Opus 5.5 subagent)
+
+`Paper60.OpusBases.T1R27.table1_row27_full_aut`: X_Δ(54), `Δ = ⟨−1, 35⟩`, genus 10, exactly
+108 automorphisms, all modular; standard axioms. It is imported in `Paper60.lean`; `Audit.lean` now
+gives 2,357 reports, all standard.
+
+* **Input.** `NearHurwitzWork` leaves the orders 108, 216, 324 and 432.
+* **Argument.** It is enough to show that the deck `D ≅ C₃` is normal; then
+  `TripleCovers.row27_of_normal` and `X54.full54` finish.
+  * The modular group `M` maps onto Aut X₀(54) with kernel `D`. The preimage `P` of the 3-torus `T`
+    has order 27, is normal in `M`, and is nonabelian (by explicit matrices), so `Z(P) = D`.
+  * **Orders 216 and 324.** The core of `M` contains `P`.
+  * **Order 432.** `n₃ ∈ {1, 4}`. If `n₃ = 4`, the subgroup `O = core(N(P)) ∩ P` has order 9 and is
+    normal. Its image is a line in `T`, which fixes `w/t` or `tw`. The fixed field has genus 2
+    with at most 12 automorphisms (Möbius count on `x⁶ − 20x³ + 64` mod 31 and `x⁶ + 34x³ + 1`
+    mod 79), and `Restrict` gives `#Aut ≤ 9 · 12`.
+* **Reusable.** `T1R27.Restrict`: for a finite normal `O ≤ Aut_ℂ(K)`,
+  `#Aut_ℂ(K) ≤ #O · #Aut_ℂ(K^O)`.
+* **Checks.** Subagent: leanchecker exit 0 on all 8 modules; `certificates/opusbases/t1r27/sextics.py`
+  reproduces `SexticData.lean` (MD5). Mine: the grep for forbidden keywords, `lake build Paper60`
+  and the audit.
