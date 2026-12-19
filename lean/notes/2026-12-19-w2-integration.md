@@ -131,3 +131,24 @@ Results:
   the files; leanchecker exits 0 on all 8 modules.
 * **Not done.** The companion transfer `to_fourier 34 3 4 … OpusBases.X34.full34` and §8(a)
   index 8 still need to be added to the list patch.
+
+## Addendum: X₀(57) (19 December 2026, Opus 5.5 subagent)
+
+`Paper60.OpusBases.X57.full57 : X0Batch.Full 57 5 4`, standard axioms. It is imported in
+`Paper60.lean`; `Audit.lean` now gives 2,343 reports, all standard.
+
+* **Forms.** Six theta series of an Eichler order of level 3 in the quaternion algebra ramified
+  at 19 (`CountedLevelGram 57 26`). The coordinates are the Atkin–Lehner eigenforms (57a, 57b, 57c
+  and `19a(τ) ± 3·19a(3τ)`), with W2 coordinates (`deg D = 8`).
+* **Model.** A net of three quadrics, by the Sturm bound.
+* **Bound.**
+  * Every automorphism transports the net (`Aᵀ net(t) A = net(Bt)`).
+  * A commutant certificate shows that the isometries of the net are `diag(a,a,a,d,d)` with
+    `a² = d² = 1`. A trace argument then makes `A` block diagonal.
+  * The rank-one member (the node) of the residual net is fixed. Four evaluations of
+    `det net = 24·c₂·c₃` force the binary block to be diagonal.
+  * So `A` is one of the four modular sign matrices, and `#Aut ≤ 4 < 8`.
+* **Checks.** Generators `certificates/opusbases/x57/{forms.py, commutant.py}` reproduce the
+  files; leanchecker exits 0 on all 10 modules.
+* **Not done.** The companion transfer `to_fourier 57 5 4 … OpusBases.X57.full57` and §8(a)
+  index 22 still need to be added to the list patch.

@@ -2684,3 +2684,7 @@ end
 -- X₀(34): plane quartic, three homology centres (W2 coordinates, Eichler-order thetas).
 #print axioms Paper60.OpusBases.X34.full34
 #print axioms Paper60.OpusBases.X34.field_bound
+
+-- X₀(57): net of three quadrics in genus five (W2 coordinates, Eichler-order thetas).
+#print axioms Paper60.OpusBases.X57.full57
+#print axioms Paper60.OpusBases.X57.field_bound
