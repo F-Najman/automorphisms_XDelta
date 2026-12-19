@@ -101,7 +101,8 @@ def generate(N, mask):
     g, orb, B, pairs, K, Q, D = product_matrices(N, mask)
     b = 2 * B
     composite = not is_prime(N)
-    tag = str(N) if mask.bit_count() == 2 else f"{N}H{mask.bit_count()}"
+    size = bin(mask).count("1")
+    tag = str(N) if size == 2 else f"{N}H{size}"
     saturated = tag in SATURATED
     S = Q.saturation().change_ring(QQ) if saturated else Q.change_ring(QQ).rref()
     J = S.pivots()

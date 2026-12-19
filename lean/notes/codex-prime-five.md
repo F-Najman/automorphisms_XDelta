@@ -1,5 +1,7 @@
 # Prime 5 in the Section 8 Hecke tests
 
+[Mordell replay commands, dependencies and Euler paths](codex-mordell-replay.md)
+
 Branch `codex/paper60-five` starts at [the prime-3 reduction](codex-prime-three.md)
 in `fe837a4`. Work here concerns the residual tests at 5, covering
 levels 36, 42, 48 and 72. The public scan and its imports stay with the integrator.
