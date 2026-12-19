@@ -2676,3 +2676,7 @@ end
 #print axioms Paper60.X0Aut.Grid96.cube_trivial
 #print axioms Paper60.X0Aut.L96.exclude_192
 #print axioms Paper60.X0Aut.L96.core_involution_of_overgroup
+
+-- X₀(43): plane quartic, unique homology centre (W2 coordinates, Brandt thetas).
+#print axioms Paper60.OpusBases.X43.full43
+#print axioms Paper60.OpusBases.X43.field_bound

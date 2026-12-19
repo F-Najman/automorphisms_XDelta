@@ -91,3 +91,23 @@ Results:
   `LEAN_NUM_THREADS=3` under a 200 GB cap; 6 threads exceeded the cap on the `FullScanWork.Data69` scans).
   `lake env lean Audit.lean` then gave the same 2,337 reports, all standard, with no external objects.
 * Not run: `replay.sh`, `replay-joint.sh` and `verify-full.py` (they need the FLT and Paper 63 checkouts).
+
+## Addendum: X₀(43) (19 December 2026, Opus 5.5 subagent)
+
+`Paper60.OpusBases.X43.full43 : X0Batch.Full 43 3 2`, standard axioms. It is imported in
+`Paper60.lean`; `Audit.lean` now gives 2,339 reports, all standard, after a local `lake build Paper60`.
+
+* **Data.** Brandt theta differences (counts certified to `q²⁹`) and W2 coordinates.
+* **Model.** The plane quartic `F43`, even in the `w₄₃`-anti-invariant coordinate.
+* **Bound.**
+  * Every automorphism acts by `A` with `F∘A = λF`.
+  * An ideal-membership certificate shows that `diag(1, 1, −1)` is the only involutive homology
+    preserving `F43` (the ideal of centres has only the components `(p₀, p₁)` and the irrelevant
+    one).
+  * So `A = diag(a, a, c)`: a second certificate (`block`) forces the binary block to be scalar.
+  * Hence `#Aut ≤ 2`.
+* **Checks.** Generators `certificates/opusbases/x43/{forms.py, quartic_certs.sage}` reproduce
+  the files; leanchecker exits 0 on all 8 modules.
+* **Not done.** The companion transfer `X0_43_fourier_full_aut` and §8(a) index 15 still need to
+  be added: one more `to_fourier 43 3 2 … OpusBases.X43.full43` line in `CheckX0Bases`, and index
+  15 in the list patch.
