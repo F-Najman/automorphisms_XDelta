@@ -2688,3 +2688,7 @@ end
 -- X₀(57): net of three quadrics in genus five (W2 coordinates, Eichler-order thetas).
 #print axioms Paper60.OpusBases.X57.full57
 #print axioms Paper60.OpusBases.X57.field_bound
+
+-- Table 1 row 3: X_Δ(25), order-5 character forms, no-swap lemma.
+#print axioms Paper60.OpusBases.T1R3.table1_row3_full_aut
+#print axioms Paper60.OpusBases.T1R3.field_bound

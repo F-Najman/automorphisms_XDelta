@@ -152,3 +152,26 @@ Results:
   files; leanchecker exits 0 on all 10 modules.
 * **Not done.** The companion transfer `to_fourier 57 5 4 … OpusBases.X57.full57` and §8(a)
   index 22 still need to be added to the list patch.
+
+## Addendum: Table 1 row 3 (19 December 2026, Opus 5.5 subagent)
+
+`Paper60.OpusBases.T1R3.table1_row3_full_aut`: X_Δ(25), `Δ = {1, 7, 18, 24}`, genus 4, exactly
+10 automorphisms, all modular; standard axioms. It is imported in `Paper60.lean`; `Audit.lean` now
+gives 2,345 reports, all standard.
+
+* **Forms.** Products of Tau Ceti weight-one series `E₁^{1,ψʲ}·E₁^{εᵃ,ε²}` (`ψ` of order 20 modulo
+  25, `ε` of order 4 modulo 5); cuspidality from the constant terms at the cusps. The model is a
+  rational quadric and cubic, with Sturm lengths 51 and 76.
+* **Split model.** Over `ℤ[(1+√5)/2]`.
+* **Bound.**
+  * New no-swap lemma `T1R3.NoSwap.card_le_noswap`. If no Möbius map carries the branch set of one
+    ruling into that of the other, then every automorphism preserves the rulings, and
+    `#Aut ≤ #(Möbius permutations of the branch set)`.
+  * The finite checks are made modulo 21851, for both reductions of the golden ratio: 0 Möbius
+    maps between the two branch sets, and a stabiliser of 10.
+* **Reusable.** `NoSwap`, and in `LiftG` the lemmas `exists_lift_two`, `isoCountF` and
+  `iso_reduction`.
+* **Checks.** Generators `certificates/opusbases/t1r3/{forms.py, split.py}` reproduce the files;
+  leanchecker exits 0 on all 13 modules.
+* **Not done.** The companion transfer and Table 1 index 3 still need to be added to the list
+  patch.
