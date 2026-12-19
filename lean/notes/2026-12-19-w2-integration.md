@@ -87,4 +87,7 @@ Results:
 * `CheckX0Bases` and `Grid96Orders` compile; their 27 + 4 reports are standard, and
   `leanchecker -v` exits 0.
 * The patched list companions also compiled; I checked this before reverting them.
-* Not run: a fresh full `lake build`, `replay.sh`, `replay-joint.sh` and `verify-full.py`.
+* Afterwards, a fresh full `lake build Paper60` ran in this worktree (31,992 jobs, about 45 minutes with
+  `LEAN_NUM_THREADS=3` under a 200 GB cap; 6 threads exceeded the cap on the `FullScanWork.Data69` scans).
+  `lake env lean Audit.lean` then gave the same 2,337 reports, all standard, with no external objects.
+* Not run: `replay.sh`, `replay-joint.sh` and `verify-full.py` (they need the FLT and Paper 63 checkouts).
