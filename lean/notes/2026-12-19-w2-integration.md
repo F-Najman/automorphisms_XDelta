@@ -215,3 +215,30 @@ gives 2,345 reports, all standard.
 * **Checks.** Subagent: leanchecker exit 0 on all 8 modules; `forms.py` and `curve.sage` in
   `certificates/opusbases/x80/` reproduce the three generated files (MD5). Mine: the grep for
   forbidden keywords, `lake build Paper60` and the audit.
+
+## Addendum: X₀(98) (19 December 2026, Opus 5.5 subagent)
+
+`Paper60.OpusBases.X98.full98 : X0Batch.Full 98 7 4`, standard axioms. It is imported in
+`Paper60.lean`; `Audit.lean` now gives 2,352 reports, all standard.
+
+* **Forms.** Six level-98 eta quotients and `f = 49a`:
+  * `588 f = −E₁² + 8E₁E₇ − 7E₇² − 392·A₁₄A₂₅` (Eisenstein series of weight one with characters
+    mod 7, using the `ℤ[ω]` tables of `Paper60.L21`).
+  * Cuspidality from `f² = f·(linear in eᵢ) + Σ eᵢeⱼ` below the Sturm length.
+  * W2 coordinates `rᵢ = yᵢ/y₆`.
+* **Bound.**
+  * The quadrics of the singular sextic del Pezzo `S` are preserved: a syzygy certificate (`Syz`).
+  * The Lie algebra of `S` is 5-dimensional, and its nilradical gives a canonical coordinate flag,
+    so `A` is block triangular.
+  * The 4 points of the flag's `ℙ²` on the curve are permuted. Their stabilizer is trivial (`Swap`
+    over `ℤ[√5]`, then `Kern`), so `#Aut ≤ 4`.
+  * The explorer's tangent cross-ratio idea fails (the tangent directions coincide in pairs).
+* **Checks.** Subagent: leanchecker exit 0 on all 21 modules (3 min, 39 GB peak); `forms.py` and
+  `alg.sage` in `certificates/opusbases/x98/` reproduce the seven generated files (MD5). Mine: the
+  grep for forbidden keywords, `lake build Paper60` and the audit.
+
+## §8(a) status after 80, 98, 100
+
+With the list patch extended by 34, 43, 57, 80, 98 and 100, 36 of the 37 levels are proved; only
+X₀(84) (genus 11) is left. The companion `to_fourier` lines and list indices for 34, 43, 57, 80, 98,
+100 and Table 1 row 3 are still to be added to the patch.

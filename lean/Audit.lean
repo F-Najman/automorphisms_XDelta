@@ -2701,3 +2701,7 @@ end
 -- X₀(80): the same surface argument (DP6), torus kernel of order 4.
 #print axioms Paper60.OpusBases.X80.full80
 #print axioms Paper60.OpusBases.X80.field_bound
+
+-- X₀(98): singular sextic del Pezzo, weight-one Eisenstein products for 49a, four flag points.
+#print axioms Paper60.OpusBases.X98.full98
+#print axioms Paper60.OpusBases.X98.field_bound
