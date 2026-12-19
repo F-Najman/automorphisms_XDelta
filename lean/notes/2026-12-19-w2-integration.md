@@ -175,3 +175,26 @@ gives 2,345 reports, all standard.
   leanchecker exits 0 on all 13 modules.
 * **Not done.** The companion transfer and Table 1 index 3 still need to be added to the list
   patch.
+
+## Addendum: X₀(100) (19 December 2026, Opus 5.5 subagent)
+
+`Paper60.OpusBases.X100.full100 : X0Batch.Full 100 7 12`, standard axioms. It is imported in
+`Paper60.lean`; `Audit.lean` now gives 2,348 reports, all standard.
+
+* **Exploration.** `certificates/opusbases/explore-g7/` (Sage/Magma, 80, 84, 98, 100): for 80, 98
+  and 100, nine of the ten canonical quadrics cut out a sextic del Pezzo surface `S`.
+* **Forms.** The seven toric coordinates of `S` are single eta quotients (centre `η₂η₁₀²η₅₀`);
+  W2 coordinates `rᵢ = zᵢ/z₀`. The 9 binomials and the curve quadric `C` follow from the
+  weight-four Sturm bound.
+* **Bound.**
+  * Step 1: a quadric of `Q` singular at a point of the curve lies in `Q_S`. On the torus, a
+    two-variable certificate with the weight fields `D₁`, `D₂`; on the boundary, vertex by vertex.
+  * So every automorphism preserves `Q_S` and normalizes its Lie algebra `⟨1, D₁, D₂⟩` (171
+    integer Lie equations), hence is monomial with one of the 12 hexagon symmetries
+    (`DP6.classify`).
+  * The diagonal part is scalar (`kernel100`), so `#Aut ≤ 12`.
+* **Reusable.** `Paper60/OpusBases/DP6/` has no level-100 imports. For X₀(80) the level-specific
+  parts are the forms, the boundary part of Step 1 and an order-4 torus kernel.
+* **Checks.** Subagent: leanchecker exit 0 on all 14 modules; the generators in
+  `certificates/opusbases/x100/` reproduce the four generated files (MD5). Mine: the grep for
+  forbidden keywords, `lake build Paper60` and the audit.

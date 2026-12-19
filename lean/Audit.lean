@@ -2692,3 +2692,8 @@ end
 -- Table 1 row 3: X_Δ(25), order-5 character forms, no-swap lemma.
 #print axioms Paper60.OpusBases.T1R3.table1_row3_full_aut
 #print axioms Paper60.OpusBases.T1R3.field_bound
+
+-- X₀(100): sextic del Pezzo surface, toric coordinates (DP6).
+#print axioms Paper60.OpusBases.X100.full100
+#print axioms Paper60.OpusBases.X100.field_bound
+#print axioms Paper60.OpusBases.DP6.classify
