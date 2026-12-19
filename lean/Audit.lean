@@ -2654,3 +2654,25 @@ end
 #print axioms Paper60.OpusBases.X38.cubic_r_independent
 #print axioms Paper60.OpusBases.X44.cubic_r_independent
 #print axioms Paper60.OpusBases.T1R7.card_aut_le_eight
+
+-- Weight-two canonical coordinates (W2) and X₀(29), X₀(31), X₀(60), X₀(61), Table 1 rows 4, 5, 29;
+-- X₀(96) by the canonical grid model (Codex).
+#print axioms Paper60.OpusBases.X60.full60
+#print axioms Paper60.OpusBases.X60.field_bound
+#print axioms Paper60.OpusBases.X60.table1_row29
+#print axioms Paper60.OpusBases.W2.canonical_coordinates
+#print axioms Paper60.OpusBases.W2.dvd_order_add_one
+#print axioms Paper60.OpusBases.W2.lift_independence_on
+#print axioms Paper60.OpusBases.W2.HasValOn.eq_zero
+#print axioms Paper60.OpusBases.W2.HasValOn.ratioK
+#print axioms Paper60.OpusBases.W2.rho_notMem_range
+#print axioms Paper60.OpusBases.W29.X0_29_full_aut
+#print axioms Paper60.OpusBases.W31.X0_31_full_aut
+#print axioms Paper60.OpusBases.X61.full61
+#print axioms Paper60.OpusBases.X61.field_bound
+#print axioms Paper60.OpusBases.T1R4.table1_row4_full_aut
+#print axioms Paper60.OpusBases.T1R5.table1_row5_full_aut
+#print axioms Paper60.X0Aut.X0_96_full_aut
+#print axioms Paper60.X0Aut.Grid96.cube_trivial
+#print axioms Paper60.X0Aut.L96.exclude_192
+#print axioms Paper60.X0Aut.L96.core_involution_of_overgroup

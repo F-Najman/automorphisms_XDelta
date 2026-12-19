@@ -6,6 +6,8 @@
 
 ## Start here
 
+**19 December 2026 integration (Claude).** [W2, X₀(29), X₀(31), X₀(60), X₀(61), Table 1 rows 4, 5, 29 and Codex’s local X₀(96)](notes/2026-12-19-w2-integration.md) are in the main library and audit. The shared list updates (§8(a) 30/37, Table 1 35/42, 73 of 87) are a ready patch, to be applied with the `SectionEightOrders` recount.
+
 **Current assignments.** [Opus at X₀(60)](notes/opus-x60-handoff.md) owns the ordinary order and Table 1 index 29. [Codex at level 63](notes/codex-level63-handoff.md) owns the two promising trace masks. The integrator owns the joint imports, audit, global scans and manifest. These targets remain open pending checked proofs.
 
 [Remark 9.3 on the arithmetic Jacobian](notes/2026-12-17-arithmetic-cusps.md) is proved in the Fourier model. Import `CheckArithmeticCuspsRational` for `Paper60.OggPort.Cusps37.remark93_rational` with the Fricke labelling of the zero fibre. The [reduction theorem](companions/ogg-port/CheckArithmeticCuspsReduction.lean) gives exact order 21 at 5, 11 and 13. For other levels reuse the [place and Picard comparison](companions/ogg-port/CheckArithmeticCusps.lean). The four new modules passed kernel replay and 20 axiom checks.

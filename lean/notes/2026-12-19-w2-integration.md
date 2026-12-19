@@ -1,0 +1,90 @@
+# Integration of W2, X₀(29), X₀(31), X₀(60), X₀(61), Table 1 rows 4, 5, 29 and X₀(96)
+
+19 December 2026 · branch `claude/paper60-integrate-w2` · Claude Code (Claude Opus 5.5).
+
+## What was merged
+
+* **Base.** Codex's `codex/paper60-five` at `7193100`. It contains every Codex branch through
+  18 December: `paper60-three`, `paper60-mixed-traces`, `paper60-eisen63` and
+  `paper60-intersection-conductor`.
+* **Opus.** `claude/paper60-x81` at `440420b`, merged with no conflicts. It brings:
+  * X₀(60) and Table 1 index 29 (`opus-x60-results.md`);
+  * the W2 weight-two canonical coordinates, X₀(29), X₀(31), X₀(61) and Table 1 rows 4 and 5
+    (`opus-w2-results.md`).
+* **Codex's local level-96 work.** This was uncommitted in the Codex worktree `paper60-rank-two`,
+  with files dated 19 December, 07:37–08:08. It was copied without changes; the worktree itself
+  was not touched. It consists of:
+  * `Paper60/X0Aut/Grid96/`;
+  * `Paper60/X0Aut/CoreInvolution96.lean`;
+  * `certificates/grid96/`;
+  * `companions/ogg-port/Grid96Orders.lean`.
+
+  It proves `X0Aut.X0_96_full_aut` (genus 9, order 64, all modular) and, in the companion,
+  Table 1 index 37 (order 128) on both realizations. See `certificates/grid96/README.md`.
+
+Between `5482953` and `7193100`, Codex's branch changes only companions, certificates and notes.
+The main library on this branch is therefore the one of `4547cdc` plus the new modules.
+
+## Main library
+
+* `Paper60.lean` imports the following modules:
+  * `OpusBases.X60.All`
+  * `OpusBases.W2.All`
+  * `OpusBases.W29.Full`
+  * `OpusBases.W31.Full`
+  * `OpusBases.X61.Classification`
+  * `OpusBases.T1R4.Classification`
+  * `OpusBases.T1R5.Classification`
+  * `X0Aut.CoreInvolution96`
+  * `X0Aut.Grid96.Result`
+* `Audit.lean` has 19 new `#print axioms` lines.
+
+## Companions
+
+* `CheckX0Bases` adds `X0_29_fourier_full_aut`, `X0_31_fourier_full_aut`, `X0_60_fourier_full_aut`
+  and `X0_61_fourier_full_aut`. These are the orders 2, 2, 24 and 2 on the Fourier field, all
+  modular.
+* `Grid96Orders` is Codex's companion, unchanged: `X0_96_fourier_full_aut`,
+  `table1_row37_genus_full_aut` and `table1_row37_fourier_full_aut`. As Codex intended, it is not
+  registered in `replay-joint.sh`.
+
+### Not applied: the shared lists
+
+I did not apply the updates to `fullIndices`, `provedRows`, the Table 1 bound lists and the
+coverage count. They are in [`2026-12-19-w2-integration-lists.patch`](2026-12-19-w2-integration-lists.patch),
+which compiles; all its axiom reports are standard. The patch makes these changes:
+
+* **§8(a):** indices 4, 6, 23, 24 and 31 (levels 29, 31, 60, 61, 96), giving 30/37. The remaining
+  levels are 34, 43, 57, 80, 84, 98, 100.
+* **Table 1:** rows 4, 5, 29 and 37, giving 35/42.
+* **The three lists:** 73 of 87.
+
+**Reason.** The gonality companion `SectionEightOrders.order_partition` decides the lengths 59, 23
+and 107 from these lists, and the counts downstream in `SectionEightEisenReduction` follow from
+them. The gonality objects of `paper60-five` were built on another machine and are not available
+here. Extending the lists alone would break that replay.
+
+**Next step for the integrator.** Apply the patch together with the recount, in the gonality
+environment.
+
+## Checks
+
+All objects were built against Codex's replay tree `/tmp/p60-merge-ed49285`, read only. That tree
+was built at `4547cdc`, which has the same main-library sources as this branch. The setup:
+
+* a symlink tree, with Codex's objects first and this worktree's objects only for modules Codex
+  lacks;
+* new objects written only to a scratch directory;
+* companions built with Codex's joint objects from the same replay, plus `/tmp/grid96.jWnf/comp`
+  for `CheckRow96`.
+
+Results:
+
+* `Paper60.lean` compiles.
+* `Audit.lean` gives **2,337** axiom reports (previously 2,318), all standard; this was checked
+  with the Python check from `verify.sh`.
+* The Grid96 modules and `CoreInvolution96` compile. `leanchecker -v` exits 0.
+* `CheckX0Bases` and `Grid96Orders` compile; their 27 + 4 reports are standard, and
+  `leanchecker -v` exits 0.
+* The patched list companions also compiled; I checked this before reverting them.
+* Not run: a fresh full `lake build`, `replay.sh`, `replay-joint.sh` and `verify-full.py`.

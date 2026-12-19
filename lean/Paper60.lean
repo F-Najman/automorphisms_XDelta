@@ -309,4 +309,13 @@ import Paper60.OpusBases.All
 import Paper60.OpusBases.After56.All
 import Paper60.OpusBases.Genus4.All
 import Paper60.OpusBases.T1R7.All
+import Paper60.OpusBases.X60.All
+import Paper60.OpusBases.W2.All
+import Paper60.OpusBases.W29.Full
+import Paper60.OpusBases.W31.Full
+import Paper60.OpusBases.X61.Classification
+import Paper60.OpusBases.T1R4.Classification
+import Paper60.OpusBases.T1R5.Classification
+import Paper60.X0Aut.CoreInvolution96
+import Paper60.X0Aut.Grid96.Result
 import Paper60.BasesIntegration
