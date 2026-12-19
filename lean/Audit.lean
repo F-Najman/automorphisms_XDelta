@@ -2705,3 +2705,7 @@ end
 -- X₀(98): singular sextic del Pezzo, weight-one Eisenstein products for 49a, four flag points.
 #print axioms Paper60.OpusBases.X98.full98
 #print axioms Paper60.OpusBases.X98.field_bound
+
+-- Table 1 row 12: X_Δ(36), toric sextic del Pezzo over ℚ(√−3) (DP6), torus kernel of order 3.
+#print axioms Paper60.OpusBases.T1R12.table1_row12_full_aut
+#print axioms Paper60.OpusBases.T1R12.field_bound

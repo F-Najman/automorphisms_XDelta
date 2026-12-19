@@ -242,3 +242,19 @@ gives 2,345 reports, all standard.
 With the list patch extended by 34, 43, 57, 80, 98 and 100, 36 of the 37 levels are proved; only
 X₀(84) (genus 11) is left. The companion `to_fourier` lines and list indices for 34, 43, 57, 80, 98,
 100 and Table 1 row 3 are still to be added to the patch.
+
+## Addendum: Table 1 row 12 (19 December 2026, Opus 5.5 subagent)
+
+`Paper60.OpusBases.T1R12.table1_row12_full_aut`: X_Δ(36), `Δ = ⟨−1, 17, 19⟩`, genus 7, exactly
+36 automorphisms, all modular; standard axioms. It is imported in `Paper60.lean`; `Audit.lean` now
+gives 2,354 reports, all standard.
+
+* **Exploration.** `certificates/opusbases/explore-t1/` covers rows 9, 12, 19, 27, 32 and 38.
+* **Forms.** Products of five weight-one Eisenstein series with characters of order dividing 6
+  mod 36 (values in `ℤ[ω]`). The toric coordinates are character-pure.
+* **Bound.** `DP6/` unchanged, as for X₀(100), but over `ℚ(√−3)`. The curve quadric cannot be made
+  rational: a torus invariant equals `ω²`. The torus kernel is `{1, a, a²}` with `a³ = 1`, so
+  `#Aut ≤ 12 · 3 = 36`.
+* **Checks.** Subagent: leanchecker exit 0 on all 9 modules; `certificates/opusbases/t1r12/forms.py`
+  reproduces the three generated files (MD5). Mine: the grep for forbidden keywords,
+  `lake build Paper60` and the audit.
