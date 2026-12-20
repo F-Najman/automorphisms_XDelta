@@ -3,6 +3,7 @@
 With --audit-only, run the endpoint audits against the current LEAN_PATH.
 With --after-eisen, list the additional public sources for a joint build
 which has already checked SectionEightEisenResults and all its imports.
+With --corollaries, extend that public plan through Paper60Corollaries.
 A fresh plan contains no binaries and never edits the public Lake build.
 """
 
@@ -19,7 +20,8 @@ FAMILIES = ("level63work", "mixed", "three", "five", "seven", "inert")
 IMPORT = re.compile(r"^(?:(?:public|private) )?import (?:all )?([\w.]+)", re.M)
 
 
-def plan(out, after_eisen=False):
+def plan(out, after_eisen=False, corollaries=False):
+    after_eisen = after_eisen or corollaries
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise SystemExit(f"Use an empty plan directory: {out}")
@@ -66,7 +68,8 @@ def plan(out, after_eisen=False):
         done.add(name)
 
     if after_eisen:
-        base, target = "SectionEightEisenResults", "SectionEightOrdersAfterTraces"
+        base = "SectionEightEisenResults"
+        target = "Paper60Corollaries" if corollaries else "SectionEightOrdersAfterTraces"
         for name in (base, target):
             if name not in sources:
                 raise ValueError(f"Missing joint source for {name}")
@@ -118,8 +121,9 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--audit-only", action="store_true")
     mode.add_argument("--after-eisen", action="store_true")
+    mode.add_argument("--corollaries", action="store_true")
     args = parser.parse_args()
     if args.audit_only:
         audit(args.out.resolve())
     else:
-        plan(args.out.resolve(), args.after_eisen)
+        plan(args.out.resolve(), args.after_eisen, args.corollaries)
