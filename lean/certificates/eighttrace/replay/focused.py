@@ -1,6 +1,8 @@
 """Reconstruct the private source tree and module order for the Section 8 audits.
 
 With --audit-only, run the endpoint audits against the current LEAN_PATH.
+With --after-eisen, list the additional public sources for a joint build
+which has already checked SectionEightEisenResults and all its imports.
 A fresh plan contains no binaries and never edits the public Lake build.
 """
 
@@ -13,29 +15,32 @@ import sys
 
 TRACE = Path(__file__).resolve().parents[1]
 PROJECT = TRACE.parents[1]
-FAMILIES = ("level63work", "mixed", "three", "five", "seven")
+FAMILIES = ("level63work", "mixed", "three", "five", "seven", "inert")
 IMPORT = re.compile(r"^(?:(?:public|private) )?import (?:all )?([\w.]+)", re.M)
 
 
-def plan(out):
+def plan(out, after_eisen=False):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise SystemExit(f"Use an empty plan directory: {out}")
-    # As in the original sequence of builds, later excerpts supersede earlier
-    # versions of SectionEightEisenReduction and Paper60.SectionSeven.CM.
-    for family, script, args in [
-        ("level63work", "focused", [out / "classical"]),
-        ("level63work", "joint_focus", [out / "joint"]),
-        ("mixed", "focused", [out / "mixed"]),
-        ("three", "focused", [out / "joint", out / "three"]),
-    ]:
-        subprocess.run([sys.executable, "-B", TRACE / family / (script + ".py"), *args],
-                       cwd=PROJECT, check=True)
+    overlays = []
+    if not after_eisen:
+        # As in the original sequence of builds, later excerpts supersede earlier
+        # versions of SectionEightEisenReduction and Paper60.SectionSeven.CM.
+        for family, script, args in [
+            ("level63work", "focused", [out / "classical"]),
+            ("level63work", "joint_focus", [out / "joint"]),
+            ("mixed", "focused", [out / "mixed"]),
+            ("three", "focused", [out / "joint", out / "three"]),
+        ]:
+            subprocess.run([sys.executable, "-B", TRACE / family / (script + ".py"), *args],
+                           cwd=PROJECT, check=True)
+
+        overlays = [out / d for d in ("classical", "joint", "mixed", "three")]
 
     sources = {}
     for root in [PROJECT / "companions/ogg-port", PROJECT / "companions/gonality",
-                 *(TRACE / f for f in FAMILIES), out / "classical", out / "joint",
-                 out / "mixed", out / "three"]:
+                 *(TRACE / f for f in FAMILIES), *overlays]:
         for path in root.rglob("*.lean"):
             name = ".".join(path.relative_to(root).with_suffix("").parts)
             if name != "Endpoints":
@@ -60,9 +65,19 @@ def plan(out):
         visiting.remove(name)
         done.add(name)
 
-    for family in FAMILIES:
-        for module in IMPORT.findall((TRACE / family / "Endpoints.lean").read_text()):
-            visit(module)
+    if after_eisen:
+        base, target = "SectionEightEisenResults", "SectionEightOrdersAfterTraces"
+        for name in (base, target):
+            if name not in sources:
+                raise ValueError(f"Missing joint source for {name}")
+        visit(base)
+        order.clear()
+        external.clear()
+        visit(target)
+    else:
+        for family in FAMILIES:
+            for module in IMPORT.findall((TRACE / family / "Endpoints.lean").read_text()):
+                visit(module)
     flt = {x for x in external if x.startswith(("Definitions.", "Theorems.", "P2M."))}
     (out / "flt-roots").write_text("".join(f"{m}\n" for m in sorted(flt)))
     (out / "lake-targets").write_text("".join(f"+{m}\n" for m in sorted(external - flt)))
@@ -100,6 +115,11 @@ def audit(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--audit-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--audit-only", action="store_true")
+    mode.add_argument("--after-eisen", action="store_true")
     args = parser.parse_args()
-    (audit if args.audit_only else plan)(args.out.resolve())
+    if args.audit_only:
+        audit(args.out.resolve())
+    else:
+        plan(args.out.resolve(), args.after_eisen)

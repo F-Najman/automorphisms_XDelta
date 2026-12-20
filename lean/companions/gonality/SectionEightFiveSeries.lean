@@ -66,12 +66,12 @@ theorem series_eq (R : ℤ) (K : ℕ) (i : ZMod N) :
   rw [sum_congr rfl row, sum_range_succ', sum_range_succ' (fun n => fourier i n * R^n)]
   simp [fourier, add_comm]
 
-theorem digits {K : ℕ} (h : 2 * N * (K+1) ≤ 65536) (i : ZMod N) (n : Fin (K+1)) :
-    |fourier i n| ≤ 65536 := by
+theorem digits_le {K D : ℕ} (h : 2 * N * (K+1) ≤ D) (i : ZMod N) (n : Fin (K+1)) :
+    |fourier i n| ≤ D := by
   have hn : n.val ≤ K+1 := n.isLt.le
   unfold fourier
   split
-  · have hb : N ≤ 65536 := by rw [Nat.mul_succ] at h; omega
+  · have hb : N ≤ D := by rw [Nat.mul_succ] at h; omega
     have hi := i.val_lt
     rw [abs_le]
     unfold beta
@@ -90,6 +90,11 @@ theorem digits {K : ℕ} (h : 2 * N * (K+1) ≤ 65536) (i : ZMod N) (n : Fin (K+
           exact_mod_cast (Nat.card_divisors_le_self n.val).trans hn)
   exact (mul_le_mul_of_nonneg_left hs (by positivity)).trans (by exact_mod_cast h)
 
+theorem digits {K : ℕ} (h : 2 * N * (K+1) ≤ 65536) (i : ZMod N) (n : Fin (K+1)) :
+    |fourier i n| ≤ 65536 :=
+  digits_le (D := 65536) h i n
+
+#print axioms digits_le
 #print axioms series_eq
 #print axioms digits
 
