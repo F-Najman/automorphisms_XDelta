@@ -1,4 +1,4 @@
-"""Build the numerical certificates for the even levels at 3 and 5.
+"""Build the numerical certificates for the even levels at 3, 5 and 7.
 
 Run with Sage's Python. Use --check for a read-only comparison. The
 matrices act on columns. Compare characteristic polynomials with modular
@@ -51,8 +51,13 @@ FIVE = {
 FIVE_EXTRA = {"36": (4,), "42": (3, 7), "48A": (3,), "48B": (3,),
               "72A": (3, 9), "72B": (3, 9)}
 
+SEVEN = {
+    "60A": (60, 0x802802000802802, 13),
+    "60B": (60, 0x8020200A0080802, 11),
+}
+
 # Representatives modulo sign, ordered so that multiplication acts by XOR.
-KLEIN = {"56B": [1, 13, 15, 27], "72B": [1, 17, 19, 35]}
+KLEIN = {"56B": [1, 13, 15, 27], "60B": [1, 11, 19, 29], "72B": [1, 17, 19, 35]}
 
 
 def products(N, orbit, bound, extra_gcds, prime):
@@ -131,8 +136,8 @@ def hecke(S, Y, B, prime):
 
 
 def generate(tag, prime=3):
-    family = {3: "Three", 5: "Five"}[prime]
-    N, mask, g = (CASES if prime == 3 else FIVE)[tag]
+    family = {3: "Three", 5: "Five", 7: "Seven"}[prime]
+    N, mask, g = {3: CASES, 5: FIVE, 7: SEVEN}[prime][tag]
     H = [i for i in range(N) if mask >> i & 1]
     length = len(H) // 2
     orbit = [pow(g, k, N) for k in range(length)]
@@ -143,7 +148,7 @@ def generate(tag, prime=3):
     assert {i*sign % N for i in orbit for sign in (-1, 1)} == set(H)
     group = GammaH(N, H)
     B = int((group.index() + 5) // 6)
-    extra_gcds = FIVE_EXTRA[tag] if prime == 5 else ((EXTRA[tag],) if tag in EXTRA else ())
+    extra_gcds = (3, 4, 5) if prime == 7 else FIVE_EXTRA[tag] if prime == 5 else ((EXTRA[tag],) if tag in EXTRA else ())
     classes = " ∨ ".join(f"j.val.gcd {N} = {x}" for x in extra_gcds)
     pairs, K, Q, D = products(N, orbit, B, extra_gcds, prime)
     J0 = Q.pivots()
@@ -227,7 +232,7 @@ def generate(tag, prime=3):
         level = "Multi"
         second = "fiber"
         rows = " ∨ " + classes.replace("j.val", "(e t).2.val")
-        group_file = "Sparse.lean.in" if prime == 5 or N in (44, 56, 100) else "Grouped.lean.in"
+        group_file = "Sparse.lean.in" if prime >= 5 or N in (44, 56, 100) else "Grouped.lean.in"
         grouped = Template((HERE / group_file).read_text()).substitute(
             d=d, N=N, classes=classes, blocks=(N+4)//5)
         cusp = (f"exact Eisen.fiber_cusp Eisen.fiberLevel{N} rows (grouped i)\n"
@@ -236,8 +241,8 @@ def generate(tag, prime=3):
             cusp = (f"exact Eisen.fiber_cusp_of_rows Eisen.periods{N}\n"
                     f"    (fun t => ⟨(rows t).1, (rows t).2.1, Eisen.fibers{N} _ (rows t).2.2⟩)\n"
                     "    (grouped i) (atInfinity i) (atZero i)")
-    prime_fact = "local instance : Fact (Nat.Prime 5) := ⟨by decide⟩\n\n" if prime == 5 else ""
-    fields = dict(primeFact=prime_fact, prime=prime, family=family, extraOpen=" Three" if prime == 5 else "",
+    prime_fact = f"local instance : Fact (Nat.Prime {prime}) := ⟨by decide⟩\n\n" if prime >= 5 else ""
+    fields = dict(primeFact=prime_fact, prime=prime, family=family, extraOpen=" Three" if prime >= 5 else "",
                   importFiber="\nimport SectionEightThreeFiber" if extra_gcds else "",
                   p=" or ".join(map(str, extra_gcds)), classes=classes, level=level, second=second, rows=rows, grouped=grouped, cusp=cusp, cm=cm, genus=M.dimension(), traceName=trace_name, statement=statement,
                   conclusion=conclusion, strict=strict, tag=tag, bound=bound,
@@ -259,18 +264,20 @@ def generate(tag, prime=3):
             source = "PackedExpansion"
             short = bound // prime + 1
             fields.update(short=short, aux=qrows(c*Y[:, :short]))
-            fields["seriesModule"] = "FiveSeries" if prime == 5 else "ThreePacked"
-            fields["digitProof"] = "Five.digits (by decide)" if prime == 5 else "by decide +kernel"
+            if prime == 7:
+                fields["extraOpen"] = " Three Five"
+            fields["seriesModule"] = "FiveSeries" if prime >= 5 else "ThreePacked"
+            fields["digitProof"] = "Five.digits (by decide)" if prime >= 5 else "by decide +kernel"
             for key in ("count", "short", "limit"):
                 k = fields[key]
-                if prime == 5:
+                if prime >= 5:
                     fields[key + "Series"] = f"(series radius {k-1})"
                     fields[key + "Proof"] = f"(series_eq radius {k-1})"
                 else:
                     fields[key + "Series"] = f"(fun j => pack radius {k} (fourier j))"
                     fields[key + "Proof"] = "(fun _ => rfl)"
         text = (HERE / f"{source}.lean.in").read_text()
-        if source == "Data" and (prime == 5 or N in (44, 56, 64, 100)):
+        if source == "Data" and (prime >= 5 or N in (44, 56, 64, 100)):
             if N == 64:
                 text = "import SectionEightThreeCircular\n" + text
             else:
@@ -292,7 +299,7 @@ def generate(tag, prime=3):
                     text[:text.index("  Eisen.invariant_cycle")] +
                     "  Eisen.invariant_perms valid e (w i) perm rotates (weights i)\n\n" +
                     text[text.index("theorem cuspidal"):])
-        if N in (72, 100) and source == "Data":
+        if N in (60, 72, 100) and source == "Data":
             text = text.replace("theorem weights : ∀ i t,", "theorem weights (i : Fin $d) : ∀ t,")
             text = text.replace("= w i t := by decide +kernel", "= w i t := by\n  fin_cases i <;> decide +kernel")
 
@@ -306,10 +313,10 @@ def generate(tag, prime=3):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("tag", nargs="?", choices=[*CASES, *FIVE])
+    parser.add_argument("tag", nargs="?", choices=[*CASES, *FIVE, *SEVEN])
     args = parser.parse_args()
-    for tag in [args.tag] if args.tag else [*CASES, *FIVE]:
-        for path, text in generate(tag, 5 if tag in FIVE else 3):
+    for tag in [args.tag] if args.tag else [*CASES, *FIVE, *SEVEN]:
+        for path, text in generate(tag, 7 if tag in SEVEN else 5 if tag in FIVE else 3):
             if args.check:
                 if path.read_text() != text:
                     raise ValueError(f"{path.name} differs from regenerated file")

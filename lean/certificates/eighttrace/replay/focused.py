@@ -1,6 +1,6 @@
 """Reconstruct the private source tree and module order for the Section 8 audits.
 
-With --audit-only, run the four audits against the current LEAN_PATH.
+With --audit-only, run the endpoint audits against the current LEAN_PATH.
 A fresh plan contains no binaries and never edits the public Lake build.
 """
 
@@ -13,7 +13,7 @@ import sys
 
 TRACE = Path(__file__).resolve().parents[1]
 PROJECT = TRACE.parents[1]
-FAMILIES = ("level63work", "mixed", "three", "five")
+FAMILIES = ("level63work", "mixed", "three", "five", "seven")
 IMPORT = re.compile(r"^(?:(?:public|private) )?import (?:all )?([\w.]+)", re.M)
 
 
