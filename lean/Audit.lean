@@ -2717,3 +2717,5 @@ end
 -- Table 1 row 9: X_Δ(31), quintic del Pezzo; skew Pfaffian structure, five points, pentagon invariant 19/49 vs 19/25.
 #print axioms Paper60.OpusBases.T1R9.table1_row9_full_aut
 #print axioms Paper60.OpusBases.T1R9.field_bound
+-- Table 1 row 19: X_Δ(44), Hecke tests at 3 on S₂(Γ_Δ(44)) (endpoint in companions/ogg-port/CheckTable1Row19.lean).
+#print axioms Paper60.OpusBases.T1R19.cusp_tests

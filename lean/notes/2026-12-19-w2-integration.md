@@ -308,3 +308,32 @@ genus 6, exactly 10 automorphisms, all modular; standard axioms. It is imported 
 * **Checks.** Subagent: leanchecker exit 0 on all 21 modules; `certificates/opusbases/t1r9/run_all.sh`
   reproduces the five generated files (MD5 in the README). Mine: the grep for forbidden
   keywords, `lake build Paper60` and the audit.
+
+## Addendum: Table 1 row 19 (20 December 2026, Opus 5.5 subagent)
+
+`Paper60.OpusFour.table1_row19_full_aut` (companion `companions/ogg-port/CheckTable1Row19.lean`):
+X_Δ(44), `Δ = ⟨−1, 7⟩`, genus 8, exactly 8 automorphisms, all modular; standard axioms. The
+row was already reduced to two Hecke tests by `row19_of_cusp_tests`, with the base X₀(44) supplied
+by `OpusBases.X44.full44`. The Paper60 side, `Paper60.OpusBases.T1R19.cusp_tests`, is imported in
+`Paper60.lean`; `Audit.lean` now gives 2,360 reports, all standard.
+
+* **Hecke tests** (on the native `diamondH ⟨3⟩` and `heckeH 3`):
+  * Tau Ceti's Γ₁ formula: `aₙ(T₃f) = a₃ₙ(f) + 3·[3 ∣ n]·a_{n/3}(⟨3⟩f)`.
+  * Plus space: the X44 basis of S₂(Γ₀(44)), on which `T₃ = diag(−1, −1, −1, 1)`.
+  * Minus space: four eta quotients with character `(44/·)`, on which `T₃² = −3`.
+  * `dim S₂(Γ_Δ(44)) ≤ 8` from `W2.canonical_coordinates` and Clifford, so the two families of
+    four span the two eigenspaces.
+  * Cross-check, not a Lean premise: Sage and Magma charpolys `(x − 1)(x + 1)³` and `(x² + 3)²`
+    (`certificates/opusbases/t1r19/check.sage`).
+* **Checks.**
+  * Subagent:
+    * leanchecker exit 0 on the five Paper60 modules;
+    * `certificates/opusbases/t1r19/generate.py` reproduces `MinusData` and `Samples` (MD5);
+    * the companion chain, compiled against the cold replay's FLT slice (read only);
+    * leanchecker exit 0 on `CheckTable1Row19`.
+  * Mine:
+    * the grep for forbidden keywords;
+    * `lake build Paper60` and the audit;
+    * a recompile of `CheckTable1Row19` on that path, with both endpoints standard.
+* **Not yet run:** the full companion `audit.py`, which will include the new `Check` file. That
+  is for the next replay of this branch.
