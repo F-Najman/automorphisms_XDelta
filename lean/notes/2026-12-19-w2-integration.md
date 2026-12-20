@@ -337,3 +337,36 @@ by `OpusBases.X44.full44`. The Paper60 side, `Paper60.OpusBases.T1R19.cusp_tests
     * a recompile of `CheckTable1Row19` on that path, with both endpoints standard.
 * **Not yet run:** the full companion `audit.py`, which will include the new `Check` file. That
   is for the next replay of this branch.
+
+## Addendum: X₀(84) (20 December 2026, Codex)
+
+Codex's local commit `0743433` (branch `codex/paper60-x84` in its work directory), based on
+`6a75e41`, is fast-forwarded into this branch. Its note is [2026-12-20-x84.md](2026-12-20-x84.md).
+
+* **Endpoints.** In the FLT companion `companions/ogg-port/Check84.lean`:
+  * `Paper60.X84.full84 : X0Batch.Full 84 11 24`;
+  * `Paper60.X0Aut.X0_84_fourier_full_aut`, for every embedding;
+  * `Paper60.X0Batch.section8a_full_order_84`, the §8(a) statement at zero-based index 30.
+* **Argument.** Reduction at 107.
+  * Frobenius trace 96 from T₁₀₇, which has eigenvalues 12, 4, 18 and −6, gives 12 rational places.
+  * No ratio of Frobenius eigenvalues is a root of unity, so the automorphisms commute with
+    Frobenius.
+  * Orbit–stabilizer gives `#G ∣ 12 · 106`, and the only candidate order dividing 1272 is 24.
+* **Shared files.** `prepare.py` applies an eleventh FLT patch (`flt-x84-lean-4.37.patch`), and
+  `replay.sh` also builds `Paper60.X84Hecke.Result`. I additionally import
+  `Paper60.X84Hecke.Result` in `Paper60.lean` and audit `trace_T`, `ann_T` and `poly_T`. `Audit.lean`
+  now gives 2,363 reports, all standard.
+* **Checks.**
+  * Mine:
+    * the grep for forbidden keywords, including the FLT patch;
+    * `lake build Paper60` and the audit;
+    * `sage -python certificates/x84hecke/generate.py` reproduces the Hecke certificates exactly
+      (no git diff).
+  * Codex's, not rerun by me:
+    * the companion audit of the eight `Check84*` modules (13 reports, all standard);
+    * a kernel replay of the 22 new modules.
+
+  The companion part needs an FLT checkout with the new patch. The current cold replay
+  (`4342963`) predates it, so it is for the final replay of this branch.
+* **§8(a) is now 37/37** with the pending list patch. That patch must also add index 30 (84) to
+  `fullIndices`, and the downstream counts must be recomputed.
