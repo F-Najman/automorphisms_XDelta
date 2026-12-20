@@ -17,6 +17,18 @@ from build_slice import import_graph, module_path
 
 # Each name is introduced in the indicated FLT module. TauCeti exports the
 # other declaration of the same name through Paper63AnalyticGonality.
+# Only the trace of Frobenius used by the point-count certificates
+# imports this FLT module. Smaller replays do not need it.
+OPTIONAL_RENAMES = {
+    "Definitions.Def_AlgebraicGeometry_SchemeFrobenius": [
+        "AlgebraicGeometry.Scheme.frobenius",
+        "AlgebraicGeometry.Scheme.frobenius_base",
+        "AlgebraicGeometry.Scheme.frobenius_apply",
+        "AlgebraicGeometry.Scheme.frobenius_preimage",
+        "AlgebraicGeometry.Scheme.frobenius_appTop_apply",
+    ],
+}
+
 RENAMES = {
     "Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection": [
         "AlgebraicGeometry.Scheme.Modules.pullback_hom_ext",
@@ -151,6 +163,7 @@ def stage(destination, cache, modules):
     for module in TopologicalSorter(graph).static_order():
         names = inherited[module]
         names.update(RENAMES.get(module, []))
+        names.update(OPTIONAL_RENAMES.get(module, []))
         for dep in graph[module]:
             names.update(inherited[dep])
         path = module_path(module, ".lean")
