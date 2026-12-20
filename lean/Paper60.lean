@@ -328,6 +328,7 @@ import Paper60.OpusBases.T1R27.Classification
 import Paper60.OpusBases.T1R9.Classification
 import Paper60.OpusBases.T1R19.Hecke
 import Paper60.X84Hecke.Result
+import Paper60.OpusBases.T1R32.Hecke
 import Paper60.X0Aut.CoreInvolution96
 import Paper60.X0Aut.Grid96.Result
 import Paper60.BasesIntegration

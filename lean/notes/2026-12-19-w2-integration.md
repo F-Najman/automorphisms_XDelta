@@ -370,3 +370,43 @@ Codex's local commit `0743433` (branch `codex/paper60-x84` in its work directory
   (`4342963`) predates it, so it is for the final replay of this branch.
 * **§8(a) is now 37/37** with the pending list patch. That patch must also add index 30 (84) to
   `fullIndices`, and the downstream counts must be recomputed.
+
+## Addendum: Table 1 row 32, partial (20 December 2026, two Opus 5.5 subagents)
+
+**Row 32 is now conditional only on X₀(69).** The companion file
+`companions/ogg-port/CheckTable1Row32.lean` proves:
+* `Paper60.OpusFour.table1_row32_hecke_tests`, the `CuspTests` at 11;
+* `table1_row32_full_aut_of_base (hbase : ∀ a : Aut X₀(69), IsModular a)`: genus 13, exactly 8
+  automorphisms, all modular.
+
+Both use only the standard axioms. `Paper60.lean` imports `Paper60.OpusBases.T1R32.Hecke`, and
+`Audit.lean` now gives 2,367 reports, all standard.
+
+* **X₀(69) forms** (`Paper60/OpusBases/X69/`, generator `certificates/opusbases/x69/forms.py`):
+  * `X69.base`, a basis of S₂(Γ₀(69)), with integer coefficients to q³⁰⁰ (`coeff_base`). Six
+    forms are products of η(τ)η(23τ)-type cusp forms with weight-one Eisenstein series for
+    `(·/23)`; the seventh is a Brandt theta difference (69a).
+  * Independence (`base_independent`); `y` gives the eigen/echelon coordinates. The dimension
+    7 itself is not proved.
+* **Hecke tests at 11** (`Paper60/OpusBases/T1R32/`, generator `certificates/opusbases/t1r32/generate.py`):
+  * Plus part: T₁₁ is an integer 7 × 7 matrix on `X69.y`, with minimal polynomial
+    `(x − 4)(x² + 6x + 4)`.
+  * Minus part: six χ₆₉ forms, the four products `W₁F₁`, `W₁F₂₃`, `W₃F₁`, `W₃F₂₃` (`F` = θ_{A₂}
+    at τ and 23τ) and two U₃ images; T₁₁ = 0 on them.
+  * `dim ≤ 13` by W2 and Clifford.
+  * Sage and Magma agree on the charpolys.
+* **Checks.**
+  * Subagents: leanchecker exit 0 on all new modules and on `CheckTable1Row32`; both generators
+    reproduce their files (MD5 in the READMEs).
+  * Mine:
+    * the grep for forbidden keywords;
+    * `lake build Paper60` and the audit;
+    * a recompile of `CheckTable1Row32` against the replay's FLT slice, with both endpoints
+      standard.
+* **Open: `hbase`, i.e. every automorphism of X₀(69) is modular** (`X0Batch.Full 69 7 4`).
+  * The X₀(69) worker stopped at its go/no-go check. Its route (the cone over the elliptic
+    sextic E ≅ 69a, then σ central, then `#Aut(E, B) ≤ 2` with B the twelve branch points in two
+    sextic orbits) is estimated at 1.0–1.5M tokens; the plan is in `certificates/opusbases/x69/README.md`.
+  * The X₀(84) reduction at a prime does not suffice alone. `certificates/opusbases/x69/frobenius_counts.sage`
+    shows that at every tame prime 19 ≤ p ≤ 61, `#X₀(69)(𝔽_p) · (p − 1)` is divisible by 16. So
+    the candidates 4, 8 and 16 always survive, and order 8 (and 16) would need a further argument.

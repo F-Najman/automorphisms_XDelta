@@ -2723,3 +2723,8 @@ end
 #print axioms Paper60.X84Hecke.trace_T
 #print axioms Paper60.X84Hecke.ann_T
 #print axioms Paper60.X84Hecke.poly_T
+-- X₀(69) forms (basis of S₂(Γ₀(69)) with coefficients to q³⁰⁰) and Table 1 row 32 Hecke tests at 11 (endpoint, conditional on X₀(69), in companions/ogg-port/CheckTable1Row32.lean).
+#print axioms Paper60.OpusBases.X69.base_independent
+#print axioms Paper60.OpusBases.X69.coeff_base
+#print axioms Paper60.OpusBases.X69.y_independent
+#print axioms Paper60.OpusBases.T1R32.cusp_tests
