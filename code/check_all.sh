@@ -11,5 +11,6 @@ python3 code/check_small.py > logs/check_small.log
 grep -q "ALL REDUCTION CHECKS PASSED" logs/review_manuscript_reduction.log
 grep -q "DONE2" logs/recheck_lemmaE.log
 grep -q "idx=4 failures with 200<N: \[210\] 1" logs/gon_general.log
+grep -q "ALL_CLAIMS_VERIFIED" logs/check_hurwitz_remark.log
 grep -q "0 mismatches" logs/index_formula_check.log
 echo ALL_CHECKS_PASSED

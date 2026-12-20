@@ -1,0 +1,23 @@
+N=36 Delta=<-1,[23]> g=3 m=48 84(g-1)=168 12(g-1)=24 candidates n>m: {96: [(2, 3, 8)], 144: []}
+N=48 Delta=<-1,[37, 47]> g=5 m=96 84(g-1)=336 12(g-1)=48 candidates n>m: {192: [(2, 3, 8)], 288: []}
+N=49 Delta=<-1,[27]> g=3 m=168 84(g-1)=168 12(g-1)=24 candidates n>m: {}
+N=50 Delta=<-1,[29]> g=4 m=120 84(g-1)=252 12(g-1)=36 candidates n>m: {240: []}
+N=64 Delta=<-1,[25, 63]> g=5 m=192 84(g-1)=336 12(g-1)=48 candidates n>m: {}
+N=72 Delta=<-1,[47, 37]> g=9 m=192 84(g-1)=672 12(g-1)=96 candidates n>m: {384: [(2, 3, 8)], 576: []}
+N=75 Delta=<-1,[59]> g=17 m=240 84(g-1)=1344 12(g-1)=192 candidates n>m: {480: [(2, 3, 10)], 720: [], 960: [], 1200: []}
+N=128 Delta=<-1,[25, 127]> g=17 m=256 84(g-1)=1344 12(g-1)=192 candidates n>m: {512: [], 768: [(2, 3, 8)], 1024: [], 1280: []}
+N=144 Delta=<-1,[11, 71]> g=25 m=576 84(g-1)=2016 12(g-1)=288 candidates n>m: {1152: [(2, 3, 8)], 1728: []}
+N=192 Delta=<-1,[91, 191]> g=41 m=384 84(g-1)=3360 12(g-1)=480 candidates n>m: {768: [(2, 3, 16)], 1152: [], 1536: [], 1920: [(2, 3, 8)], 2304: [], 2688: [], 3072: []}
+N=36 element=(5, -3, 12, -7) normalizes, order 6, fixed point cusp 1/2, generated group of order 48 = m
+N=48 element=(12, -1, 48, 0) normalizes, order 6, fixed point (12 + sqrt(-48))/96  = 1/8 + i*sqrt(48)/96, generated group of order 96 = m
+N=72 element=(1, 0, 12, 1) normalizes, order 6, fixed point cusp 0, generated group of order 192 = m
+N=75 element=(15, -1, 75, 0) normalizes, order 6, fixed point (15 + sqrt(-75))/150  = 1/10 + i*sqrt(75)/150, generated group of order 240 = m
+N=144 element=(12, 1, 0, 12) normalizes, order 12, fixed point oo, generated group of order 576 = m
+N=192 element=(24, -1, 192, 0) normalizes, order 6, fixed point (24 + sqrt(-192))/384  = 1/16 + i*sqrt(192)/384, generated group of order 384 = m
+N=128 element=(0, 1, -128, -16) normalizes, order 4, fixed point (16 + sqrt(-256))/-256  = -1/16 + i*sqrt(256)/256, generated group of order 256 = m
+N=128 element=(8, 1, 0, 8) normalizes, order 8, fixed point oo, generated group of order 256 = m
+N=49: the standard normalizer elements generate a group of order m=168
+N=50: the standard normalizer elements generate a group of order m=120
+N=64: the standard normalizer elements generate a group of order m=192
+N=128: |G|=256, |C_G(t^4)|=128, |C_G(y^2)|=32, and 128*256/768 > 32
+ALL_CLAIMS_VERIFIED
