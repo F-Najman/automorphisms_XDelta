@@ -1,0 +1,875 @@
+diff --git a/P2M/Sol/S_AlgebraicCurve_CurveModel_exists_finite_flat_hom_of_algHom.lean b/P2M/Sol/S_AlgebraicCurve_CurveModel_exists_finite_flat_hom_of_algHom.lean
+--- a/P2M/Sol/S_AlgebraicCurve_CurveModel_exists_finite_flat_hom_of_algHom.lean
++++ b/P2M/Sol/S_AlgebraicCurve_CurveModel_exists_finite_flat_hom_of_algHom.lean
+@@ -122,7 +122,7 @@
+   haveI : IsNoetherianRing (Localization.AtPrime q) :=
+     IsLocalization.isNoetherianRing q.primeCompl _ inferInstance
+   exact ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
+-    (Localization.AtPrime q)).out 4 1).mp hprinc
++    (Localization.AtPrime q)).out 5 2).mp hprinc
+
+ private theorem isPrincipalIdealRing_mvPolynomial_fin_one (K : Type*) [Field K] :
+     IsPrincipalIdealRing (MvPolynomial (Fin 1) K) :=
+diff --git a/P2M/Sol/S_AlgebraicCurve_Pic0_eq_map_of_natCard_ker_aeval_eq_abs_resultant_of_natCard_fixedPoints_restrictAlong_eq.lean b/P2M/Sol/S_AlgebraicCurve_Pic0_eq_map_of_natCard_ker_aeval_eq_abs_resultant_of_natCard_fixedPoints_restrictAlong_eq.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Pic0_eq_map_of_natCard_ker_aeval_eq_abs_resultant_of_natCard_fixedPoints_restrictAlong_eq.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Pic0_eq_map_of_natCard_ker_aeval_eq_abs_resultant_of_natCard_fixedPoints_restrictAlong_eq.lean
+@@ -195,7 +195,7 @@
+   constructor
+   · intro x
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
++      (motive := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+     · intro c
+@@ -208,7 +208,7 @@
+       exact ⟨a * b, by rw [map_mul, ha, hb, mul_pow]⟩
+   · intro y
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
++      (motive := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+     · intro c
+@@ -396,11 +396,11 @@
+
+ theorem con_apply_lift (D : Divisor K F) (v : Place K F) :
+     con hfg hfg' hgen D (lift hfg hfg' hgen v) = D v :=
+-  Finsupp.mapDomain_apply (lift_injective hfg hfg' hgen) D v
++  Finsupp.mapDomain_apply_of_injective (lift_injective hfg hfg' hgen) D v
+
+ theorem con_apply_of_forall_ne (D : Divisor K F) (v' : Place K' F')
+     (hv' : ∀ v, lift hfg hfg' hgen v ≠ v') : con hfg hfg' hgen D v' = 0 :=
+-  Finsupp.mapDomain_notin_range D v' (by rintro ⟨v, hv⟩; exact hv' v hv)
++  Finsupp.mapDomain_of_notMem_range D v' (by rintro ⟨v, hv⟩; exact hv' v hv)
+
+ theorem con_over (D : Divisor K F) (v' : Place K' F') (v : Place K F)
+     (h : v'.toValuationSubring.comap (algebraMap F F') = v.toValuationSubring) :
+@@ -578,7 +578,7 @@
+   rintro _ ⟨x, rfl⟩
+   have hx : x ∈ IntermediateField.adjoin k (s : Set F₀) := by rw [hs]; exact IntermediateField.mem_top
+   refine IntermediateField.adjoin_induction (F := k)
+-    (p := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
++    (motive := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
+     ?_ ?_ ?_ ?_ ?_ hx
+   · intro x hx
+     exact IntermediateField.subset_adjoin _ _ ⟨x, hx, rfl⟩
+@@ -678,7 +678,7 @@
+   have hLmem : ∀ z : IntermediateField.adjoin k ({x₀} : Set F₀), algebraMap F₀ F₁ (z : F₀) ∈ L := by
+     intro z
+     have hz : (z : F₀) ∈ IntermediateField.adjoin k ({x₀} : Set F₀) := z.2
+-    refine IntermediateField.adjoin_induction (F := k) (p := fun y _ => algebraMap F₀ F₁ y ∈ L)
++    refine IntermediateField.adjoin_induction (F := k) (motive := fun y _ => algebraMap F₀ F₁ y ∈ L)
+       ?_ ?_ ?_ ?_ ?_ hz
+     · intro y hy
+       rw [Set.mem_singleton_iff] at hy
+@@ -732,7 +732,7 @@
+       rintro _ ⟨y, rfl⟩
+       have hy : y ∈ IntermediateField.adjoin k (s : Set F₀) := by rw [hs]; exact IntermediateField.mem_top
+       refine IntermediateField.adjoin_induction (F := k)
+-        (p := fun y _ => ι y ∈ IntermediateField.adjoin K₀ (F₁.val '' insert x G)) ?_ ?_ ?_ ?_ ?_ hy
++        (motive := fun y _ => ι y ∈ IntermediateField.adjoin K₀ (F₁.val '' insert x G)) ?_ ?_ ?_ ?_ ?_ hy
+       · intro y hy
+         refine IntermediateField.subset_adjoin _ _ ⟨algebraMap F₀ F₁ y, ?_, rfl⟩
+         exact Set.mem_insert_of_mem _ ⟨y, hy, rfl⟩
+@@ -782,7 +782,7 @@
+   have hφmem : ∀ z : F₁, φ (z : F) ∈ F₁ := by
+     intro z
+     have hz : (z : F) ∈ IntermediateField.adjoin K₀ (Set.range ι) := hF₁def ▸ z.2
+-    refine IntermediateField.adjoin_induction (F := K₀) (p := fun w _ => φ w ∈ F₁) ?_ ?_ ?_ ?_ ?_ hz
++    refine IntermediateField.adjoin_induction (F := K₀) (motive := fun w _ => φ w ∈ F₁) ?_ ?_ ?_ ?_ ?_ hz
+     · rintro _ ⟨y, rfl⟩
+       rw [hφ]
+       exact hιmem _
+diff --git a/P2M/Sol/S_AlgebraicCurve_Pic0_eq_of_natCard_ker_aeval_eq_natAbs_resultant_of_natCard_fixedPoints_restrictAlong_eq.lean b/P2M/Sol/S_AlgebraicCurve_Pic0_eq_of_natCard_ker_aeval_eq_natAbs_resultant_of_natCard_fixedPoints_restrictAlong_eq.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Pic0_eq_of_natCard_ker_aeval_eq_natAbs_resultant_of_natCard_fixedPoints_restrictAlong_eq.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Pic0_eq_of_natCard_ker_aeval_eq_natAbs_resultant_of_natCard_fixedPoints_restrictAlong_eq.lean
+@@ -195,7 +195,7 @@
+   constructor
+   · intro x
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
++      (motive := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+     · intro c
+@@ -208,7 +208,7 @@
+       exact ⟨a * b, by rw [map_mul, ha, hb, mul_pow]⟩
+   · intro y
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
++      (motive := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+     · intro c
+@@ -396,11 +396,11 @@
+
+ theorem con_apply_lift (D : Divisor K F) (v : Place K F) :
+     con hfg hfg' hgen D (lift hfg hfg' hgen v) = D v :=
+-  Finsupp.mapDomain_apply (lift_injective hfg hfg' hgen) D v
++  Finsupp.mapDomain_apply_of_injective (lift_injective hfg hfg' hgen) D v
+
+ theorem con_apply_of_forall_ne (D : Divisor K F) (v' : Place K' F')
+     (hv' : ∀ v, lift hfg hfg' hgen v ≠ v') : con hfg hfg' hgen D v' = 0 :=
+-  Finsupp.mapDomain_notin_range D v' (by rintro ⟨v, hv⟩; exact hv' v hv)
++  Finsupp.mapDomain_of_notMem_range D v' (by rintro ⟨v, hv⟩; exact hv' v hv)
+
+ theorem con_over (D : Divisor K F) (v' : Place K' F') (v : Place K F)
+     (h : v'.toValuationSubring.comap (algebraMap F F') = v.toValuationSubring) :
+@@ -578,7 +578,7 @@
+   rintro _ ⟨x, rfl⟩
+   have hx : x ∈ IntermediateField.adjoin k (s : Set F₀) := by rw [hs]; exact IntermediateField.mem_top
+   refine IntermediateField.adjoin_induction (F := k)
+-    (p := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
++    (motive := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
+     ?_ ?_ ?_ ?_ ?_ hx
+   · intro x hx
+     exact IntermediateField.subset_adjoin _ _ ⟨x, hx, rfl⟩
+@@ -678,7 +678,7 @@
+   have hLmem : ∀ z : IntermediateField.adjoin k ({x₀} : Set F₀), algebraMap F₀ F₁ (z : F₀) ∈ L := by
+     intro z
+     have hz : (z : F₀) ∈ IntermediateField.adjoin k ({x₀} : Set F₀) := z.2
+-    refine IntermediateField.adjoin_induction (F := k) (p := fun y _ => algebraMap F₀ F₁ y ∈ L)
++    refine IntermediateField.adjoin_induction (F := k) (motive := fun y _ => algebraMap F₀ F₁ y ∈ L)
+       ?_ ?_ ?_ ?_ ?_ hz
+     · intro y hy
+       rw [Set.mem_singleton_iff] at hy
+@@ -732,7 +732,7 @@
+       rintro _ ⟨y, rfl⟩
+       have hy : y ∈ IntermediateField.adjoin k (s : Set F₀) := by rw [hs]; exact IntermediateField.mem_top
+       refine IntermediateField.adjoin_induction (F := k)
+-        (p := fun y _ => ι y ∈ IntermediateField.adjoin K₀ (F₁.val '' insert x G)) ?_ ?_ ?_ ?_ ?_ hy
++        (motive := fun y _ => ι y ∈ IntermediateField.adjoin K₀ (F₁.val '' insert x G)) ?_ ?_ ?_ ?_ ?_ hy
+       · intro y hy
+         refine IntermediateField.subset_adjoin _ _ ⟨algebraMap F₀ F₁ y, ?_, rfl⟩
+         exact Set.mem_insert_of_mem _ ⟨y, hy, rfl⟩
+@@ -782,7 +782,7 @@
+   have hφmem : ∀ z : F₁, φ (z : F) ∈ F₁ := by
+     intro z
+     have hz : (z : F) ∈ IntermediateField.adjoin K₀ (Set.range ι) := hF₁def ▸ z.2
+-    refine IntermediateField.adjoin_induction (F := K₀) (p := fun w _ => φ w ∈ F₁) ?_ ?_ ?_ ?_ ?_ hz
++    refine IntermediateField.adjoin_induction (F := K₀) (motive := fun w _ => φ w ∈ F₁) ?_ ?_ ?_ ?_ ?_ hz
+     · rintro _ ⟨y, rfl⟩
+       rw [hφ]
+       exact hιmem _
+diff --git a/P2M/Sol/S_AlgebraicCurve_Pic0_exists_monic_natCard_ker_aeval_eq_resultant_map_of_pushforwardAlong_frobenius.lean b/P2M/Sol/S_AlgebraicCurve_Pic0_exists_monic_natCard_ker_aeval_eq_resultant_map_of_pushforwardAlong_frobenius.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Pic0_exists_monic_natCard_ker_aeval_eq_resultant_map_of_pushforwardAlong_frobenius.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Pic0_exists_monic_natCard_ker_aeval_eq_resultant_map_of_pushforwardAlong_frobenius.lean
+@@ -436,7 +436,7 @@
+   · rfl
+   · have h' : (finSuccEquiv R (m + 1) P).coeff 0 = 0 := Polynomial.notMem_support_iff.mp h0
+     have := finSuccEquiv_coeff_coeff (Finsupp.single (0 : Fin (m + 1)) n) P 0
+-    rw [h', coeff_zero, hcons0] at this
++    rw [h', AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, hcons0] at this
+     exact this
+
+ end Algebra
+@@ -626,7 +626,7 @@
+   rintro _ ⟨x, rfl⟩
+   have hx : x ∈ IntermediateField.adjoin k (s : Set F₀) := by rw [hs]; exact IntermediateField.mem_top
+   refine IntermediateField.adjoin_induction (F := k)
+-    (p := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
++    (motive := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
+     ?_ ?_ ?_ ?_ ?_ hx
+   · intro x hx
+     exact IntermediateField.subset_adjoin _ _ ⟨x, hx, rfl⟩
+diff --git a/P2M/Sol/S_AlgebraicCurve_Pic0_surjective_aeval_of_finite_ker_of_pushforwardAlong_frobenius.lean b/P2M/Sol/S_AlgebraicCurve_Pic0_surjective_aeval_of_finite_ker_of_pushforwardAlong_frobenius.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Pic0_surjective_aeval_of_finite_ker_of_pushforwardAlong_frobenius.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Pic0_surjective_aeval_of_finite_ker_of_pushforwardAlong_frobenius.lean
+@@ -433,7 +433,7 @@
+   rintro _ ⟨x, rfl⟩
+   have hx : x ∈ IntermediateField.adjoin k (s : Set F₀) := by rw [hs]; exact IntermediateField.mem_top
+   refine IntermediateField.adjoin_induction (F := k)
+-    (p := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
++    (motive := fun x _ => algebraMap F₀ F x ∈ IntermediateField.adjoin K (algebraMap F₀ F '' (s : Set F₀)))
+     ?_ ?_ ?_ ?_ ?_ hx
+   · intro x hx
+     exact IntermediateField.subset_adjoin _ _ ⟨x, hx, rfl⟩
+diff --git a/P2M/Sol/S_AlgebraicCurve_Pic0_trace_pow_torsion_eq_of_pushforwardAlong.lean b/P2M/Sol/S_AlgebraicCurve_Pic0_trace_pow_torsion_eq_of_pushforwardAlong.lean
+--- a/P2M/Sol/S_AlgebraicCurve_Pic0_trace_pow_torsion_eq_of_pushforwardAlong.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Pic0_trace_pow_torsion_eq_of_pushforwardAlong.lean
+@@ -152,7 +152,7 @@
+   ·
+     intro x
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
++      (motive := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+     · intro c
+@@ -166,7 +166,7 @@
+   ·
+     intro y
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
++      (motive := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+     · intro c
+diff --git a/P2M/Sol/S_AlgebraicCurve_RationalFunctionField_finite_fixedPoints_restrictAlong_and_natCard_eq_of_map_X_eq_X_pow.lean b/P2M/Sol/S_AlgebraicCurve_RationalFunctionField_finite_fixedPoints_restrictAlong_and_natCard_eq_of_map_X_eq_X_pow.lean
+--- a/P2M/Sol/S_AlgebraicCurve_RationalFunctionField_finite_fixedPoints_restrictAlong_and_natCard_eq_of_map_X_eq_X_pow.lean
++++ b/P2M/Sol/S_AlgebraicCurve_RationalFunctionField_finite_fixedPoints_restrictAlong_and_natCard_eq_of_map_X_eq_X_pow.lean
+@@ -149,7 +149,7 @@
+ theorem setOf_pow_eq_eq_rootSet [IsAlgClosed K] {q : ℕ} (hq : 1 < q) :
+     {a : K | a ^ q = a} = ((X ^ q - X : K[X]).rootSet K : Set K) := by
+   ext a
+-  have hne : (X ^ q - X : K[X]) ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero K hq
++  have hne : (X ^ q - X : K[X]) ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero hq
+   rw [Set.mem_setOf_eq, mem_rootSet_of_ne hne]
+   simp [sub_eq_zero]
+
+@@ -165,7 +165,7 @@
+   have hid : (X ^ q - X : K[X]).map (algebraMap K K) = X ^ q - X := by
+     rw [Algebra.algebraMap_self, Polynomial.map_id]
+   rw [hid, ← (IsAlgClosed.splits (X ^ q - X : K[X])).natDegree_eq_card_roots]
+-  exact FiniteField.X_pow_card_sub_X_natDegree_eq K hq
++  exact FiniteField.X_pow_card_sub_X_natDegree_eq hq
+
+ theorem finite_setOf_pow_eq [IsAlgClosed K] {q : ℕ} (hq : 1 < q) : {a : K | a ^ q = a}.Finite := by
+   rw [setOf_pow_eq_eq_rootSet hq]
+diff --git a/P2M/Sol/S_AlgebraicCurve_isFrobeniusEndo_and_bijective_restrictAlong_of_apply_algebraMap_eq_pow_card.lean b/P2M/Sol/S_AlgebraicCurve_isFrobeniusEndo_and_bijective_restrictAlong_of_apply_algebraMap_eq_pow_card.lean
+--- a/P2M/Sol/S_AlgebraicCurve_isFrobeniusEndo_and_bijective_restrictAlong_of_apply_algebraMap_eq_pow_card.lean
++++ b/P2M/Sol/S_AlgebraicCurve_isFrobeniusEndo_and_bijective_restrictAlong_of_apply_algebraMap_eq_pow_card.lean
+@@ -63,7 +63,7 @@
+   constructor
+   · intro x
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
++      (motive := fun x _ => ∃ y : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem x)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+     · intro c
+@@ -76,7 +76,7 @@
+       exact ⟨a * b, by rw [map_mul, ha, hb, mul_pow]⟩
+   · intro y
+     refine IntermediateField.adjoin_induction (F := K)
+-      (p := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
++      (motive := fun y _ => ∃ x : F, φ y = x ^ Nat.card k) ?_ ?_ ?_ ?_ ?_ (hmem y)
+     · rintro _ ⟨x₀, rfl⟩
+       exact ⟨algebraMap F₀ F x₀, hφ' x₀⟩
+     · intro c
+diff --git a/P2M/Sol/S_AlgebraicCurve_norm_eq_sqrt_of_mem_roots_of_natCard_fixedPoints_restrictAlong_eq.lean b/P2M/Sol/S_AlgebraicCurve_norm_eq_sqrt_of_mem_roots_of_natCard_fixedPoints_restrictAlong_eq.lean
+--- a/P2M/Sol/S_AlgebraicCurve_norm_eq_sqrt_of_mem_roots_of_natCard_fixedPoints_restrictAlong_eq.lean
++++ b/P2M/Sol/S_AlgebraicCurve_norm_eq_sqrt_of_mem_roots_of_natCard_fixedPoints_restrictAlong_eq.lean
+@@ -120,7 +120,7 @@
+       rw [this] at hprod
+       exact (pow_pos hc _).ne' hprod.symm
+   have : ∏ i, a i < ∏ _i : ι, c :=
+-    Finset.prod_lt_prod (fun i _ => hpos i) (fun i _ => hle i) ⟨i₀, Finset.mem_univ _, hlt⟩
++    Finset.prod_lt_prod₀ (fun i _ => hpos i) (fun i _ => hle i) ⟨i₀, Finset.mem_univ _, hlt⟩
+   rw [Finset.prod_const, Finset.card_univ, hprod] at this
+   exact lt_irrefl _ this
+
+diff --git a/P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq.lean b/P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq.lean
+@@ -221,7 +221,7 @@
+   exact ⟨isCoherent_ker (rho π Z₀ I) (OZ_good π Z₀).1,
+     isQuasicoherent_ker (rho π Z₀ I) (OZ_good π Z₀).2.1 (OZI_good π Z₀ I).2.1⟩
+
+-def YI : Closeds V := ⟨Set.range (ιI Z₀ I).base, (ιI Z₀ I).isClosedEmbedding.isClosed_range⟩
++noncomputable def YI : Closeds V := ⟨Set.range (ιI Z₀ I).base, (ιI Z₀ I).isClosedEmbedding.isClosed_range⟩
+
+ theorem range_ι : Set.range (ι Z₀).base = (Z₀ : Set V) := by
+   have := (Scheme.IdealSheafData.vanishingIdeal Z₀).range_subschemeι
+diff --git a/P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq_of_not_subset_support_zeroSchemeIdeal.lean b/P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq_of_not_subset_support_zeroSchemeIdeal.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq_of_not_subset_support_zeroSchemeIdeal.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq_of_not_subset_support_zeroSchemeIdeal.lean
+@@ -224,7 +224,7 @@
+   exact ⟨isCoherent_ker (rho π Z₀ I) (OZ_good π Z₀).1,
+     isQuasicoherent_ker (rho π Z₀ I) (OZ_good π Z₀).2.1 (OZI_good π Z₀ I).2.1⟩
+
+-def YI : Closeds V := ⟨Set.range (ιI Z₀ I).base, (ιI Z₀ I).isClosedEmbedding.isClosed_range⟩
++noncomputable def YI : Closeds V := ⟨Set.range (ιI Z₀ I).base, (ιI Z₀ I).isClosedEmbedding.isClosed_range⟩
+
+ theorem range_ι : Set.range (ι Z₀).base = (Z₀ : Set V) := by
+   have := (Scheme.IdealSheafData.vanishingIdeal Z₀).range_subschemeι
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_exists_polynomial_coeff_pos_forall_eulerChar_tensorPow_eq.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_exists_polynomial_coeff_pos_forall_eulerChar_tensorPow_eq.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_exists_polynomial_coeff_pos_forall_eulerChar_tensorPow_eq.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_exists_polynomial_coeff_pos_forall_eulerChar_tensorPow_eq.lean
+@@ -151,7 +151,7 @@
+       rw [Polynomial.degree_eq_natDegree hr0, hrdeg]
+       exact_mod_cast hd
+     have ht : Tendsto (fun x : ℚ => r.eval x) atTop atTop :=
+-      Polynomial.tendsto_atTop_of_leadingCoeff_nonneg r hdeg (by rw [hlead]; exact hcpos.le)
++      Polynomial.tendsto_atTop_of_leadingCoeff_nonneg hdeg (by rw [hlead]; exact hcpos.le)
+     have ht' : Tendsto (fun m : ℕ => r.eval (m : ℚ)) atTop atTop := ht.comp tendsto_natCast_atTop_atTop
+     obtain ⟨M, hM⟩ := (ht'.eventually_gt_atTop 0).exists_forall_of_atTop
+     have h1 := hM (max M m₀) (le_max_left _ _)
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_bijective_lift_tensorSectionsBilin.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_bijective_lift_tensorSectionsBilin.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_bijective_lift_tensorSectionsBilin.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_bijective_lift_tensorSectionsBilin.lean
+@@ -55,8 +55,6 @@
+       rw [map_pow]; exact (IsLocalization.Away.algebraMap_isUnit f).pow n
+     have := hu.smul_bijective (β := Γ(N, X.basicOpen f))
+     convert this using 1
+-    funext a
+-    rw [Module.algebraMap_end_apply, algebraMap_smul]
+   · intro y
+     obtain ⟨n, x, hx⟩ := h1 y
+     exact ⟨⟨x, ⟨f ^ n, n, rfl⟩⟩, hx.symm⟩
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_baseChange_sections_linearEquiv_pullback.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_baseChange_sections_linearEquiv_pullback.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_baseChange_sections_linearEquiv_pullback.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_baseChange_sections_linearEquiv_pullback.lean
+@@ -351,7 +351,6 @@
+     rw [Module.End.isUnit_iff] at hu
+     have e : (fun y : N => r ^ n • y) = fun y : N => φ r ^ n • y := funext fun y => by rw [hN, map_pow]
+     convert hu using 1
+-    exact e
+   · intro y
+     obtain ⟨⟨x, ⟨_, n, rfl⟩⟩, hx⟩ := IsLocalizedModule.surj (Submonoid.powers (φ r)) f y
+     refine ⟨⟨x, ⟨r ^ n, n, rfl⟩⟩, ?_⟩
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_nonempty_pullback_preimage_iso_tensorUnit_of_isFinite.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_nonempty_pullback_preimage_iso_tensorUnit_of_isFinite.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_nonempty_pullback_preimage_iso_tensorUnit_of_isFinite.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_nonempty_pullback_preimage_iso_tensorUnit_of_isFinite.lean
+@@ -39,7 +39,7 @@
+   haveI : Algebra.IsIntegral R S := Algebra.IsIntegral.of_finite R S
+   have hle : ∀ M : MaximalSpectrum S, I ≤ M.asIdeal := fun M => by
+     haveI := M.isMaximal
+-    have h1 : (M.asIdeal.comap (algebraMap R S)).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M.asIdeal
++    have h1 : (M.asIdeal.comap (algebraMap R S)).IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := R) M.asIdeal
+     have h2 : M.asIdeal.comap (algebraMap R S) = 𝔪 := IsLocalRing.eq_maximalIdeal h1
+     exact Ideal.map_le_iff_le_comap.mpr h2.ge
+
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_forall_le_forall_exists_notMem_support_zeroSchemeIdeal_tensor_tensorPow.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_forall_le_forall_exists_notMem_support_zeroSchemeIdeal_tensor_tensorPow.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_forall_le_forall_exists_notMem_support_zeroSchemeIdeal_tensor_tensorPow.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_forall_le_forall_exists_notMem_support_zeroSchemeIdeal_tensor_tensorPow.lean
+@@ -476,7 +476,7 @@
+     X.fromSpecResidueField_apply x _
+   have h0 : Scheme.Modules.pullbackSection (X.fromSpecResidueField x) (homOfSection M t) = 0 :=
+     (Scheme.Modules.IsInvertible.pullbackSection_eq_zero_iff_mem_support hM (homOfSection M t)
+-      (X.fromSpecResidueField x)).2 (by convert hmem using 2; exact hz)
++      (X.fromSpecResidueField x)).2 (by convert hmem using 2)
+   have e0 : (Scheme.Modules.pullback (X.fromSpecResidueField x)).map (homOfSection M t) =
+       (Scheme.Modules.pullbackUnitIso (X.fromSpecResidueField x)).hom ≫
+         Scheme.Modules.pullbackSection (X.fromSpecResidueField x) (homOfSection M t) := by
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit.lean
+@@ -111,7 +111,7 @@
+
+ lemma bijective_smul_map_eqToHom {A B : X.Opens} (q : A = B) (t : L.val.obj (op A))
+     (h : Function.Bijective (fun b : Γ(X, A) => b • t)) :
+-    Function.Bijective (fun a : Γ(X, B) => a • L.val.map (eqToHom q.symm : B ⟶ A).op t) := by
++    Function.Bijective (fun a : Γ(X, B) => a • (show L.val.obj (op B) from L.val.map (eqToHom q.symm : B ⟶ A).op t)) := by
+   subst q
+   have e1 : L.val.map (eqToHom (rfl : A = A) : A ⟶ A).op t = t := by
+     rw [eqToHom_refl, op_id]
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_of_functionField_iso.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_of_functionField_iso.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_of_functionField_iso.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_of_functionField_iso.lean
+@@ -87,6 +87,7 @@
+     (h : U.fromSpecStalkOfMem x hx ≫ k₁ = U.fromSpecStalkOfMem x hx ≫ k₂) :
+     (U : Scheme.{u}).fromSpecStalk ⟨x, hx⟩ ≫ k₁ = (U : Scheme.{u}).fromSpecStalk ⟨x, hx⟩ ≫ k₂ := by
+   simp only [Scheme.Opens.fromSpecStalkOfMem, Category.assoc] at h
++  rw [Spec.map_inv] at h
+   exact (cancel_epi _).mp h
+
+ theorem isOpenImmersion_ι_comp_of_inverse_on_opens' {X Y : Scheme.{u}} (f : X ⟶ Y)
+diff --git a/P2M/Sol/S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim.lean b/P2M/Sol/S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim.lean
+@@ -17,8 +17,8 @@
+   have hquot : ringKrullDim (MvPolynomial (Fin n) L ⧸ 𝔭) = 0 :=
+     ringKrullDim_eq_zero_of_isField (Ideal.Quotient.maximal_ideal_iff_isField_quotient 𝔭 |>.mp h𝔭)
+   have hP : ringKrullDim (MvPolynomial (Fin n) L) = n := by
+-    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, Nat.card_eq_fintype_card,
+-      Fintype.card_fin, zero_add]
++    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, ENat.card_eq_coe_fintype_card,
++      Fintype.card_fin, zero_add] <;> simp
+   rw [hquot, hP, add_zero] at hform
+   exact_mod_cast hform
+
+@@ -42,7 +42,7 @@
+     haveI : Algebra.IsIntegral (MvPolynomial (Fin n) L) (R ⧸ 𝔪) := inferInstance
+     have hbot : (⊥ : Ideal (R ⧸ 𝔪)).IsMaximal := Ideal.bot_isMaximal
+     have hcomap : ((⊥ : Ideal (R ⧸ 𝔪)).comap (algebraMap (MvPolynomial (Fin n) L) (R ⧸ 𝔪))).IsMaximal :=
+-      Ideal.isMaximal_comap_of_isIntegral_of_isMaximal ⊥
++      Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := MvPolynomial (Fin n) L) (S := R ⧸ 𝔪) ⊥
+     have heq : (⊥ : Ideal (R ⧸ 𝔪)).comap (algebraMap (MvPolynomial (Fin n) L) (R ⧸ 𝔪)) = 𝔭 := by
+       rw [show algebraMap (MvPolynomial (Fin n) L) (R ⧸ 𝔪) = (Ideal.Quotient.mk 𝔪).comp g from rfl,
+         ← Ideal.comap_comap, ← RingHom.ker_eq_comap_bot, Ideal.mk_ker]
+diff --git a/P2M/Sol/S_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one.lean b/P2M/Sol/S_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_exists_smoothProperCurve_hom_comp_eq_of_ringKrullDim_eq_one.lean
+@@ -120,7 +120,7 @@
+   haveI : IsNoetherianRing (Localization.AtPrime q) :=
+     IsLocalization.isNoetherianRing q.primeCompl _ inferInstance
+   exact ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
+-    (Localization.AtPrime q)).out 4 1).mp hprinc
++    (Localization.AtPrime q)).out 5 2).mp hprinc
+
+ theorem isPrincipalIdealRing_mvPolynomial_fin_one (K : Type*) [Field K] :
+     IsPrincipalIdealRing (MvPolynomial (Fin 1) K) :=
+@@ -294,7 +294,7 @@
+ theorem ringKrullDim_mvPolynomial_fin (k : Type u) [Field k] (s : ℕ) :
+     ringKrullDim (MvPolynomial (Fin s) k) = s := by
+   rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add,
+-    Nat.card_eq_fintype_card, Fintype.card_fin]
++    ENat.card_eq_coe_fintype_card, Fintype.card_fin] <;> simp
+
+ theorem exists_transcendental_finiteDimensional (k : Type u) (A : Type v) [Field k] [CommRing A]
+     [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] (hA : ringKrullDim A = 1) :
+diff --git a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing.lean b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing.lean
+--- a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing.lean
++++ b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing.lean
+@@ -254,7 +254,7 @@
+     kwTensorPair p q z - kwTensorPair p (kwTrivLift ε₀) z
+       - kwTensorPair (kwTrivLift ε₀) q z
+       + kwTensorPair (kwTrivLift ε₀) (kwTrivLift ε₀) z = 0 := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => simp
+   | add x y hx hy => simp only [map_add]; linear_combination hx + hy
+   | tmul b c =>
+@@ -278,7 +278,7 @@
+     (z : B ⊗[R] B) :
+     φ (kwTensorPair p q z)
+       = φ (kwTrivLift (kwTensorPair ε₀ ε₀) z) := by
+-  induction z with
++  induction z using TensorProduct.induction_on with
+   | zero => simp
+   | add x y hx hy => simp only [map_add, hx, hy]
+   | tmul b c =>
+diff --git a/P2M/Sol/S_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one.lean b/P2M/Sol/S_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one.lean
+--- a/P2M/Sol/S_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one.lean
++++ b/P2M/Sol/S_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one.lean
+@@ -61,7 +61,7 @@
+ theorem ringKrullDim_mvPolynomial_fin (k : Type u) [Field k] (s : ℕ) :
+     ringKrullDim (MvPolynomial (Fin s) k) = s := by
+   rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add,
+-    Nat.card_eq_fintype_card, Fintype.card_fin]
++    ENat.card_eq_coe_fintype_card, Fintype.card_fin]; simp
+
+ theorem height_eq_of_isMaximal_mvPolynomial (k : Type u) [Field k] :
+     ∀ (n : ℕ) (M : Ideal (MvPolynomial (Fin n) k)), M.IsMaximal → M.height = n := by
+diff --git a/P2M/Sol/S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime.lean b/P2M/Sol/S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime.lean
+--- a/P2M/Sol/S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime.lean
++++ b/P2M/Sol/S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime.lean
+@@ -215,7 +215,7 @@
+ theorem ringKrullDim_mvPolynomial_fin (k : Type u) [Field k] (s : ℕ) :
+     ringKrullDim (MvPolynomial (Fin s) k) = s := by
+   rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add,
+-    Nat.card_eq_fintype_card, Fintype.card_fin]
++    ENat.card_eq_coe_fintype_card, Fintype.card_fin]; simp
+
+ theorem exists_noether_two_le (k : Type u) [Field k] {A : Type v} [CommRing A] [IsDomain A]
+     [Algebra k A] [Algebra.FiniteType k A] (hA : 2 ≤ ringKrullDim A) :
+diff --git a/P2M/Sol/S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime.lean b/P2M/Sol/S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime.lean
+--- a/P2M/Sol/S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime.lean
++++ b/P2M/Sol/S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime.lean
+@@ -160,7 +160,7 @@
+     [Algebra.FiniteType k R] [CommRing C] [IsDomain C] [Algebra k C] [Algebra R C]
+     [IsScalarTower k R C] [Algebra.FiniteType R C] [FaithfulSMul R C]
+
+-set_option backward.isDefEq.respectTransparency false in
++set_option backward.isDefEq.respectTransparency true in
+ set_option maxHeartbeats 12800000 in
+ set_option synthInstance.maxHeartbeats 1600000 in
+ theorem main
+@@ -334,9 +334,9 @@
+         simp [θ₀]
+       rw [this]
+       exact RingHom.isIntegralElem_map θ
+-    | add p q hp hq => rw [map_add]; exact RingHom.IsIntegralElem.add θ hp hq
++    | add p q hp hq => rw [map_add (Ideal.Quotient.mk (Ideal.span {MvPolynomial.map φ G})) p q]; exact RingHom.IsIntegralElem.add θ hp hq
+     | mul_X p o hp =>
+-      rw [map_mul]
++      rw [map_mul (Ideal.Quotient.mk (Ideal.span {MvPolynomial.map φ G})) p (MvPolynomial.X o)]
+       refine RingHom.IsIntegralElem.mul θ hp ?_
+       cases o with
+       | none => exact ht
+@@ -388,7 +388,8 @@
+     have hDF := Ideal.height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType n.ResidueField (RingHom.ker ψb)
+     have hdimB : ringKrullDim (MvPolynomial (Fin d) n.ResidueField) = d := by
+       rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add,
+-        Nat.card_eq_fintype_card, Fintype.card_fin]
++        ENat.card_eq_coe_fintype_card, Fintype.card_fin]
++      rfl
+     rw [hdimB] at hDF
+     have hht0 : (RingHom.ker ψb).height = 0 := by
+       obtain ⟨hq, hhq⟩ : ∃ hq : ℕ, (RingHom.ker ψb).height = hq :=
+@@ -420,7 +421,7 @@
+   have hgb : ∀ Qb ∈ minimalPrimes (C ⧸ n.map (algebraMap R C)), gb ∉ Qb := by
+     intro Qb hQb hmem
+     have h1 : MvPolynomial.map φ g = 0 := hinjQ Qb hQb _ (Ideal.Quotient.eq_zero_iff_mem.mpr hmem)
+-    have h2 : (MvPolynomial.map φ g).coeff μ = 0 := by rw [h1, MvPolynomial.coeff_zero]
++    have h2 : (MvPolynomial.map φ g).coeff μ = 0 := by rw [h1, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+     rw [MvPolynomial.coeff_map] at h2
+     exact hγn ((hφ0 _).mp h2)
+
+diff --git a/P2M/Sol/S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType.lean b/P2M/Sol/S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType.lean
+--- a/P2M/Sol/S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType.lean
++++ b/P2M/Sol/S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType.lean
+@@ -84,7 +84,7 @@
+ theorem ringKrullDim_mvPolynomial_fin (k : Type u) [Field k] (s : ℕ) :
+     ringKrullDim (MvPolynomial (Fin s) k) = s := by
+   rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add,
+-    Nat.card_eq_fintype_card, Fintype.card_fin]
++    ENat.card_eq_coe_fintype_card, Fintype.card_fin] <;> simp
+
+ theorem height_eq_of_isMaximal_mvPolynomial (k : Type u) [Field k] :
+     ∀ (n : ℕ) (M : Ideal (MvPolynomial (Fin n) k)), M.IsMaximal → M.height = n := by
+diff --git a/P2M/Sol/S_Ideal_natCast_le_ringKrullDim_quotient_of_mem_minimalPrimes_map_of_algebraicIndependent.lean b/P2M/Sol/S_Ideal_natCast_le_ringKrullDim_quotient_of_mem_minimalPrimes_map_of_algebraicIndependent.lean
+--- a/P2M/Sol/S_Ideal_natCast_le_ringKrullDim_quotient_of_mem_minimalPrimes_map_of_algebraicIndependent.lean
++++ b/P2M/Sol/S_Ideal_natCast_le_ringKrullDim_quotient_of_mem_minimalPrimes_map_of_algebraicIndependent.lean
+@@ -89,7 +89,7 @@
+       (Algebra.IsIntegral.isIntegral y)
+   have h2 : ringKrullDim (MvPolynomial (Fin s) k) = s := by
+     rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add,
+-      Nat.card_eq_fintype_card, Fintype.card_fin]
++      ENat.card_eq_coe_fintype_card, Fintype.card_fin] <;> simp
+   rw [h2] at h1
+   exact exists_nat_eq (ringKrullDim_nonneg_of_nontrivial) h1
+
+@@ -249,7 +249,7 @@
+     ringKrullDim_localization_le (Submonoid.powers (algebraMap R C r))
+   have h3 : ringKrullDim (MvPolynomial (Fin d) (Localization.Away r)) =
+       ringKrullDim (Localization.Away r) + d := by
+-    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, Nat.card_eq_fintype_card, Fintype.card_fin]
++    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ENat.card_eq_coe_fintype_card, Fintype.card_fin] <;> simp
+   calc ringKrullDim (Localization.Away r) + d
+       = ringKrullDim (MvPolynomial (Fin d) (Localization.Away r)) := h3.symm
+     _ ≤ ringKrullDim (Localization.Away (algebraMap R C r)) := h1
+diff --git a/P2M/Sol/S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent.lean b/P2M/Sol/S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent.lean
+--- a/P2M/Sol/S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent.lean
++++ b/P2M/Sol/S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent.lean
+@@ -300,7 +300,6 @@
+     have hinf : {a : F | Res.eval a ≠ 0}.Infinite := by
+       have := hfin.infinite_compl
+       convert this using 1
+-      ext a; simp
+     exact hinf.exists_subset_card_eq _
+   have hSgood : ∀ a ∈ S, ∃ b : F, φ b = w.eval (φ a) := fun a ha => hval a (hSsub ha)
+   choose! b hb using hSgood
+@@ -468,8 +467,9 @@
+
+   have hcoeff : ∀ m : ι →₀ ℕ, ∑ j ∈ u, (P j).coeff m • pb.basis j = 0 := by
+     intro m
+-    have := congrArg (MvPolynomial.coeff m) hQzero
+-    rw [hQ, MvPolynomial.coeff_sum, MvPolynomial.coeff_zero] at this
++    have := congrArg (fun f => f.coeff m) hQzero
++    rw [hQ, MvPolynomial.coeff_sum, AddMonoidAlgebra.coeff_zero] at this
++    change _ = (0 : A) at this
+     rw [← this]
+     apply Finset.sum_congr rfl
+     intro j _
+diff --git a/P2M/Sol/S_Module_depth_le_ringKrullDim.lean b/P2M/Sol/S_Module_depth_le_ringKrullDim.lean
+--- a/P2M/Sol/S_Module_depth_le_ringKrullDim.lean
++++ b/P2M/Sol/S_Module_depth_le_ringKrullDim.lean
+@@ -31,8 +31,8 @@
+   clear this
+   simp only [WithBot.coe_le_coe, ge_iff_le]
+   induction n using Nat.strong_induction_on generalizing M with
+-  | h n IH =>
+-    rw [depth, sSup_le_iff]
++  | ind n IH =>
++    rw [Module.depth, sSup_le_iff]
+     rintro _ ⟨l, hl, hl', rfl⟩
+     apply WithTop.coe_le_coe.mpr ?_
+     cases l with
+diff --git a/P2M/Sol/S_Module_depth_quotSMulTop_succ_eq.lean b/P2M/Sol/S_Module_depth_quotSMulTop_succ_eq.lean
+--- a/P2M/Sol/S_Module_depth_quotSMulTop_succ_eq.lean
++++ b/P2M/Sol/S_Module_depth_quotSMulTop_succ_eq.lean
+@@ -57,8 +57,8 @@
+   clear this
+   simp only [WithBot.coe_le_coe, ge_iff_le]
+   induction n using Nat.strong_induction_on generalizing M with
+-  | h n IH =>
+-    rw [depth, sSup_le_iff]
++  | ind n IH =>
++    rw [Module.depth, sSup_le_iff]
+     rintro _ ⟨l, hl, hl', rfl⟩
+     apply WithTop.coe_le_coe.mpr ?_
+     cases l with
+diff --git a/P2M/Sol/S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.lean b/P2M/Sol/S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.lean
+--- a/P2M/Sol/S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.lean
++++ b/P2M/Sol/S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.lean
+@@ -63,8 +63,8 @@
+   clear this
+   simp only [WithBot.coe_le_coe, ge_iff_le]
+   induction n using Nat.strong_induction_on generalizing M with
+-  | h n IH =>
+-    rw [depth, sSup_le_iff]
++  | ind n IH =>
++    rw [Module.depth, sSup_le_iff]
+     rintro _ ⟨l, hl, hl', rfl⟩
+     apply WithTop.coe_le_coe.mpr ?_
+     cases l with
+diff --git a/P2M/Sol/S_MvPolynomial_exists_ne_zero_and_forall_irreducible_map_of_irreducible_map_algebraicClosure.lean b/P2M/Sol/S_MvPolynomial_exists_ne_zero_and_forall_irreducible_map_of_irreducible_map_algebraicClosure.lean
+--- a/P2M/Sol/S_MvPolynomial_exists_ne_zero_and_forall_irreducible_map_of_irreducible_map_algebraicClosure.lean
++++ b/P2M/Sol/S_MvPolynomial_exists_ne_zero_and_forall_irreducible_map_of_irreducible_map_algebraicClosure.lean
+@@ -104,7 +104,7 @@
+   refine ⟨?_, ?_, ?_⟩
+   · have h0 : map ψ (genRel d F) = 0 := by
+       ext m
+-      rw [coeff_map, coeff_zero]
++      rw [coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+       exact hψ _ (Ideal.mem_sup_left (Ideal.subset_span ⟨m, rfl⟩))
+     rw [map_genRel] at h0
+     exact sub_eq_zero.mp h0
+@@ -158,7 +158,7 @@
+   constructor
+   · rintro _ ⟨m, rfl⟩
+     rw [SetLike.mem_coe, RingHom.mem_ker, ← coeff_map, map_genRel, hG, hH, eval₂Hom_comp_C, hgh,
+-      sub_self, coeff_zero]
++      sub_self, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+   · intro p hp
+     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp
+     rw [SetLike.mem_coe, RingHom.mem_ker]
+@@ -196,47 +196,20 @@
+   have hne : J.map (algebraMap (MvPolynomial ι R) (MvPolynomial ι (FractionRing R))) ≠ ⊤ :=
+     (IsLocalization.map_algebraMap_ne_top_iff_disjoint
+       ((nonZeroDivisors R).map (C : R →+* MvPolynomial ι R)) _ J).mpr hdisj
+-  obtain ⟨m, hm, hJm⟩ := Ideal.exists_le_maximal _ hne
+-  haveI : m.IsMaximal := hm
+-  have hint : ((Ideal.Quotient.mk m).comp C :
+-      FractionRing R →+* MvPolynomial ι (FractionRing R) ⧸ m).IsIntegral := by
+-    letI : Field (MvPolynomial ι (FractionRing R) ⧸ m) := Ideal.Quotient.field m
+-    exact MvPolynomial.comp_C_integral_of_surjective_of_isJacobsonRing _
+-      Ideal.Quotient.mk_surjective
+-  haveI : Algebra.IsIntegral (FractionRing R) (MvPolynomial ι (FractionRing R) ⧸ m) :=
+-    ⟨fun x => hint x⟩
+-  haveI : IsDomain (MvPolynomial ι (FractionRing R) ⧸ m) := Ideal.Quotient.isDomain m
+-  let θ : (MvPolynomial ι (FractionRing R) ⧸ m) →ₐ[FractionRing R]
+-      AlgebraicClosure (FractionRing R) :=
+-    IsAlgClosed.lift (R := FractionRing R) (M := AlgebraicClosure (FractionRing R))
+-      (S := MvPolynomial ι (FractionRing R) ⧸ m)
+-  let f : MvPolynomial ι R →+* AlgebraicClosure (FractionRing R) :=
+-    θ.toRingHom.comp ((Ideal.Quotient.mk m).comp
+-      (MvPolynomial.map (algebraMap R (FractionRing R))))
+-  have hfC : ∀ r : R, f (C r) = algebraMap R (AlgebraicClosure (FractionRing R)) r := by
+-    intro r
+-    simp only [f, RingHom.coe_comp, Function.comp_apply, map_C]
+-    rw [← MvPolynomial.algebraMap_eq, ← Ideal.Quotient.algebraMap_eq,
+-      ← IsScalarTower.algebraMap_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
+-      AlgHom.commutes, ← IsScalarTower.algebraMap_apply]
+-  set x : ι → AlgebraicClosure (FractionRing R) := fun i => f (X i) with hx
+-  have hfx : ∀ p, aeval x p = f p := by
+-    intro p
+-    have : (aeval x : MvPolynomial ι R →ₐ[R] _).toRingHom = f := by
+-      apply MvPolynomial.ringHom_ext
+-      · intro r
+-        rw [hfC]
+-        simp
+-      · intro i
+-        simp [hx]
+-    exact congrArg (fun g : MvPolynomial ι R →+* _ => g p) this
+-  obtain ⟨p, hpJ, hp⟩ := hJ x
+-  apply hp
+-  rw [hfx]
+-  have hpm : MvPolynomial.map (algebraMap R (FractionRing R)) p ∈ m :=
+-    hJm (Ideal.mem_map_of_mem _ hpJ)
+-  simp only [f, RingHom.coe_comp, Function.comp_apply, Ideal.Quotient.eq_zero_iff_mem.mpr hpm,
+-    map_zero]
++  let L := AlgebraicClosure (FractionRing R)
++  let I := J.map (algebraMap (MvPolynomial ι R) (MvPolynomial ι (FractionRing R)))
++  have ht : (1 : MvPolynomial ι (FractionRing R)) ∈ I.radical := by
++    rw [← MvPolynomial.vanishingIdeal_zeroLocus_eq_radical (K := L) I]
++    intro x hx
++    obtain ⟨p,hp,hpx⟩ := hJ x
++    have hm : MvPolynomial.map (algebraMap R (FractionRing R)) p ∈ I :=
++      Ideal.mem_map_of_mem _ hp
++    have hv := hx _ hm
++    rw [aeval_def, eval₂_map, ← IsScalarTower.algebraMap_eq] at hv
++    exact (hpx hv).elim
++  exact hne (I.eq_top_iff_one.mpr (by
++    obtain ⟨n,hn⟩ := ht
++    simpa using hn))
+
+ section Main
+
+@@ -255,8 +228,8 @@
+     apply hp0
+     ext m
+     by_cases hm : m = 0
+-    · rw [hm, h0, coeff_zero]
+-    · rw [hcon m hm, coeff_zero]
++    · rw [hm, h0, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
++    · rw [hcon m hm, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+   · ext m
+     rw [coeff_C]
+     by_cases hm : m = 0
+@@ -351,7 +324,7 @@
+   have hφ₁ : φ (F.coeff m₁) ≠ 0 := left_ne_zero_of_mul hφ
+   have hφ₂ : ∀ a b : BddExp σ F.totalDegree, φ (cf a b) ≠ 0 := fun a b =>
+     (Finset.prod_ne_zero_iff.mp (right_ne_zero_of_mul hφ)) (a, b) (Finset.mem_univ _)
+-  have hφF0 : map φ F ≠ 0 := fun h => hφ₁ (by rw [← coeff_map, h, coeff_zero])
++  have hφF0 : map φ F ≠ 0 := fun h => hφ₁ (by rw [← coeff_map, h, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply])
+   refine irreducible_iff.mpr ⟨not_isUnit_of_coeff_ne_zero hm₁ (by rwa [coeff_map]), ?_⟩
+   intro g h hgh
+   by_contra hu
+diff --git a/P2M/Sol/S_Polynomial_eq_of_forall_abs_resultant_X_pow_add_C_le.lean b/P2M/Sol/S_Polynomial_eq_of_forall_abs_resultant_X_pow_add_C_le.lean
+--- a/P2M/Sol/S_Polynomial_eq_of_forall_abs_resultant_X_pow_add_C_le.lean
++++ b/P2M/Sol/S_Polynomial_eq_of_forall_abs_resultant_X_pow_add_C_le.lean
+@@ -146,12 +146,12 @@
+     rw [hFr, leadingCoeff_map_of_injective hinj, eq_ratCast]
+     exact_mod_cast hlc.le
+   have h1 : Tendsto (fun x => Fr.eval x) atTop atBot :=
+-    Polynomial.tendsto_atBot_of_leadingCoeff_nonpos Fr hFr_deg hFr_lc
++    Polynomial.tendsto_atBot_of_leadingCoeff_nonpos hFr_deg hFr_lc
+   have h2 : ∀ᶠ x in atTop, Fr.eval x < 0 := h1.eventually_lt_atBot 0
+   have hAr0 : Ar ≠ 0 := by
+     rw [hAr, Ne, Polynomial.map_eq_zero_iff hinj]
+     exact hA
+-  have h3 : ∀ᶠ x in atTop, ¬ Ar.IsRoot x := Polynomial.eventually_atTop_not_isRoot Ar hAr0
++  have h3 : ∀ᶠ x in atTop, ¬ Ar.IsRoot x := Polynomial.eventually_atTop_not_isRoot hAr0
+   obtain ⟨b, hb⟩ := Filter.eventually_atTop.mp (h2.and h3)
+   obtain ⟨c, hcS, hcb⟩ := hS ⌈b⌉
+   have hcast : (algebraMap ℚ ℝ) (c : ℚ) = (c : ℝ) := by simp
+diff --git a/P2M/Sol/S_Polynomial_eq_of_forall_natAbs_resultant_X_pow_add_C_le.lean b/P2M/Sol/S_Polynomial_eq_of_forall_natAbs_resultant_X_pow_add_C_le.lean
+--- a/P2M/Sol/S_Polynomial_eq_of_forall_natAbs_resultant_X_pow_add_C_le.lean
++++ b/P2M/Sol/S_Polynomial_eq_of_forall_natAbs_resultant_X_pow_add_C_le.lean
+@@ -157,12 +157,12 @@
+     rw [hFr, leadingCoeff_map_of_injective Int.cast_injective, eq_intCast]
+     exact_mod_cast hlc.le
+   have h1 : Tendsto (fun x => Fr.eval x) atTop atBot :=
+-    Polynomial.tendsto_atBot_of_leadingCoeff_nonpos Fr hFr_deg hFr_lc
++    Polynomial.tendsto_atBot_of_leadingCoeff_nonpos hFr_deg hFr_lc
+   have h2 : ∀ᶠ x in atTop, Fr.eval x < 0 := h1.eventually_lt_atBot 0
+   have hAr0 : Ar ≠ 0 := by
+     rw [hAr, Ne, Polynomial.map_eq_zero_iff Int.cast_injective]
+     exact hA
+-  have h3 : ∀ᶠ x in atTop, ¬ Ar.IsRoot x := Polynomial.eventually_atTop_not_isRoot Ar hAr0
++  have h3 : ∀ᶠ x in atTop, ¬ Ar.IsRoot x := Polynomial.eventually_atTop_not_isRoot hAr0
+   obtain ⟨b, hb⟩ := Filter.eventually_atTop.mp (h2.and h3)
+   obtain ⟨c, hcS, hcb⟩ := hS ⌈b⌉
+   have hcb' : b ≤ (c : ℝ) := (Int.le_ceil b).trans (by exact_mod_cast hcb)
+diff --git a/P2M/Sol/S_TateModule_charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval.lean b/P2M/Sol/S_TateModule_charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval.lean
+--- a/P2M/Sol/S_TateModule_charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval.lean
++++ b/P2M/Sol/S_TateModule_charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval.lean
+@@ -67,7 +67,7 @@
+     rw [← PadicInt.ker_toZModPow, RingHom.sub_mem_ker_iff, coeff_map, ← hφ]
+     have hcomp : φ.comp (Int.castRingHom ℤ_[p]) = Int.castRingHom (ZMod (p ^ (L + 1))) :=
+       RingHom.ext_int _ _
+-    have := congrArg (fun q => coeff q i) hGmap
++    have := congrArg (fun q => q.coeff i) hGmap
+     simp only [coeff_map] at this
+     rw [← this, ← RingHom.comp_apply, hcomp]
+
+@@ -273,10 +273,10 @@
+     exfalso
+     obtain ⟨π, hπ, hπp, hπd, hπQ⟩ := exists_monic_prime_dvd Q hQ (Nat.pos_of_ne_zero hQ0)
+     have h1 := hmult π hπ hπp hπd
+-    rw [hP1, multiplicity_of_one_right hπp.not_unit] at h1
+-    exact (Nat.pos_iff_ne_zero.mp (multiplicity_pos_of_dvd hπQ)) h1.symm
++    rw [hP1, multiplicity_one_right] at h1
++    exact (Nat.pos_iff_ne_zero.mp (multiplicity_pos_of_dvd hπQ (finiteMultiplicity_of_degree_pos_of_monic (by rw [degree_eq_natDegree hπ.ne_zero]; exact_mod_cast hπd) hπ hQ.ne_zero))) h1.symm
+   · obtain ⟨π, hπ, hπp, hπd, hπP⟩ := exists_monic_prime_dvd P hP (Nat.pos_of_ne_zero h0)
+-    have hposP : 0 < multiplicity π P := multiplicity_pos_of_dvd hπP
++    have hposP : 0 < multiplicity π P := multiplicity_pos_of_dvd hπP (finiteMultiplicity_of_degree_pos_of_monic (by rw [degree_eq_natDegree hπ.ne_zero]; exact_mod_cast hπd) hπ hP.ne_zero)
+     have hposQ : 0 < multiplicity π Q := by rw [← hmult π hπ hπp hπd]; exact hposP
+     have hπQ : π ∣ Q := dvd_of_multiplicity_pos hposQ
+     obtain ⟨P', hP'⟩ := hπP
+@@ -565,9 +565,9 @@
+     have hv' : ⇑(b.repr x) = v := by rw [hrepr]; rfl
+     rw [hv', hMv] at h
+     have : b.repr (A x) = 0 := by
+-      ext i
++      apply Finsupp.ext; intro i
+       have := congrFun h i
+-      simpa using this.symm
++      exact this.symm
+     exact b.repr.map_eq_zero_iff.mp this
+   exact not_finite_primaryComponent_of_rep_apply_eq_zero β x hx hAx
+
+diff --git a/P2M/Sol/S_TateModule_natCard_primaryComponent_ker_eq_pow_valuation_det.lean b/P2M/Sol/S_TateModule_natCard_primaryComponent_ker_eq_pow_valuation_det.lean
+--- a/P2M/Sol/S_TateModule_natCard_primaryComponent_ker_eq_pow_valuation_det.lean
++++ b/P2M/Sol/S_TateModule_natCard_primaryComponent_ker_eq_pow_valuation_det.lean
+@@ -170,6 +170,31 @@
+   rw [pow_add, mul_smul]
+   exact pow_smul_mem_range b f hf _
+
++theorem natCard_quotient_aux {V W : Type} [AddCommGroup V] [AddCommGroup W]
++    [Module ℤ_[p] V] (f : Module.End ℤ_[p] V) (π : V →+ W)
++    (hπsurj : Function.Surjective π) (hπker : π.ker = (LinearMap.range f).toAddSubgroup) :
++    Nat.card W = Nat.card (V ⧸ LinearMap.range f) := by
++  rw [← Nat.card_congr (QuotientAddGroup.quotientKerEquivOfSurjective π hπsurj).toEquiv, hπker]
++  rfl
++
++theorem quotient_card_transfer {V W : Type} [AddCommGroup V] [AddCommGroup W]
++    [Module ℤ_[p] V] (f : Module.End ℤ_[p] V) (β : W →+ W) (q : V →+ W)
++    (hs : Function.Surjective q) (he : ∀ z, β (q z) = q (f z))
++    (hk : ∀ z, q z = 0 → z ∈ LinearMap.range f) :
++    Nat.card (W ⧸ β.range) = Nat.card (V ⧸ LinearMap.range f) := by
++  let π := (QuotientAddGroup.mk' β.range).comp q
++  refine natCard_quotient_aux f π ((QuotientAddGroup.mk'_surjective _).comp hs) ?_
++  ext x
++  simp only [π, AddMonoidHom.mem_ker, AddMonoidHom.coe_comp, Function.comp_apply,
++    QuotientAddGroup.mk'_apply, QuotientAddGroup.eq_zero_iff, AddMonoidHom.mem_range]
++  constructor
++  · rintro ⟨y, hy⟩
++    obtain ⟨z, rfl⟩ := hs y
++    have h := hk (x - f z) (by rw [map_sub, ← he, hy, sub_self])
++    exact (LinearMap.range f).sub_mem_iff_left (LinearMap.mem_range_self f z) |>.mp h
++  · rintro ⟨z, rfl⟩
++    exact ⟨q z, he z⟩
++
+ include hcard in
+
+ theorem natCard_quotient_αRes_range_eq
+@@ -183,43 +208,15 @@
+   haveI : Module.Finite ℤ_[p] (TateModule p M) := Module.Finite.of_basis b
+   set f := TateModule.rep p M (Module.End ℤ M) α.toIntLinearMap with hfdef
+
+-  let π : TateModule p M →+ torsionBy ℤ M ((p ^ n : ℕ) : ℤ) ⧸ (αRes α n).range :=
+-    (QuotientAddGroup.mk' (αRes α n).range).comp (projTors n)
+-  have hπsurj : Function.Surjective π := (QuotientAddGroup.mk'_surjective _).comp
+-    (projTors_surjective hcard b n)
+-
+-  have hπker : π.ker = (LinearMap.range f).toAddSubgroup := by
+-    ext x
+-    simp only [π, AddMonoidHom.mem_ker, AddMonoidHom.coe_comp, Function.comp_apply,
+-      QuotientAddGroup.mk'_apply, QuotientAddGroup.eq_zero_iff, AddMonoidHom.mem_range]
+-    constructor
+-    · rintro ⟨⟨y, hy⟩, heq⟩
+-
+-      obtain ⟨z, hz⟩ := projTors_surjective hcard b n ⟨y, hy⟩
+-      have hαy : projTors n (f z) = projTors n x := by
+-        rw [← αRes_projTors α n z, hz]; exact heq
+-      have hdiff : proj p M n (x - f z) = 0 := by
+-        rw [map_sub, ← projTors_coe, ← projTors_coe, hαy, sub_self]
+-      rw [proj_eq_zero_iff] at hdiff
+-      obtain ⟨w, hw⟩ : ∃ w, x - f z = (p : ℤ_[p]) ^ n • w := by
+-        rw [PadicInt.maximalIdeal_eq_span_p, Ideal.span_singleton_pow,
+-          Submodule.ideal_span_singleton_smul] at hdiff
+-        obtain ⟨w, _, hw⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hdiff
+-        exact ⟨w, hw.symm⟩
+-      rw [show x = f z + (p : ℤ_[p]) ^ n • w from by rw [← hw]; abel]
+-      exact (LinearMap.range f).add_mem (LinearMap.mem_range_self f z)
+-        (pn_smul_mem_range b f hdet n hn w)
+-    · rintro ⟨z, rfl⟩
+-      exact ⟨projTors n z, αRes_projTors α n z⟩
+-
+-  have e : (TateModule p M ⧸ π.ker) ≃+
+-      torsionBy ℤ M ((p ^ n : ℕ) : ℤ) ⧸ (αRes α n).range :=
+-    QuotientAddGroup.quotientKerEquivOfSurjective π hπsurj
+-  rw [← Nat.card_congr e.toEquiv, hπker]
+-  have e2 : (TateModule p M ⧸ (LinearMap.range f).toAddSubgroup) ≃
+-      (TateModule p M ⧸ LinearMap.range f) :=
+-    (QuotientAddGroup.quotientAddEquivOfEq rfl).toEquiv
+-  rw [Nat.card_congr e2]
++  have hk (x : TateModule p M) (h : projTors n x = 0) : x ∈ LinearMap.range f := by
++    have hdiff : proj p M n x = 0 := congrArg Subtype.val h
++    rw [proj_eq_zero_iff, PadicInt.maximalIdeal_eq_span_p, Ideal.span_singleton_pow,
++      Submodule.ideal_span_singleton_smul] at hdiff
++    obtain ⟨w, _, hw⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hdiff
++    rw [← hw]
++    exact pn_smul_mem_range b f hdet n hn w
++  rw [quotient_card_transfer f (αRes α n) (projTors n) (projTors_surjective hcard b n)
++    (αRes_projTors α n) hk]
+   exact PadicInt.natCard_quotient_range_eq_pow_valuation_det p f hdet
+
+ omit [Fact p.Prime] in
+diff --git a/P2M/Sol/S_exteriorPower_range_map_subtype_eq_maximalIdeal_smul_top.lean b/P2M/Sol/S_exteriorPower_range_map_subtype_eq_maximalIdeal_smul_top.lean
+--- a/P2M/Sol/S_exteriorPower_range_map_subtype_eq_maximalIdeal_smul_top.lean
++++ b/P2M/Sol/S_exteriorPower_range_map_subtype_eq_maximalIdeal_smul_top.lean
+@@ -85,7 +85,7 @@
+     rintro _ ⟨i, rfl⟩
+     exact (bK i).2
+   have hli : LinearIndependent R v := by
+-    refine LinearIndependent.fin_cons' m (fun i => (bK i : M)) hvK fun c y hy hc => ?_
++    refine LinearIndependent.finCons' m (fun i => (bK i : M)) hvK fun c y hy hc => ?_
+     have hyK : y ∈ K := hspanK hy
+     have := congrArg φ hc
+     rw [map_add, map_smul, hφm, smul_eq_mul, mul_one, map_zero, LinearMap.mem_ker.mp hyK, add_zero] at this

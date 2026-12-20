@@ -12,7 +12,7 @@ flt=$(cd "$1" && pwd)
 ulimit -s 262144
 # The gonality checks run by verify.sh below import TauCeti modules that Paper60 does not build.
 mapfile -t tau_targets < <(awk '/^import TauCeti\./ {print "+" $2}' "$port"/Check*.lean "$port"/../gonality/*.lean | sort -u)
-(cd "$PAPER60_BUILD" && lake build Paper60 "${tau_targets[@]}")
+(cd "$PAPER60_BUILD" && lake build Paper60 Paper60.X84Hecke.Result "${tau_targets[@]}")
 python3 "$port/prepare.py" "$flt" "$PAPER60_BUILD"
 cd "$flt"
 export OGG_PORT_OLEAN_DIR=${OGG_PORT_OLEAN_DIR:-"$flt/.lake/paper60-flt/lib/lean"}

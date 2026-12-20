@@ -3,6 +3,10 @@
 
 This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES](https://github.com/anthropics/fermats-last-theorem/tree/6e837e75355538c7f80bab5b956861e86c4eacc2). The build uses Paper 60’s Lean 4.37.0-rc1 and Mathlib `31ce06eaadf4`. The FLT release uses Lean 4.33.1. The compatibility patches apply to a separate FLT checkout and preserve the statements of the exported theorems below. They also update FLT’s scoped-attribute utility for Lean 4.37’s environment logging API.
 
+## The ordinary curve X₀(84)
+
+[Check84](Check84.lean) proves that all 24 automorphisms are modular, both analytically and on the geometric Fourier field. See the [proof and replay notes](../../notes/2026-12-20-x84.md) for the count of twelve rational places at 107 and the exact statement for §8(a).
+
 ## Cuspidal differences
 
 [Remark 9.3](../../notes/2026-12-17-arithmetic-cusps.md) holds on the Fourier Jacobian. Import [CheckArithmeticCusps](CheckArithmeticCusps.lean) for the general place and order comparisons, [CheckArithmeticCusps37](CheckArithmeticCusps37.lean) for the two fibres, [CheckArithmeticCuspsRational](CheckArithmeticCuspsRational.lean) for the Fricke-labelled rational classes and [CheckArithmeticCuspsReduction](CheckArithmeticCuspsReduction.lean) for the order after reduction.
@@ -129,7 +133,7 @@ At squarefree ambient level the geometric comparisons give simultaneous Galois, 
 Run `bash companions/ogg-port/replay.sh PATH_TO_FLT` from the Lean project. `PATH_TO_FLT`
 should be a dedicated checkout pinned to FLT `6e837e75355538c7f80bab5b956861e86c4eacc2`.
 See the [checkout and command](../../README.md#flt-companion). The runner builds Paper 60 and the
-Tau Ceti modules imported by the companion, applies the ten local FLT patches including the [Γ₁ quotient patch](flt-nebentypus-lean-4.37.patch), and checks
+Tau Ceti modules imported by the companion, applies the eleven local FLT patches including the [Γ₁ quotient patch](flt-nebentypus-lean-4.37.patch) and the [torsion trace patch](flt-x84-lean-4.37.patch), and checks
 the companion modules in dependency order. The [arithmetic oldforms patch](flt-arithmetic-oldforms-lean-4.37.patch)
 updates the pinned Chebotarev, Tate continuity and degeneracy dependencies for Lean 4.37. A checked copy of the Paper 63 divisor rigidity lemma
 supplies the Hecke companion input.
