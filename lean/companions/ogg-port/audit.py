@@ -21,7 +21,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, LEAN_PATH=f"{output}{os.pathsep}{os.environ['LEAN_PATH']}")
 
-    sources = {path.stem: path.read_text() for path in root.glob("Check*.lean")}
+    sources = {path.stem: path.read_text() for path in root.glob("*.lean")}
     graph = {
         module: {name for name in re.findall(r"^import\s+(\S+)", source, re.M) if name in sources}
         for module, source in sources.items()

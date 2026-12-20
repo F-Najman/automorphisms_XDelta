@@ -38,11 +38,15 @@ def remainingOrders := otherPairs.filter fun x => !knownOrder x
 def afterOrders := openPairs.filter fun x => !knownOrder x
 
 theorem order_partition :
-    otherPairs.Nodup ∧ (otherPairs.filter knownOrder).length = 59 ∧
-    remainingOrders.Nodup ∧ remainingOrders.length = 23 ∧
-    afterOrders.Nodup ∧ afterOrders.length = 107 ∧
+    otherPairs.Nodup ∧ (otherPairs.filter knownOrder).length = 82 ∧
+    remainingOrders.Nodup ∧ remainingOrders.length = 0 ∧
+    afterOrders.Nodup ∧ afterOrders.length = 84 ∧
     ((openPairs.filter knownOrder).toFinset = (otherPairs.filter knownOrder).toFinset) := by
   decide +kernel
+
+/-- Every nonexceptional order left by the scan is registered in the three lists. -/
+theorem remainingOrders_eq_nil : remainingOrders = [] :=
+  List.length_eq_zero_iff.mp order_partition.2.2.2.1
 
 private theorem table_match {i : Fin 42} [NeZero (Table1.entries i).level] {m s : ℕ}
     (hv : validB (Table1.entries i).level m = true)
@@ -215,14 +219,14 @@ theorem order_count_level {n : ℕ} [NeZero n] (h1 : 13 ≤ n) (h2 : n ≤ 200) 
   count_level_of_cover afterOrders h1 h2 keep_after_orders
 
 theorem exceptional_and_open_count :
-    (∑ n ∈ Finset.Icc 13 200, (positiveCap n + (afterOrdersAt n).card)) = 112 := by
+    (∑ n ∈ Finset.Icc 13 200, (positiveCap n + (afterOrdersAt n).card)) = 89 := by
   decide +kernel
 
-/-- Of 1,449 eligible pairs, at least 1,337 have all automorphisms
+/-- Of 1,449 eligible pairs, at least 1,360 have all automorphisms
 modular in both realizations. This includes separate order proofs. -/
 theorem both_count_after_orders :
-    1337 ≤ ∑ n ∈ Finset.Icc 13 200, countWith both n :=
-  count_of_cover afterOrders 112 keep_after_orders exceptional_and_open_count
+    1360 ≤ ∑ n ∈ Finset.Icc 13 200, countWith both n :=
+  count_of_cover afterOrders 89 keep_after_orders exceptional_and_open_count
 
 end Scan
 
@@ -243,7 +247,7 @@ private theorem remove_known (ι : Qb →ₐ[ℚ] ℂ) (xs : List PairCode)
     · exact knownOrder_sound ι (hx _ hm) hk
     · exact h n m s (List.mem_filter.mpr ⟨hm, by simp [hk]⟩)
 
-/-- 107 subgroups suffice unconditionally, after matching 59 nonexceptional
+/-- 84 subgroups suffice unconditionally, after matching 82 nonexceptional
 orders and removing the five positive cases in the earlier scan. -/
 theorem theorem11_iff_after_orders (ι : Qb →ₐ[ℚ] ℂ) :
     AnalyticTheorem11 ↔ ExclusionOn afterOrders ι :=
@@ -251,7 +255,7 @@ theorem theorem11_iff_after_orders (ι : Qb →ₐ[ℚ] ℂ) :
     (List.mem_filter.mp (List.mem_filter.mp h).1).1)
 
 /-- Conditional on the remaining trace tests and the norm difference,
-the exclusion step has exactly 23 rows left. -/
+the exclusion step has no rows left (`remainingOrders_eq_nil`). -/
 theorem theorem11_iff_remaining_orders (ι : Qb →ₐ[ℚ] ℂ)
     (ht : OpenTraces) (hd : DifferenceInput) :
     AnalyticTheorem11 ↔ ExclusionOn remainingOrders ι :=
@@ -259,6 +263,7 @@ theorem theorem11_iff_remaining_orders (ι : Qb →ₐ[ℚ] ℂ)
     (remove_known ι otherPairs fun _ h => (List.mem_filter.mp h).1)
 
 #print axioms Scan.order_partition
+#print axioms Scan.remainingOrders_eq_nil
 #print axioms Scan.knownOrder_sound
 #print axioms Scan.both_count_after_orders
 #print axioms theorem11_iff_after_orders

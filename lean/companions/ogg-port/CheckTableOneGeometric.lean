@@ -1,8 +1,19 @@
+import Paper60.OpusBases.T1R3.Classification
+import Paper60.OpusBases.T1R4.Classification
+import Paper60.OpusBases.T1R5.Classification
 import Paper60.OpusBases.T1R6.Classification
 import Paper60.OpusBases.T1R7.Classification
+import Paper60.OpusBases.T1R9.Classification
+import Paper60.OpusBases.T1R12.Classification
+import Paper60.OpusBases.T1R27.Classification
+import Paper60.OpusBases.X60.Classification
 import Paper60.OpusBases.X42.Row18
 import Paper60.OpusBases.X56.Row28
 import CheckOpusFourHecke
+import CheckTable1Row19
+import Check69
+import Check120
+import Grid96Orders
 import Paper60.OpusBases.Curve40
 import CheckFiniteAutComparison
 import CheckFourierLevel63
@@ -28,7 +39,7 @@ import Paper60.NearHurwitzWork.Row39Full
 import Paper60.NearHurwitzWork.Level144
 import Paper60.NearHurwitzWork.Level192
 
-/-! Table 1. Transfer the thirty-one proved full orders to the
+/-! Table 1. Transfer the full orders of all forty-two rows to the
 Fourier fields, keeping the modular and total counts separate. -/
 
 set_option autoImplicit false
@@ -75,9 +86,9 @@ namespace Paper60.OggPort.TableOne
 
 open ModularCurve NormalizerLean.Table1
 
-def provedRows : Finset (Fin 42) := {0, 1, 2, 6, 7, 8, 10, 11, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 28, 30, 31, 33, 34, 35, 36, 39, 40, 41}
+def provedRows : Finset (Fin 42) := {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41}
 
-theorem card_provedRows : provedRows.card = 31 := by decide
+theorem card_provedRows : provedRows.card = 42 := by decide +kernel
 
 def fullOrder (i : Fin 42) : ℕ :=
   if i = 14 ∨ i = 30 then 2 * (entries i).modularCount else (entries i).modularCount
@@ -120,21 +131,29 @@ theorem analytic_orders (i : Fin 42) (hi : i ∈ provedRows) :
   rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-    rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl
   · exact table1_row0_full_aut.1
   · exact table1_row1_full_aut.1
   · exact table1_row2_full_aut.1
+  · exact OpusBases.T1R3.table1_row3_full_aut.1
+  · exact OpusBases.T1R4.table1_row4_full_aut.1
+  · exact OpusBases.T1R5.table1_row5_full_aut.1
   · exact OpusBases.T1R6.table1_row6_full_aut.1
   · exact OpusBases.T1R7.table1_row7_full_aut.1
   · exact table1_row8_genus_full_aut.2.1
+  · exact OpusBases.T1R9.table1_row9_full_aut.1
   · exact table1_row10_genus_full_aut.2.1
   · exact table1_row11_genus_full_aut.2.1
+  · exact OpusBases.T1R12.table1_row12_full_aut.1
   · exact table1_row13_genus_full_aut.2.1
   · exact analytic14
   · exact table1_row15_genus_full_aut.2.1
   · exact table1_row16_genus_full_aut.2.1
   · exact table1_row17_genus_full_aut.2.1
   · exact table1_row18_genus_full_aut.2.1
+  · exact OpusFour.table1_row19_full_aut.2.1
   · exact table1_row20_genus_full_aut.2.1
   · exact table1_row21_genus_full_aut.2.1
   · exact table1_row22_genus_full_aut.2.1
@@ -142,13 +161,18 @@ theorem analytic_orders (i : Fin 42) (hi : i ∈ provedRows) :
   · exact table1_row24_genus_full_aut.2.1
   · exact table1_row25_genus_full_aut.2.1
   · exact table1_row26_genus_full_aut.2.1
+  · exact OpusBases.T1R27.table1_row27_full_aut.1
   · exact table1_row28_genus_full_aut.2.1
+  · exact (table1_row29_genus_full_aut_of_base OpusBases.X60.full60.2.2).2.1
   · exact analytic30
   · exact table1_row31_genus_full_aut.2.1
+  · exact OpusFour.table1_row32_full_aut.2.1
   · exact table1_row33_genus_full_aut.2.1
   · exact table1_row34_genus_full_aut.2.1
   · exact table1_row35_genus_full_aut.2.1
   · exact NearHurwitzWork.table1_row36_genus_full_aut.2.1
+  · exact table1_row37_genus_full_aut.2.1
+  · exact table1_row38_genus_full_aut.2.1
   · exact NearHurwitzWork.table1_row39_genus_full_aut.2.1
   · exact NearHurwitzWork.table1_row40_genus_full_aut.2.1
   · exact NearHurwitzWork.table1_row41_genus_full_aut.2.1

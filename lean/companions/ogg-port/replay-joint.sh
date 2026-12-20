@@ -11,8 +11,11 @@ paper63=$(cd "$2" && pwd)
 joint="$flt/.lake/paper60-joint"
 cache=${OGG_PORT_OLEAN_DIR:-"$flt/.lake/paper60-flt/lib/lean"}
 ulimit -s 262144
-# The joint trace certificates use additional TauCeti cusp and weight-one modules.
-mapfile -t tau_targets < <(awk '/^import TauCeti\./ {print "+" $2}' "$port"/../gonality/*.lean | sort -u)
+# The joint trace certificates use additional TauCeti cusp and weight-one modules, and the
+# public trace families behind the corollaries import a few further Paper60 modules.
+families="$port/../../certificates/eighttrace"
+mapfile -t tau_targets < <(awk '/^import (TauCeti|Paper60)\./ {print "+" $2}' \
+  "$port"/../gonality/*.lean "$families"/{level63work,mixed,three,five,seven,inert}/*.lean | sort -u)
 (cd "$port/../.." && lake build "${tau_targets[@]}")
 cd "$flt"
 if [[ $(git rev-parse HEAD) != 6e837e75355538c7f80bab5b956861e86c4eacc2 ]]; then
@@ -20,7 +23,7 @@ if [[ $(git rev-parse HEAD) != 6e837e75355538c7f80bab5b956861e86c4eacc2 ]]; then
   exit 1
 fi
 git apply --reverse --check "$port/flt-nebentypus-lean-4.37.patch"
-mapfile -t roots < <(awk '/^import (Definitions|Theorems|P2M)\./ {print $2}' "$port"/Check*.lean | sort -u)
+mapfile -t roots < <(awk '/^import (Definitions|Theorems|P2M)\./ {print $2}' "$port"/*.lean | sort -u)
 python3 -B "$port/prepare_joint.py" "$joint" "$cache" "${roots[@]}"
 export OGG_PORT_OLEAN_DIR="$joint/lib/lean"
 export OGG_PORT_LOG_DIR="$joint/logs"
@@ -32,4 +35,6 @@ print(os.pathsep.join(map(os.path.abspath, os.environ["LEAN_PATH"].split(os.path
   python3 "$port/build_slice.py" -j "${PAPER60_FLT_JOBS:-8}" "${roots[@]}"
 )
 cd "$port/../.."
-python3 companions/gonality/verify-full.py "$paper63" --joint "$OGG_PORT_OLEAN_DIR"
+# PAPER60_JOINT_WORK keeps the companion objects for an incremental rerun.
+python3 companions/gonality/verify-full.py "$paper63" --joint "$OGG_PORT_OLEAN_DIR" --corollaries \
+  -j "${PAPER60_JOINT_JOBS:-1}" ${PAPER60_JOINT_WORK:+--work "$PAPER60_JOINT_WORK"}

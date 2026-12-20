@@ -70,18 +70,18 @@ theorem open_iff_residual : OpenTraces ↔ ResidualTraces := by
     · exact eisen_trace h he
     · exact ht n m s p h (List.mem_filter.mpr ⟨hj,decide_eq_true he⟩)
 
-/-- The scan alone, without the 59 separate order arguments. -/
+/-- The scan alone, without the 82 separate order arguments. -/
 theorem both_count_after_traces :
     1295 ≤ ∑ n ∈ Finset.Icc 13 200, countWith both n := by
   refine count_of_cover afterEisenTraces 154 ?_ exceptional_and_trace_count
   intro n m s _ hm hv hn
   exact List.mem_filter.mpr ⟨hm, decide_eq_true (fun hj => hn (eisen_both hj hv))⟩
 
-/-- At least 1,354 of the 1,449 eligible pairs have all automorphisms
+/-- At least 1,377 of the 1,449 eligible pairs have all automorphisms
 modular in both realizations. -/
 theorem both_count_after_eisen :
-    1354 ≤ ∑ n ∈ Finset.Icc 13 200, countWith both n := by
-  refine count_of_cover afterEisen 95 ?_ exceptional_and_eisen_count
+    1377 ≤ ∑ n ∈ Finset.Icc 13 200, countWith both n := by
+  refine count_of_cover afterEisen 72 ?_ exceptional_and_eisen_count
   intro n m s _ hm hv hn
   exact List.mem_filter.mpr ⟨keep_after_orders hm hv hn,
     decide_eq_true (fun hj => hn (eisen_both hj hv))⟩
@@ -90,7 +90,7 @@ end Scan
 
 open Scan
 
-/-- The outstanding part of the analytic theorem is exactly the exclusion on 90 pairs. -/
+/-- The outstanding part of the analytic theorem is exactly the exclusion on 67 pairs. -/
 theorem theorem11_iff_after_eisen (ι : Qb →ₐ[ℚ] ℂ) :
     AnalyticTheorem11 ↔ ExclusionOn afterEisen ι := by
   rw [theorem11_iff_after_orders ι]

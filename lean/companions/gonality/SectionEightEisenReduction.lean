@@ -45,8 +45,8 @@ theorem eisen_partition :
     residualJobs.Nodup ∧ residualJobs.length = 41 ∧
     ([2,3,5,7].map fun q => (residualJobs.filter fun x => x.2 == q).length) = [12,13,14,2] ∧
     (residualJobs.all fun j => decide (j.2 ≠ 2 ∨ ¬ j.1.1.Prime)) = true ∧
-    afterEisen.Nodup ∧ afterEisen.length = 90 ∧
-    (afterEisen.map Prod.fst).eraseDups.length = 36 := by
+    afterEisen.Nodup ∧ afterEisen.length = 67 ∧
+    (afterEisen.map Prod.fst).eraseDups.length = 27 := by
   decide +kernel
 
 theorem eisen_job {j : Job} (hj : j ∈ eisenJobs) : j ∈ traceJobs :=
@@ -61,7 +61,7 @@ theorem exceptional_and_trace_count :
   decide +kernel
 
 theorem exceptional_and_eisen_count :
-    (∑ n ∈ Finset.Icc 13 200, (positiveCap n + (atLevel afterEisen n).card)) = 95 := by
+    (∑ n ∈ Finset.Icc 13 200, (positiveCap n + (atLevel afterEisen n).card)) = 72 := by
   decide +kernel
 
 #print axioms eisen_partition
