@@ -3,7 +3,7 @@ import Paper60.OpusBases.T1R32.Hecke
 
 /-! # Table 1, row 32 (zero based): the Hecke tests at 11 for X_Δ(69)
 
-X = X_Δ(69), Δ = ⟨−1, 44⟩, genus 13, a ramified double cover of X₀(69) (genus 7) with relative
+X = X_Δ(69), Δ = ⟨−1, 44⟩, genus 13, an unramified double cover of X₀(69) (genus 7) with relative
 diamond δ = ⟨2⟩. `row32_of_cusp_tests` (`CheckOpusFourRemaining`) reduces the row to two inputs:
 
 * `hbase`: every automorphism of X₀(69) is modular (proved separately; it is kept as a

@@ -5,7 +5,7 @@ Lean 4.37.0-rc1 · Claude Opus 5.5
 
 Table 1 rows are zero based. Row 32 is X = X_Δ(69) with Δ = ⟨−1, 44⟩ =
 {1, 4, 5, 11, 13, 14, 16, 17, 20, 25, 31, 38, 44, 49, 52, 53, 55, 56, 58, 64, 65, 68}, of index two in (ℤ/69)ˣ.
-X has genus 13 and is a ramified double cover of X₀(69), which has genus 7. The relative diamond is δ = ⟨2⟩. The good
+X has genus 13 and is an unramified double cover of X₀(69), which has genus 7. The relative diamond is δ = ⟨2⟩. The good
 prime 11 lies in Δ.
 
 ## Endpoints
@@ -27,8 +27,9 @@ theorem Paper60.OpusFour.table1_row32_full_aut_of_base
 - `table1_row32_hecke_tests` is `OpusBases.T1R32.cusp_tests`.
 - `table1_row32_full_aut_of_base hbase` is `row32_of_cusp_tests hbase table1_row32_hecke_tests`
   (`row32_of_cusp_tests` is in `CheckOpusFourRemaining`).
-- `hbase` (every automorphism of X₀(69) is modular) is still a hypothesis. The X₀(69) base is being proved
-  separately; the unconditional endpoint is left to the integrator.
+- [Check69](../../../companions/ogg-port/Check69.lean) supplies `hbase` from
+  `Paper60.OpusBases.X69.full69.2.2` and proves `Paper60.OpusFour.table1_row32_full_aut`
+  and `Paper60.OpusFour.table1_row32_fourier_full_aut`. See the [proof and replay notes](../../../notes/2026-12-20-x69.md).
 
 `#print axioms` reports `propext`, `Classical.choice` and `Quot.sound` for both theorems.
 

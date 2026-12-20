@@ -1,11 +1,13 @@
-# X₀(69): a basis of S₂(Γ₀(69)) through q³⁰⁰ (Phase 1), and the route for the bound
+# X₀(69) forms through q³⁰⁰ and the automorphism bound
 
 20 December 2026 · worktree `~/automorphisms_XDelta_hecke127` (branch `claude/paper60-integrate-w2`) ·
 Lean v4.37.0-rc1 · Claude Code (Claude Opus 5.5 worker, no subagents).
 
-**Status.** Phase 1 (the forms) is done. The endpoint `Paper60.OpusBases.X69.full69 : X0Batch.Full 69 7 4`
-is **not** proved: the Phase 0 gate estimated the bound at more than 1M tokens, so the worker stopped
-(see "Route for the bound" below). No `Classification.lean` exists yet.
+[Check69](../../../companions/ogg-port/Check69.lean) proves
+`Paper60.OpusBases.X69.full69 : X0Batch.Full 69 7 4` and closes Table 1, index 32.
+The [proof and replay notes](../../../notes/2026-12-20-x69.md) describe the two good
+reductions and the degree-four quotient. The final section below records the earlier
+exploration of the elliptic quotient.
 
 ## Lean modules (`lean/Paper60/OpusBases/X69/`)
 
@@ -63,7 +65,7 @@ a2e5976f20ce9bacd7bb9f976f3f6a94  Paper60/OpusBases/X69/Data.lean
 Build (capped, `LEAN_NUM_THREADS=4`, `MemoryMax=100G`): EtaData 9 s, ProdData 96 s (7.9 GB),
 ThetaData 118 s (15.5 GB), Data 6 s, RankData 2 s, Eis 3 s, Forms 5 s.
 
-## Route for the bound (Phase 0 gate; not formalized)
+## Earlier exploration of the elliptic quotient
 
 Exploration scripts here (not read by Lean): `canonical_model.sage` (the ten quadrics),
 `branch1.m` (E ≅ 69a, B = two orbits of six), `branch2.m` (the hyperplanes ℓ₁, ℓ₂),
