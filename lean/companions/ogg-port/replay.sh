@@ -10,7 +10,8 @@ export PAPER60_BUILD=${PAPER60_BUILD:-"$project"}
 flt=$(cd "$1" && pwd)
 # Lake discovers dependencies recursively before Lean starts.
 ulimit -s 262144
-mapfile -t tau_targets < <(awk '/^import TauCeti\./ {print "+" $2}' "$port"/Check*.lean | sort -u)
+# The gonality checks run by verify.sh below import TauCeti modules that Paper60 does not build.
+mapfile -t tau_targets < <(awk '/^import TauCeti\./ {print "+" $2}' "$port"/Check*.lean "$port"/../gonality/*.lean | sort -u)
 (cd "$PAPER60_BUILD" && lake build Paper60 "${tau_targets[@]}")
 python3 "$port/prepare.py" "$flt" "$PAPER60_BUILD"
 cd "$flt"
