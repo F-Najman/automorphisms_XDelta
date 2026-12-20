@@ -49,8 +49,11 @@ def replay(paper63, work, joint=None):
     paths = [str(work), *lake_paths(PROJECT), *lake_paths(paper63)]
     if joint is not None:
         paths.insert(1, str(joint.resolve()))
+    # Link the compiled IR with each olean: computable definitions in the joint
+    # certificates need the specializations stored in the `.ir` files.
     for base in paths[1:]:
-        for obj in (Path(base) / "TauCeti").rglob("*.olean*"):
+        for obj in [*(Path(base) / "TauCeti").rglob("*.olean*"),
+                    *(Path(base) / "TauCeti").rglob("*.ir*")]:
             target = work / obj.relative_to(base)
             if not target.exists():
                 target.parent.mkdir(parents=True, exist_ok=True)
