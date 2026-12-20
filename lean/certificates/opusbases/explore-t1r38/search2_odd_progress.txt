@@ -1,0 +1,86 @@
+Aut M 3072 trace-preserving 32
+inertia fix counts {* 0^^16, 2^^4, 4^^8, 6^^4 *}
+inertia perms {*
+[ 1, 2, 3, 4, 5, 6 ]^^4,
+[ 1, 2, 3, 5, 4, 6 ]^^4,
+[ 1, 2, 6, 4, 5, 3 ]^^4,
+[ 1, 2, 6, 5, 4, 3 ]^^4,
+[ 2, 1, 4, 3, 6, 5 ]^^4,
+[ 2, 1, 4, 6, 3, 5 ]^^4,
+[ 2, 1, 5, 3, 6, 4 ]^^4,
+[ 2, 1, 5, 6, 3, 4 ]^^4
+*}
+ORDER 96: 231 groups
+  done id 197
+  done id 207
+  done id 209
+  done id 219
+  done id 221
+  done id 226
+DONE ORDER 96: 6 groups with a subgroup ~ M, 0 surviving embeddings
+ORDER 160: 238 groups
+  done id 215
+  done id 217
+  done id 227
+  done id 229
+DONE ORDER 160: 4 groups with a subgroup ~ M, 0 surviving embeddings
+ORDER 288: 1045 groups
+  done id 344
+  done id 354
+  done id 356
+  done id 366
+  done id 368
+  done id 835
+  done id 920
+  done id 928
+  done id 951
+  done id 952
+  done id 958
+  done id 973
+  done id 974
+  done id 976
+  done id 977
+  done id 980
+  done id 990
+  done id 992
+  done id 1002
+  done id 1005
+  done id 1007
+  done id 1017
+  done id 1019
+  done id 1024
+  done id 1028
+  done id 1031
+  done id 1033
+  done id 1034
+DONE ORDER 288: 28 groups with a subgroup ~ M, 0 surviving embeddings
+ORDER 480: 1213 groups
+  done id 956
+  done id 1037
+  done id 1045
+  done id 1087
+  done id 1088
+  done id 1089
+  done id 1097
+  done id 1118
+  done id 1119
+  done id 1120
+  done id 1122
+  done id 1123
+  done id 1124
+  done id 1127
+  done id 1137
+  done id 1139
+  done id 1149
+  done id 1152
+  done id 1154
+  done id 1164
+  done id 1167
+  done id 1169
+  done id 1179
+  done id 1181
+  done id 1186
+  done id 1193
+  done id 1198
+  done id 1199
+DONE ORDER 480: 28 groups with a subgroup ~ M, 0 surviving embeddings
