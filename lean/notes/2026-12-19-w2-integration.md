@@ -410,3 +410,38 @@ Both use only the standard axioms. `Paper60.lean` imports `Paper60.OpusBases.T1R
   * The X₀(84) reduction at a prime does not suffice alone. `certificates/opusbases/x69/frobenius_counts.sage`
     shows that at every tame prime 19 ≤ p ≤ 61, `#X₀(69)(𝔽_p) · (p − 1)` is divisible by 16. So
     the candidates 4, 8 and 16 always survive, and order 8 (and 16) would need a further argument.
+
+## Addendum: X₀(69) and Table 1 row 32 complete (20 December 2026, Codex)
+
+Codex's local commit `0bc289f` (branch `codex/paper60-x69`, on `9672146`) is fast-forwarded into
+this branch. Its note is [2026-12-20-x69.md](2026-12-20-x69.md).
+
+* **Endpoints** (`companions/ogg-port/Check69.lean`), all with standard axioms by Codex's audit:
+  * `Paper60.OpusBases.X69.full69 : X0Batch.Full 69 7 4`;
+  * `Paper60.X0Aut.X0_69_fourier_full_aut`;
+  * `Paper60.OpusFour.table1_row32_full_aut`: X_Δ(69) has genus 13 and exactly 8 automorphisms,
+    all modular, with no hypotheses;
+  * `table1_row32_fourier_full_aut`.
+
+  For the Table 1 list, use `table1_row32_full_aut.2.1` and `.2.2`.
+* **Argument.**
+  * Reductions at 41 (40 places, order divides 1600) and at 17 (12 places, order divides 192)
+    give an order dividing 64, so the group is a 2-group.
+  * The degree-four quotient map `t` on X₀(69) has deck group `W`. If `W` were proper, its
+    normalizer modulo `W` would contain an involution. That would be a nonidentity Möbius
+    involution preserving a quartic and a sextic, and five evaluations force a determinant to
+    vanish.
+  * So the group is `W`, and the existing Hecke tests at 11 finish row 32.
+* **Checks.**
+  * Mine:
+    * the fast-forward changes nothing under `Paper60/`, `Paper60.lean` or `Audit.lean`, so the
+      `lake build Paper60` and the audit (2,367) stand;
+    * the grep for forbidden keywords over the `Check69*` modules;
+    * `certificates/opusbases/x69/hecke_bounds.py` and `sage -python …/verify_bound.py` both
+      exit 0 (the latter checks its identities by `assert`).
+  * Codex's, not rerun by me: the companion audit (54 reports, all standard) and a kernel replay
+    of the 103-module closure.
+
+  `Check69` imports `Check84Count`/`Check84Stab`, which need the X₀(84) FLT patch. Its companion
+  check is therefore for the final replay of this branch.
+* **Table 1: 41/42** with the list patch (index 32 added). Only index 38 (base X₀(120)) remains.
