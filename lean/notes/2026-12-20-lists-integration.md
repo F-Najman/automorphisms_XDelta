@@ -99,12 +99,36 @@ are in `steps.txt`. The driver is `~/paper60-work/run-lists.sh`. The joint objec
 kept in `~/paper60-work/joint-work`. This was not a cold replay: the Paper60 library, TauCeti and
 the FLT slices were reused from the cold replay of `4342963` and from the integration checkout.
 
+## Cold release replay of `3e6eb48`
+
+21 December 2026 · Claude Code (Claude Opus 5.5). The driver
+`/data/fnajman/paper60-release/driver.sh` cloned Paper 60 at `3e6eb48`, the FLT comparison and
+Paper 63 afresh under `/data/fnajman/paper60-release` and rebuilt everything there in Lean
+4.37.0-rc1. Only the Mathlib cache was downloaded. The driver ran under
+`flock .lake/claude-build.lock` and a `systemd-run` scope with `MemoryMax=220G`. Logs and step
+times are in `/data/fnajman/paper60-release/logs/`.
+
+| Step | Time | Result |
+|---|---|---|
+| Clones and manifest check | 2 min | 4,601 files match `MANIFEST.sha256` |
+| `verify` (main library and audit) | 5 h 23 min | 2,367 Paper 60 axiom reports |
+| `replay` (FLT comparison, `replay.sh`) | 3 h 48 min | 7,149 FLT modules; 1,830 reports across 549 companion modules |
+| `p63-build` (Paper 63) | 1 h 51 min | rc 0 |
+| `verify-full` (gonality audit) | 1 min | 186 reports, 135 of them in `Audit` |
+| `joint` (`replay-joint.sh`, through the corollaries) | 4 h 29 min | FLT slice 1,315 built, 5,834 up to date; 803 companion modules built; 4,087 reports |
+| `leanchecker -v` | 3 min | 8 modules replayed: `SectionEightFiveMulti72`, `SectionEightFive72AResult`, `SectionEightFive72BResult`, `JointFive`, `PrimeFive`, `SectionEightCompleteTraces`, `CorollaryOrderInputs`, `Paper60Corollaries` |
+
+Every step returned 0. The joint totals equal those of the warm run above. They are 126
+reports from `SectionSevenModularity`, 1,256 from the six family audits (128, 258, 376, 212,
+49 and 233), 11 from `CorollaryAudit`, and the rest from the module builds. Every report uses
+only `propext`, `Classical.choice` and `Quot.sound`. The whole replay took 15 h 38 min.
+
 ## Reference check against `71261d1`
 
 See [the reference check](2026-12-20-reference-check.md). Theorem 1.1, Corollaries 1.2, 1.3,
 3.4, 10.4 and 10.6, Proposition 9.1, Remarks 9.2 and 9.3, both table sizes (42 and 28) and both
-§8 lists (37 and 8) match the manuscript. The following fixes are still open, and should go in
-just before the final cold replay.
+§8 lists (37 and 8) match the manuscript. The fixes listed here went into `3e6eb48`, before
+the cold replay. The last item remains open.
 
 * Table 1 indices 34 and 35 of `vendor/normalizer-lean/NormalizerDelta/Table1.lean` are printed
   rows 35 and 34 (72⟨47⟩ of order 96 and 72⟨47, 37⟩ of order 192). The data agree. Record the
