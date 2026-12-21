@@ -31,7 +31,7 @@ open Paper60.ClaudeWork
 #print axioms DescentCorollaries.remark_9_2
 #print axioms DescentCorollaries.remark_9_2_at_63
 #print axioms DescentCorollaries.remark_9_2_at_108
--- Corollary 10.5: descent to X₀(N) when h_Δ = h(N), the modular count i_Δ·s_Δ, and #Aut given Theorem 1.1.
+-- Corollary 10.4 (`cor:order`): descent to X₀(N) when h_Δ = h(N), the modular count i_Δ·s_Δ, and #Aut given Theorem 1.1.
 #print axioms Corollary105.projective_normalizer_le_top_iff
 #print axioms Corollary105.modular_descends_of_hDelta
 #print axioms Corollary105.modular_descends_iff

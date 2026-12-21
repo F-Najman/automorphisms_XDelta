@@ -4,10 +4,10 @@ import Paper60.Congruence
 
 /-! # The last lifting argument of §5, torsion-free case
 
-Proof of `thm:criterion` (Theorem 5.7 of `main.tex`), last step: an automorphism `u` of
-`X_Δ(N)` which maps cusps to cusps (and, being bijective, non-cusps to non-cusps) induces an
-automorphism of `Y_Δ(N) = Γ̄_Δ(N) \ ℍ`; since `ℍ` is simply connected, `u` lifts to an
-automorphism `γ` of `ℍ` normalizing `Γ̄_Δ(N)`, so `u` is modular.
+Proof of `lem:orbifold` (Lemma 5.1 of `main.tex`, the last step of `thm:criterion`): an automorphism
+`u` of `X_Δ(N)` which maps cusps to cusps (and, being bijective, non-cusps to non-cusps) induces an
+automorphism of `Y_Δ(N) = Γ̄_Δ(N) \ ℍ`; since `ℍ` is simply connected, `u` lifts to an automorphism
+`γ` of `ℍ` normalizing `Γ̄_Δ(N)`, so `u` is modular.
 
 Here the case without elliptic points is proved: when every stabilizer of `Γ̄_Δ(N)` in `ℍ` is
 trivial, `ℍ → Y_Δ(N)` is an ordinary covering.  The steps are in

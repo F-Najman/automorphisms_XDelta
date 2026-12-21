@@ -15,8 +15,8 @@ transformations, i.e. elements of `Γ`.  Hence `F` is an automorphism of `ℍ`, 
 with `g ∈ PSL(2, ℝ)` (`Paper60.HalfPlaneAut.exists_eq_smul_of_leftInverse`), and `g` normalizes
 `Γ` because `F` maps `Γ`-orbits to `Γ`-orbits.
 
-This is the torsion-free case of the last argument in the proof of Theorem 5.7 (`thm:criterion`)
-of the manuscript. -/
+This is the torsion-free case of the last argument in the proof of Lemma 5.1 (`lem:orbifold`)
+of the manuscript, which is the last step of Theorem 5.6 (`thm:criterion`). -/
 
 noncomputable section
 

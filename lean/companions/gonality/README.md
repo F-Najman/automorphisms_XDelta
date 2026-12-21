@@ -1,6 +1,6 @@
 # Gonality in §7 of the automorphisms paper
 
-This companion covers the good-prime estimate on the complex curves used by paper 60 and the scan in Remark 7.3 of the working manuscript at `395e542`. Proposition 7.1(c) supplies the original 113-level list. The remark was added after the Hexagon v1 release. [Paper 60, v1](https://hexagonmath.org/2611.00443v1) · [Gonality paper, Theorem 1.2](https://hexagonmath.org/2611.01082v1)
+This companion covers the good-prime estimate on the complex curves used by paper 60 and the scan in Remark 7.3 of the manuscript (revision `71261d1`; same number at `395e542`). Proposition 7.1(c) supplies the original 113-level list. The remark was added after the Hexagon v1 release. [Paper 60, v1](https://hexagonmath.org/2611.00443v1) · [Gonality paper, Theorem 1.2](https://hexagonmath.org/2611.01082v1)
 
 For every positive level $N$, subgroup Δ containing −1 and prime $p$ away from $N$, `Paper60.GonalityBridge.goodPrime_gammaDelta` proves that the complex gonality of $X_\Delta(N)$ is at least
 
@@ -56,7 +56,7 @@ git -C ../../formalization_papers checkout --detach d545bab9ba483111ef6fcb3ef2a4
 python3 companions/gonality/verify-full.py ../../formalization_papers/gonality-density
 ```
 
-For an existing built checkout at these pins, run just the last command with the actual path. It rebuilds the companion modules and checks every axiom report in [Audit.lean](Audit.lean).
+For an existing built checkout at these pins, run just the last command with the actual path. It rebuilds the companion modules and checks every axiom report in [Audit.lean](Audit.lean). Add `-j N` to compile independent modules in parallel and `--work DIR` to keep the objects and reuse those that are up to date. With `--joint DIR` (the joint FLT objects) and `--corollaries`, as called by [replay-joint.sh](../ogg-port/replay-joint.sh), it continues through the FLT companion, the Section 8 trace families and Theorem 1.1 with its corollaries. Every axiom report printed by any module must use only the three standard axioms.
 
 ## Applying the estimates to automorphisms
 

@@ -2,7 +2,7 @@ import Mathlib.Data.ZMod.Units
 import Paper60.Congruence
 
 /-!
-# Remark 10.8: the mixed-level conjugacy
+# Remark 10.7: the mixed-level conjugacy
 
 For `M² ∣ N` and `Δ = {u ∈ (ℤ/Nℤ)ˣ : u ≡ ±1 (mod N/M)}`, conjugation by `diag(M,1)`
 carries `Γ_Δ(N)` onto `±(Γ(M) ∩ Γ₁(N/M))`; for `N = M²` the target is `±Γ(M)`.
@@ -44,7 +44,7 @@ theorem mem_pmDelta {N K : ℕ} {hK : K ∣ N} {u : (ZMod N)ˣ} :
 theorem dvd_of_sq_dvd' {M N : ℕ} (h : M ^ 2 ∣ N) : M ∣ N :=
   (Dvd.intro M (pow_two M).symm).trans h
 
-/-- The exact `Δ` of Remark 10.8: classes `≡ ±1 (mod N/M)` in `(ℤ/Nℤ)ˣ`. -/
+/-- The exact `Δ` of Remark 10.7: classes `≡ ±1 (mod N/M)` in `(ℤ/Nℤ)ˣ`. -/
 def mixedDelta (N M : ℕ) (h : M ∣ N) : Subgroup (ZMod N)ˣ :=
   pmDelta N (N / M) (Nat.div_dvd_of_dvd h)
 
@@ -248,7 +248,7 @@ theorem conj_map_eq_gen (hK : K ∣ N) :
 
 end General
 
-/-! ## Remark 10.8 with `K = N / M` -/
+/-! ## Remark 10.7 with `K = N / M` -/
 
 section Mixed
 
@@ -264,20 +264,20 @@ theorem dvd_div_of_sq_dvd : M ∣ N / M := by
   refine ⟨k, ?_⟩
   rw [hk, pow_two, mul_assoc, Nat.mul_div_cancel_left _ hM]
 
-/-- First inclusion of Remark 10.8. -/
+/-- First inclusion of Remark 10.7. -/
 theorem conj_mem_of_mem {g : SL(2, ℤ)}
     (hg : g ∈ gammaDelta N (mixedDelta N M (dvd_of_sq_dvd' hMN))) :
     ∃ h ∈ pmSubgroup (Gamma M ⊓ Gamma1 (N / M)),
       diagGL M * mapGL ℝ g * (diagGL M)⁻¹ = mapGL ℝ h :=
   conj_mem_of_mem_gen (eq_mul_div hMN) (dvd_div_of_sq_dvd hMN) _ hg
 
-/-- Second inclusion of Remark 10.8. -/
+/-- Second inclusion of Remark 10.7. -/
 theorem mem_of_conj_mem {h : SL(2, ℤ)} (hh : h ∈ pmSubgroup (Gamma M ⊓ Gamma1 (N / M))) :
     ∃ g ∈ gammaDelta N (mixedDelta N M (dvd_of_sq_dvd' hMN)),
       diagGL M * mapGL ℝ g * (diagGL M)⁻¹ = mapGL ℝ h :=
   mem_of_conj_mem_gen (eq_mul_div hMN) _ hh
 
-/-- Remark 10.8: `diag(M,1) Γ_Δ(N) diag(M,1)⁻¹ = ±(Γ(M) ∩ Γ₁(N/M))` inside `GL(2,ℝ)`. -/
+/-- Remark 10.7: `diag(M,1) Γ_Δ(N) diag(M,1)⁻¹ = ±(Γ(M) ∩ Γ₁(N/M))` inside `GL(2,ℝ)`. -/
 theorem conj_map_eq :
     toConjAct (diagGL M) • (gammaDelta N (mixedDelta N M (dvd_of_sq_dvd' hMN))).map (mapGL ℝ) =
       (pmSubgroup (Gamma M ⊓ Gamma1 (N / M))).map (mapGL ℝ) :=
@@ -316,7 +316,7 @@ theorem conj_map_eq_sq (M : ℕ) [NeZero M] :
       (pmSubgroup (Gamma M)).map (mapGL ℝ) := by
   rw [conj_map_eq (M := M) (N := M ^ 2) dvd_rfl, sq_div_self, Gamma_inf_Gamma1_self]
 
-/-- **Remark 10.8, group-theoretic part.**  For `M ≠ 0`, `M² ∣ N` and
+/-- **Remark 10.7, group-theoretic part.**  For `M ≠ 0`, `M² ∣ N` and
 `Δ = {u ∈ (ℤ/Nℤ)ˣ : u ≡ ±1 (mod N/M)}`, conjugation by `diag(M,1)` in `GL(2,ℝ)` carries
 `Γ_Δ(N)` onto `±(Γ(M) ∩ Γ₁(N/M))`; for `N = M²` the image is `±Γ(M)`. -/
 theorem result :

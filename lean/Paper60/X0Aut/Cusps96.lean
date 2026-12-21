@@ -5,8 +5,8 @@ import Paper60.AutomorphismLiftingWork.OrbifoldLift
 /-! # The cusps of X₀(96) and its modular Sylow subgroup
 
 All sixteen cusps form one modular orbit. They are exactly the points
-fixed by a modular automorphism of order four. Theorem 5.7 therefore
-makes the modular group self-normalizing. -/
+fixed by a modular automorphism of order four. Lemma 5.1 (`lem:orbifold`)
+therefore makes the modular group self-normalizing. -/
 namespace Paper60.X0Aut.L96
 open MulAction Subgroup
 open OpusBases.X96T (tAut x0 tAut_x0 orderOf_tAut tAut_isModular)

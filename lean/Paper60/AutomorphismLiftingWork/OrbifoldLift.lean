@@ -4,10 +4,11 @@ import Paper60.Congruence
 
 /-! # The last lifting argument of §5, with elliptic points
 
-Proof of the last step of `thm:criterion` (Theorem 5.7 of `main.tex`) without assuming that
-`Γ̄_Δ(N)` acts freely: an automorphism `u` of `X_Δ(N)` which maps cusps to cusps (and non-cusps to
-non-cusps), and which maps every non-cuspidal point to a point whose stabilizer has the same order,
-is modular.  Stabilizers of order `2` and `3` (and in fact of any finite order) are allowed.
+Proof of `lem:orbifold` (Lemma 5.1 of `main.tex`), the last step of `thm:criterion` (Theorem 5.6),
+without assuming that `Γ̄_Δ(N)` acts freely: an automorphism `u` of `X_Δ(N)` which maps cusps to
+cusps (and non-cusps to non-cusps), and which maps every non-cuspidal point to a point whose
+stabilizer has the same order, is modular. Stabilizers of order `2` and `3` (and in fact of any
+finite order) are allowed.
 
 The argument, for any countable discrete `Γ ≤ PSL(2, ℝ)`:
 
@@ -153,7 +154,7 @@ instance countable_projectiveGroup (H : Subgroup SL(2, ℤ)) :
   obtain ⟨g, hg, rfl⟩ := Subgroup.mem_map.mp hx
   exact ⟨⟨g, hg⟩, rfl⟩
 
-/-- **Theorem 5.7 (`thm:criterion`), last lifting step, with elliptic points.**  An automorphism of
+/-- **Lemma 5.1 (`lem:orbifold`), lifting step, with elliptic points.**  An automorphism of
 `X_Δ(N)` which maps cusps to cusps and non-cusps to non-cusps, and which maps every non-cuspidal
 point to a point whose stabilizer in `Γ̄_Δ(N)` has the same order, is modular. -/
 theorem modular_of_preserves_cusps_and_orders :

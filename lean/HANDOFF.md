@@ -1,14 +1,25 @@
 # Paper 60 handoff for Codex and Claude Code
 
-17 December 2026 · `codex/paper60-intersection-conductor` · working manuscript `395e542`
+21 December 2026 · `claude/paper60-integrate-w2` · manuscript `71261d1`
 
-**Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. [All five positive cases](companions/ogg-port/CheckFiveArithmetic.lean) and [Proposition 9.1](companions/ogg-port/CheckProposition91.lean) hold on the Fourier fields over the algebraic closure of ℚ. The general exclusion is open. The comparison with a marked moduli model remains separate. Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a theorem.
+**Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. **Theorem 1.1 and all five corollaries are now proved** on the compact analytic curves and on the arithmetic Fourier function fields over the algebraic closure of ℚ. The comparison with a marked moduli model over ℚ remains separate. Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a task.
 
 ## Start here
 
-**19 December 2026 integration (Claude).** [W2, X₀(29), X₀(31), X₀(60), X₀(61), Table 1 rows 4, 5, 29 and Codex’s local X₀(96)](notes/2026-12-19-w2-integration.md) are in the main library and audit. The shared list updates (§8(a) 30/37, Table 1 35/42, 73 of 87) are a ready patch, to be applied with the `SectionEightOrders` recount.
+**21 December 2026 (Claude).** The [shared lists](notes/2026-12-20-lists-integration.md) register all 37 ordinary and 42 Table 1 orders, so `Scan.remainingOrders = []`. `Paper60.OggPort.Corollaries.classification : Paper60.AnalyticTheorem11` is `analyticTheorem11_of_empty_orders Scan.remainingOrders_eq_nil`, and `arithmetic ι` gives the classification on the Fourier fields for every embedding. The five corollaries are in [Paper60Corollaries](certificates/eighttrace/inert/Paper60Corollaries.lean) ([map](notes/2026-12-20-corollaries.md)). The joint replay through the corollaries passed 4,087 axiom reports, all standard. It reused the cold replay's FLT and Paper 63 builds.
 
-**Current assignments.** [Opus at X₀(60)](notes/opus-x60-handoff.md) owns the ordinary order and Table 1 index 29. [Codex at level 63](notes/codex-level63-handoff.md) owns the two promising trace masks. The integrator owns the joint imports, audit, global scans and manifest. These targets remain open pending checked proofs.
+The [reference check](notes/2026-12-20-reference-check.md) compares the Lean references with `71261d1`. Lean's Table 1 indices 34 and 35 are printed rows 35 and 34 ([status](STATUS.md#table-1-indices-and-printed-rows)). Module and declaration names such as `ClaudeWork.Corollary105` keep the older §10 numbering; their docstrings give the current numbers.
+
+**Current assignments** (Codex's [division of work](notes/2026-12-20-lists-integration.md), 20 December):
+
+* **Claude** owns the shared imports, the build driver, the cold release replay, the axiom audit, the status pages and the manifest. The comparison with the marked moduli model over ℚ (phase 2) waits for the author's go-ahead.
+* **Codex** owns a single full-order theorem for the 28 Table 2 rows, the exact scan statistics of §§6–8, and the line-by-line audit of the remaining numbered claims (Remark 8.3, Remark 9.3 at 3 and 7, the CM factor of the Jacobian against the cusp space).
+
+## Earlier checkpoints
+
+**19 December 2026 integration (Claude).** [W2, X₀(29), X₀(31), X₀(60), X₀(61), Table 1 rows 4, 5, 29 and Codex’s local X₀(96)](notes/2026-12-19-w2-integration.md) are in the main library and audit. The shared list updates (§8(a) 30/37, Table 1 35/42, 73 of 87) were a ready patch, applied with the `SectionEightOrders` recount on 20 December.
+
+**Assignments on 19 December.** [Opus at X₀(60)](notes/opus-x60-handoff.md) owns the ordinary order and Table 1 index 29. [Codex at level 63](notes/codex-level63-handoff.md) owns the two promising trace masks. The integrator owns the joint imports, audit, global scans and manifest. These targets remain open pending checked proofs.
 
 [Remark 9.3 on the arithmetic Jacobian](notes/2026-12-17-arithmetic-cusps.md) is proved in the Fourier model. Import `CheckArithmeticCuspsRational` for `Paper60.OggPort.Cusps37.remark93_rational` with the Fricke labelling of the zero fibre. The [reduction theorem](companions/ogg-port/CheckArithmeticCuspsReduction.lean) gives exact order 21 at 5, 11 and 13. For other levels reuse the [place and Picard comparison](companions/ogg-port/CheckArithmeticCusps.lean). The four new modules passed kernel replay and 20 axiom checks.
 
@@ -94,7 +105,7 @@ Check for newer work and create a fresh topic branch from the latest integrated 
 
 After the [FLT replay](companions/ogg-port/README.md#replay), inspect `CheckProposition91`, `CheckFiveArithmetic`, `CheckTableOneGeometric`, `CheckHecke127Special`, `CheckRow16Realization`, `CheckRow16`, `CheckFullLevel`, `CheckDiamondRealization`, `CheckRows48`, `CheckRows72`, `CheckX0Bases`, `CheckX0Covers` and `CheckRow96` in the companion audit logs. The [tested import list](notes/2026-12-15-ordinary.md#combining-imports) records a name conflict between FLT and the full Tau Ceti elliptic-curve imports. Use focused imports for this comparison.
 
-## Suggested first assignment for a new agent
+## Earlier suggested assignments (17 December, now done)
 
 Prove **|Aut X₀(96)| < 128** on the compact curve or on its Fourier field. The [final pair](Paper60/X0Aut/Exclude320.lean) leaves 64 and 192. Excluding 192 gives the exact order 64, and [the transfer to row 37](companions/ogg-port/CheckRow96.lean) gives 128 upstairs. The Frobenius argument at 5 is complete. Check for newer work before starting and use a separate file for the bound.
 
@@ -102,7 +113,7 @@ For order 192, study the conjugation action on the [order-32 core](Paper60/X0Aut
 
 For an independent target use the [remaining indices](notes/2026-12-17-order-integration.md#remaining-cases). At 96 [the centralizer](Paper60/OpusBases/Descent96.lean) has order at most 96, but [Fricke conjugation](Paper60/OpusBases/Deck96Conj.lean) shows the deck group is not normal. At level 28 the base is settled for both covers.
 
-## Independent work in priority order
+## Earlier priority list (17 December, now done)
 
 | Assignment | First deliverable | Where to work |
 |---|---|---|
@@ -115,10 +126,11 @@ Keep the 40 trace-or-gonality cases separate from the 58 exceptions to the unifo
 
 ## Remaining effort
 
-The [post-81 estimate](notes/2026-12-17-costs-after81.md) is **$145–220 before Ogg** and **$320–455 overall** in historical API-equivalent dollars, assuming reusable Ogg exports. The [previous Codex estimate](notes/2026-12-17-order-integration.md#planning-estimate) was $330–465 overall.
+Historical. The [post-81 estimate](notes/2026-12-17-costs-after81.md) is **$145–220 before Ogg** and **$320–455 overall** in historical API-equivalent dollars, assuming reusable Ogg exports. The [previous Codex estimate](notes/2026-12-17-order-integration.md#planning-estimate) was $330–465 overall.
 
 ## Verification and handback
 
+* [The lists integration](notes/2026-12-20-lists-integration.md#checks) (`deefa7c`) passed the companion audit with 1,830 reports across 549 modules and the joint replay through the corollaries with 4,087 reports: 126 at `SectionSevenModularity`, 1,256 in the six family audits and 11 in `CorollaryAudit`. All 803 companion modules were compiled from scratch; Paper60, TauCeti and the FLT slices were reused.
 * [The order integration](notes/2026-12-17-order-integration.md#verification) passed 2,318 main, 1,704 FLT and 1,712 joint axiom checks. The FLT and joint audits overlap. The new joint results also passed kernel replay.
 
 * [Individual traces and the reduction to 61 tests](notes/2026-12-16-individual-traces.md#verification) passed 1,695 ordinary reports and 1,585 joint reports, including 84 at the joint root. The audits overlap.

@@ -4,11 +4,12 @@ import NormalizerDelta.StarCount
 import Paper60.ClaudeWork.DescentCorollaries
 
 /-!
-# Corollary 10.5 (`cor:order`) on the compact analytic curves
+# Corollary 10.4 (`cor:order`) on the compact analytic curves
 
-Corollary 10.5 of Hexagon 2611.00443v1: if `h_Δ = h(N)`, then `Nor(Γ_Δ(N))` is contained in the
-normalizer of `Γ₀(N)`, and, when `g_Δ ≥ 2` and `X_Δ(N)` is not one of the curves of Theorem 1.1,
-`#Aut(X_Δ(N)) = i_Δ · s_Δ`; if moreover `4 ∤ N` and `9 ∤ N`, then
+Corollary 10.4 of the manuscript revision `71261d1` (Corollary 10.5 of Hexagon 2611.00443v1; the
+module and declaration names keep the older number): if `h_Δ = h(N)`, then `Nor(Γ_Δ(N))` is
+contained in the normalizer of `Γ₀(N)`, and, when `g_Δ ≥ 2` and `X_Δ(N)` is not one of the curves of
+Theorem 1.1, `#Aut(X_Δ(N)) = i_Δ · s_Δ`; if moreover `4 ∤ N` and `9 ∤ N`, then
 `s_Δ = #{Q ∥ N : ι_Q(Δ) = Δ}`.
 
 The normalizer statements and the index are those of the normalizer library in `SL₂(ℝ)`
@@ -68,7 +69,7 @@ theorem projective_normalizer_le_top_iff_real (N : ℕ) [NeZero N] (Δ : Subgrou
     apply proj_mem_normalizer
     rwa [gammaDeltaReal_top]
 
-/-- **Corollary 10.5, first claim.** If `h_Δ = h(N)` (and `-1 ∈ Δ`), the normalizer of `Γ_Δ(N)` in
+/-- **Corollary 10.4, first claim.** If `h_Δ = h(N)` (and `-1 ∈ Δ`), the normalizer of `Γ_Δ(N)` in
 `PSL₂(ℝ)` is contained in the normalizer of `Γ₀(N)`. -/
 theorem projective_normalizer_le_top_of_hDelta (N : ℕ) [NeZero N] (Δ : Subgroup (ZMod N)ˣ)
     (hΔ : (-1 : (ZMod N)ˣ) ∈ Δ) (h : NormalizerLean.hDelta N Δ = NormalizerLean.hPart N) :
@@ -89,7 +90,7 @@ theorem projective_normalizer_le_top_iff (N : ℕ) [NeZero N] (Δ : Subgroup (ZM
 
 /-! ## 2. Descent of the modular automorphisms -/
 
-/-- **Corollary 10.5, first claim, on the curves.** If `h_Δ = h(N)`, every modular automorphism of
+/-- **Corollary 10.4, first claim, on the curves.** If `h_Δ = h(N)`, every modular automorphism of
 `X_Δ(N)` lies over a modular automorphism of `X₀(N)` under the natural map. -/
 theorem modular_descends_of_hDelta (N : ℕ) [NeZero N] (Δ : Subgroup (ZMod N)ˣ)
     (hΔ : (-1 : (ZMod N)ˣ) ∈ Δ) (h : NormalizerLean.hDelta N Δ = NormalizerLean.hPart N)
@@ -119,7 +120,7 @@ theorem modular_descends_iff (N : ℕ) [NeZero N] (Δ : Subgroup (ZMod N)ˣ)
 
 /-! ## 3. The number of modular automorphisms -/
 
-/-- **Corollary 10.5, the count of modular automorphisms.** If `h_Δ = h(N)`, `X_Δ(N)` has exactly
+/-- **Corollary 10.4, the count of modular automorphisms.** If `h_Δ = h(N)`, `X_Δ(N)` has exactly
 `i_Δ · s_Δ` modular automorphisms. -/
 theorem card_modularAut_of_hDelta (N : ℕ) [NeZero N] (Δ : Subgroup (ZMod N)ˣ)
     (hΔ : (-1 : (ZMod N)ˣ) ∈ Δ) (h : NormalizerLean.hDelta N Δ = NormalizerLean.hPart N) :
@@ -129,7 +130,7 @@ theorem card_modularAut_of_hDelta (N : ℕ) [NeZero N] (Δ : Subgroup (ZMod N)ˣ
   rw [gammaDeltaReal_eq_normalizerLean]
   exact NormalizerLean.card_BG_GammaDeltaR' Δ h
 
-/-- **Corollary 10.5, the count for `4 ∤ N`, `9 ∤ N`.** If `h_Δ = h(N)`, `4 ∤ N` and `9 ∤ N`, then
+/-- **Corollary 10.4, the count for `4 ∤ N`, `9 ∤ N`.** If `h_Δ = h(N)`, `4 ∤ N` and `9 ∤ N`, then
 `X_Δ(N)` has exactly `i_Δ · #{Q ∥ N : ι_Q(Δ) = Δ}` modular automorphisms. -/
 theorem card_modularAut_of_hDelta_of_not_dvd (N : ℕ) [NeZero N] (Δ : Subgroup (ZMod N)ˣ)
     (hΔ : (-1 : (ZMod N)ˣ) ∈ Δ) (h : NormalizerLean.hDelta N Δ = NormalizerLean.hPart N)
@@ -138,7 +139,7 @@ theorem card_modularAut_of_hDelta_of_not_dvd (N : ℕ) [NeZero N] (Δ : Subgroup
       Δ.index * NormalizerLean.sIota N Δ := by
   rw [card_modularAut_of_hDelta N Δ hΔ h, NormalizerLean.sDelta_eq_sIota' Δ h4 h9]
 
-/-! ## 4. Corollary 10.5 -/
+/-! ## 4. Corollary 10.4 -/
 
 /-- Under the analytic classification, at a nonexceptional pair of genus at least two every
 automorphism is modular. -/
@@ -149,7 +150,7 @@ theorem all_modular (classification : Paper60.AnalyticClassification) (N : ℕ) 
   by_contra hu
   exact hex ((classification N Δ hΔ hg).mp ⟨u, hu⟩)
 
-/-- **Corollary 10.5** on the compact analytic curves, conditional on the analytic
+/-- **Corollary 10.4** on the compact analytic curves, conditional on the analytic
 classification (Theorem 1.1): if `g_Δ ≥ 2`, `X_Δ(N)` is not exceptional and `h_Δ = h(N)`, then
 every automorphism of `X_Δ(N)` lies over an automorphism of `X₀(N)`, and
 `#Aut(X_Δ(N)) = i_Δ · s_Δ`. -/
@@ -177,7 +178,7 @@ theorem corollary_10_5_descends_modular (classification : Paper60.AnalyticClassi
       ∀ x, DescentModular.forget le_top (u x) = v (DescentModular.forget le_top x) :=
   modular_descends_of_hDelta N Δ hΔ h u (all_modular classification N Δ hΔ hg hex u)
 
-/-- **Corollary 10.5 for `4 ∤ N`, `9 ∤ N`** (conditional on the analytic classification):
+/-- **Corollary 10.4 for `4 ∤ N`, `9 ∤ N`** (conditional on the analytic classification):
 every automorphism of `X_Δ(N)` lies over an automorphism of `X₀(N)`, and
 `#Aut(X_Δ(N)) = i_Δ · #{Q ∥ N : ι_Q(Δ) = Δ}`. -/
 theorem corollary_10_5_of_not_dvd (classification : Paper60.AnalyticClassification) (N : ℕ)

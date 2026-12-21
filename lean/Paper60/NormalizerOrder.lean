@@ -6,7 +6,7 @@ import Paper60.ProjectiveComparison
 /-!
 # The order of the analytic modular automorphism group
 
-The real special linear index in Theorem 10.6 gives the number of modular
+The real special linear index in Theorem 10.5 gives the number of modular
 biholomorphisms of the compactified modular curve. The nonexceptional formula
 for all biholomorphisms follows from the complex-analytic classification.
 -/
@@ -40,7 +40,7 @@ theorem finite_modularAut (N : ℕ) [NeZero N] (Δ : Subgroup (ZMod N)ˣ)
   let e := (slNormalizerQuotientEquiv N Δ hΔ).toEquiv.trans (modularAutEquiv (gammaDelta N Δ))
   exact Finite.of_surjective e e.surjective
 
-/-- Theorem 10.6 on modular biholomorphisms of the compactified complex curve.
+/-- Theorem 10.5 on modular biholomorphisms of the compactified complex curve.
 Here `nStar` is the adjusted level and `wStar` counts the exact divisors whose
 Atkin–Lehner involution preserves the reduced subgroup. -/
 theorem card_modularAut_formula (N : ℕ) [NeZero N] (Δ : Subgroup (ZMod N)ˣ)

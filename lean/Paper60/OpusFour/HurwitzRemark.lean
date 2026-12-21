@@ -11,7 +11,7 @@ import Paper60.NearHurwitzWork.Row39Full
 
 /-! # The ten curves of the Hurwitz remark
 
-The remark `rem:hurwitz` of the working manuscript (over revision `395e542`) treats ten curves of
+Remark 8.3 (`rem:hurwitz`) of the manuscript (revision `71261d1`) treats ten curves of
 Table 1 by Hurwitz, Riemann–Hurwitz and stabilizer arguments: the levels
 `36, 48, 49, 50, 64, 72, 75, 128, 144, 192`, i.e. the zero-based Table 1 indices
 `13, 24, 25, 26, 31, 35, 36, 39, 40, 41`. This file collects the existing classifications on the

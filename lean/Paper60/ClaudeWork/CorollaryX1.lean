@@ -24,7 +24,7 @@ theorem card_modularAut_X1 (N : ℕ) [NeZero N] (h3 : 3 ≤ N) (h4 : N ≠ 4) :
   rw [gammaDeltaReal_eq_normalizerLean]
   exact NormalizerLean.card_BG_pmGamma1R' h3 h4
 
-/-- The same count read off from the general formula of Theorem 10.6
+/-- The same count read off from the general formula of Theorem 10.5
 (`card_modularAut_formula`): `h* = 1`, `n* = N`, every exact divisor is `ι*`-stable. -/
 theorem hStar_nStar_pmOne (N : ℕ) [NeZero N] (h4 : N ≠ 4) :
     NormalizerLean.hStar N (NormalizerLean.pmOne N) = 1 ∧

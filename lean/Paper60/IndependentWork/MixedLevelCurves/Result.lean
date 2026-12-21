@@ -2,7 +2,7 @@ import Paper60.CompactCurve
 import Paper60.IndependentWork.MixedLevelConjugacy.Result
 
 /-!
-# Remark 10.8: the mixed-level curve isomorphism
+# Remark 10.7: the mixed-level curve isomorphism
 
 For `M ≠ 0`, `M² ∣ N` and `Δ = {u ∈ (ℤ/Nℤ)ˣ : u ≡ ±1 (mod N/M)}`, the reviewed group equality
 `MixedLevelConjugacy.result` (conjugation by `diag(M,1)` carries `Γ_Δ(N)` onto
@@ -102,7 +102,7 @@ theorem projectiveGroup_pmSubgroup (H : Subgroup SL(2, ℤ)) :
     · exact ⟨-g, hg, sl2zToPSL2R_neg g⟩
   · exact Subgroup.map_mono (le_pmSubgroup H)
 
-/-- **Remark 10.8 in `PSL(2,ℝ)`.** `diag(√M,1/√M)` conjugates the image of `Γ_Δ(N)` onto the image
+/-- **Remark 10.7 in `PSL(2,ℝ)`.** `diag(√M,1/√M)` conjugates the image of `Γ_Δ(N)` onto the image
 of `Γ(M) ∩ Γ₁(N/M)`. -/
 theorem conj_projectiveGroup {M N : ℕ} [NeZero M] (hMN : M ^ 2 ∣ N) :
     toConjAct (sqrtDiag M) • projectiveGroup (gammaDelta N (mixedDelta N M (dvd_of_sq_dvd' hMN))) =
@@ -163,7 +163,7 @@ theorem eq_sqrtDiag_smul {M : ℕ} [NeZero M] {z w : ℍ} (hw : (w : ℂ) = M * 
     w = sqrtDiag M • z :=
   UpperHalfPlane.ext (hw.trans (coe_sqrtDiag_smul M z).symm)
 
-/-- **Remark 10.8, curves.**  For `M ≠ 0`, `M² ∣ N` and `Δ = {u ≡ ±1 mod N/M}`, there is a
+/-- **Remark 10.7, curves.**  For `M ≠ 0`, `M² ∣ N` and `Δ = {u ≡ ±1 mod N/M}`, there is a
 biholomorphism of compactified analytic curves `X_Δ(N) ≅ X(Γ(M) ∩ Γ₁(N/M))` which on the open
 part is induced by `z ↦ M z` and sends cusps to cusps; for `N = M²` the target is `X(M)`. -/
 theorem result :

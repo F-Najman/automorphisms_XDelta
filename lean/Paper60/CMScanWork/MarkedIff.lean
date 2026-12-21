@@ -1,6 +1,6 @@
 import Paper60.CMScanTargets
 
-/-! # The marked modularity criterion (Theorem 5.7, both directions)
+/-! # The marked modularity criterion (Lemma 5.1, `lem:orbifold`, both directions)
 
 An automorphism of `X_Δ(N)` is modular iff it maps cusps exactly to cusps and preserves the
 orders of stabilizers of non-cuspidal points.  The backward direction is

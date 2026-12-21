@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! # Lemma 5.2 (`lem:decomp`): cyclic-kernel decomposition of `T_ℓ^n`
+/-! # Lemma 5.2 (`lem:decomp`) of revision `395e542`: cyclic-kernel decomposition of `T_ℓ^n`
 
 See `HANDOFF.md` in this directory for the precise scope. -/
 

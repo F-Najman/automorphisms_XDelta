@@ -21,7 +21,7 @@ This companion ports selected proofs from the [FLT dependency pinned by Ogg/CES]
 
 ## Arithmetic automorphisms and the two tables
 
-[The current integration](../../notes/2026-12-16-x0-42-56-integration.md) covers [17 exact ordinary orders](CheckSectionEightOrdinary.lean) and [all eight X₁ cases](CheckSectionEightCoverage.lean). [Order lists on the Fourier fields](CheckOpusFourBounds.lean) give 29 singleton orders in Table 1 and 17 in Table 2. [Hecke separation](CheckOpusFourHecke.lean) gives centrality and descent in rows 15, 18, 28, 29 and 38 with [unique restriction](CheckOpusFourDescent.lean) on their Fourier fields. [The bases at 40, 42 and 56](CheckX0Bases.lean) settle [rows 15, 18 and 28](CheckTableOneGeometric.lean). The [remaining Hecke tests](CheckOpusFourRemaining.lean) include the level-28 cover at index 7.
+[The shared lists](../../notes/2026-12-20-lists-integration.md) give [all 37 exact ordinary orders](CheckSectionEightOrdinary.lean), [all eight X₁ cases](CheckSectionEightCoverage.lean) and [all 42 Table 1 orders](CheckTableOneGeometric.lean), so the three §8 lists account for all 87 entries. [Order lists on the Fourier fields](CheckOpusFourBounds.lean) give 42 singleton orders in Table 1 and 17 in Table 2. [Hecke separation](CheckOpusFourHecke.lean) gives centrality and descent in rows 15, 18, 28, 29 and 38 with [unique restriction](CheckOpusFourDescent.lean) on their Fourier fields. [The bases at 40, 42 and 56](CheckX0Bases.lean) settle [rows 15, 18 and 28](CheckTableOneGeometric.lean). The [remaining Hecke tests](CheckOpusFourRemaining.lean) include the level-28 cover at index 7.
 
 [Proof map](../../notes/2026-12-15-geometric-hecke.md) · [Group comparison](CheckLevel63HeckeComparison.lean) · [Proposition 9.1](CheckProposition91.lean) · [Five exceptional pairs](CheckFiveArithmetic.lean) · [29 geometric orders and the classification criterion](CheckTableOneGeometric.lean) · [Tate realization](CheckFourierTateRealization.lean) · [Row 16 realization](CheckRow16Realization.lean) · [Row 16 classification](CheckRow16.lean)
 
@@ -145,6 +145,8 @@ The dependency replay uses a larger Lean thread stack. Its module logs are under
 `PATH_TO_FLT/.lake/paper60-companion-audit`. For focused work use that directory and the
 FLT build path `PATH_TO_FLT/.lake/paper60-flt/lib/lean`, followed by the pinned packages on
 `LEAN_PATH`, and run the check through `companions/gonality/verify.sh -- lean` as in `replay.sh`.
+
+The audit compiles every `*.lean` file in this directory, including `Grid96Orders`. After it, [replay-joint.sh](replay-joint.sh) stages the joint FLT slice and runs `companions/gonality/verify-full.py --joint DIR --corollaries`, which compiles this companion, the gonality companion, the six Section 8 trace families and `Paper60Corollaries`, and then the family audits and `CorollaryAudit` ([command](../../README.md#flt-companion), [record](../../notes/2026-12-20-lists-integration.md#checks)).
 
 The combined 15 December replay checked 6,749 FLT dependency modules with cached objects, and all their sources matched a fresh preparation. The first 16 December replay compiled 202 companion modules against the cached dependencies, including [the full-level classification and eight Table 2 orders](CheckFullLevel.lean). The [general arguments](../../notes/2026-12-16-general-galois.md#replay) brought the audit to **933 axiom reports across 226 modules** after recompiling the changed modules and affected clients.
 

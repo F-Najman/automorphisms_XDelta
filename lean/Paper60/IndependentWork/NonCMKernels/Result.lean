@@ -5,10 +5,10 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-! # Lemma 5.4(b), (c): the non-CM case
 
-Manuscript §5, proof of Lemma 5.4 (`lem:descending`), first paragraph: for `E` without CM,
-composing `E → E/C ≃ E/C'` with the dual of `E → E/C'` gives an endomorphism of degree
-`ℓ^{n+m}`, i.e. `±ℓ^{(n+m)/2}`, whose kernel contains the cyclic `C` of order `ℓⁿ` only if
-`m = n`, and then `C' = C`.
+Manuscript revision `395e542`, §5, proof of Lemma 5.4 (`lem:descending`, removed in `71261d1`),
+first paragraph: for `E` without CM, composing `E → E/C ≃ E/C'` with the dual of `E → E/C'` gives an
+endomorphism of degree `ℓ^{n+m}`, i.e. `±ℓ^{(n+m)/2}`, whose kernel contains the cyclic `C` of order
+`ℓⁿ` only if `m = n`, and then `C' = C`.
 
 Objects (all Tau Ceti, pinned in `lake-manifest.json`; no external paper-63 import is used):
 * elliptic curves: `WeierstrassCurve F` with `[IsElliptic]`; no CM: `¬ W.HasGeometricCM`;
