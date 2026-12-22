@@ -14,9 +14,10 @@ ulimit -s 262144
 # The joint trace certificates use additional TauCeti cusp and weight-one modules, and the
 # public trace families behind the corollaries import a few further Paper60 modules.
 # The marked moduli companion (companions/moduli) is built only here, on the joint objects.
+# It also imports normalizer-lean modules that the Paper60 library need not build.
 families="$port/../../certificates/eighttrace"
 moduli="$port/../moduli"
-mapfile -t tau_targets < <(awk '/^import (TauCeti|Paper60)\./ {print "+" $2}' \
+mapfile -t tau_targets < <(awk '/^import (TauCeti|Paper60|NormalizerDelta|NormalizerLean)\./ {print "+" $2}' \
   "$port"/../gonality/*.lean "$families"/{level63work,mixed,three,five,seven,inert}/*.lean \
   "$moduli"/*.lean | sort -u)
 (cd "$port/../.." && lake build "${tau_targets[@]}")

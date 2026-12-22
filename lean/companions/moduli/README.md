@@ -1,6 +1,6 @@
 # The marked moduli companion for Paper 60
 
-This companion identifies the geometric points of the curve \(X_\Delta(N)\) with marked elliptic curves and proves Theorem 1.1 with its corollaries, §3, Proposition 4.1, Lemmas 5.3–5.5 and Theorem 5.6 on that curve. Import [Paper60Moduli](Paper60Moduli.lean) for everything. It is built only in the joint stage, on the FLT objects of [replay-joint.sh](../ogg-port/replay-joint.sh), after the ogg-port and gonality companions. Its 368 modules are flat in this directory. The audits are in [audit](audit).
+This companion identifies the geometric points of the curve \(X_\Delta(N)\) with marked elliptic curves and proves Theorem 1.1 with its corollaries, §3, Proposition 4.1, Lemmas 5.3–5.5 and Theorem 5.6 on that curve. Import [Paper60Moduli](Paper60Moduli.lean) for everything. It is built only in the joint stage, on the FLT objects of [replay-joint.sh](../ogg-port/replay-joint.sh), after the ogg-port and gonality companions. Its 416 modules are flat in this directory. The audits are in [audit](audit).
 
 ## Contents
 
@@ -16,6 +16,7 @@ This companion identifies the geometric points of the curve \(X_\Delta(N)\) with
 | Proposition 6.10 (Codex) | 67 `PD*` modules | [proposition610 and total_proper](PDProposition610.lean) count 63 failures of the character inequality among 1,842 proper signed subgroups at 55 levels. [certify](PDCheck.lean) proves the validity of the integer certificates. |
 | Applications of Lemma 8.2 (three Claude Opus 5.5 workers and a coordinator) | 70 `L82*` modules | [Lemma82.Summary](L82Summary.lean) has one theorem per application marked a) or b) in Table 1. Eta-quotient bases and Hecke certificates give the cusp tests at 40, 48, 72, 128, 144 and 192. [L82Endpoints](audit/L82Endpoints.lean) lists their reports. |
 | Levels 75 and 192 (Codex) | 14 modules (`L75*`, `L192*`, `L82LastOrders`) | [Summary.orders75 and orders192](L82LastOrders.lean) complete the two remaining applications: `cuspTests75` from weight-one Eisenstein series, and the full group of X₀(192) (`X0Aut.X0_192_full_aut`). All twelve applications now include modularity. [L82AllTwelve](audit/L82AllTwelve.lean) checks their exact statements together. |
+| Table 2, Lemma 10.3, counts and remarks (three Claude Opus 5.5 workers and a coordinator) | 48 `RM*` modules | [RMTable2.table2](RMTable2.lean) proves every column of all 28 rows of Table 2, also on the marked curves, and [card_table2Curves](RMTable2Count.lean) shows they are all such curves with N ≤ 200. [RMLemma103.lemma_10_3](RMLemma103.lean) is Lemma 10.3 for every h. [RMCount400.result_400](RMCount400.lean) counts 4397 curves of genus ≥ 2 with N ≤ 400. [RMScan](RMScanTotal.lean) and [RMSec7](RMSec7Extra.lean) prove the counts of §§7–8 (1449, at least 1362, the printed 87). [Remarks 8.1](RMRemark81.lean), [8.3](RMRemark83.lean) and [9.3](RMRemark93Fricke.lean). [RMAll](RMAll.lean) imports them all; [RMEndpoints](audit/RMEndpoints.lean) lists their reports. The gaps are in the [note](../../notes/2026-12-22-remaining-mathematics.md). |
 
 The arithmetic comparison uses 16 of the descent modules. This directory has one copy of each, including the current `FibreRed` with `exists_red_all`.
 
@@ -23,9 +24,10 @@ The arithmetic comparison uses 16 of the descent modules. This directory has one
 
 ## Sources
 
-The Codex files are those of the packages `Paper60-Arithmetic`, `Paper60-Algebraicity`, `Paper60-Sections`, `Paper60-Criterion`, `Paper60-Maps` and `Paper60-Level75` of 22 December 2026, and the `L82*` files are those listed in `~/paper60-work/lemma82/FINAL.md` (sha256 `10135d1bc6867d81…`), copied from its `integrated/` directory (in `~/Documents/Codex/2026-12-19/3-2/outputs` on Mordell), whose `SHA256SUMS` were checked before copying. The descent files are those of `~/paper60-work/descent` (note `NOTE-2026-12-22-finite-fibres.md` there). Two files differ from the packages:
+The Codex files are those of the packages `Paper60-Arithmetic`, `Paper60-Algebraicity`, `Paper60-Sections`, `Paper60-Criterion`, `Paper60-Maps` and `Paper60-Level75` of 22 December 2026 (in `~/Documents/Codex/2026-12-19/3-2/outputs` on Mordell), the `L82*` files are those listed in `~/paper60-work/lemma82/FINAL.md` (sha256 `10135d1bc6867d81…`), copied from its `integrated/` directory, whose `SHA256SUMS` were checked before copying, and the `RM*` files are those of `~/paper60-work/remaining-math/FINAL.md` (sha256 `fafdd2c2640a7c33…`), copied the same way, except `RMSec7PD4608`. The descent files are those of `~/paper60-work/descent` (note `NOTE-2026-12-22-finite-fibres.md` there). Three files differ from their sources:
 
 * [WeightedElliptic](WeightedElliptic.lean) and [WeberCurve](WeberCurve.lean) use `PeriodPair.weierstrassCurveFLT` and `PeriodPair.weierstrassCurve_aᵢFLT`. The joint slice renames these FLT declarations, since TauCeti has the same names (see [prepare_joint.py](../ogg-port/prepare_joint.py)).
+* [RMAll](RMAll.lean) omits the import of `RMSec7PD4608`, which reads two private constants of `PDLevel4608` by their internal names, and its report of `RMSec7.fails_4608_iff`.
 
 The audit files are the packages' `Endpoints.lean` files (`ArithmeticEndpoints`, `RamificationEndpoints`, `CMEndpoints`, `SectionsEndpoints`) and joint tests (`SectionsJoint`, and `FibreJoint`, which is Codex's `ClaudeJoint.lean`). [FibreEndpoints](audit/FibreEndpoints.lean) collects the 111 `#print axioms` lines of the 40 descent modules.
 
