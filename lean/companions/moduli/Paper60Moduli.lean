@@ -7,6 +7,8 @@ import Paper60Sections
 import Paper60Criterion
 import MarkedAgreement
 import Paper60Maps
+import L82Summary
+import L82LastOrders
 
 /-!
 # Paper 60 · the marked moduli companion
@@ -24,6 +26,8 @@ directory. See `README.md` for the groups of files and their authors.
 * Theorem 1.1 and Corollaries 1.2, 1.3, 10.4 and 10.6 on the marked curve (Claude), and their
   agreement with the criterion's modularity predicate (Codex).
 * The compact forgetful morphism, Lemmas 5.2 and 8.2 and Propositions 6.10 and 9.1 (Codex).
+* Applications of Lemma 8.2 to the curves marked a) and b) in Table 1 (Claude Opus workers);
+  `audit/L82Endpoints.lean` lists their reports. `L82LastOrders` (Codex) completes N = 75 and 192.
 -/
 
 #print axioms Paper60.Descent.coarse_fibre_equiv_isoClasses_all

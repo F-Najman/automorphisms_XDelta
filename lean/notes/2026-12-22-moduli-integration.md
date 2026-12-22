@@ -130,9 +130,105 @@ including all 63 of `Paper60Moduli`, 361 of `MapsEndpoints` and 4 of `MapsStatem
 `leanchecker -v` replayed the 99 new or changed modules (logs in
 `/data/fnajman/paper60-w3/logs/leanchecker-maps/`): no failures.
 
+## Applications of Lemma 8.2
+
+22 December 2026, 14:30–17:00. Three Claude Opus 5.5 workers and a coordinating Claude Opus 5.5
+session in `~/paper60-work/lemma82` proved the applications of `Forget.lemma82` to the twelve curves
+marked a) and b) in Table 1. The coordinator reviewed every module and listed 70 in
+`~/paper60-work/lemma82/FINAL.md` (sha256 `10135d1bc6867d81…`), with byte-identical flat copies and
+`SHA256SUMS` in its `integrated/` directory. All 70 were copied into `companions/moduli`;
+`L82Summary` is the single sink and is imported from `Paper60Moduli`. `audit/L82Endpoints.lean`
+collects the 192 distinct `#print axioms` lines of these modules. Before the integration, copies of
+all 70 compiled on the w3 joint objects with standard axioms only.
+
+| N | Δ | Table 1 | Lemma 8.2 | Δ′ | Lean (`Paper60.Lemma82.Summary`) |
+|---|---|---|---|---|---|
+| 40 | ⟨−1, 39, 21⟩ | 16 | a) | (ℤ/40)ˣ | `row40` |
+| 48 | ⟨−1, 25, 47⟩ | 23 | a) | (ℤ/48)ˣ | `row48` |
+| 60 | ⟨−1, 43, 11⟩ | 29 | a) | (ℤ/60)ˣ | `row60` |
+| 69 | ⟨−1, 44⟩ | 32 | a) | (ℤ/69)ˣ | `row69` |
+| 72 | ⟨−1, 23, 53⟩ | 33 | a) | (ℤ/72)ˣ | `row72a` |
+| 72 | ⟨−1, 47⟩ | 34 | a) | (ℤ/72)ˣ | `row72b` |
+| 75 | ⟨−1, 59⟩ | 36 | a) | ⟨±1, 4, 26⟩ | `row75` and `orders75` (Codex, below) |
+| 96 | ⟨−1, 43, 95⟩ | 37 | a) | (ℤ/96)ˣ | `row96` |
+| 120 | ⟨−1, 7, 71, 61⟩ | 38 | a) | (ℤ/120)ˣ | `row120` |
+| 128 | ⟨−1, 25, 127⟩ | 39 | b) | (ℤ/128)ˣ | `row128` |
+| 144 | ⟨−1, 11, 71⟩ | 40 | b) | (ℤ/144)ˣ | `row144` |
+| 192 | ⟨−1, 91, 191⟩ | 41 | a) | (ℤ/192)ˣ | `row192`; `row192_full` and `orders192` (Codex, below) |
+
+The Table 1 column is the entry number used in `FINAL.md`; its relation to the printed row numbers was not rechecked here. Except where noted, each `row`
+theorem gives the conclusion of Lemma 8.2 (`DescentConclusion`) and the modularity of every
+geometric automorphism of the marked curve, derived through Lemma 8.2 from modularity on the base.
+In the 70 worker modules, `row192` states only the descent conclusion (the modularity of the base
+X₀(192) was not available), and N = 75 is reduced (`row75_of`) to `Lemma82.CuspTests75`: on
+S₂(Γ_Δ(75)) (dimension 17), with D = ⟨11⟩ and T = T₁₁, (T − 2)(T + 4) f = 0 when D f = f and
+T f = 0 when D f = −f. The workers checked it in Magma 2.30-1 only (eta quotients do not span the
+quartic-character part); Codex's modules below prove it in Lean and supply X₀(192). The `_intermediate` theorems (index-two Δ′) and the conditional forerunners `row40_of`,
+`row72b_of`, `row128_of`, `row144_of` and `row192_of` are kept; `L82Level72Paper`, conditional on
+`CuspTests72d7`, is superseded by `Level72Full.lemma82_72_47`. These applications are supplementary:
+the orders of all twelve curves were already proved by other arguments.
+
+At 17:30 Codex handed over `Paper60-Level75` (`CONTENTS.sha256` checked; Codex compared all 98 Maps
+and 70 Lemma 8.2 sources with this checkout first). Its 14 modules (`L75*`, `L192Base`,
+`L192BaseSix`, `L192Full`, `L82LastOrders`) close both remaining cases. `Lemma82.cuspTests75` proves
+`CuspTests75` from 17 simultaneous eigenvectors built from weight-one Eisenstein series with
+quartic characters (coefficients checked in the Gaussian integers), and `Lemma82.lemma82_75` and
+`Summary.row75` follow. `X0Aut.X0_192_full_aut` proves that X₀(192) (genus 21) has exactly the 192
+modular automorphisms, by the Hurwitz gap, Riemann–Hurwitz and a modular automorphism of order six
+with a fixed point; `Summary.row192_full` adds modularity at N = 192. `Summary.orders75` and
+`Summary.orders192` give, for arbitrary marked models and embeddings, descent, modularity on both
+curves and the orders 240 and 120 (N = 75, base Table 2 entry 2) and 384 and 192 (N = 192, base
+X₀(192)). `L82LastOrders` is imported from `Paper60Moduli` next to `L82Summary`;
+`audit/L82Endpoints.lean` adds the eight reports Codex listed, and Codex's `Audit.lean`, which
+checks the exact statements of all twelve applications together, is `audit/L82AllTwelve.lean`
+(the only change: its 12 short `#print axioms Summary.rowN` names are fully qualified, since the
+driver matches names exactly). Codex's `Dependencies.lean` stays outside the release, as Codex
+asked. With these, all twelve applications include modularity without a remaining premise.
+Codex's handoff mentions manuscript revision `fd7834f`; the references in this note were checked
+against `71261d1` only.
+
+The incremental joint replay (`run-w3.sh 3`, 17:00–17:22) rebuilt 91 library modules that the new
+imports reach and that were last built before `3e6eb48`, left the 7,335 FLT modules up to date, and
+built 71 companion modules (the 70 and `Paper60Moduli`; 1,092 up to date, 0 failed). Its audit of
+`L82Endpoints` failed only because the first version of that file printed short names that resolve
+inside `namespace Paper60.Lemma82` but not at top level. The file was regenerated from the fully
+qualified names in the build logs (192 names; for every module the number of reports equals the
+number of `#print axioms` lines). The rerun (`run-w3.sh 4`, everything up to date) verified the 192
+reports of `L82Endpoints`; all 6,306 axiom reports use only `propext`, `Classical.choice` and
+`Quot.sound`. `leanchecker -v` then replayed the 70 modules and `Paper60Moduli` (logs in
+`/data/fnajman/paper60-w3/logs/leanchecker-l82/`, the longest 12 min): no failures.
+
+For Codex's 14 modules the incremental replay (`run-w3.sh 5`, 17:40–17:46) built them and
+`Paper60Moduli` (15 built, 1,162 up to date, 0 failed) and verified 161 reports in `L82AllTwelve`,
+200 in `L82Endpoints` and all 63 of `Paper60Moduli`. All 6,493 axiom reports use only `propext`,
+`Classical.choice` and `Quot.sound`. `leanchecker -v` replayed the 15 modules (logs in
+`/data/fnajman/paper60-w3/logs/leanchecker-l75/`): no failures. Every one of the 368 moduli modules
+has now been replayed by `leanchecker` from its current object.
+
+## Release scope (frozen)
+
+The release is the commit that contains this paragraph, on `claude/paper60-integrate-w3`. Its cold
+replay is `/data/fnajman/paper60-release-w3/driver.sh COMMIT`: fresh clones of this branch, of FLT at
+`6e837e75` (GitHub) and of Paper 63 at `d545bab`, Mathlib caches only, then `verify.sh`, `replay.sh`,
+the Paper 63 build, `verify-full.py`, `replay-joint.sh` through `Paper60Corollaries` and
+`Paper60Moduli` with all family, corollary and moduli audits, and `leanchecker -v` on the eight
+certificate modules and on every module of `companions/moduli`. The earlier release replay of
+`3e6eb48` in `/data/fnajman/paper60-release` is kept unchanged.
+
+Included: Theorem 1.1 and Corollaries 1.2, 1.3, 3.4, 10.4 and 10.6 on the analytic curves, the
+arithmetic Fourier fields and the marked rational curves; the marked moduli comparison
+(`Weber.arithmetic_descent`, the forgetful morphisms); §3; Proposition 4.1; Lemmas 5.2–5.5;
+Theorem 5.6; Proposition 6.10; Lemma 8.2 and its twelve applications, all with modularity;
+Proposition 9.1.
+
+Not included: the items of Codex's overview listed below, and any later supplementary work
+(Formalizaztion 2), which goes into a later revision.
+
 ## Remaining
 
-* A cold release replay of this branch, after the scope is frozen.
-* The individual applications of Lemma 8.2 (Table 1, marks a and b) are supplementary.
+* The cold release replay of the frozen commit.
+* Later supplementary mathematics (the session Formalizaztion 2, from 17:35: Table 2 and Lemma 10.3,
+  the §§7–8 scan statistics, Remarks 8.1, 8.3 and 9.3; status in `~/paper60-work/remaining-math/STATUS.md`),
+  in a later revision.
 * The coverage items listed in Codex's overview (§§7–8 scan statistics, Remark 8.1 models,
   Remark 8.3 centralizers, Remark 9.3 at 3 and 7, Lemma 10.3 for general h, Table 2).
