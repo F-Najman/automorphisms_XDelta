@@ -101,13 +101,38 @@ predicate with the one of the criterion. The group law is composition (`mul_def`
   exceptional pairs.
 * `MarkedAgreement.criterion_on_marked` is Theorem 5.6 with the same predicate.
 
-The comparisons with `X₀(N)` in Corollaries 1.2 and 10.4 use the inclusion `F₀ ⊆ F_Δ` of
-function fields. A forgetful morphism of curves `X_Δ(N) → X₀(N)` over ℚ is not constructed yet
-(Codex's next task in `Paper60-Overview/README.md`).
+In `MarkedTheorem11` the comparisons with `X₀(N)` in Corollaries 1.2 and 10.4 use the inclusion
+`F₀ ⊆ F_Δ` of function fields. Codex's `MFMarkedCorollaries` (below) gives them with the
+forgetful morphism of curves.
+
+## Forgetful maps, Lemmas 5.2 and 8.2, Propositions 6.10 and 9.1
+
+22 December 2026, after `c0c7eb8`. Codex's package `Paper60-Maps` (`Integration.patch`,
+`Documentation.patch`; `SHA256SUMS` checked) adds 98 flat modules, imported through
+`Paper60Maps` from `Paper60Moduli`, 21 more reports in `Paper60Moduli` and the audits
+`MapsEndpoints` (361 declarations) and `MapsStatements`. Codex had tested the patches against the
+186 modules of `c0c7eb8`; all 186 hashes matched. No new FLT module or repair was needed.
+
+* `MFFunction`, `MFMark`, `MFStructure`, `MFModels`: for −1 ∈ Δ ≤ Δ' the finite flat forgetful
+  morphism `X_Δ(N) → X_Δ'(N)` over ℚ of degree [Δ' : Δ], compatible with the j-maps, inducing the
+  Fourier inclusion on function fields, enlarging the marking orbit (also over j = 0, 1728) and
+  with the cusp fibre as the inverse image of the cusp fibre.
+* `Forget.lemma52` (Lemma 5.2, every genus), `Forget.lemma82` (Lemma 8.2 with both hypotheses),
+  `MFMarkedCorollaries` (Corollaries 1.2 and 10.4 with commuting squares of curves).
+* `Forget.exists_proposition91` (Proposition 9.1 on compatible level-63 models).
+* `OggPort.Scan.Exact.proposition610` (Proposition 6.10): 63 failures at 26 of 55 levels among
+  1,842 proper signed subgroups.
+
+The incremental joint replay (`run-w3.sh 2`, 14:44–14:54, log `/data/fnajman/paper60-w3/logs/joint-2.log`)
+staged the same 7,335 FLT modules (all up to date) and built 99 companion modules (994 up to date,
+0 failed). All 5,922 axiom reports use only `propext`, `Classical.choice` and `Quot.sound`,
+including all 63 of `Paper60Moduli`, 361 of `MapsEndpoints` and 4 of `MapsStatements`.
+`leanchecker -v` replayed the 99 new or changed modules (logs in
+`/data/fnajman/paper60-w3/logs/leanchecker-maps/`): no failures.
 
 ## Remaining
 
 * A cold release replay of this branch, after the scope is frozen.
-* The forgetful morphism of marked curves, then Lemma 8.2 (Codex).
-* The coverage items listed in Codex's overview (§6 exact counts, §§7–8 scan statistics, Remark 8.1
-  models, Remark 8.3 centralizers, Remark 9.3 at 3 and 7, Lemma 10.3 for general h, Table 2).
+* The individual applications of Lemma 8.2 (Table 1, marks a and b) are supplementary.
+* The coverage items listed in Codex's overview (§§7–8 scan statistics, Remark 8.1 models,
+  Remark 8.3 centralizers, Remark 9.3 at 3 and 7, Lemma 10.3 for general h, Table 2).

@@ -6,6 +6,7 @@ import HeckePair
 import Paper60Sections
 import Paper60Criterion
 import MarkedAgreement
+import Paper60Maps
 
 /-!
 # Paper 60 · the marked moduli companion
@@ -22,6 +23,7 @@ directory. See `README.md` for the groups of files and their authors.
 * Proposition 4.1 and Theorem 5.6 on the marked curve (Codex).
 * Theorem 1.1 and Corollaries 1.2, 1.3, 10.4 and 10.6 on the marked curve (Claude), and their
   agreement with the criterion's modularity predicate (Codex).
+* The compact forgetful morphism, Lemmas 5.2 and 8.2 and Propositions 6.10 and 9.1 (Codex).
 -/
 
 #print axioms Paper60.Descent.coarse_fibre_equiv_isoClasses_all
@@ -66,3 +68,24 @@ directory. See `README.md` for the groups of files and their authors.
 #print axioms Paper60.MarkedCurve.isModular_iff_push
 #print axioms Paper60.MarkedCurve.isModular_iff_criterion
 #print axioms Paper60.MarkedCurve.criterion_on_marked
+#print axioms Paper60.Forget.forgetful
+#print axioms Paper60.Forget.exists_forgetful
+#print axioms Paper60.Forget.exists_proposition91
+#print axioms Paper60.Forget.forget_galois
+#print axioms Paper60.Forget.diamond_over
+#print axioms Paper60.Forget.identity
+#print axioms Paper60.Forget.composition
+#print axioms Paper60.Forget.proposition91
+#print axioms Paper60.Forget.lemma52
+#print axioms Paper60.Forget.corollary12
+#print axioms Paper60.Forget.corollary104
+#print axioms Paper60.Forget.Images.pullback_range_eq_norm_range
+#print axioms Paper60.Forget.Images.complement_range_eq_span_nontrivial_diamond_eigenvectors
+#print axioms Paper60.Forget.Blocks.Cut.exhaust
+#print axioms Paper60.Forget.Blocks.shared_exists
+#print axioms Paper60.Forget.lemma82a
+#print axioms Paper60.Forget.lemma82b
+#print axioms Paper60.Forget.lemma82
+#print axioms Paper60.OggPort.Scan.Exact.proposition610
+#print axioms Paper60.OggPort.Scan.Exact.checked_6912
+#print axioms Paper60.OggPort.Scan.Exact.total_proper
