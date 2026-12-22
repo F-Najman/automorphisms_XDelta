@@ -2,15 +2,19 @@
 """Stage a separate FLT source tree for importing the Paper 63 gonality theorem.
 
 Run from the prepared FLT pin. Only the import closure used by Paper 60
-is staged. The original sources and object files are read-only.
+is staged. The original sources and object files are read-only. Each --patch
+is applied to the staged copies of the sources it changes, before the renames.
 """
 
 import argparse
 from collections import defaultdict
 from graphlib import TopologicalSorter
 from pathlib import Path
+import os
 import re
 import shutil
+import subprocess
+from tempfile import TemporaryDirectory
 
 from build_slice import import_graph, module_path
 
@@ -147,7 +151,23 @@ def rewrite(module, original, names):
     return result
 
 
-def stage(destination, cache, modules):
+def patched_sources(patches):
+    """The text of each FLT source changed by the patches, with the patches applied."""
+    changed = {}
+    with TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        env = dict(os.environ, GIT_CEILING_DIRECTORIES=str(tmp.parent))
+        for patch in patches:
+            for name in re.findall(r"^\+\+\+ b/(\S+)$", patch.read_text(), re.M):
+                if name not in changed:
+                    changed[name] = tmp / name
+                    changed[name].parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(name, changed[name])
+            subprocess.run(["git", "apply", str(patch.resolve())], cwd=tmp, env=env, check=True)
+        return {name: path.read_text() for name, path in changed.items()}
+
+
+def stage(destination, cache, modules, patches=()):
     work = destination.resolve()
     src = work / "src"
     objects = work / "lib" / "lean"
@@ -156,6 +176,9 @@ def stage(destination, cache, modules):
     graph = import_graph(modules)
     if missing := RENAMES.keys() - graph.keys():
         raise ValueError(f"Unexpected FLT import closure, missing {sorted(missing)}")
+    patched = patched_sources(patches)
+    if missing := patched.keys() - {module_path(m, ".lean").as_posix() for m in graph}:
+        raise ValueError(f"Patched sources outside the FLT import closure: {sorted(missing)}")
     src.mkdir(parents=True, exist_ok=True)
     shutil.copy2("lean-toolchain", src)
     inherited = defaultdict(set)
@@ -168,7 +191,7 @@ def stage(destination, cache, modules):
             names.update(inherited[dep])
         path = module_path(module, ".lean")
         original = path.read_text()
-        text = rewrite(module, original, names)
+        text = rewrite(module, patched.get(path.as_posix(), original), names)
         output = src / path
         output.parent.mkdir(parents=True, exist_ok=True)
         changed += text != original
@@ -179,13 +202,13 @@ def stage(destination, cache, modules):
                 shutil.copy2(path, output)
         # Reuse only modules outside the dependency closure of renamed
         # declarations. build_slice also checks source and dependency times.
-        if not names:
+        if not names and path.as_posix() not in patched:
             obj = module_path(module, ".olean")
             target = objects / obj
             if not target.exists() and (cache / obj).is_file():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(cache / obj, target)
-    print(f"Staged {len(graph)} modules, with name changes in {changed} sources.")
+    print(f"Staged {len(graph)} modules, with name changes or patches in {changed} sources.")
 
 
 if __name__ == "__main__":
@@ -193,5 +216,7 @@ if __name__ == "__main__":
     parser.add_argument("destination", type=Path)
     parser.add_argument("cache", type=Path)
     parser.add_argument("modules", nargs="+")
+    parser.add_argument("--patch", type=Path, action="append", default=[],
+                        help="FLT compatibility patch for the staged sources (repeatable)")
     args = parser.parse_args()
-    stage(args.destination, args.cache, args.modules)
+    stage(args.destination, args.cache, args.modules, args.patch)

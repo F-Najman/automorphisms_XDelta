@@ -3,9 +3,10 @@
 
 With --joint, also compile the FLT companion modules that it imports, using the joint FLT
 objects from replay-joint.sh. With --corollaries, continue through the public Section 8
-trace families to Theorem 1.1 and its corollaries (`Paper60Corollaries`), then run the six
-family audits and `CorollaryAudit`. Every axiom report printed by any module may use only
-the three standard axioms. Modules are compiled in dependency order, in parallel with -j.
+trace families to Theorem 1.1 and its corollaries (`Paper60Corollaries`), and through the
+marked moduli companion (`Paper60Moduli`). Then run the six family audits, `CorollaryAudit`
+and the audits in `companions/moduli/audit`. Every axiom report printed by any module may use
+only the three standard axioms. Modules are compiled in dependency order, in parallel with -j.
 """
 
 import argparse
@@ -23,6 +24,7 @@ import time
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 TRACE = PROJECT / "certificates/eighttrace"
+MODULI = HERE.parent / "moduli"
 FAMILIES = ("level63work", "mixed", "three", "five", "seven", "inert")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 IMPORT = re.compile(r"^(?:(?:public|private) )?import (?:all )?([\w.]+)", re.M)
@@ -55,6 +57,8 @@ def sources(roots):
     found = {}
     for root in roots:
         for path in root.rglob("*.lean"):
+            if path.parent.name == "audit":
+                continue
             name = ".".join(path.relative_to(root).with_suffix("").parts)
             if name == "Endpoints":
                 continue
@@ -89,17 +93,17 @@ def replay(paper63, work, joint=None, corollaries=False, jobs=1):
                 target.symlink_to(obj)
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(dict.fromkeys(paths)))
 
-    # The first target must print its full list of axiom reports, as before.
+    # The first target, and Paper60Moduli, must print their full lists of axiom reports.
     checks = []
     if joint is None:
         known, targets = sources([HERE]), ["Audit"]
     else:
         roots, targets = [HERE.parent / "ogg-port", HERE], ["SectionSevenModularity"]
         if corollaries:
-            roots += [TRACE / family for family in FAMILIES]
-            targets.append("Paper60Corollaries")
+            roots += [TRACE / family for family in FAMILIES] + [MODULI]
+            targets += ["Paper60Corollaries", "Paper60Moduli"]
             checks = [*(TRACE / family / "Endpoints.lean" for family in FAMILIES),
-                      TRACE / "replay/CorollaryAudit.lean"]
+                      TRACE / "replay/CorollaryAudit.lean", *sorted((MODULI / "audit").glob("*.lean"))]
         known = sources(roots)
 
     graph = {}
@@ -178,7 +182,7 @@ def replay(paper63, work, joint=None, corollaries=False, jobs=1):
                     continue
                 built += 1
                 print(f"Built {name} ({seconds:.0f}s)", flush=True)
-                source = known[name][1] if name == targets[0] else None
+                source = known[name][1] if name in (targets[0], "Paper60Moduli") else None
                 reports += check_reports(output, name, source)
                 order.done(name)
                 ready.extend(order.get_ready())

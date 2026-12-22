@@ -2,7 +2,7 @@
 
 This is the Lean development for Filip Najman's *Automorphisms of the modular curves X_Δ(N)*. It includes the checked Paper 60 source package and the FLT comparison developed on the same Mathlib pin. Theorem and section numbers follow the manuscript revision `71261d1` (20 December 2026). Older notes and some declaration names use the numbering of revision `395e542`, which differs in §§5 and 10 (see the [reference check](notes/2026-12-20-reference-check.md)). [Preprint](https://hexagonmath.org/2611.00443v1)
 
-**Theorem 1.1 and all five corollaries are proved** on the compact analytic curves and on the arithmetic Fourier function fields over the algebraic closure of ℚ, in the joint companion ([status](STATUS.md), [corollaries](notes/2026-12-20-corollaries.md)). The comparison with the marked moduli curves over ℚ remains separate.
+**Theorem 1.1 and all five corollaries are proved** on the compact analytic curves and on the arithmetic Fourier function fields over the algebraic closure of ℚ, in the joint companion ([status](STATUS.md), [corollaries](notes/2026-12-20-corollaries.md)). The same results on the marked moduli curves over ℚ are in the [moduli companion](companions/moduli/README.md) (warm joint replay of 22 December; [record](notes/2026-12-22-moduli-integration.md)); its cold release replay is pending.
 
 - [Start here for the next assignment and replay checks](HANDOFF.md)
 - [Theorem 1.1 and the five corollaries](notes/2026-12-20-corollaries.md) · [Shared lists, recount and the joint replay](notes/2026-12-20-lists-integration.md) · [Section 8 traces](notes/2026-12-20-complete-traces.md)
@@ -70,7 +70,7 @@ PAPER60_JOINT_JOBS=3 PAPER60_JOINT_WORK=../../paper60-joint-work \
   bash companions/ogg-port/replay-joint.sh ../../flt-paper60 PATH/TO/formalization_papers/gonality-density
 ```
 
-It compiles the companion, the six Section 8 trace families and `Paper60Corollaries` in dependency order (`-j` workers, objects reused from `PAPER60_JOINT_WORK`), then runs the six family audits and `certificates/eighttrace/replay/CorollaryAudit.lean`. Every axiom report must use only `propext`, `Classical.choice` and `Quot.sound`. On Mordell it took four hours with three workers ([record](notes/2026-12-20-lists-integration.md#checks)). The earlier [joint replay notes](notes/2026-12-16-hecke-geometry.md#replay) describe the staging.
+It compiles the companion, the six Section 8 trace families, `Paper60Corollaries` and the [marked moduli companion](companions/moduli/README.md) (`Paper60Moduli`) in dependency order (`-j` workers, objects reused from `PAPER60_JOINT_WORK`), then runs the six family audits, `certificates/eighttrace/replay/CorollaryAudit.lean` and the ten audits in `companions/moduli/audit`. Every axiom report must use only `propext`, `Classical.choice` and `Quot.sound`. On Mordell it took four hours with three workers ([record](notes/2026-12-20-lists-integration.md#checks)). The earlier [joint replay notes](notes/2026-12-16-hecke-geometry.md#replay) describe the staging.
 
 Set `PAPER60_FLT_JOBS` to choose parallelism for the FLT dependency replay. See the [companion README](companions/ogg-port/README.md#replay) for build output locations and the boundary of the verified claims.
 

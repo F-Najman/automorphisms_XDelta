@@ -1,0 +1,605 @@
+--- a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_natCard_isTorsionPoint_eq_pow_of_natCast_ne_zero.lean
++++ b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_natCard_isTorsionPoint_eq_pow_of_natCast_ne_zero.lean
+@@ -64,9 +64,9 @@
+   haveI : LocallyOfFiniteType (L.nsmul f n RelativeGroupLaw.idPoint).1 :=
+     locallyOfFiniteType_of_comp _ f
+   haveI : FormallyUnramified (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) :=
+-    MorphismProperty.pullback_snd _ _ inferInstance
++    MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback _ _) inferInstance
+   haveI : LocallyOfFiniteType (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) :=
+-    MorphismProperty.pullback_snd _ _ inferInstance
++    MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback _ _) inferInstance
+   haveI : LocallyOfFinitePresentation (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) :=
+     locallyOfFinitePresentation_of_field K _
+   haveI : Flat (L.endKerStr (L.nsmul f n RelativeGroupLaw.idPoint)) := inferInstance
+diff --git a/P2M/Sol/S_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField.lean b/P2M/Sol/S_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField.lean
+@@ -47,8 +47,9 @@
+     (𝒰 := Scheme.Pullback.openCoverOfLeft X.affineCover f
+       (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+   intro i
+-  rw [Scheme.Pullback.openCoverOfLeft_X]
++  erw [Scheme.Pullback.openCoverOfLeft_X]
+ 
++  haveI : IsOpenImmersion (X.affineCover.f i) := X.affineCover.map_prop i
+   have hred : IsReduced (X.affineCover.X i) := isReduced_of_isOpenImmersion (X.affineCover.f i)
+   have hft : LocallyOfFiniteType (X.affineCover.f i ≫ f) := inferInstance
+   exact F2aux.isReduced_pullback_Spec (X.affineCover.f i ≫ f) hred hft K
+diff --git a/P2M/Sol/S_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field.lean b/P2M/Sol/S_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field.lean
+--- a/P2M/Sol/S_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field.lean
++++ b/P2M/Sol/S_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field.lean
+@@ -18,8 +18,8 @@
+     (hA : AbelianSchemePropertyBundle R f) {k : Type u} [Field k]
+     (ι : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R)) :
+     AbelianSchemePropertyBundle k (pullback.snd f ι) := by
+-  refine ⟨MorphismProperty.pullback_snd (P := @Smooth) f ι hA.smooth,
+-    MorphismProperty.pullback_snd (P := @IsProper) f ι hA.proper, fun s => ?_,
++  refine ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Smooth) (IsPullback.of_hasPullback f ι) hA.smooth,
++    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper) (IsPullback.of_hasPullback f ι) hA.proper, fun s => ?_,
+     hA.hasGroupLaw.map fun G => G.baseChange ι⟩
+   have hGI : GeometricallyIntegral f :=
+     (GeometricallyIntegral.iff_geometricallyIntegral_fiber f).2 fun s =>
+diff --git a/P2M/Sol/S_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat.lean b/P2M/Sol/S_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat.lean
+@@ -18,7 +18,7 @@
+ local notation "bL" => Spec.map (CommRingCat.ofHom (algebraMap R L))
+ 
+ theorem range_specMap_eq (hinj : Function.Injective (algebraMap R L)) :
+-    Set.range (bL).base = {(⟨⊥, Ideal.bot_prime⟩ : PrimeSpectrum R)} := by
++    Set.range (bL).base = {(⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum R)} := by
+   ext p
+   simp only [Set.mem_range, Set.mem_singleton_iff]
+   constructor
+@@ -31,7 +31,7 @@
+       exact Ideal.eq_bot_of_prime q.asIdeal
+     rw [hq, Ideal.comap_bot_of_injective _ hinj]
+   · rintro rfl
+-    refine ⟨⟨⊥, Ideal.bot_prime⟩, ?_⟩
++    refine ⟨⟨⊥, Ideal.isPrime_bot⟩, ?_⟩
+     rw [Spec.map_base]
+     apply PrimeSpectrum.ext
+     change Ideal.comap (algebraMap R L) ⊥ = ⊥
+@@ -40,13 +40,13 @@
+ omit [IsAlgClosed L] [Algebra R L] in
+ 
+ theorem dense_preimage_genericPoint {D : Scheme.{u}} (t : D ⟶ Spec (CommRingCat.of R)) [Flat t] :
+-    Dense (t.base ⁻¹' {(⟨⊥, Ideal.bot_prime⟩ : PrimeSpectrum R)}) := by
++    Dense (t.base ⁻¹' {(⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum R)}) := by
+   intro p
+-  have hgen : (⟨⊥, Ideal.bot_prime⟩ : PrimeSpectrum R) ⤳ t.base p := by
+-    rw [← PrimeSpectrum.le_iff_specializes]
++  have hgen : (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum R) ⤳ t.base p := by
++    erw [← PrimeSpectrum.le_iff_specializes]
+     exact bot_le
+   obtain ⟨q, hq, htq⟩ := Flat.generalizingMap t hgen
+-  have hqmem : q ∈ t.base ⁻¹' {(⟨⊥, Ideal.bot_prime⟩ : PrimeSpectrum R)} := htq
++  have hqmem : q ∈ t.base ⁻¹' {(⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum R)} := htq
+   apply closure_mono (Set.singleton_subset_iff.mpr hqmem)
+   exact hq.mem_closure
+ 
+@@ -69,19 +69,19 @@
+     congr 1
+     have := pointEquivClosedPoint_symm_apply_coe (pullback.snd t bL) ⟨p, hp⟩
+     change y.1 = _ at this
+-    rw [this, pointOfClosedPoint_apply]
++    erw [this, pointOfClosedPoint_apply]
+   have hdenseP : Dense (closedPoints P) := by
+     rw [dense_iff_closure_eq]
+     have := JacobsonSpace.closure_inter_closedPoints_eq_closure (X := P) isOpen_univ.isLocallyClosed
+     rw [Set.univ_inter, closure_univ] at this
+     exact this
+-  have hrange : Set.range (pullback.fst t bL).base = t.base ⁻¹' {(⟨⊥, Ideal.bot_prime⟩ : PrimeSpectrum R)} := by
++  have hrange : Set.range (pullback.fst t bL).base = t.base ⁻¹' {(⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum R)} := by
+     rw [Scheme.Pullback.range_fst, range_specMap_eq hinj]
+   rw [dense_iff_closure_eq, Set.eq_univ_iff_forall]
+   intro d
+-  have h1 : d ∈ closure (t.base ⁻¹' {(⟨⊥, Ideal.bot_prime⟩ : PrimeSpectrum R)}) :=
++  have h1 : d ∈ closure (t.base ⁻¹' {(⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum R)}) :=
+     dense_preimage_genericPoint t d
+-  have h2 : t.base ⁻¹' {(⟨⊥, Ideal.bot_prime⟩ : PrimeSpectrum R)} ⊆
++  have h2 : t.base ⁻¹' {(⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum R)} ⊆
+       closure ((pullback.fst t bL).base '' closedPoints P) := by
+     rw [← hrange]
+     rintro _ ⟨p, rfl⟩
+diff --git a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism.lean b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism.lean
+--- a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism.lean
++++ b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism.lean
+@@ -565,7 +565,7 @@
+ 
+     have hsec : y' ≫ π' = b' := by
+       refine ext_of_apply_closedPoint_eq (pullback.snd (σ.1.imageι ≫ f) yΩ) (by rw [Category.assoc, hπ', hy']) hb' ?_
+-      rw [Scheme.Hom.comp_apply, pointOfClosedPoint_apply]
++      erw [Scheme.Hom.comp_apply, pointOfClosedPoint_apply]
+       exact hξβ
+     refine ⟨⟨y' ≫ pullback.fst g yΩ, by rw [Category.assoc, pullback.condition, ← Category.assoc, hy', Category.id_comp]⟩, ?_⟩
+     apply Subtype.ext
+diff --git a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth.lean b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth.lean
+--- a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth.lean
++++ b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth.lean
+@@ -56,7 +56,9 @@
+         rw [← hτe, Category.assoc, τ.hom_inv_id, Category.comp_id]
+       rw [this]; exact he
+     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨V₁, hV₁⟩, hc⟩
+-  exact IsZariskiLocalAtSource.of_iSup_eq_top (P := @SmoothOfRelativeDimension d) _ hcov fun V => V.2
++  letI : IsZariskiLocalAtSource (@SmoothOfRelativeDimension.{u} d) :=
++    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension d))
++  exact IsZariskiLocalAtSource.of_iSup_eq_top (P := @SmoothOfRelativeDimension.{u} d) (f := g) (fun V : S => (V : X.Opens)) hcov fun V => V.2
+ 
+ end GroupEquidimGC3
+ 
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace.lean b/P2M/Sol/S_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace.lean
+@@ -14,6 +14,7 @@
+ 
+ variable {P : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
+ 
++set_option backward.isDefEq.respectTransparency.types false in
+ theorem appLE_basicOpen_basicOpen
+     (hPa : StableUnderCompositionWithLocalizationAwayTarget P) (hPl : LocalizationAwayPreserves P)
+     {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.affineOpens) (V : X.affineOpens)
+diff --git a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_eq_of_forall_isTorsionPoint_pow_schemeHomOverComp_eq.lean b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_eq_of_forall_isTorsionPoint_pow_schemeHomOverComp_eq.lean
+--- a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_eq_of_forall_isTorsionPoint_pow_schemeHomOverComp_eq.lean
++++ b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_eq_of_forall_isTorsionPoint_pow_schemeHomOverComp_eq.lean
+@@ -418,15 +418,15 @@
+       rw [← hqab]; exact lift_mulMap LN Z pt a b ha hb
+     have hxa : (⟨a ≫ redι Z, by simpa using ha⟩ : SchemeHomOver pt gN) ∈ Zpts H := by
+       show (a ≫ redι Z) (IsLocalRing.closedPoint k) ∈ (Z : Set N)
+-      rw [Scheme.Hom.comp_apply]; exact redι_apply_mem Z _
++      erw [Scheme.Hom.comp_apply]; exact redι_apply_mem Z _
+     have hxb : (⟨b ≫ redι Z, by simpa using hb⟩ : SchemeHomOver pt gN) ∈ Zpts H := by
+       show (b ≫ redι Z) (IsLocalRing.closedPoint k) ∈ (Z : Set N)
+-      rw [Scheme.Hom.comp_apply]; exact redι_apply_mem Z _
++      erw [Scheme.Hom.comp_apply]; exact redι_apply_mem Z _
+     have hmul := mul_mem_Zpts LN H mul_mem inv_mem hc hxa hxb
+     rw [mem_Zpts_iff] at hmul
+     show M c ∈ (Z : Set N)
+     have hc1 : c = q (IsLocalRing.closedPoint k) := (pointOfClosedPoint_apply gP c hc0 _).symm
+-    rw [hc1, ← Scheme.Hom.comp_apply, hM]
++    erw [hc1, ← Scheme.Hom.comp_apply, hM]
+     exact hmul
+   have huniv : M ⁻¹' (Z : Set N) = Set.univ :=
+     eq_univ_of_closedPoints_subset (Z.2.preimage M.continuous) hcl
+@@ -574,7 +574,7 @@
+ 
+ theorem toN_mem_Zpts (z : SchemeHomOver pt (gZ H)) : toN H z ∈ Zpts H := by
+   show (z.1 ≫ ιZ H) (IsLocalRing.closedPoint k) ∈ (Zcl H : Set N)
+-  rw [Scheme.Hom.comp_apply]
++  erw [Scheme.Hom.comp_apply]
+   exact redι_apply_mem _ _
+ 
+ end SubgroupScheme
+@@ -828,7 +828,7 @@
+   apply Set.eq_univ_of_univ_subset
+   rw [← hZuniv, hκ1]
+   rintro _ ⟨b, rfl⟩
+-  rw [Scheme.Hom.comp_apply]
++  erw [Scheme.Hom.comp_apply]
+   exact redι_apply_mem _ _
+ 
+ include hc hA hp hpK in
+diff --git a/Definitions/Def_AlgebraicGeometry_SubalgebraStages.lean b/Definitions/Def_AlgebraicGeometry_SubalgebraStages.lean
+--- a/Definitions/Def_AlgebraicGeometry_SubalgebraStages.lean
++++ b/Definitions/Def_AlgebraicGeometry_SubalgebraStages.lean
+@@ -163,10 +163,10 @@
+   MorphismProperty.of_isPullback (P := @IsAffineHom) (isPullback_leg S f i).flip inferInstance
+ 
+ instance quasiCompact_snd [QuasiCompact f] (i : ι) : QuasiCompact (pullback.snd f (specHom S i)) :=
+-  MorphismProperty.pullback_snd (P := @QuasiCompact) _ _ inferInstance
++  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @QuasiCompact) (IsPullback.of_hasPullback _ _) inferInstance
+ 
+ instance quasiSeparated_snd [QuasiSeparated f] (i : ι) : QuasiSeparated (pullback.snd f (specHom S i)) :=
+-  MorphismProperty.pullback_snd (P := @QuasiSeparated) _ _ inferInstance
++  MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @QuasiSeparated) (IsPullback.of_hasPullback _ _) inferInstance
+ 
+ instance compactSpace_pullback [QuasiCompact f] (i : ι) : CompactSpace ↥(pullback f (specHom S i)) :=
+   @QuasiCompact.compactSpace_of_compactSpace _ _ (pullback.snd f (specHom S i)) (quasiCompact_snd S f i)
+diff --git a/Definitions/Def_AlgebraicCurve_CurveModelTransport.lean b/Definitions/Def_AlgebraicCurve_CurveModelTransport.lean
+--- a/Definitions/Def_AlgebraicCurve_CurveModelTransport.lean
++++ b/Definitions/Def_AlgebraicCurve_CurveModelTransport.lean
+@@ -59,7 +59,7 @@
+ theorem germ_comp_functionFieldHomOfIso (e : X ≅ Y) :
+     X.presheaf.germ ⊤ (genericPoint X) trivial ≫ functionFieldHomOfIso e =
+       e.inv.appTop ≫ Y.presheaf.germ ⊤ (genericPoint Y) trivial := by
+-  rw [functionFieldHomOfIso, ← Category.assoc, TopCat.Presheaf.germ_stalkSpecializes]
++  erw [functionFieldHomOfIso, ← Category.assoc, TopCat.Presheaf.germ_stalkSpecializes]
+   exact Scheme.Hom.germ_stalkMap e.inv ⊤ (genericPoint Y) trivial
+ 
+ theorem stalkToFunctionField_comp_functionFieldHomOfIso (e : X ≅ Y) (y : Y) :
+@@ -213,7 +213,9 @@
+     (x : {q : Spec (CommRingCat.of K) ⟶ C // q ≫ c = 𝟙 _}) :
+     (Mdl.transport c e he).pointEquivPlace x =
+       Mdl.pointEquivPlace ⟨x.1 ≫ e.inv, by rw [Category.assoc, ← toBase_eq Mdl c e he, x.2]⟩ := by
+-  rw [pointEquivPlace_apply, pointEquivPlace_apply, transport_placeOfPoint]
++  haveI : IsProper c := isProper_of_iso Mdl c e he
++  change (Mdl.transport c e he).placeOfPoint (pointEquivClosedPoint c x) = _
++  rw [pointEquivPlace_apply, transport_placeOfPoint]
+   congr 1
+ 
+ end Transport
+diff --git a/P2M/Sol/S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite.lean b/P2M/Sol/S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite.lean
+--- a/P2M/Sol/S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite.lean
++++ b/P2M/Sol/S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite.lean
+@@ -267,7 +267,7 @@
+   have : (Ideal.Quotient.liftₐ (idemIdeal f) (evalAt (f := f) c) hkill).comp
+       (Ideal.Quotient.mkₐ R (idemIdeal f)) = evalAt (f := f) c := by
+     ext i
+-    simp [evalAt]
++    rfl
+   rw [this, elemOf_evalAt, hpoly, hyx]
+ 
+ end points
+@@ -359,8 +359,7 @@
+     have h2 : (Algebra.ofId R (ResidueField R)).comp χ = evalAt (f := f) c₀ := by
+       apply MvPolynomial.algHom_ext
+       intro i
+-      rw [hχ, AlgHom.comp_apply, AlgHom.comp_apply, Algebra.ofId_apply, hψ, hφ,
+-        Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.liftₐ_apply, Ideal.Quotient.lift_mk]
++      rw [hχ, AlgHom.comp_apply, AlgHom.comp_apply, Algebra.ofId_apply, hψ, hφ]
+       rfl
+     rw [h1, h2, elemOf_evalAt, hpoly]
+ 
+@@ -400,7 +399,7 @@
+   rw [Ideal.jacobson, le_sInf_iff]
+   rintro 𝔫 ⟨-, h𝔫⟩
+   rw [Ideal.map_le_iff_le_comap]
+-  have : (𝔫.comap (algebraMap R S)).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal 𝔫
++  have : (𝔫.comap (algebraMap R S)).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (algebraMap R S) (Algebra.IsIntegral.isIntegral (R := R)) 𝔫
+   rw [IsLocalRing.eq_maximalIdeal this]
+ 
+ theorem eq_of_sub_mem_jacobson {S : Type*} [CommRing S] {e₁ e₂ : S}
+diff --git a/P2M/Sol/S_HenselianLocalRing_exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite.lean b/P2M/Sol/S_HenselianLocalRing_exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite.lean
+--- a/P2M/Sol/S_HenselianLocalRing_exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite.lean
++++ b/P2M/Sol/S_HenselianLocalRing_exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite.lean
+@@ -54,7 +54,7 @@
+     {A : Type*} [CommRing A] [Algebra R A] [Module.Finite R A] (𝔑 : Ideal A) [𝔑.IsMaximal] :
+     (maximalIdeal R).map (algebraMap R A) ≤ 𝔑 := by
+   rw [Ideal.map_le_iff_le_comap]
+-  have : (𝔑.comap (algebraMap R A)).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal 𝔑
++  have : (𝔑.comap (algebraMap R A)).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (algebraMap R A) (Algebra.IsIntegral.isIntegral (R := R)) 𝔑
+   rw [IsLocalRing.eq_maximalIdeal this]
+ 
+ theorem exists_isIdempotentElem_notMem_iff_of_moduleFinite (R : Type*) [CommRing R] [HenselianLocalRing R]
+@@ -217,7 +217,7 @@
+   have h𝔮T : 𝔮 ∈ T := (hTmem 𝔮).mpr ⟨h𝔮, h𝔮m⟩
+   have hmax : (𝔮.comap (A.val : A →+* S)).IsMaximal := by
+     haveI : (𝔮.comap (A.val : A →+* S)).IsPrime := Ideal.comap_isPrime _ 𝔮
+-    apply Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := R)
++    apply Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (algebraMap R A) (Algebra.IsIntegral.isIntegral (R := R))
+     rw [Ideal.comap_comap]
+     have : (A.val : A →+* S).comp (algebraMap R A) = algebraMap R S := A.val.comp_algebraMap
+     rw [this, h𝔮m]
+diff --git a/P2M/Sol/S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_disjoint_cover_of_locallyQuasiFinite_of_henselianLocalRing.lean b/P2M/Sol/S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_disjoint_cover_of_locallyQuasiFinite_of_henselianLocalRing.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_disjoint_cover_of_locallyQuasiFinite_of_henselianLocalRing.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_disjoint_cover_of_locallyQuasiFinite_of_henselianLocalRing.lean
+@@ -24,8 +24,9 @@
+   have hU : ∀ i, UniversallyClosed ((U i).ι ≫ f) := fun i ↦ by
+     have e : (U i).ι = (q i).isoOpensRange.inv ≫ q i :=
+       (Iso.eq_inv_comp _).mpr (Scheme.Hom.isoOpensRange_hom_ι (q i))
+-    rw [e, Category.assoc, MorphismProperty.cancel_left_of_respectsIso @UniversallyClosed]
+-    exact hUC i
++    rw [e, Category.assoc]
++    haveI := hUC i
++    infer_instance
+   have hUcov : ⋃ i, (U i : Set X) = Set.univ := by
+     simpa only [U, Scheme.Hom.coe_opensRange] using hcov
+   rw [universallyClosed_eq]
+@@ -107,9 +108,9 @@
+     rintro _ ⟨y, rfl⟩
+     exact ⟨_, (Scheme.Hom.comp_apply _ _ y).symm⟩
+   ·
+-    rw [(Iso.eq_inv_comp _).mpr (Scheme.Hom.isoOpensRange_hom_ι ψ), Category.assoc,
+-      MorphismProperty.cancel_left_of_respectsIso @IsFinite]
+-    exact hfinψ
++    rw [(Iso.eq_inv_comp _).mpr (Scheme.Hom.isoOpensRange_hom_ι ψ), Category.assoc]
++    haveI := hfinψ
++    infer_instance
+   ·
+     rw [Scheme.Hom.coe_opensRange]
+     have : UniversallyClosed ψ := .of_comp_of_isSeparated ψ g
+@@ -123,7 +124,7 @@
+     have hep : e ∉ p.asIdeal := by
+       refine hprime p.asIdeal inferInstance ?_
+       change Ideal.comap φ.hom p.asIdeal = _
+-      rw [← PrimeSpectrum.comap_asIdeal, ← Spec.map_apply, hφ, Scheme.Hom.comp_apply, hp, hgx]
++      erw [← PrimeSpectrum.comap_asIdeal, ← Spec.map_apply, hφ, Scheme.Hom.comp_apply, hp, hgx]
+       rfl
+     have hrange : Set.range (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) L))) =
+         (PrimeSpectrum.basicOpen e : Set (PrimeSpectrum Γ(X, U))) := by
+@@ -180,7 +181,6 @@
+       refine Set.mem_iUnion.mpr ⟨W, ?_⟩
+       rw [← Scheme.Hom.coe_opensRange, Scheme.opensRange_homOfLE]
+       show Xf.ι x ∈ V W.1
+-      rw [Scheme.Opens.ι_apply]
+       exact hW
+     · rw [Scheme.homOfLE_ι_assoc]
+       haveI := hVfin W.1
+@@ -193,5 +193,5 @@
+   · rw [Scheme.Opens.range_ι, Scheme.Opens.range_ι]
+     exact disjoint_compl_right
+   · rintro ⟨y, hy⟩
+-    rw [Scheme.Hom.comp_apply, Scheme.Opens.ι_apply] at hy
++    rw [Scheme.Hom.comp_apply] at hy
+     exact y.2 (hsp _ hy)
+diff --git a/P2M/Sol/S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing.lean b/P2M/Sol/S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing.lean
+@@ -38,4 +38,4 @@
+     refine Scheme.isEmpty_pullback _ _ (Set.disjoint_left.mpr ?_)
+     rintro _ ⟨y, rfl⟩ ⟨s, hs⟩
+     refine hnot ⟨y, ?_⟩
+-    rw [← hs, Spec.map_apply, CommRingCat.hom_ofHom, IsLocalRing.PrimeSpectrum.comap_residue]
++    erw [← hs, Spec.map_apply, CommRingCat.hom_ofHom, IsLocalRing.PrimeSpectrum.comap_residue]
+diff --git a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom.lean b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom.lean
+--- a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom.lean
++++ b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom.lean
+@@ -243,7 +243,7 @@
+     CommRingCat.ofHom (algebraMap R B.unop) ≫ Spec.preimage h.left =
+       CommRingCat.ofHom (algebraMap R A.unop) := by
+   apply Spec.map_injective
+-  rw [Spec.map_comp, Spec.map_preimage]
++  erw [Spec.map_comp, Spec.map_preimage]
+   exact Over.w h
+ 
+ noncomputable def specOverFullyFaithful : (specOver R).FullyFaithful where
+@@ -363,7 +363,7 @@
+ lemma ptsEquiv_left (φ : WithConv ((ΓOp G).unop →ₐ[R] L)) :
+     (ptsEquiv G L φ).left =
+       Spec.map (CommRingCat.ofHom φ.ofConv.toRingHom) ≫ G.left.isoSpec.inv := by
+-  rw [ptsEquiv_apply, Over.comp_left, overIsoSpec_inv_left]
++  erw [ptsEquiv_apply, Over.comp_left, overIsoSpec_inv_left]
+   rfl
+ 
+ lemma ptsEquiv_mul (φ ψ : WithConv ((ΓOp G).unop →ₐ[R] L)) :
+@@ -396,8 +396,10 @@
+   have h2 : Flat (G.left.isoSpec.hom ≫
+       Spec.map (CommRingCat.ofHom (algebraMap R Γ(G.left,⊤)))) := by
+     rw [isoSpec_hom_comp_specMap_algebraMap G]; infer_instance
+-  exact (HasRingHomProperty.Spec_iff (P := @Flat)).mp
+-    ((MorphismProperty.cancel_left_of_respectsIso @Flat _ _).mp h2)
++  have h3 : Flat (Spec.map (CommRingCat.ofHom (algebraMap R Γ(G.left,⊤)))) := by
++    rw [← G.left.isoSpec.inv_hom_id_assoc (Spec.map (CommRingCat.ofHom (algebraMap R Γ(G.left,⊤))))]
++    infer_instance
++  exact (HasRingHomProperty.Spec_iff (P := @Flat)).mp h3
+ 
+ theorem flatΓ [GrpObj G] [IsCommMonObj G] [IsAffineHom G.hom] [Flat G.hom] :
+     haveI : IsAffine G.left := isAffine_left G
+diff --git a/P2M/Sol/S_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero.lean b/P2M/Sol/S_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero.lean
+--- a/P2M/Sol/S_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero.lean
++++ b/P2M/Sol/S_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero.lean
+@@ -108,9 +108,11 @@
+   have hfix : (TensorProduct.map (kwCartier68c_augProj k A) (kwCartier68c_augProj k A)) y
+       = y := by rw [hy]; exact kwCartier68c_augProj_tmul_augProj_comulDefect hx
+   rw [← hfix]
+-  refine y.induction_on ?_ ?_ (fun _ _ hp hr => by rw [map_add]; exact K.add_mem hp hr)
++  clear hfix hy
++  induction y using TensorProduct.induction_on
++  case add _ _ hp hr => rw [map_add]; exact K.add_mem hp hr
+   · rw [map_zero]; exact Ideal.zero_mem K
+-  intro a b
++  rename_i a b
+   simp only [TensorProduct.map_tmul]
+   have hσb : kwCartier68c_augProj k A b ∈ I := kwCartier68c_augProj_mem_augIdeal b
+   rw [show (kwCartier68c_augProj k A a) ⊗ₜ[k] (kwCartier68c_augProj k A b)
+@@ -130,9 +132,11 @@
+   have hfix : (TensorProduct.map (kwCartier68c_augProj k A) (kwCartier68c_augProj k A)) y
+       = y := by rw [hy]; exact kwCartier68c_augProj_tmul_augProj_comulDefect hx
+   rw [← hfix]
+-  refine y.induction_on ?_ ?_ (fun _ _ hp hr => by rw [map_add]; exact K.add_mem hp hr)
++  clear hfix hy
++  induction y using TensorProduct.induction_on
++  case add _ _ hp hr => rw [map_add]; exact K.add_mem hp hr
+   · rw [map_zero]; exact Ideal.zero_mem K
+-  intro a b
++  rename_i a b
+   simp only [TensorProduct.map_tmul]
+   have hσa : kwCartier68c_augProj k A a ∈ I := kwCartier68c_augProj_mem_augIdeal a
+   rw [show (kwCartier68c_augProj k A a) ⊗ₜ[k] (kwCartier68c_augProj k A b)
+diff --git a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_isIso_of_isProper_of_bijective_schemeHomOverComp_of_charZero.lean b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_isIso_of_isProper_of_bijective_schemeHomOverComp_of_charZero.lean
+--- a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_isIso_of_isProper_of_bijective_schemeHomOverComp_of_charZero.lean
++++ b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_isIso_of_isProper_of_bijective_schemeHomOverComp_of_charZero.lean
+@@ -253,7 +253,7 @@
+       obtain ⟨x, hx⟩ := hbij.2 ⟨pointOfClosedPoint h y hy, pointOfClosedPoint_comp h y hy⟩
+       refine ⟨x.1 (IsLocalRing.closedPoint k), ?_⟩
+       have hx' : x.1 ≫ p.1 = pointOfClosedPoint h y hy := congrArg Subtype.val hx
+-      rw [← Scheme.Hom.comp_apply, hx', pointOfClosedPoint_apply]
++      erw [← Scheme.Hom.comp_apply, hx', pointOfClosedPoint_apply]
+     have hrange : Set.range p.1 = Set.univ := by
+       apply Set.eq_univ_of_univ_subset
+       rw [← closure_closedPoints (X := H)]
+diff --git a/P2M/Sol/S_AlgebraicGeometry_surjective_of_forall_exists_comp_eq_of_isAlgClosed.lean b/P2M/Sol/S_AlgebraicGeometry_surjective_of_forall_exists_comp_eq_of_isAlgClosed.lean
+--- a/P2M/Sol/S_AlgebraicGeometry_surjective_of_forall_exists_comp_eq_of_isAlgClosed.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_surjective_of_forall_exists_comp_eq_of_isAlgClosed.lean
+@@ -22,5 +22,4 @@
+   refine AlgebraicGeometry.surjective_of_closedPoints_subset_range f fun y hy => ?_
+   obtain ⟨x, hx⟩ := h (pointOfClosedPoint g y hy) (pointOfClosedPoint_comp g y hy)
+   refine ⟨x.base (IsLocalRing.closedPoint K), ?_⟩
+-  have := congrArg (fun φ : Spec (CommRingCat.of K) ⟶ Y => φ.base (IsLocalRing.closedPoint K)) hx
+-  simpa [pointOfClosedPoint_apply] using this
++  erw [← Scheme.Hom.comp_apply, hx, pointOfClosedPoint_apply]
+diff --git a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_of_finite_setOf_schemeHomOverComp_eq_one.lean b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_of_finite_setOf_schemeHomOverComp_eq_one.lean
+--- a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_of_finite_setOf_schemeHomOverComp_eq_one.lean
++++ b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_of_finite_setOf_schemeHomOverComp_eq_one.lean
+@@ -110,7 +110,7 @@
+     u ⁻¹' {y} ⊆ Set.range (pullback.fst u ybar) := by
+   intro x hx
+   have hx' : u x = ybar (IsLocalRing.closedPoint Ω) := by
+-    rw [hybar]; exact hx
++    erw [hybar]; exact hx
+   obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := u) (g := ybar) x _ hx'
+   exact ⟨z, hz⟩
+ 
+diff --git a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_of_surjective_of_isFinite_pullback_snd.lean b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_of_surjective_of_isFinite_pullback_snd.lean
+--- a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_of_surjective_of_isFinite_pullback_snd.lean
++++ b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_of_surjective_of_isFinite_pullback_snd.lean
+@@ -33,7 +33,7 @@
+     Finite (SchemeHomOver t g) := by
+   haveI : IsAffine H := isAffine_of_isAffineHom g
+   have hfin : RingHom.Finite (g.appTop).hom :=
+-    ((HasAffineProperty.iff_of_isAffine (P := @IsFinite)).mp inferInstance).2
++    g.finite_appTop
+ 
+   let iK : K →+* Γ(Spec (CommRingCat.of K), ⊤) := (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom
+   let iΩ : Γ(Spec (CommRingCat.of Ω), ⊤) →+* Ω := (Scheme.ΓSpecIso (CommRingCat.of Ω)).hom.hom
+@@ -182,7 +182,8 @@
+ theorem ringKrullDim_mvPolynomial_fin (k : Type u) [Field k] (s : ℕ) :
+     ringKrullDim (MvPolynomial (Fin s) k) = s := by
+   rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add,
+-    Nat.card_eq_fintype_card, Fintype.card_fin]
++    ENat.card_eq_coe_fintype_card, Fintype.card_fin]
++  simp
+ 
+ theorem exists_ringKrullDim_eq_natCast (k : Type u) (A : Type*) [Field k] [CommRing A]
+     [Nontrivial A] [Algebra k A] [Algebra.FiniteType k A] : ∃ n : ℕ, ringKrullDim A = n := by
+--- a/P2M/Sol/S_AlgebraicGeometry_exists_algEquiv_tensorProduct_functionField_pullback_of_isAlgebraic.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_exists_algEquiv_tensorProduct_functionField_pullback_of_isAlgebraic.lean
+@@ -244,2 +244,3 @@
+ 
++set_option maxHeartbeats 2600000 in
+ omit [CommRing R] in
+@@ -249,3 +250,3 @@
+-    Scheme.Opens.topIso_hom, Scheme.Hom.app_eq_appLE, morphismRestrict_appLE]
++    Scheme.Opens.topIso_hom, Scheme.Hom.app_eq_appLE]
+-  erw [Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
++  erw [morphismRestrict_appLE, Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
+ 
+@@ -286,3 +287,3 @@
+           (((Scheme.ΓSpecIso (.of A)).inv ≫ (snd c A).appTop).hom a) := by
+-  rw [algebraMap_algebraOfHom, Scheme.Hom.appLE, CommRingCat.comp_apply, CommRingCat.comp_apply]
++  rw [algebraMap_algebraOfHom]
+   rfl
+@@ -398,3 +399,3 @@
+     X.presheaf.germ (f ⁻¹ᵁ U) (genericPoint X) _ (f.app U s)
+-  rw [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.germ_stalkSpecializes_apply,
++  erw [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.germ_stalkSpecializes_apply,
+     Scheme.Hom.germ_stalkMap_apply]
+@@ -413,3 +414,4 @@
+       ((c.appLE ⊤ U le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom a))
+-  rw [Scheme.Hom.appLE, CommRingCat.hom_comp, RingHom.comp_apply, TopCat.Presheaf.germ_res_apply]
++  unfold Scheme.Hom.appLE
++  erw [CommRingCat.hom_comp, RingHom.comp_apply, TopCat.Presheaf.germ_res_apply]
+   rfl
+@@ -543,3 +545,3 @@
+   intro U hU hU' s
+-  rw [AlgEquiv.ofBijective_apply, hΦ₀, map_one, one_mul]
++  erw [AlgEquiv.ofBijective_apply, hΦ₀, map_one, one_mul]
+   exact Scheme.Hom.functionFieldMap_germToFunctionField (π) U s
+--- a/P2M/Sol/S_AlgebraicGeometry_SmoothProperCurve_exists_curveModel_iso_germToFunctionField_eq_of_isAlgClosed.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_SmoothProperCurve_exists_curveModel_iso_germToFunctionField_eq_of_isAlgClosed.lean
+@@ -143,3 +143,3 @@
+     X.presheaf.germ ⊤ (genericPoint X) trivial _
+-  rw [pull_germ]
++  erw [pull_germ]
+   rfl
+--- a/P2M/Sol/S_AlgebraicCurve_CurveModel_eq_pointEquivPlace_of_forall_ffEquiv_symm_germToFunctionField_sub_algebraMap_mem_nonunits_of_baseChange.lean
++++ b/P2M/Sol/S_AlgebraicCurve_CurveModel_eq_pointEquivPlace_of_forall_ffEquiv_symm_germToFunctionField_sub_algebraMap_mem_nonunits_of_baseChange.lean
+@@ -111,3 +111,3 @@
+       ι.appLE (ι ''ᵁ ⊤) ⊤ (by rw [Scheme.Hom.preimage_image_eq]) ≫ (Spec.map (CommRingCat.ofHom β)).appLE ⊤ ⊤ le_top := by
+-    rw [key hz, Scheme.Hom.appLE_comp_appLE]
++    erw [key hz, Scheme.Hom.appLE_comp_appLE]
+   have h3 : (ι.appIso ⊤).inv ≫ ι.appLE (ι ''ᵁ ⊤) ⊤ (by rw [Scheme.Hom.preimage_image_eq]) = 𝟙 _ := by
+@@ -115,3 +115,2 @@
+     convert (Spec (CommRingCat.of B)).presheaf.map_id _
+-    rfl
+   have h4 : (Spec.map (CommRingCat.ofHom β)).appLE ⊤ ⊤ le_top = (Spec.map (CommRingCat.ofHom β)).appTop :=
+@@ -151,6 +150,5 @@
+       change g.app ⊤ ≫ z.appLE (g ⁻¹ᵁ ⊤) ⊤ _ = _
+-      rw [← Scheme.Hom.comp_appLE, key hz, Scheme.Hom.appLE, Scheme.Hom.id_app]
++      erw [← Scheme.Hom.comp_appLE, key hz, Scheme.Hom.appLE, Scheme.Hom.id_app]
+       erw [Category.id_comp]
+-      convert (Spec (CommRingCat.of K)).presheaf.map_id _
+-      rfl
++      exact (Spec (CommRingCat.of K)).presheaf.map_id (Opposite.op ⊤)
+     rw [← Category.assoc (Scheme.Hom.appTop g), this, Category.id_comp, Iso.inv_hom_id]
+@@ -179,3 +177,3 @@
+       ι.appLE (ι ''ᵁ ⊤) ⊤ (by rw [Scheme.Hom.preimage_image_eq]) ≫ (Spec.map (CommRingCat.ofHom φ)).appLE ⊤ ⊤ le_top := by
+-    rw [Scheme.Hom.appLE_comp_appLE]
++    erw [Scheme.Hom.appLE_comp_appLE]
+   have h3 : (ι.appIso ⊤).inv ≫ ι.appLE (ι ''ᵁ ⊤) ⊤ (by rw [Scheme.Hom.preimage_image_eq]) = 𝟙 _ := by
+@@ -183,3 +181,2 @@
+     convert (Spec (CommRingCat.of B)).presheaf.map_id _
+-    rfl
+   have h4 : (Spec.map (CommRingCat.ofHom φ)).appLE ⊤ ⊤ le_top = (Spec.map (CommRingCat.ofHom φ)).appTop :=
+@@ -339,3 +336,3 @@
+       change ((N.toBase.app ⊤ ≫ κ.appLE (N.toBase ⁻¹ᵁ ⊤) ⊤ _).hom _) = _
+-      rw [← Scheme.Hom.comp_appLE, key hκb]
++      erw [← Scheme.Hom.comp_appLE, key hκb]
+       have h4 : ∀ ee, (Spec.map (CommRingCat.ofHom
+--- a/P2M/Sol/S_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_mem_and_sub_algebraMap_appLE_mem_nonunits_pointEquivPlace.lean
++++ b/P2M/Sol/S_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_mem_and_sub_algebraMap_appLE_mem_nonunits_pointEquivPlace.lean
+@@ -75,3 +75,4 @@
+   simp only [RingHom.coe_comp, Function.comp_apply]
+-  rw [Scheme.Hom.appLE, CommRingCat.hom_comp]
++  unfold Scheme.Hom.appLE
++  erw [CommRingCat.hom_comp]
+   simp only [RingHom.coe_comp, Function.comp_apply]
+@@ -85,6 +86,6 @@
+   unfold constSec
+-  rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE]
++  erw [← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE]
+   have h : (z.1 ≫ M.toBase).appLE ⊤ ⊤ (le_top) = 𝟙 _ := by
+     rw [z.2]
+-    rw [Scheme.Hom.appLE]
++    unfold Scheme.Hom.appLE
+     simp
+--- a/P2M/Sol/S_PeriodPair_exists_mem_rationalHomSet_forall_apply_toPoint_eq_toPoint_mul.lean
++++ b/P2M/Sol/S_PeriodPair_exists_mem_rationalHomSet_forall_apply_toPoint_eq_toPoint_mul.lean
+@@ -228,2 +228,3 @@
+ 
++set_option maxHeartbeats 2400000 in
+ theorem coset_identity (hLM : L.lattice ≤ M.lattice) [Fintype (Q L M)] :
+@@ -238,3 +239,3 @@
+     rw [h1]
+-    congr 1
++    refine congrArg (fun w : ℂ => ℘[M] z - w) ?_
+     refine Finset.sum_congr rfl fun q _ => ?_
+--- a/P2M/Sol/S_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply_of_mem_rationalHomSet_baseChange.lean
++++ b/P2M/Sol/S_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply_of_mem_rationalHomSet_baseChange.lean
+@@ -335,3 +335,3 @@
+       rw [Submodule.mem_torsionBy_iff] at this
+-      simpa using this⟩
++      simpa only [natCast_zsmul] using this⟩
+   have hf : Function.Injective f := fun T T' h => Subtype.ext (congrArg Subtype.val h :)
+@@ -393,3 +393,3 @@
+     rw [Submodule.mem_torsionBy_iff] at this
+-    simpa using this
++    simpa only [natCast_zsmul] using this
+ 
+--- a/P2M/Sol/S_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply.lean
++++ b/P2M/Sol/S_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply.lean
+@@ -955,3 +955,3 @@
+       rcases P with _ | ⟨x₁, y₁, h₁⟩
+-      · convert Set.finite_empty
++      · convert Set.finite_empty using 1
+         ext Q
+@@ -990,3 +990,3 @@
+       have := (AddSubgroup.eq_top_iff' _).1 hEq P
+-      simpa [AddMonoidHom.eqLocus] using this
++      exact this
+     apply eq_top_of_finite_compl
+--- a/P2M/Sol/S_AlgebraicCurve_Divisor_mem_support_correspondence_single_iff_exists_and_iff_mem_support_correspondence_single.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Divisor_mem_support_correspondence_single_iff_exists_and_iff_mem_support_correspondence_single.lean
+@@ -37,3 +37,3 @@
+ 
+-    rw [Finsupp.mem_support_iff, AlgebraicCurve.Divisor.correspondence_single, Finsupp.coe_finset_sum, Finset.sum_apply]
++    rw [Finsupp.mem_support_iff, AlgebraicCurve.Divisor.correspondence_single, Finsupp.coe_finsetSum, Finset.sum_apply]
+     simp only [Finsupp.single_apply, one_mul]
+--- a/P2M/Sol/S_ModularCurve_finrank_adjoin_jqModC_qExpFunctionFieldC_eq_index_of_gamma1_le_of_le_gamma0.lean
++++ b/P2M/Sol/S_ModularCurve_finrank_adjoin_jqModC_qExpFunctionFieldC_eq_index_of_gamma1_le_of_le_gamma0.lean
+@@ -303,2 +303,3 @@
+   let E : WeierstrassCurve (Fb K M H) := WeierstrassCurve.ofJ (x : Fb K M H)
++  haveI : E.IsElliptic := WeierstrassCurve.instIsEllipticOfJ (x : Fb K M H)
+   have hEj : E.j = (x : Fb K M H) := WeierstrassCurve.ofJ_j _
+--- a/P2M/Sol/S_AlgebraicCurve_CurveModel_exists_algEquiv_pointEquivPlace_comp_hom_eq_ofAlgAut_smul_pointEquivPlace.lean
++++ b/P2M/Sol/S_AlgebraicCurve_CurveModel_exists_algEquiv_pointEquivPlace_comp_hom_eq_ofAlgAut_smul_pointEquivPlace.lean
+@@ -132,7 +132,7 @@
+   simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+   change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) =
+     X.presheaf.germ ⊤ (genericPoint X) trivial _
+-  rw [pull_germ]
++  erw [pull_germ]
+   rfl
+ 
+ theorem equivOfIso_baseToFunctionField {K : Type u} [Field K] (e : X ≅ Y)

@@ -1,10 +1,12 @@
 # Paper 60 handoff for Codex and Claude Code
 
-21 December 2026 · `claude/paper60-integrate-w2` · manuscript `71261d1`
+22 December 2026 · `claude/paper60-integrate-w3` · manuscript `71261d1`
 
-**Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. **Theorem 1.1 and all five corollaries are now proved** on the compact analytic curves and on the arithmetic Fourier function fields over the algebraic closure of ℚ. The comparison with a marked moduli model over ℚ remains separate. Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a task.
+**Goal.** Prove Theorem 1.1 and its corollaries for the geometric curves over the algebraic closure of ℚ. **Theorem 1.1 and all five corollaries are now proved** on the compact analytic curves and on the arithmetic Fourier function fields over the algebraic closure of ℚ. The same results now hold on the marked moduli curves over ℚ, in the [moduli companion](companions/moduli/README.md) (warm joint replay of 22 December; the cold release replay of this branch is pending). Check the [Lean target](Paper60/MainStatement.lean), [theorem status](STATUS.md) and [contributor instructions](AGENTS.md) before choosing a task.
 
 ## Start here
+
+**22 December 2026 (Claude).** [The marked moduli companion](notes/2026-12-22-moduli-integration.md) merges the marked work of Codex and Claude into `companions/moduli` (186 modules, one copy of each shared input), built only by `replay-joint.sh`. Import `Paper60Moduli`. It contains the rational marked curve and its points (`Weber.arithmetic_descent`), Lemma 5.4, the geometric CM comparison, §3, Proposition 4.1, Lemmas 5.3 and 5.5, Theorem 5.6, Claude's finite fibres, and Theorem 1.1 with Corollaries 1.2, 1.3, 10.4 and 10.6 on the marked curves (`MarkedCurve.theorem11` and following). The warm joint replay built 186 additional FLT modules, with the combined compatibility patch `companions/moduli/flt-moduli-lean-4.37.patch`, and 995 companion modules, and verified 5,406 standard axiom reports. Next: the forgetful morphism of curves X_Δ(N) → X₀(N) over ℚ and Lemma 8.2 (Codex), and a cold release replay once the scope is frozen (Claude).
 
 **21 December 2026 (Claude).** The [shared lists](notes/2026-12-20-lists-integration.md) register all 37 ordinary and 42 Table 1 orders, so `Scan.remainingOrders = []`. `Paper60.OggPort.Corollaries.classification : Paper60.AnalyticTheorem11` is `analyticTheorem11_of_empty_orders Scan.remainingOrders_eq_nil`, and `arithmetic ι` gives the classification on the Fourier fields for every embedding. The five corollaries are in [Paper60Corollaries](certificates/eighttrace/inert/Paper60Corollaries.lean) ([map](notes/2026-12-20-corollaries.md)). The joint replay through the corollaries passed 4,087 axiom reports, all standard. It reused the cold replay's FLT and Paper 63 builds. The [cold release replay of `3e6eb48`](notes/2026-12-20-lists-integration.md#cold-release-replay-of-3e6eb48) rebuilt everything from fresh clones and passed every step. It produced 2,367, 1,830, 186 and 4,087 axiom reports, all standard, and `leanchecker` replayed eight certificate modules, including `Paper60Corollaries`.
 
@@ -12,7 +14,7 @@ The [reference check](notes/2026-12-20-reference-check.md) compares the Lean ref
 
 **Current assignments** (Codex's [division of work](notes/2026-12-20-lists-integration.md), 20 December):
 
-* **Claude** owns the shared imports, the build driver, the cold release replay, the axiom audit, the status pages and the manifest. The comparison with the marked moduli model over ℚ (phase 2) waits for the author's go-ahead.
+* **Claude** owns the shared imports, the build driver, the cold release replay, the axiom audit, the status pages and the manifest. New marked-curve modules go into `companions/moduli`; Claude adds them to `Paper60Moduli` and the manifest.
 * **Codex** owns a single full-order theorem for the 28 Table 2 rows, the exact scan statistics of §§6–8, and the line-by-line audit of the remaining numbered claims (Remark 8.3, Remark 9.3 at 3 and 7, the CM factor of the Jacobian against the cusp space).
 
 ## Earlier checkpoints
