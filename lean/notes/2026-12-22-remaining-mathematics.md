@@ -60,10 +60,14 @@ The line numbers refer to `fd7834f`.
 1. The paper's bounded search failed on the printed 87 curves. Lean certifies this only for the gonality
    branch c). The trace branches a) and b) rest on the Magma logs; they would need certified bases of
    S₂(N, χ). Proposition 4.1 is proved impossible only for the five exceptional curves. Theorem 1.1 does
-   not depend on this: the §8 classification treats the 87 curves.
+   not depend on this: the §8 classification treats the 87 curves. Since 23 December the whole bounded search
+   fails in Lean on 79 of the 87 (`SFScan.scan_fails_all`, [note](2026-12-23-scan-followup.md)); the other 8 still
+   rest on the Magma logs.
 2. The CM bounds 236 (X₀(6912)), 392 and 428 (the two subgroups at 4608) are Magma computations. Lean
-   proves g_cm(X₀(6912)) ≤ 508, which the package reports as sufficient.
-3. The trace example at N = 25 (l. 517) is checked only in Sage.
+   proves g_cm(X₀(6912)) ≤ 508, which the package reports as sufficient. Since 23 December all three bounds are
+   proved as printed (`SFCM.cm_X0_6912_le_236`, `cm_4608_l533`, [note](2026-12-23-scan-followup.md)).
+3. The trace example at N = 25 (l. 517) is checked only in Sage. Since 23 December it is proved
+   (`SFTrace25.trace_example_25`, [note](2026-12-23-scan-followup.md)).
 4. Remark 9.3 on the marked curve is proved in Pic⁰ of the function field under the twisted Galois action,
    not for Pic⁰ of the scheme.
 5. Remark 8.1 does not identify the curves as the Klein quartic and Bring's curve.
@@ -108,5 +112,6 @@ line, so the line references hold at `8e9c5d6` too; neither changes a statement 
 
 ## Remaining
 
-* The cold replay of this revision.
-* The gaps listed above.
+* The cold replay of this revision. The replay of `f02b8e8` was stopped on 23 December; the cold replay of the next
+  revision ([note](2026-12-23-scan-followup.md)) covers this one.
+* The gaps listed above, of which items 2 and 3 are proved, and item 1 for 79 of the 87 curves, in the [next revision](2026-12-23-scan-followup.md).
