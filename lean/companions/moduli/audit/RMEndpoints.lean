@@ -1,7 +1,7 @@
 import RMAll
 
 /-! Axiom reports for Table 2, Lemma 10.3, the §§7–8 and §10 counts and Remarks 8.1, 8.3 and 9.3:
-every `#print axioms` line of the 48 `RM*` modules, with fully qualified names, in one file. -/
+every `#print axioms` line of the 49 `RM*` modules, with fully qualified names, in one file. -/
 
 #print axioms Paper60.RMLemma103.lemma_10_3
 #print axioms Paper60.RMTable2.maskSub_eq
@@ -109,3 +109,7 @@ every `#print axioms` line of the 48 `RM*` modules, with fully qualified names, 
 #print axioms Paper60.RMSec7.subgroups_4608_ne
 #print axioms Paper60.RMCount400.result_201_400
 #print axioms Paper60.RMCount400.result_400
+#print axioms Paper60.OggPort.Scan.Exact.Level4608.census_verified
+#print axioms Paper60.RMSec7.fails_4608_iff
+#print axioms Paper60.RMSec7.fails_4608_generators
+#print axioms Paper60.RMSec7.fails_4608_index_genus

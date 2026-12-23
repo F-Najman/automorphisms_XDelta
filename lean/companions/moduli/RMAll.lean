@@ -1,7 +1,7 @@
 import RMTable2
 import RMScanExceptional
 import RMSec7Extra
-import RMSec7G4608Gen
+import RMSec7PD4608
 import RMRemarkR3c
 import RMMisc
 import RMCount400
@@ -10,8 +10,7 @@ import RMCount400
 
 Single import sink of the remaining-mathematics package (22 Dec 2026, Claude Opus 5.5 coordinator and workers
 r1–r3). Manuscript `~/overleaf_automorphisms_X1/main.tex` at `fd7834f`. See `../FINAL.md` and `../NOTE.md`.
-The release copy omits `RMSec7PD4608` (`Paper60.RMSec7.fails_4608_iff`), which reads two private constants of
-`PDLevel4608` by their internal names; see `lean/notes/2026-12-22-remaining-mathematics.md`.
+The level-4608 results use the public verified census in `PDLevel4608`.
 
 * Table 2 (§10, l. 682–684, 750, 796, 839–860): `Paper60.RMTable2.table2`, `table2_marked`, `isTable2Curve_iff`,
   `card_table2Curves`, `index_mul_sDelta_all`, `hDeltaCount_sum`.
@@ -54,6 +53,8 @@ The release copy omits `RMSec7PD4608` (`Paper60.RMSec7.fails_4608_iff`), which r
 #print axioms Paper60.RMSec7.cm_X0_6912_le
 #print axioms Paper60.RMSec7.subgroup_4608_a
 #print axioms Paper60.RMSec7.subgroup_4608_b
+#print axioms Paper60.RMSec7.fails_4608_generators
+#print axioms Paper60.RMSec7.fails_4608_index_genus
 #print axioms Paper60.RMRemark83.card_centralizer_t4
 #print axioms Paper60.RMRemark83.card_centralizer_y2
 #print axioms Paper60.RMRemark83.remark83_level128
