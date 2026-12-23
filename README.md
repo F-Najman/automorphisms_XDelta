@@ -15,21 +15,21 @@ computations for finitely many levels:
 * the automorphism groups of explicit models of some curves of small level.
 
 This repository contains all of these computations, their logs and scripts that check every number in the paper
-against the logs. Statement numbers refer to the version of the paper of November 2026.
+against the logs. Statement numbers refer to the version of the paper of December 2026.
 
 The results of Section 10 on the normalizer of Γ_Δ(N) are also formalized in Lean 4, see
 <https://github.com/F-Najman/normalizer-lean>.
 
 ## Lean formalization
 
-See the [integration handoff](lean/HANDOFF.md) for the checked results and the [remaining work and cost estimates](lean/notes/2026-12-17-costs-after81.md) for planning.
-
-| Worker | Assignment |
-|---|---|
-| [Codex handoff](lean/notes/codex-level63-handoff.md) | Verify two Hecke trace bounds at level 63 using the [candidate generator](lean/certificates/eighttrace/level63_candidates.py). |
-| [Opus handoff](lean/notes/opus-x60-handoff.md) | Prove the full automorphism order of X₀(60) and apply it to Table 1 index 29. |
-
-The [Paper 60 Lean development](lean/README.md) contains the checked source, audit, and FLT replay for the formalization in progress. The [theorem status page](lean/STATUS.md) records proved results, their scope, and open inputs.
+`lean/` contains a Lean 4 formalization of the paper (Lean 4.37.0-rc1, Mathlib). Theorem 1.1 and Corollaries
+1.2, 1.3, 3.4, 10.4 and 10.6 are proved on the compact analytic curves, on the arithmetic Fourier function fields
+over the algebraic closure of ℚ and on the marked moduli curves over ℚ, with only the axioms `propext`,
+`Classical.choice` and `Quot.sound`. The tag `lean-2026-12-23` marks the release whose replay from fresh clones
+passed on 23 December 2026 ([record](lean/notes/2026-12-22-moduli-integration.md#cold-release-replay-of-f993d2f)).
+Start with the [Lean README](lean/README.md) and the [theorem status page](lean/STATUS.md), which records the
+scope of each result and the inputs that are still open. Statement numbers in `lean/` refer to the version of the
+paper of 20 December 2026.
 
 ## Requirements
 
@@ -49,7 +49,7 @@ Run the drivers from the repository root. Each one changes into `code/` where Ma
     code/run_cm.sh       # Section 6: the CM bound
     code/run_scans.sh    # Sections 7 and 8: the scans
     code/run_models.sh   # Sections 8 and 9, Remark 9.3: explicit models, descent, level 63
-    code/run_misc.sh     # Sections 5, 7 and 10
+    code/run_misc.sh     # Sections 5, 7 and 10, Remark 8.3
     code/check_all.sh    # checks the logs against the numbers in the paper
 
 `MAGMA=/path/to/magma` selects the Magma binary and `JOBS=n` the number of jobs run at the same time (default 6).
@@ -70,7 +70,6 @@ Each Magma script states its parameters in its first lines, and the drivers show
 
 | paper | what is computed | code | logs |
 |---|---|---|---|
-| §5, before Lemma 5.4 | the support and the multiplicities of T_ℓ^n(P) on X(1) for elliptic, CM and generic points | `recheck_lemmaE.py` | `recheck_lemmaE.log` |
 | §6.1, after Proposition 6.3 | the bound B(χ) of Proposition 6.3 against the dimension of the subspace of S_2(N, χ) killed by T_q for the primes q ≤ 200 inert in F, for 11 ≤ N ≤ 200 (there are no cusp forms on Γ_1(N) for N ≤ 10 and N = 12) and 24 levels above 200 | `recheck_V.m`, `cmV.py`, `recheck_V_compare.py` | `V/`, `recheck_V_compare.log` |
 | §6.2, before Lemma 6.6 | Λ_p(1) and Λ_p(2) for p = 3, 5, 7, 11, and Λ_p(e)/ψ(p^e) for p ≤ 7 and small e | `cmlocal.py` | `cmlocal.log` |
 | Lemma 6.7 | θ(11, 1) = 0.9742…, θ(q, e)/θ(q, 1) ≤ 0.6856… for 11 ≤ q < 2000 and 2 ≤ e ≤ 25 (interval arithmetic), and R(2000, 2), R(11, 26) | `review_dfs_bounds.sage`, `theta_check.py` | `review_dfs_bounds.log`, `theta_check.log` |
@@ -85,12 +84,18 @@ Each Magma script states its parameters in its first lines, and the drivers show
 | §8 | the scans of 13 ≤ N ≤ 200: 1449 curves of genus at least 2, of which 1362 satisfy a condition; the 37 curves X_0(N), the 8 curves X_1(N) and the 42 curves of Table 1 that do not | `xdelta.m` | `xdelta/N13.log`, …, `xdelta/N200.log`, `check_small.log` |
 | §8.1 | Aut of the models of X_1(13), X_1(16), X_1(18), X_1(20) and X_{±1,±8}(21) over Q̄ | `t2.m`, `t_small.m`, `t3.m`, `t4.m`, `hyp.m` | `models/` |
 | §8.1, Table 1 | Aut over finite fields: canonical models, point counts and the field of definition of the automorphisms | `canon2.m`, `review_manuscript_reduction.m`, `review_manuscript_logs.py` | `canon2/`, `review_manuscript_reduction.log`, `review_manuscript_logs.log` |
-| §8.1, Table 1 | the modular automorphisms from explicit matrices (in the normalizer of Γ_0(N)) | `normalizer.m` | `normalizer.log` |
+| §8.1, Table 1, end of §10 | the modular automorphisms from explicit matrices (in the normalizer of Γ_0(N)), also for X_{Δ63}(63) | `normalizer.m` | `normalizer.log` |
 | Lemma 8.2, Table 1 | conditions a) and b) of the descent lemma for the 12 curves marked a) or b) | `recheck_c4.m` | `c4/` |
-| Proposition 9.1 | condition a) of Lemma 8.2 at level 63; Aut of the models of X and Y over F_{127²} and the field of definition of their automorphisms; the 48 modular automorphisms; the 24 automorphisms of X_0(63) preserving the cusps | `recheck_c4.m`, `review_xdelta63.m`, `review_frobenius_fields.m`, `normalizer.m`, `x063.m` | `c4/N63_D59_37.log`, `models/`, `normalizer.log` |
+| Remark 8.3 | for 10 curves of Table 1: the genera, the branch data allowed by the Riemann–Hurwitz formula for every n = km ≤ 84(g−1), the elements γ of order 6 or 12, their fixed points and the order m of the group they generate with the standard normalizer elements, and the centralizers at level 128 | `check_hurwitz_remark.py` | `check_hurwitz_remark.log` |
+| Proposition 9.1 | Aut of the models of X and Y over F_{127²} and the field of definition of their automorphisms | `review_xdelta63.m`, `review_frobenius_fields.m` | `models/` |
 | Remark 9.3 | the order 21 of the cuspidal class on X_{Δ37}(37) modulo 3, 5, 7, 11, 13; the Atkin–Lehner involutions not normalizing Γ_Δ(N), square-free N ≤ 70 | `t37c.m`, `enum.m`, `t65.m` | `models/` |
-| §10, Table 2 | the index of the normalizer of Γ_Δ(N) for the 4397 curves with N ≤ 400, by testing the matrices σH, and the formula of Theorem 10.6 | `aut_orders.py`, `index_formula_check.py` | `aut_orders_13_200.tsv`, `aut_orders_201_400.tsv`, `index_formula_check.log` |
+| §10, Table 2 | the index of the normalizer of Γ_Δ(N) for the 4397 curves with N ≤ 400, by testing the matrices σH, and the formula of Theorem 10.5 | `aut_orders.py`, `index_formula_check.py` | `aut_orders_13_200.tsv`, `aut_orders_201_400.tsv`, `index_formula_check.log` |
 | Tables 1 and 2 | every entry, against the logs above | `check_small.py`, `table_small.tsv`, `table_order.tsv` | `check_small.log` |
+
+The scripts `recheck_lemmaE.py` (the multiplicities of T_ℓ^n(P) on X(1)) and `x063.m` (the automorphisms of
+X_0(63) preserving the cusps), and the run of `recheck_c4.m` at level 63 (`c4/N63_D59_37.log`), were used in
+Section 5 and in the proof of Proposition 9.1 in the November 2026 version of the paper. The present version does
+not use them, and the drivers still run them.
 
 The logs are in `logs/`. `code/check_large.py` (Sections 6 and 7) and `code/check_small.py` (Sections 8–10 and
 the tables) assert every number of the paper that comes from a computation, and `code/check_all.sh` runs them and
@@ -126,6 +131,9 @@ repository. Apart from timings, the new logs are identical to the logs of those 
 two implementations of Proposition 6.9 give the same 134 levels. The runs of `recheck_V.m` at the levels N ≤ 200,
 and of `normalizer.m` for all the rows of Table 1 (the earlier runs covered 15 of them), have no earlier logs.
 
+`check_hurwitz_remark.py` (Remark 8.3) was added in December 2026. Its log was produced from a clean checkout of
+this repository with SageMath 10.7.
+
 ## Layout
 
 | path | contents |
@@ -145,6 +153,7 @@ and of `normalizer.m` for all the rows of Table 1 (the earlier runs covered 15 o
 | `code/normalizer.m` | the modular automorphisms of X_Δ(N) coming from the normalizer of Γ_0(N) |
 | `code/recheck_c4.m` | the descent lemma |
 | `code/t2.m`, `code/t3.m`, `code/t4.m`, `code/t_small.m` | the explicit models of §8.1 |
+| `code/check_hurwitz_remark.py` | Remark 8.3 |
 | `code/review_xdelta63.m`, `code/review_frobenius_fields.m`, `code/x063.m` | level 63 |
 | `code/t37c.m`, `code/enum.m`, `code/t65.m` | levels 37 and 65 (Remark 9.3) |
 | `code/aut_orders.py`, `code/index_formula_check.py` | Section 10 |
@@ -152,3 +161,9 @@ and of `normalizer.m` for all the rows of Table 1 (the earlier runs covered 15 o
 | `code/check_large.py`, `code/check_small.py`, `code/check_all.sh` | the checks of the logs against the paper |
 | `code/run_*.sh`, `code/versions.sh`, `code/make_manifest.sh` | the drivers, the versions of the programs, the manifest |
 | `logs/` | the outputs, named as in the table above |
+| `lean/` | the Lean formalization, see above |
+| `LICENSE` | the Apache License 2.0 |
+
+## Licence
+
+This repository is licensed under the Apache License 2.0, see [LICENSE](LICENSE).

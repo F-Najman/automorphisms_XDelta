@@ -2,7 +2,8 @@
 
 This revision adds 49 modules to [companions/moduli](../companions/moduli) on the branch
 `claude/paper60-integrate-w4`. It builds on the frozen release `f993d2f` of `claude/paper60-integrate-w3`
-([record](2026-12-22-moduli-integration.md)) and changes nothing that the release proves.
+([record](2026-12-22-moduli-integration.md)), published on `main` as `lean-2026-12-23` and merged into this branch, and
+changes nothing that the release proves.
 
 ## Source
 
