@@ -1,0 +1,53 @@
+import PrimeSeven
+
+/-! # Level 60 and the Section 8 reduction at 7 -/
+
+#print axioms Paper60.OggPort.Scan.Eisen.fibers60
+#print axioms Paper60.OggPort.Scan.Eisen.periods60
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.atInfinity
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.atZero
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.cuspidal
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.cycle
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.degree_bound
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.diamondChecked
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.expanded
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.generates
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.genus
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.grouped
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.heckeChecked
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.invariant
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.job
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.modular
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.pivots
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.rotates
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.rows
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.small_cm
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.traceChecked
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.trace_eq
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.trace_test
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.valid
+#print axioms Paper60.OggPort.Scan.Seven.Level60A.weights
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.atInfinity
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.atZero
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.cuspidal
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.degree_bound
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.diamondChecked
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.expanded
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.genus
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.grouped
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.heckeChecked
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.invariant
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.job
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.modular
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.pivots
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.rotates
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.rows
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.small_cm
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.traceChecked
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.trace_eq
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.trace_test
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.valid
+#print axioms Paper60.OggPort.Scan.Seven.Level60B.weights
+#print axioms Paper60.OggPort.Scan.Seven.level60
+#print axioms Paper60.OggPort.Scan.Seven.partition
+#print axioms Paper60.OggPort.Scan.Seven.reduce_residual

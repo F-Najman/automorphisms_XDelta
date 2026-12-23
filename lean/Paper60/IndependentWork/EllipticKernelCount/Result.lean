@@ -5,8 +5,9 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-! # Counting cyclic subgroups of order `ℓⁿ` of an elliptic curve (Lemma 5.4(a), non-CM)
 
-Manuscript §5, proof of Lemma 5.4 (`lem:descending`): for `E/ℚ̄` without CM "all the
-`(ℓ+1)ℓ^{n-1}` cyclic subgroups of order `ℓⁿ` are descending", which gives (a).
+Manuscript revision `395e542`, §5, proof of Lemma 5.4 (`lem:descending`, removed in `71261d1`): for
+`E/ℚ̄` without CM "all the `(ℓ+1)ℓ^{n-1}` cyclic subgroups of order `ℓⁿ` are descending", which
+gives (a).
 
 * `card_cyclicSubgroupsOfCard_mul_totient` (any group): `#{cyclic C, #C = m} · φ(m) = #{ord g = m}`.
 * `card_addOrderOf_eq_prime_pow_succ` (any abelian group): `#{ord g = ℓ^{k+1}} = #A[ℓ^{k+1}] - #A[ℓ^k]`.

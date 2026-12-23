@@ -6,7 +6,8 @@ import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Elliptic.Gamma.One
 /-! # Remark 5.7: `Γ̄₁(N)` is torsion-free and `X₁(N)` has no elliptic points, `N ≥ 4`
 
 Manuscript, end of §5: *For `N ≥ 4` the group `Γ̄₁(N)` is torsion-free, so `X₁(N)` has no
-elliptic points and Lemma 5.6 (`lem:elliptic`) is not needed for `X₁(N)`.*
+elliptic points and Lemmas 5.4 and 5.5 (`lem:ramification`, `lem:elliptic`) are not needed for
+`X₁(N)`.*
 
 Conventions (§2 of the manuscript and `Paper60.CompactCurve`):
 * `X₁(N)` is `X_Δ(N)` for `Δ = {±1} = ⟨-1⟩ ≤ (ℤ/N)ˣ`, i.e. the curve of
@@ -234,7 +235,7 @@ theorem card_orderThreeElliptic_gammaOne {N : ℕ} (hN : 4 ≤ N) :
   left
   exact ⟨fun ⟨q, hq⟩ => by rw [cardStabilizerOnOrbit_gammaOne hN q] at hq; omega⟩
 
-/-- **Consequence in Remark 5.7**: for `X₁(N)`, `N ≥ 4`, the elliptic-point step (Lemma 5.6) is
+/-- **Consequence in Remark 5.7**: for `X₁(N)`, `N ≥ 4`, the elliptic-point step (Lemma 5.5) is
 not needed — an automorphism of the compact curve mapping cusps to cusps (and non-cusps to
 non-cusps) is modular.  Uses the project's torsion-free lifting theorem
 `Paper60.modular_of_preserves_cusps_of_free`. -/

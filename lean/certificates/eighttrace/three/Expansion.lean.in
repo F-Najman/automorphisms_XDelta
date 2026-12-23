@@ -1,0 +1,41 @@
+import SectionEightThree$tag
+
+/-! # Verify the coefficients and both operator matrices at level $N, subgroup $mask -/
+
+set_option autoImplicit false
+set_option maxHeartbeats 0
+set_option maxRecDepth 10000
+
+namespace Paper60.OggPort.Scan.Three.Level$tag
+open Mixed
+
+private theorem expansionBlock (r : Fin $eb) : ∀ i (n : Fin $count), n.val / 4 = r.val →
+    jet e (w i) n = q i n := by
+  fin_cases r <;> decide +kernel
+
+theorem expanded (i : Fin $d) (n : Fin $count) : jet e (w i) n = q i n :=
+  expansionBlock ⟨n.val / 4, by omega⟩ i n rfl
+
+private theorem heckeBlock (r : Fin $hb) : ∀ (i : Fin $d) (n : Fin $limit), n.val / 10 = r.val →
+    q i (3 * n.val) + (if 3 ∣ n.val then 3 * jet (dilate e $inv) (w i) (n.val / 3) else 0) =
+      ∑ j, A j i * q j n := by
+  fin_cases r <;> decide +kernel
+
+theorem heckeChecked (i : Fin $d) (n : Fin $limit) :
+    q i (3 * n.val) + (if 3 ∣ n.val then 3 * jet (dilate e $inv) (w i) (n.val / 3) else 0) =
+      ∑ j, A j i * q j n :=
+  heckeBlock ⟨n.val / 10, by omega⟩ i n rfl
+
+private theorem diamondBlock (r : Fin $db) : ∀ (i : Fin $d) (n : Fin $limit), n.val / 6 = r.val →
+    jet (dilate e 3) (w i) n = ∑ j, D j i * q j n := by
+  fin_cases r <;> decide +kernel
+
+theorem diamondChecked (i : Fin $d) (n : Fin $limit) :
+    jet (dilate e 3) (w i) n = ∑ j, D j i * q j n :=
+  diamondBlock ⟨n.val / 6, by omega⟩ i n rfl
+
+#print axioms expanded
+#print axioms heckeChecked
+#print axioms diamondChecked
+
+end Paper60.OggPort.Scan.Three.Level$tag

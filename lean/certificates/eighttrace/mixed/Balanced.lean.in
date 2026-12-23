@@ -1,0 +1,5 @@
+theorem aligned : ∀ t, (e t).2.val.gcd 57 = 3 →
+    ∃ x : ZMod 57, (e t).1 = 1 + (e t).2 * x := by decide +kernel
+
+theorem balanced : ∀ i (j : ZMod 57), j.val.gcd 57 = 3 →
+    ∑ t, (if (e t).2 = j then w i t else 0) = 0 := by decide +kernel

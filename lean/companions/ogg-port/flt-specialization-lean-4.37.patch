@@ -1,0 +1,19 @@
+diff --git a/Definitions/Def_ModularCurve_FinitePlaceLift.lean b/Definitions/Def_ModularCurve_FinitePlaceLift.lean
+index 3861ce1..5f164af 100644
+--- a/Definitions/Def_ModularCurve_FinitePlaceLift.lean
++++ b/Definitions/Def_ModularCurve_FinitePlaceLift.lean
+@@ -490,3 +490,3 @@ noncomputable def ofTop : ConstantReduction (⊤ : ValuationSubring L) F F where
+     obtain ⟨Q₀, rfl⟩ := placeMapOfTop_surjective L F Q
+-    rw [Finsupp.mapDomain_apply (placeMapOfTop_injective L F), hD Q₀,
++    rw [Finsupp.mapDomain_apply_of_injective (placeMapOfTop_injective L F), hD Q₀,
+       ord_placeMapOfTop]
+diff --git a/P2M/Sol/S_AlgebraicCurve_exists_int_matrix_forall_toMatrix_tateModule_rep_correspondence_eq_map.lean b/P2M/Sol/S_AlgebraicCurve_exists_int_matrix_forall_toMatrix_tateModule_rep_correspondence_eq_map.lean
+index 5a70fe3..b77b2f0 100644
+--- a/P2M/Sol/S_AlgebraicCurve_exists_int_matrix_forall_toMatrix_tateModule_rep_correspondence_eq_map.lean
++++ b/P2M/Sol/S_AlgebraicCurve_exists_int_matrix_forall_toMatrix_tateModule_rep_correspondence_eq_map.lean
+@@ -537,4 +537,4 @@ private theorem cfdIsLift.mapDomain_apply_of_comap_eq (hL : cfdIsLift L) (D : Di
+     Finsupp.mapDomain L D w = D v := by
+-  rw [hL.2.2 v w hw, Finsupp.mapDomain_apply hL.lift_injective]
++  rw [hL.2.2 v w hw, Finsupp.mapDomain_apply_of_injective hL.lift_injective]
+
+ private theorem cfdIsLift.mapDomain_apply_eq_zero (hL : cfdIsLift L) (D : Divisor K₀ F₀) (w : Place K₁ F₁)

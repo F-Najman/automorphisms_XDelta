@@ -307,18 +307,17 @@ theorem intermediateJacobianAutTate_preserves_range_of_character_quotient
   exact LinearMap.congr_fun hzero x
 
 omit [NeZero N] in
-/-- Transport Proposition 3.2(a,b) to the genuine intermediate Jacobian Tate module.
-The map `E` realizes the proposed non-CM summands in the actual Tate module.
-The actual good-prime Frobenius law uses the arithmetic diamond with inverse label;
-its scalar is `δ`. The required stability hypothesis only concerns the original
-geometric endomorphism. Covariance supplies the conjugate on the same image. -/
-theorem intermediateJacobianAutTate_galois_diamond_on_realization
+/-- Factor the diamond label through a Galois quotient Q. Taking Q to be
+the Galois group of a field of definition, rather than the cyclotomic
+group, lets us use actual squares without a bound on twist conductors. -/
+theorem intermediateJacobianAutTate_galois_diamond_via_quotient
     (ρ : ∀ i, Representation k Gℚ (V i)) (H : Subgroup Gℚ) [H.Normal]
     [∀ i, Representation.IsIrreducible ((ρ i).comp H.subtype)]
-    (q : Gℚ →* (ZMod N)ˣ) (hq : Function.Surjective q) (hHq : H ≤ q.ker)
+    {Q : Type*} [Group Q] (r : Q →* (ZMod N)ˣ)
+    (q : Gℚ →* Q) (hq : Function.Surjective q) (hHq : H ≤ q.ker)
     (h2 : ∀ i, Module.finrank k (V i) = 2)
     (c : Gℚ → kˣ) (δ : ι → (ZMod N)ˣ → k)
-    (hdet : ∀ i g, LinearMap.det (ρ i g) = (c g : k) * δ i (q g))
+    (hdet : ∀ i g, LinearMap.det (ρ i g) = (c g : k) * δ i (r (q g)))
     (hfactor : ∀ i j (χ : Gℚ →* kˣ), H ≤ χ.ker →
       Nonempty ((scalarTwist (ρ i) χ).Equiv (ρ j)) → q.ker ≤ χ.ker)
     (E : (∀ i, V i) →ₗ[k] W) (hE : Function.Injective E)
@@ -332,8 +331,8 @@ theorem intermediateJacobianAutTate_galois_diamond_on_realization
     let act := intermediateJacobianAutTate N Δ p k
     let D := fun d : (ZMod N)ˣ => (JH.tateEnd N Δ p (diamondHBar N Δ d⁻¹)).baseChange k
     (∀ g : Gℚ, q g = 1 → ∀ x, act (arithmeticAutGaloisConj N Δ g a) (E x) = act a (E x)) ∧
-    (∀ (d : (ZMod N)ˣ) (g : Gℚ), q g = d ^ 2 → ∀ x,
-      D d (act a (E x)) = act (arithmeticAutGaloisConj N Δ g a) (D d (E x))) := by
+    (∀ (d : Q) (g : Gℚ), q g = d ^ 2 → ∀ x,
+      D (r d) (act a (E x)) = act (arithmeticAutGaloisConj N Δ g a) (D (r d) (E x))) := by
   dsimp only
   let act := intermediateJacobianAutTate N Δ p k
   let e := LinearEquiv.ofInjective E hE
@@ -366,13 +365,44 @@ theorem intermediateJacobianAutTate_galois_diamond_on_realization
     change E (finiteSumRepresentation ρ h (u x)) = E (u (finiteSumRepresentation ρ h x))
     simpa only [← huE x, hG, ← huE (finiteSumRepresentation ρ h x)] using h'
   obtain ⟨hinv, hdiamond⟩ :=
-    finiteSum_galois_diamond ρ H q hq hHq h2 c δ hdet hfactor u hu
+    finiteSum_galois_diamond ρ H q hq hHq h2 c (fun i d => δ i (r d)) hdet hfactor u hu
   constructor
   · intro g hg x
     rw [hcov, hinv g hg, huE]
   · intro d g hg x
     rw [← huE, hD, hD, hcov]
     exact congrArg E (LinearMap.congr_fun (hdiamond d g hg) x)
+
+omit [NeZero N] in
+/-- Transport Proposition 3.2(a,b) to the genuine intermediate Jacobian Tate module.
+The map `E` realizes the proposed non-CM summands in the actual Tate module.
+The actual good-prime Frobenius law uses the arithmetic diamond with inverse label;
+its scalar is `δ`. The required stability hypothesis only concerns the original
+geometric endomorphism. Covariance supplies the conjugate on the same image. -/
+theorem intermediateJacobianAutTate_galois_diamond_on_realization
+    (ρ : ∀ i, Representation k Gℚ (V i)) (H : Subgroup Gℚ) [H.Normal]
+    [∀ i, Representation.IsIrreducible ((ρ i).comp H.subtype)]
+    (q : Gℚ →* (ZMod N)ˣ) (hq : Function.Surjective q) (hHq : H ≤ q.ker)
+    (h2 : ∀ i, Module.finrank k (V i) = 2)
+    (c : Gℚ → kˣ) (δ : ι → (ZMod N)ˣ → k)
+    (hdet : ∀ i g, LinearMap.det (ρ i g) = (c g : k) * δ i (q g))
+    (hfactor : ∀ i j (χ : Gℚ →* kˣ), H ≤ χ.ker →
+      Nonempty ((scalarTwist (ρ i) χ).Equiv (ρ j)) → q.ker ≤ χ.ker)
+    (E : (∀ i, V i) →ₗ[k] W) (hE : Function.Injective E)
+    (hG : ∀ g x, (JH.tateGaloisRep N Δ p g).baseChange k (E x) =
+      E (finiteSumRepresentation ρ g x))
+    (hD : ∀ d x, (JH.tateEnd N Δ p (diamondHBar N Δ d⁻¹)).baseChange k (E x) =
+      E (diagonalOperator (fun i => δ i d) x))
+    (a : Fa ≃ₐ[ℚbar] Fa)
+    (ha : ∀ h : H, arithmeticAutGaloisConj N Δ h a = a)
+    (hstable : ∀ x, intermediateJacobianAutTate N Δ p k a (E x) ∈ LinearMap.range E) :
+    let act := intermediateJacobianAutTate N Δ p k
+    let D := fun d : (ZMod N)ˣ => (JH.tateEnd N Δ p (diamondHBar N Δ d⁻¹)).baseChange k
+    (∀ g : Gℚ, q g = 1 → ∀ x, act (arithmeticAutGaloisConj N Δ g a) (E x) = act a (E x)) ∧
+    (∀ (d : (ZMod N)ˣ) (g : Gℚ), q g = d ^ 2 → ∀ x,
+      D d (act a (E x)) = act (arithmeticAutGaloisConj N Δ g a) (D d (E x))) :=
+  intermediateJacobianAutTate_galois_diamond_via_quotient N Δ p k ρ H
+    (MonoidHom.id _) q hq hHq h2 c δ hdet hfactor E hE hG hD a ha hstable
 
 end IntermediateJacobian
 
@@ -385,3 +415,4 @@ end Paper60.OggPort
 #print axioms Paper60.OggPort.intermediateJacobianAutTate_galois_covariance
 #print axioms Paper60.OggPort.intermediateJacobianAutTate_preserves_range_of_character_quotient
 #print axioms Paper60.OggPort.intermediateJacobianAutTate_galois_diamond_on_realization
+#print axioms Paper60.OggPort.intermediateJacobianAutTate_galois_diamond_via_quotient

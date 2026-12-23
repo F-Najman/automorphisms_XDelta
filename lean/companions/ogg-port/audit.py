@@ -21,7 +21,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, LEAN_PATH=f"{output}{os.pathsep}{os.environ['LEAN_PATH']}")
 
-    sources = {path.stem: path.read_text() for path in root.glob("Check*.lean")}
+    sources = {path.stem: path.read_text() for path in root.glob("*.lean")}
     graph = {
         module: {name for name in re.findall(r"^import\s+(\S+)", source, re.M) if name in sources}
         for module, source in sources.items()
@@ -38,11 +38,11 @@ def main():
             ).returncode
         if status:
             raise SystemExit(log.read_text())
-        expected = set(re.findall(r"^#print axioms ([\w.]+)$", sources[module], re.M))
+        expected = set(re.findall(r"^#print axioms (\S+)$", sources[module], re.M))
         diagnostics = log.read_text()
-        reports = dict(re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", diagnostics))
+        reports = dict(re.findall(r"^'(.+)' depends on axioms:\s*\[([^\]]*)\]", diagnostics, re.M))
         reports.update((name, "") for name in
-                       re.findall(r"'([^']+)' does not depend on any axioms", diagnostics))
+                       re.findall(r"^'(.+)' does not depend on any axioms", diagnostics, re.M))
         missing = {name for name in expected if not any(
             report == name or report.endswith(f".{name}") for report in reports)}
         if missing:

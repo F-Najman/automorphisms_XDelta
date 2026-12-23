@@ -1,0 +1,1447 @@
+diff --git a/Definitions/Def_AlgebraicCurve_CechSectionsOfDivisor.lean b/Definitions/Def_AlgebraicCurve_CechSectionsOfDivisor.lean
+index 88b7981..aefb65d 100644
+--- a/Definitions/Def_AlgebraicCurve_CechSectionsOfDivisor.lean
++++ b/Definitions/Def_AlgebraicCurve_CechSectionsOfDivisor.lean
+@@ -163,3 +163,3 @@ def offChartIndicator (S : Set (Place K F)) : ↥(repartitions K F) :=
+   ⟨fun v => if v ∈ S then 0 else 1, mem_repartitions_of_finite (by
+-    convert Set.finite_empty
++    convert Set.finite_empty using 1
+     ext v
+diff --git a/Definitions/Def_AlgebraicCurve_SymmetricPower.lean b/Definitions/Def_AlgebraicCurve_SymmetricPower.lean
+index 2e73d33..b0f8024 100644
+--- a/Definitions/Def_AlgebraicCurve_SymmetricPower.lean
++++ b/Definitions/Def_AlgebraicCurve_SymmetricPower.lean
+@@ -55,6 +55,7 @@ theorem permHom_mul (σ τ : Equiv.Perm (Fin r)) :
+ noncomputable def permAut (σ : Equiv.Perm (Fin r)) : Aut (finFibrePow c r) where
+-  hom := permHom c r σ
+-  inv := permHom c r σ⁻¹
+-  hom_inv_id := by rw [← permHom_mul, inv_mul_cancel, permHom_one]
+-  inv_hom_id := by rw [← permHom_mul, mul_inv_cancel, permHom_one]
++  asIso := {
++    hom := permHom c r σ
++    inv := permHom c r σ⁻¹
++    hom_inv_id := by rw [← permHom_mul, inv_mul_cancel, permHom_one]
++    inv_hom_id := by rw [← permHom_mul, mul_inv_cancel, permHom_one] }
+
+@@ -62,9 +63,10 @@ noncomputable def permAct : Equiv.Perm (Fin r) →* Aut (finFibrePow c r) :=
+   MonoidHom.mk' (permAut c r) (fun σ τ => by
+-    ext : 1
+-    change permHom c r (σ * τ) = (permAut c r τ).hom ≫ (permAut c r σ).hom
++    apply Aut.ext
++    apply Iso.ext
++    change permHom c r (σ * τ) = (permAut c r τ).asIso.hom ≫ (permAut c r σ).asIso.hom
+     exact permHom_mul c r σ τ)
+
+-theorem permAct_hom (σ : Equiv.Perm (Fin r)) : (permAct c r σ).hom = permHom c r σ := rfl
++theorem permAct_hom (σ : Equiv.Perm (Fin r)) : (permAct c r σ).asIso.hom = permHom c r σ := rfl
+
+-theorem permAct_inv (σ : Equiv.Perm (Fin r)) : (permAct c r σ).inv = permHom c r σ⁻¹ := rfl
++theorem permAct_inv (σ : Equiv.Perm (Fin r)) : (permAct c r σ).asIso.inv = permHom c r σ⁻¹ := rfl
+
+@@ -72,3 +74,3 @@ theorem permAct_inv (σ : Equiv.Perm (Fin r)) : (permAct c r σ).inv = permHom c
+ theorem permAct_hom_proj (σ : Equiv.Perm (Fin r)) (i : Fin r) :
+-    (permAct c r σ).hom ≫ proj c r (σ i) = proj c r i := by
++    (permAct c r σ).asIso.hom ≫ proj c r (σ i) = proj c r i := by
+   rw [permAct_hom, permHom_proj, Equiv.Perm.inv_def, Equiv.symm_apply_apply]
+@@ -77,3 +79,3 @@ theorem permAct_hom_proj (σ : Equiv.Perm (Fin r)) (i : Fin r) :
+ theorem permAct_hom_toBase (σ : Equiv.Perm (Fin r)) :
+-    (permAct c r σ).hom ≫ toBase c r = toBase c r := by
++    (permAct c r σ).asIso.hom ≫ toBase c r = toBase c r := by
+   rw [permAct_hom, permHom_toBase]
+@@ -103,3 +105,3 @@ structure SymmetricPowerPackage {k : Type u} [Field k] {C : Scheme.{u}}
+
+-  permAct_comp_π : ∀ σ : Equiv.Perm (Fin r), (finFibrePow.permAct c r σ).hom ≫ π = π
++  permAct_comp_π : ∀ σ : Equiv.Perm (Fin r), (finFibrePow.permAct c r σ).asIso.hom ≫ π = π
+
+@@ -110,3 +112,3 @@ structure SymmetricPowerPackage {k : Type u} [Field k] {C : Scheme.{u}}
+   π_apply_eq_iff : ∀ x x' : ↥(finFibrePow c r),
+-    π.base x = π.base x' ↔ ∃ σ : Equiv.Perm (Fin r), (finFibrePow.permAct c r σ).hom.base x = x'
++    π.base x = π.base x' ↔ ∃ σ : Equiv.Perm (Fin r), (finFibrePow.permAct c r σ).asIso.hom.base x = x'
+
+@@ -115,3 +117,3 @@ structure SymmetricPowerPackage {k : Type u} [Field k] {C : Scheme.{u}}
+   range_app : ∀ V : Csym.Opens, Set.range (π.app V) =
+-    {s | ∀ σ : Equiv.Perm (Fin r), (finFibrePow.permAct c r σ).hom.appLE (π ⁻¹ᵁ V) (π ⁻¹ᵁ V)
++    {s | ∀ σ : Equiv.Perm (Fin r), (finFibrePow.permAct c r σ).asIso.hom.appLE (π ⁻¹ᵁ V) (π ⁻¹ᵁ V)
+       (le_preimage_of_comp_eq _ _ (permAct_comp_π σ) V) s = s}
+diff --git a/Definitions/Def_AlgebraicGeometry_KwCartierDlogFixednessEngine.lean b/Definitions/Def_AlgebraicGeometry_KwCartierDlogFixednessEngine.lean
+index 94fc0b8..eea40bf 100644
+--- a/Definitions/Def_AlgebraicGeometry_KwCartierDlogFixednessEngine.lean
++++ b/Definitions/Def_AlgebraicGeometry_KwCartierDlogFixednessEngine.lean
+@@ -65,4 +65,4 @@ theorem kw_cfx_z1 (k : ℕ) :
+       : ZMod ℓ) = 0 := by
+-    have h := congrArg (fun p => MvPolynomial.coeff mono p) h1
+-    simpa only [MvPolynomial.coeff_map, MvPolynomial.coeff_zero,
++    have h := congrArg (fun p => AddMonoidAlgebra.coeff p mono) h1
++    simpa only [MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply,
+       Int.coe_castRingHom] using h
+diff --git a/Definitions/Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine.lean b/Definitions/Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine.lean
+index 891fe2e..dc48f29 100644
+--- a/Definitions/Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine.lean
++++ b/Definitions/Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine.lean
+@@ -148,5 +148,5 @@ theorem kw_cart_pow_family_indep
+     rw [Finset.sum_eq_single i]
+-    · rw [Polynomial.coeff_monomial, if_pos rfl]
++    · rw [Polynomial.coeff_monomial_apply, if_pos rfl]
+     · intro j _ hji
+-      rw [Polynomial.coeff_monomial, if_neg (fun hj => hji (Fin.ext hj))]
++      rw [Polynomial.coeff_monomial_apply, if_neg (fun hj => hji (Fin.ext hj))]
+     · intro hni
+diff --git a/Definitions/Def_AlgebraicGeometry_KwPthPowerKerDExpansionEngine.lean b/Definitions/Def_AlgebraicGeometry_KwPthPowerKerDExpansionEngine.lean
+index e2bf9ea..d4fc085 100644
+--- a/Definitions/Def_AlgebraicGeometry_KwPthPowerKerDExpansionEngine.lean
++++ b/Definitions/Def_AlgebraicGeometry_KwPthPowerKerDExpansionEngine.lean
+@@ -133,3 +133,3 @@ theorem kw_pke_minpoly_natDegree_le (t : F) :
+       kw_pke_pthPowers F ℓ) : _).natDegree = ℓ :=
+-    Polynomial.natDegree_X_pow_sub_C
++    Polynomial.natDegree_X_pow_sub_C _
+   rwa [hdeg] at h
+diff --git a/Definitions/Def_AlgebraicGeometry_ModulesIhomSections.lean b/Definitions/Def_AlgebraicGeometry_ModulesIhomSections.lean
+index e7dba55..6e55d4b 100644
+--- a/Definitions/Def_AlgebraicGeometry_ModulesIhomSections.lean
++++ b/Definitions/Def_AlgebraicGeometry_ModulesIhomSections.lean
+@@ -143,3 +143,3 @@ lemma ihom_adjunction_unit_app_val (G : PresheafOfModules.{u} (R ⋙ forget₂ _
+     ((((ihom.adjunction F).unit.app G).app X y) : (ihomObj F (F ⊗ G)).obj X).1 f x =
+-      x ⊗ₜ[R.obj Y] G.map f y := rfl
++      x ⊗ₜ[R.obj Y] (show G.obj Y from G.map f y) := rfl
+
+@@ -432,3 +432,3 @@ lemma tmulSection_smul_right (X : Cᵒᵖ) (r : 𝒪.obj X) (m : M.val.obj X) (p
+   erw [← LinearMap.map_smul]
+-  rw [TensorProduct.tmul_smul]
++  erw [TensorProduct.tmul_smul (R := 𝒪.obj X) r (show M.val.obj X from m) (show P.val.obj X from p)]
+   rfl
+diff --git a/Definitions/Def_AlgebraicGeometry_ModulesSectionsTensor.lean b/Definitions/Def_AlgebraicGeometry_ModulesSectionsTensor.lean
+index b8bca21..147be72 100644
+--- a/Definitions/Def_AlgebraicGeometry_ModulesSectionsTensor.lean
++++ b/Definitions/Def_AlgebraicGeometry_ModulesSectionsTensor.lean
+@@ -114,3 +114,3 @@ lemma map_tensorSections {V : X.Opens} (i : V ⟶ U) (s : Γ(L, U)) (t : Γ(M, U
+     ((s : L.val.obj (op U)) ⊗ₜ[Γ(X, U)] (t : M.val.obj (op U)))
+-  erw [PresheafOfModules.Monoidal.tensorObj_map_tmul] at h
++  erw [PresheafOfModulesOfCommRing.Monoidal.tensorObj_map_tmul] at h
+   exact h.symm
+diff --git a/Definitions/Def_AlgebraicGeometry_ModulesWedge.lean b/Definitions/Def_AlgebraicGeometry_ModulesWedge.lean
+index 3fa410f..e395b4b 100644
+--- a/Definitions/Def_AlgebraicGeometry_ModulesWedge.lean
++++ b/Definitions/Def_AlgebraicGeometry_ModulesWedge.lean
+@@ -122,4 +122,4 @@ variable (P : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat))
+ noncomputable abbrev ExteriorPower.mulVecObj (X : Cᵒᵖ) :
+-    (exteriorPower n P).obj X →ₗ[(R ⋙ forget₂ CommRingCat RingCat).obj X]
+-      (P.obj X →ₗ[(R ⋙ forget₂ CommRingCat RingCat).obj X] (exteriorPower (n + 1) P).obj X) :=
++    (exteriorPower n P).obj X →ₗ[R.obj X]
++      (P.obj X →ₗ[R.obj X] (exteriorPower (n + 1) P).obj X) :=
+   exteriorPower.mulVec (R.obj X) (P.obj X) n
+@@ -129,3 +129,5 @@ set_option maxHeartbeats 1600000 in
+ noncomputable def wedgeVec : exteriorPower n P ⊗ P ⟶ exteriorPower (n + 1) P where
+-  app X := ModuleCat.ofHom (TensorProduct.lift (ExteriorPower.mulVecObj n P X))
++  app X := by
++    let l := TensorProduct.lift (exteriorPower.mulVec (R.obj X) (P.obj X) n)
++    exact ModuleCat.ofHom (R := R.obj X) (Y := ⋀[R.obj X]^(n + 1) (P.obj X)) l
+   naturality {X Y} f := by
+diff --git a/Definitions/Def_AlgebraicGeometry_ProjSpace.lean b/Definitions/Def_AlgebraicGeometry_ProjSpace.lean
+index 61587d9..8295542 100644
+--- a/Definitions/Def_AlgebraicGeometry_ProjSpace.lean
++++ b/Definitions/Def_AlgebraicGeometry_ProjSpace.lean
+@@ -363,3 +363,3 @@ theorem irrelevant_le_map_mvMapGraded :
+     rcases eq_or_ne i 0 with rfl | hi0
+-    · rw [ha, coeff_zero]
++    · simp [ha]
+     · exact ((mem_homogeneousSubmodule i _).mp
+@@ -368,3 +368,3 @@ theorem irrelevant_le_map_mvMapGraded :
+   obtain ⟨j, hj⟩ := Finset.nonempty_iff_ne_empty.mpr (Finsupp.support_eq_empty.not.mpr hd0)
+-  obtain ⟨q, hq⟩ : (X j : MvPolynomial (Fin (n + 1)) A) ∣ monomial d (coeff d a) :=
++  obtain ⟨q, hq⟩ : (X j : MvPolynomial (Fin (n + 1)) A) ∣ monomial d (a.coeff d) :=
+     X_dvd_monomial.mpr (Or.inr (Finsupp.mem_support_iff.mp hj))
+diff --git a/Definitions/Def_AlgebraicGeometry_ProjSpaceCechGradedModule.lean b/Definitions/Def_AlgebraicGeometry_ProjSpaceCechGradedModule.lean
+index 1b17ef1..207da76 100644
+--- a/Definitions/Def_AlgebraicGeometry_ProjSpaceCechGradedModule.lean
++++ b/Definitions/Def_AlgebraicGeometry_ProjSpaceCechGradedModule.lean
+@@ -548,3 +548,3 @@ theorem GradedModule.free_monMul_injective (a : Fin (n + 1) → ℕ) :
+     ext e
+-    have := congrArg (MvPolynomial.coeff (e + ∑ j, Finsupp.single j (a j))) h'
++    have := congrArg (fun p : MvPolynomial (Fin (n + 1)) R => p.coeff (e + ∑ j, Finsupp.single j (a j))) h'
+     simpa [MvPolynomial.coeff_monomial_mul'] using this
+diff --git a/Definitions/Def_Mathlib_RingTheory_KmfloorsFiberPolynomialRegularAscent.lean b/Definitions/Def_Mathlib_RingTheory_KmfloorsFiberPolynomialRegularAscent.lean
+index 35f61b6..32280a7 100644
+--- a/Definitions/Def_Mathlib_RingTheory_KmfloorsFiberPolynomialRegularAscent.lean
++++ b/Definitions/Def_Mathlib_RingTheory_KmfloorsFiberPolynomialRegularAscent.lean
+@@ -68,3 +68,3 @@ theorem kmf2_polyasc_isRegularLocalRing_localization_atPrime_of_comap_C_eq_bot
+       (algebraMap (Polynomial D) (Polynomial (FractionRing D))) = Q :=
+-    IsLocalization.comap_map_of_isPrime_disjoint
++    IsLocalization.under_map_of_isPrime_disjoint
+       ((nonZeroDivisors D).map (Polynomial.C : D →+* Polynomial D))
+diff --git a/Definitions/Def_Mathlib_RingTheory_SmoothAlgebraOverFieldRegularStalks.lean b/Definitions/Def_Mathlib_RingTheory_SmoothAlgebraOverFieldRegularStalks.lean
+index 8079c3e..daeb65b 100644
+--- a/Definitions/Def_Mathlib_RingTheory_SmoothAlgebraOverFieldRegularStalks.lean
++++ b/Definitions/Def_Mathlib_RingTheory_SmoothAlgebraOverFieldRegularStalks.lean
+@@ -149,3 +149,3 @@ theorem not_isRegularLocalRing_localization_atPrime_dualNumber (K : Type*) [Fiel
+       (Localization.AtPrime (maximalIdeal (DualNumber K)))
+-  letI := hf.toField
++  haveI := hf.isDomain
+   have hz : algebraMap (DualNumber K)
+diff --git a/Definitions/Def_Mathlib_RingTheory_SmoothFieldFiberRegularStalksStandardSmoothReduction.lean b/Definitions/Def_Mathlib_RingTheory_SmoothFieldFiberRegularStalksStandardSmoothReduction.lean
+index 61c31a6..af9955c 100644
+--- a/Definitions/Def_Mathlib_RingTheory_SmoothFieldFiberRegularStalksStandardSmoothReduction.lean
++++ b/Definitions/Def_Mathlib_RingTheory_SmoothFieldFiberRegularStalksStandardSmoothReduction.lean
+@@ -33,3 +33,3 @@ theorem kmf2_fiber_input_of_standardSmooth_case
+       (algebraMap A (Localization.Away f)) = p :=
+-    IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers f)
++    IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers f)
+       (Localization.Away f) hp hdisj
+diff --git a/Definitions/Def_PresheafOfModules_ExteriorPower.lean b/Definitions/Def_PresheafOfModules_ExteriorPower.lean
+index 0173961..39c66b2 100644
+--- a/Definitions/Def_PresheafOfModules_ExteriorPower.lean
++++ b/Definitions/Def_PresheafOfModules_ExteriorPower.lean
+@@ -173,3 +173,3 @@ lemma exteriorPowerMap_app_ιMulti (n : ℕ) {M N : PresheafOfModules.{u} (R ⋙
+       ⋀[R.obj X]^n (N.obj X)) = exteriorPower.ιMulti (R.obj X) n (fun i => φ.app X (m i)) :=
+-  exteriorPower.map_apply_ιMulti _ _
++  exteriorPower.map_apply_ιMulti (R := R.obj X) (ExteriorPower.appₗ φ X) m
+
+diff --git a/Definitions/Def_PresheafOfModules_InternalHom.lean b/Definitions/Def_PresheafOfModules_InternalHom.lean
+index 01f5307..c1abfc7 100644
+--- a/Definitions/Def_PresheafOfModules_InternalHom.lean
++++ b/Definitions/Def_PresheafOfModules_InternalHom.lean
+@@ -188,4 +188,6 @@ section closed
+
++set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
++
+ variable {C : Type u} [Category.{u} C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
+-  (F : PresheafOfModules.{u} (R ⋙ forget₂ _ _)) {G N : PresheafOfModules.{u} (R ⋙ forget₂ _ _)}
++  (F : PresheafOfModulesOfCommRing.{u} R) {G N : PresheafOfModulesOfCommRing.{u} R}
+
+@@ -202,5 +204,6 @@ noncomputable def curryFamily (θ : F ⊗ G ⟶ N) {X : Cᵒᵖ} (y : G.obj X) :
+     change N.map g (θ.app Y _) = θ.app Z _
+-    rw [← naturality_apply]
+-    erw [Monoidal.tensorObj_map_tmul]
+-    rw [← PresheafOfModules.map_comp_apply]⟩
++    erw [← naturality_apply]
++    erw [PresheafOfModulesOfCommRing.Monoidal.tensorObj_map_tmul]
++    erw [← PresheafOfModules.map_comp_apply]
++    rfl⟩
+
+@@ -232,3 +235,4 @@ noncomputable def curry' (θ : F ⊗ G ⟶ N) : G ⟶ ihomObj F N :=
+         change θ.app Y (x ⊗ₜ[R.obj Y] G.map f (G.map h y)) = θ.app Y (x ⊗ₜ[R.obj Y] G.map (h ≫ f) y)
+-        rw [PresheafOfModules.map_comp_apply] }
++        erw [PresheafOfModules.map_comp_apply]
++        rfl }
+     (by
+@@ -237,4 +241,4 @@ noncomputable def curry' (θ : F ⊗ G ⟶ N) : G ⟶ ihomObj F N :=
+       change θ.app Y (x ⊗ₜ[R.obj Y] G.map f (r • y)) = R.map f r • θ.app Y (x ⊗ₜ[R.obj Y] G.map f y)
+-      rw [G.map_smul]
+-      change θ.app Y (x ⊗ₜ[R.obj Y] ((R.map f r : R.obj Y) • G.map f y)) = _
++      erw [G.map_smul]
++      change θ.app Y (x ⊗ₜ[R.obj Y] ((R.map f r : R.obj Y) • (G.map f y : G.obj Y))) = _
+       rw [TensorProduct.tmul_smul]
+@@ -263,3 +267,3 @@ lemma tensorObj_map_tmul' {X Y : Cᵒᵖ} (g : X ⟶ Y) (x : F.obj X) (y : G.obj
+       (ModuleCat.Hom.hom (R := ↑(R.obj X)) ((F ⊗ G).map g)) (x ⊗ₜ[R.obj X] y) =
+-    F.map g x ⊗ₜ[R.obj Y] G.map g y := rfl
++    (F.map g x : F.obj Y) ⊗ₜ[R.obj Y] (G.map g y : G.obj Y) := rfl
+
+@@ -276,3 +280,3 @@ noncomputable def uncurry' (κ : G ⟶ ihomObj F N) : F ⊗ G ⟶ N where
+     erw [uncurryApp_tmul, uncurryApp_tmul]
+-    rw [naturality_apply κ g y]
++    erw [naturality_apply κ g y]
+     erw [ihomObj_map_val]
+@@ -292,3 +296,3 @@ lemma uncurry'_curry' (θ : F ⊗ G ⟶ N) : uncurry' F (curry' F θ) = θ := by
+   change θ.app X (x ⊗ₜ[R.obj X] G.map (𝟙 X) y) = θ.app X (x ⊗ₜ[R.obj X] y)
+-  rw [InternalHom.map_id_apply]
++  erw [InternalHom.map_id_apply]
+
+@@ -299,3 +303,3 @@ lemma curry'_uncurry' (κ : G ⟶ ihomObj F N) : curry' F (uncurry' F κ) = κ :
+   erw [uncurry'_app_tmul]
+-  rw [naturality_apply κ f y, ihomObj_map_val]
++  erw [naturality_apply κ f y, ihomObj_map_val]
+   exact congr_app _ (by simp) _
+@@ -322,3 +326,3 @@ noncomputable def tensorIhomAdj : tensorLeft F ⊣ ihomFunctor F :=
+ noncomputable instance instMonoidalClosed :
+-    MonoidalClosed (PresheafOfModules.{u} (R ⋙ forget₂ _ _)) where
++    MonoidalClosed (PresheafOfModulesOfCommRing.{u} R) where
+   closed F := { rightAdj := ihomFunctor F, adj := tensorIhomAdj F }
+diff --git a/Definitions/Def_PresheafOfModules_PullbackMonoidal.lean b/Definitions/Def_PresheafOfModules_PullbackMonoidal.lean
+index 717c291..d27b8a9 100644
+--- a/Definitions/Def_PresheafOfModules_PullbackMonoidal.lean
++++ b/Definitions/Def_PresheafOfModules_PullbackMonoidal.lean
+@@ -42,5 +42,5 @@ noncomputable def restrictScalarsμ (M N : PresheafOfModules.{u} (R ⋙ forget
+     dsimp
+-    erw [Monoidal.tensorObj_map_tmul]
++    erw [PresheafOfModulesOfCommRing.Monoidal.tensorObj_map_tmul]
+     erw [ModuleCat.restrictScalars_μ_tmul, ModuleCat.restrictScalars_μ_tmul]
+-    erw [Monoidal.tensorObj_map_tmul]
++    erw [PresheafOfModulesOfCommRing.Monoidal.tensorObj_map_tmul]
+     rfl
+@@ -53,3 +53,3 @@ noncomputable instance restrictScalars_laxMonoidal :
+     ext1 U
+-    simp only [comp_app, whiskerRight_app, restrictScalars_map_app]
++    simp only [comp_app, PresheafOfModulesOfCommRing.whiskerRight_app, restrictScalars_map_app]
+     exact μ_natural_left (restrictScalarsAt φ U) (f.app U) (N.obj U)
+@@ -57,3 +57,3 @@ noncomputable instance restrictScalars_laxMonoidal :
+     ext1 U
+-    simp only [comp_app, whiskerLeft_app, restrictScalars_map_app]
++    simp only [comp_app, PresheafOfModulesOfCommRing.whiskerLeft_app, restrictScalars_map_app]
+     exact μ_natural_right (restrictScalarsAt φ U) (M.obj U) (f.app U)
+@@ -61,4 +61,4 @@ noncomputable instance restrictScalars_laxMonoidal :
+     ext1 U
+-    simp only [comp_app, whiskerRight_app, whiskerLeft_app, restrictScalars_map_app,
+-      associator_hom_app]
++    simp only [comp_app, PresheafOfModulesOfCommRing.whiskerRight_app, PresheafOfModulesOfCommRing.whiskerLeft_app, restrictScalars_map_app,
++      PresheafOfModulesOfCommRing.associator_hom_app]
+     exact associativity (restrictScalarsAt φ U) (M.obj U) (N.obj U) (P.obj U)
+@@ -66,3 +66,3 @@ noncomputable instance restrictScalars_laxMonoidal :
+     ext1 U
+-    simp only [comp_app, whiskerRight_app, restrictScalars_map_app, leftUnitor_hom_app]
++    simp only [comp_app, PresheafOfModulesOfCommRing.whiskerRight_app, restrictScalars_map_app, PresheafOfModulesOfCommRing.leftUnitor_hom_app]
+     exact left_unitality (restrictScalarsAt φ U) (M.obj U)
+@@ -70,3 +70,3 @@ noncomputable instance restrictScalars_laxMonoidal :
+     ext1 U
+-    simp only [comp_app, whiskerLeft_app, restrictScalars_map_app, rightUnitor_hom_app]
++    simp only [comp_app, PresheafOfModulesOfCommRing.whiskerLeft_app, restrictScalars_map_app, PresheafOfModulesOfCommRing.rightUnitor_hom_app]
+     exact right_unitality (restrictScalarsAt φ U) (M.obj U)
+@@ -164,3 +164,3 @@ noncomputable def freeμIso (F G : Cᵒᵖ ⥤ Type u) :
+     erw [ModuleCat.FreeMonoidal.μIso_inv_freeMk]
+-    erw [Monoidal.tensorObj_map_tmul]
++    erw [PresheafOfModulesOfCommRing.Monoidal.tensorObj_map_tmul]
+     erw [freeObj_map_freeMk, freeObj_map_freeMk, freeObj_map_freeMk]
+@@ -181,3 +181,3 @@ noncomputable instance free_monoidal : (free R').Monoidal :=
+         ext1 X
+-        simp only [comp_app, whiskerRight_app, free_map_app, freeμIso_hom_app,
++        simp only [comp_app, PresheafOfModulesOfCommRing.whiskerRight_app, free_map_app, freeμIso_hom_app,
+           Monoidal.whiskerRight_app]
+@@ -186,3 +186,3 @@ noncomputable instance free_monoidal : (free R').Monoidal :=
+         ext1 X
+-        simp only [comp_app, whiskerLeft_app, free_map_app, freeμIso_hom_app,
++        simp only [comp_app, PresheafOfModulesOfCommRing.whiskerLeft_app, free_map_app, freeμIso_hom_app,
+           Monoidal.whiskerLeft_app]
+@@ -191,4 +191,4 @@ noncomputable instance free_monoidal : (free R').Monoidal :=
+         ext1 X
+-        simp only [comp_app, whiskerRight_app, whiskerLeft_app, free_map_app, freeμIso_hom_app,
+-          associator_hom_app, Monoidal.associator_hom_app]
++        simp only [comp_app, PresheafOfModulesOfCommRing.whiskerRight_app, PresheafOfModulesOfCommRing.whiskerLeft_app, free_map_app, freeμIso_hom_app,
++          PresheafOfModulesOfCommRing.associator_hom_app, Monoidal.associator_hom_app]
+         exact associativity (ModuleCat.free (R.obj X)) (F.obj X) (G.obj X) (H.obj X)
+@@ -196,4 +196,4 @@ noncomputable instance free_monoidal : (free R').Monoidal :=
+         ext1 X
+-        simp only [comp_app, whiskerRight_app, free_map_app, freeμIso_hom_app, freeεIso_hom_app,
+-          leftUnitor_hom_app, Monoidal.leftUnitor_hom_app]
++        simp only [comp_app, PresheafOfModulesOfCommRing.whiskerRight_app, free_map_app, freeμIso_hom_app, freeεIso_hom_app,
++          PresheafOfModulesOfCommRing.leftUnitor_hom_app, Monoidal.leftUnitor_hom_app]
+         exact left_unitality (ModuleCat.free (R.obj X)) (F.obj X)
+@@ -201,4 +201,4 @@ noncomputable instance free_monoidal : (free R').Monoidal :=
+         ext1 X
+-        simp only [comp_app, whiskerLeft_app, free_map_app, freeμIso_hom_app, freeεIso_hom_app,
+-          rightUnitor_hom_app, Monoidal.rightUnitor_hom_app]
++        simp only [comp_app, PresheafOfModulesOfCommRing.whiskerLeft_app, free_map_app, freeμIso_hom_app, freeεIso_hom_app,
++          PresheafOfModulesOfCommRing.rightUnitor_hom_app, Monoidal.rightUnitor_hom_app]
+         exact right_unitality (ModuleCat.free (R.obj X)) (F.obj X) }
+@@ -268,4 +268,4 @@ lemma freeμIso_inv_app_freeMk {E : Type u} [SmallCategory E] {T : Eᵒᵖ ⥤ C
+       (ModuleCat.freeMk z.1 ⊗ₜ[T.obj X] ModuleCat.freeMk z.2 :
+-        (((free (T ⋙ forget₂ CommRingCat RingCat)).obj P).obj X ⊗
+-          ((free (T ⋙ forget₂ CommRingCat RingCat)).obj Q).obj X :)) :=
++        (PresheafOfModulesOfCommRing.obj ((free (T ⋙ forget₂ CommRingCat RingCat)).obj P) X ⊗
++          PresheafOfModulesOfCommRing.obj ((free (T ⋙ forget₂ CommRingCat RingCat)).obj Q) X :)) :=
+   ModuleCat.FreeMonoidal.μIso_inv_freeMk _ z
+@@ -275,3 +275,3 @@ omit [HasFiniteProducts C] [HasFiniteProducts D] [PreservesFiniteProducts F] in
+ lemma tensorHom_app_tmul {E : Type u} [SmallCategory E] {T : Eᵒᵖ ⥤ CommRingCat.{u}}
+-    {M₁ M₂ M₃ M₄ : PresheafOfModules.{u} (T ⋙ forget₂ CommRingCat RingCat)}
++    {M₁ M₂ M₃ M₄ : PresheafOfModulesOfCommRing.{u} T}
+     (f : M₁ ⟶ M₂) (g : M₃ ⟶ M₄) (X : Eᵒᵖ) (m : M₁.obj X) (n : M₃.obj X) :
+@@ -279,4 +279,3 @@ lemma tensorHom_app_tmul {E : Type u} [SmallCategory E] {T : Eᵒᵖ ⥤ CommRin
+       ((f ⊗ₘ g).app X).hom (m ⊗ₜ[T.obj X] n) = f.app X m ⊗ₜ[T.obj X] g.app X n := by
+-  erw [PresheafOfModules.tensorHom_app]
+-  exact ModuleCat.MonoidalCategory.tensorHom_tmul _ _ _ _
++  exact ModuleCat.MonoidalCategory.tensorHom_tmul (f.app' X) (g.app' X) m n
+
+@@ -365,6 +364,6 @@ lemma pf_μ_app_tmul (M N : PresheafOfModules.{u} R') (W : C)
+     (m : M.obj (op (F.obj W))) (n : N.obj (op (F.obj W))) :
+-    DFunLike.coe (α := (((pf F φ).obj M).obj (op W) ⊗ ((pf F φ).obj N).obj (op W) :))
++    DFunLike.coe (α := (PresheafOfModulesOfCommRing.obj ((pf F φ).obj M) (op W) ⊗ PresheafOfModulesOfCommRing.obj ((pf F φ).obj N) (op W) :))
+       (β := fun _ => ((pf F φ).obj (M ⊗ N)).obj (op W))
+-      ((μ (pf F φ) M N).app (op W)).hom (m ⊗ₜ[S.obj (op W)] n) = m ⊗ₜ[R.obj (op (F.obj W))] n := by
+-  change DFunLike.coe (α := (((pf F φ).obj M).obj (op W) ⊗ ((pf F φ).obj N).obj (op W) :))
++      ((μ (pf F φ) M N).app (op W)).hom ((m : PresheafOfModulesOfCommRing.obj ((pf F φ).obj M) (op W)) ⊗ₜ[S.obj (op W)] (n : PresheafOfModulesOfCommRing.obj ((pf F φ).obj N) (op W))) = m ⊗ₜ[R.obj (op (F.obj W))] n := by
++  change DFunLike.coe (α := (PresheafOfModulesOfCommRing.obj ((pf F φ).obj M) (op W) ⊗ PresheafOfModulesOfCommRing.obj ((pf F φ).obj N) (op W) :))
+       (β := fun _ => ((pf F φ).obj (M ⊗ N)).obj (op W))
+@@ -373,6 +372,8 @@ lemma pf_μ_app_tmul (M N : PresheafOfModules.{u} R') (W : C)
+       (restrictScalars (ringCatHom (R := F.op ⋙ R) φ)).map
+-        (μ (pushforward₀OfCommRingCat F R) M N)).app (op W)).hom (m ⊗ₜ[S.obj (op W)] n) = _
++        (μ (pushforward₀OfCommRingCat F R) M N)).app (op W)).hom ((m : PresheafOfModulesOfCommRing.obj ((pf F φ).obj M) (op W)) ⊗ₜ[S.obj (op W)] (n : PresheafOfModulesOfCommRing.obj ((pf F φ).obj N) (op W))) = _
+   rw [show μ (pushforward₀OfCommRingCat F R) M N = 𝟙 _ from rfl, CategoryTheory.Functor.map_id,
+     Category.comp_id]
+-  exact ModuleCat.restrictScalars_μ_tmul _ _ _ m n
++  exact ModuleCat.restrictScalars_μ_tmul (φ.app (op W)).hom
++    (PresheafOfModulesOfCommRing.obj M (op (F.obj W)))
++    (PresheafOfModulesOfCommRing.obj N (op (F.obj W))) m n
+
+@@ -383,4 +384,4 @@ lemma keyL (U V : C) :
+       ModuleCat.freeMk (F.map prod.snd) :
+-      ((gR (R := R) (F.obj U)).obj (op (F.obj (U ⨯ V))) ⊗
+-        (gR (R := R) (F.obj V)).obj (op (F.obj (U ⨯ V))) :)) := by
++      (PresheafOfModulesOfCommRing.obj (gR (R := R) (F.obj U)) (op (F.obj (U ⨯ V))) ⊗
++        PresheafOfModulesOfCommRing.obj (gR (R := R) (F.obj V)) (op (F.obj (U ⨯ V))) :)) := by
+   change (μ (pf F φ) (gR (F.obj U)) (gR (F.obj V))).app (op (U ⨯ V))
+@@ -401,4 +402,4 @@ lemma keyR (U V : C) :
+       ModuleCat.freeMk (F.map prod.snd) :
+-      ((gR (R := R) (F.obj U)).obj (op (F.obj (U ⨯ V))) ⊗
+-        (gR (R := R) (F.obj V)).obj (op (F.obj (U ⨯ V))) :)) := by
++      (PresheafOfModulesOfCommRing.obj (gR (R := R) (F.obj U)) (op (F.obj (U ⨯ V))) ⊗
++        PresheafOfModulesOfCommRing.obj (gR (R := R) (F.obj V)) (op (F.obj (U ⨯ V))) :)) := by
+   change ((pf F φ).map (r (R := R) F U V).hom).app (op (U ⨯ V))
+diff --git a/Definitions/Def_SheafOfModules_MonoidalV2.lean b/Definitions/Def_SheafOfModules_MonoidalV2.lean
+index e92ef70..aee8c3d 100644
+--- a/Definitions/Def_SheafOfModules_MonoidalV2.lean
++++ b/Definitions/Def_SheafOfModules_MonoidalV2.lean
+@@ -172,3 +172,3 @@ private lemma isIso_shf_map_unit_whiskerRight (d d' : PMod 𝒪) :
+     IsIso ((shf 𝒪 R α).map (((adj 𝒪 R α).unit.app d) ▷ d')) := by
+-  have h := (Monoidal.Reflective.isIso_tfae (adj 𝒪 R α)).out 0 2
++  have h := (Monoidal.Reflective.isIso_tfae (adj 𝒪 R α)).out 1 3
+   refine (h.mp ?_) d d'
+diff --git a/P2M/Sol/S_AddMonoidHom_natCard_le_pow_finrank_of_apply_eq_self_of_map_pow_smul.lean b/P2M/Sol/S_AddMonoidHom_natCard_le_pow_finrank_of_apply_eq_self_of_map_pow_smul.lean
+index 281ce57..29f7497 100644
+--- a/P2M/Sol/S_AddMonoidHom_natCard_le_pow_finrank_of_apply_eq_self_of_map_pow_smul.lean
++++ b/P2M/Sol/S_AddMonoidHom_natCard_le_pow_finrank_of_apply_eq_self_of_map_pow_smul.lean
+@@ -43,4 +43,4 @@ lemma exists_castHom_eq_of_ρ_eq (c : K) (hc : ρ (K := K) p c = c) :
+   have hp1 : 1 < p := (Fact.out : p.Prime).one_lt
+-  have hf0 : f ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero K hp1
+-  have hdeg : f.natDegree = p := FiniteField.X_pow_card_sub_X_natDegree_eq K hp1
++  have hf0 : f ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero hp1
++  have hdeg : f.natDegree = p := FiniteField.X_pow_card_sub_X_natDegree_eq hp1
+   have hroot : ∀ x : K, x ^ p = x → x ∈ f.roots := by
+diff --git a/P2M/Sol/S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime.lean b/P2M/Sol/S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime.lean
+index 632370f..9a6767f 100644
+--- a/P2M/Sol/S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime.lean
++++ b/P2M/Sol/S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime.lean
+@@ -75,3 +75,3 @@ theorem atom_main
+     (MvPolynomial.renameEquiv k (Equiv.equivPUnit.{1, 1} (Fin 1))).trans
+-      (MvPolynomial.pUnitAlgEquiv.{u, 0} k)
++      (MvPolynomial.uniqueAlgEquiv k PUnit)
+   haveI : IsPrincipalIdealRing P := IsPrincipalIdealRing.of_surjective e.symm e.symm.surjective
+@@ -123,3 +123,3 @@ theorem atom_main
+   have hprinc : (maximalIdeal L).IsPrincipal := ⟨⟨algebraMap P L π, hmaxL⟩⟩
+-  exact ⟨hdom, ((IsDiscreteValuationRing.TFAE L hnf).out 4 0).mp hprinc⟩
++  exact ⟨hdom, ((IsDiscreteValuationRing.TFAE L hnf).out 5 1).mp hprinc⟩
+
+diff --git a/P2M/Sol/S_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued.lean b/P2M/Sol/S_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued.lean
+index 911e7ad..b604fdd 100644
+--- a/P2M/Sol/S_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued.lean
++++ b/P2M/Sol/S_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued.lean
+@@ -400,3 +400,3 @@ private theorem rank_kaehler_chartRing_localization_away_eq_one' (hs : Transcend
+   haveI : IsScalarTower K (Localization.Away t) L :=
+-    IsScalarTower.of_algebraMap_eq fun a => by
++    IsScalarTower.of_algebraMap_eq (S := Localization.Away t) fun a => by
+       rw [IsScalarTower.algebraMap_apply K (↥(chartRing K ({s} : Set L))) L,
+diff --git a/P2M/Sol/S_AlgebraicCurve_Place_ncard_algHom_comp_eq_preimage_eq_ramificationIndexAlong.lean b/P2M/Sol/S_AlgebraicCurve_Place_ncard_algHom_comp_eq_preimage_eq_ramificationIndexAlong.lean
+index 473c645..4623d94 100644
+--- a/P2M/Sol/S_AlgebraicCurve_Place_ncard_algHom_comp_eq_preimage_eq_ramificationIndexAlong.lean
++++ b/P2M/Sol/S_AlgebraicCurve_Place_ncard_algHom_comp_eq_preimage_eq_ramificationIndexAlong.lean
+@@ -182,3 +182,3 @@ theorem exists_restrict_eq (q : Place K F') : ∃ W : Place K M, W.restrict F' =
+     apply Place.maximalIdeal_ne_bot q
+-    rw [← hQ, Ideal.comap_bot_of_injective _ (Place.algebraMap_integralClosureAt_injective (F' := M) q)]
++    rw [← hQ, Ideal.under, Ideal.comap_bot_of_injective _ (Place.algebraMap_integralClosureAt_injective (F' := M) q)]
+   exact ⟨Place.placeOfPrime ⟨Q, hQmax.isPrime, hQne⟩, Place.restrict_placeOfPrime _⟩
+diff --git a/P2M/Sol/S_AlgebraicCurve_RationalFunctionField_ord_placeInfty_eq_ord_placeInfty_add_sum_ord_placeOfPoint_of_reduction.lean b/P2M/Sol/S_AlgebraicCurve_RationalFunctionField_ord_placeInfty_eq_ord_placeInfty_add_sum_ord_placeOfPoint_of_reduction.lean
+index dc4a133..6664fec 100644
+--- a/P2M/Sol/S_AlgebraicCurve_RationalFunctionField_ord_placeInfty_eq_ord_placeInfty_add_sum_ord_placeOfPoint_of_reduction.lean
++++ b/P2M/Sol/S_AlgebraicCurve_RationalFunctionField_ord_placeInfty_eq_ord_placeInfty_add_sum_ord_placeOfPoint_of_reduction.lean
+@@ -167,3 +167,3 @@ theorem exists_normalization {E : Type*} [Field E] (A : ValuationSubring E) (f :
+   · apply Subtype.ext
+-    have := congrArg (fun g => Polynomial.coeff g n₀) hf₁
++    have := congrArg (fun g : E[X] => g.coeff n₀) hf₁
+     simp only [Polynomial.coeff_map, Polynomial.coeff_C_mul] at this
+@@ -397,3 +397,3 @@ theorem map_sigma_ne_zero (f₁ : A[X]) (h1 : ∃ n, f₁.coeff n = 1) :
+   intro h0
+-  have := congrArg (fun f => Polynomial.coeff f n) h0
++  have := congrArg (fun f : K[X] => f.coeff n) h0
+   simp only [Polynomial.coeff_map, hn, map_one, Polynomial.coeff_zero] at this
+diff --git a/P2M/Sol/S_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin.lean b/P2M/Sol/S_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin.lean
+index d77a25c..64bab43 100644
+--- a/P2M/Sol/S_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin.lean
++++ b/P2M/Sol/S_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin.lean
+@@ -203,6 +203,6 @@ theorem solution
+     have hQ'le : Q' ≤ 𝔭 := by
+-      rw [← IsLocalization.AtPrime.comap_maximalIdeal S 𝔭]
++      rw [← IsLocalization.AtPrime.under_maximalIdeal S 𝔭]
+       exact Ideal.comap_mono (IsLocalRing.le_maximalIdeal hQprime.ne_top)
+     have hmapQ' : Ideal.map (algebraMap ↥(chartAlgFin R F j) S) Q' = Q :=
+-      IsLocalization.map_comap 𝔭.primeCompl S Q
++      IsLocalization.map_under 𝔭.primeCompl S Q
+     have hQ'ne : Q' ≠ ⊥ := by
+@@ -257,3 +257,3 @@ theorem solution
+       (IsIntegrallyClosed S ∧ ∃! Q : Ideal S, Q ≠ ⊥ ∧ Q.IsPrime) :=
+-    (IsDiscreteValuationRing.TFAE S hnotfield).out 0 3
++    (IsDiscreteValuationRing.TFAE S hnotfield).out 1 4
+   haveI hDVR : IsDiscreteValuationRing S := h03.mpr ⟨inferInstance, huniq⟩
+diff --git a/P2M/Sol/S_AlgebraicCurve_existsUnique_pDigits_of_transcendental.lean b/P2M/Sol/S_AlgebraicCurve_existsUnique_pDigits_of_transcendental.lean
+index e0a444e..04bfb4e 100644
+--- a/P2M/Sol/S_AlgebraicCurve_existsUnique_pDigits_of_transcendental.lean
++++ b/P2M/Sol/S_AlgebraicCurve_existsUnique_pDigits_of_transcendental.lean
+@@ -301,3 +301,3 @@ private theorem finrank_frobeniusSubfield_adjoin_transcendental [PerfectField K]
+           (monic_X_pow_sub_C _ hp.out.ne_zero).ne_zero
+-    _ = p := natDegree_X_pow_sub_C
++    _ = p := natDegree_X_pow_sub_C tp
+
+diff --git a/P2M/Sol/S_AlgebraicCurve_exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver.lean b/P2M/Sol/S_AlgebraicCurve_exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver.lean
+index 8c6c1c5..499c95d 100644
+--- a/P2M/Sol/S_AlgebraicCurve_exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver.lean
++++ b/P2M/Sol/S_AlgebraicCurve_exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver.lean
+@@ -104,3 +104,2 @@ private theorem _root_.AlgebraicCurve.Place.range_mapBaseChange_le_span_D_unifor
+   induction t with
+-  | zero => simp
+   | add x y hx hy => rw [map_add]; exact add_mem hx hy
+diff --git a/P2M/Sol/S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint.lean b/P2M/Sol/S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint.lean
+index 7e259b7..96e9894 100644
+--- a/P2M/Sol/S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint.lean
++++ b/P2M/Sol/S_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint.lean
+@@ -41,3 +41,3 @@ theorem Algebra.IsStandardSmoothOfRelativeDimension.isMaximal_of_isPrime_of_ne_b
+     refine le_antisymm hqm fun a ha => ?_
+-    have h1 := IsLocalization.comap_map_of_isPrime_disjoint m.primeCompl (Localization.AtPrime m)
++    have h1 := IsLocalization.under_map_of_isPrime_disjoint m.primeCompl (Localization.AtPrime m)
+       hq hdisj
+diff --git a/P2M/Sol/S_AlgebraicCurve_mem_adeleSpace_iff_mem_repartitions.lean b/P2M/Sol/S_AlgebraicCurve_mem_adeleSpace_iff_mem_repartitions.lean
+index 1e66be8..ebb5660 100644
+--- a/P2M/Sol/S_AlgebraicCurve_mem_adeleSpace_iff_mem_repartitions.lean
++++ b/P2M/Sol/S_AlgebraicCurve_mem_adeleSpace_iff_mem_repartitions.lean
+@@ -81,3 +81,3 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [HasPrincipalDi
+           apply this; simp [h0]
+-        rw [v.adicValuation_eq_exp_neg_ord hβv, exp_le_exp, Finsupp.finset_sum_apply,
++        rw [v.adicValuation_eq_exp_neg_ord hβv, exp_le_exp, Finsupp.finsetSum_apply,
+           Finset.sum_eq_single v (fun w _ hw => Finsupp.single_eq_of_ne (Ne.symm hw)) (fun h => (h hv).elim),
+@@ -87,3 +87,3 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [HasPrincipalDi
+         refine this.trans ?_
+-        rw [Finsupp.finset_sum_apply, Finset.sum_eq_zero (fun w hw => ?_), exp_zero]
++        rw [Finsupp.finsetSum_apply, Finset.sum_eq_zero (fun w hw => ?_), exp_zero]
+         exact Finsupp.single_eq_of_ne (fun h => hv (h ▸ hw))
+diff --git a/P2M/Sol/S_AlgebraicCurve_ordDifferential_map_eq.lean b/P2M/Sol/S_AlgebraicCurve_ordDifferential_map_eq.lean
+index cced61d..3e7cc6f 100644
+--- a/P2M/Sol/S_AlgebraicCurve_ordDifferential_map_eq.lean
++++ b/P2M/Sol/S_AlgebraicCurve_ordDifferential_map_eq.lean
+@@ -549,3 +549,4 @@ theorem IsCurveOver.exists_smul_eq [IsCurveOver K F]
+     ∃ c : F, c ≠ 0 ∧ ω₂ = c • ω₁ := by
+-  obtain ⟨c, hc⟩ := exists_smul_eq_of_finrank_eq_one IsCurveOver.finrank_kaehler hω₁ ω₂
++  obtain ⟨c, hc⟩ := exists_smul_eq_of_finrank_eq_one (K := F) (V := Ω[F⁄K])
++    (IsCurveOver.finrank_kaehler (K := K) (F := F)) hω₁ ω₂
+   refine ⟨c, ?_, hc.symm⟩
+diff --git a/P2M/Sol/S_AlgebraicCurve_residue_norm_eq_norm_residue_of_retraction.lean b/P2M/Sol/S_AlgebraicCurve_residue_norm_eq_norm_residue_of_retraction.lean
+index 9c72d84..4a43e4d 100644
+--- a/P2M/Sol/S_AlgebraicCurve_residue_norm_eq_norm_residue_of_retraction.lean
++++ b/P2M/Sol/S_AlgebraicCurve_residue_norm_eq_norm_residue_of_retraction.lean
+@@ -113,4 +113,4 @@ theorem linearIndependent_pow_of_transcendental' {R S : Type*} [CommRing R] [Rin
+   have hcoeff : ∀ n, p.coeff n = l n := fun n => by
+-    rw [hp, Finsupp.sum, Polynomial.finset_sum_coeff]
+-    simp only [Polynomial.coeff_monomial]
++    rw [hp, Finsupp.sum, Polynomial.finsetSum_coeff]
++    simp only [Polynomial.coeff_monomial_apply]
+     rw [Finset.sum_ite_eq']
+@@ -460,3 +460,3 @@ theorem exists_rho_eq_algebraMap (m : RatFunc E) (hm : algebraMap (RatFunc E) FE
+       apply Subtype.ext
+-      have := congrArg (fun f => Polynomial.coeff f n) hp₀
++      have := congrArg (fun f : E[X] => f.coeff n) hp₀
+       simp only [Polynomial.coeff_map, Polynomial.coeff_C_mul] at this
+@@ -468,3 +468,3 @@ theorem exists_rho_eq_algebraMap (m : RatFunc E) (hm : algebraMap (RatFunc E) FE
+       apply Subtype.ext
+-      have := congrArg (fun f => Polynomial.coeff f n) hq₀
++      have := congrArg (fun f : E[X] => f.coeff n) hq₀
+       simp only [Polynomial.coeff_map, Polynomial.coeff_C_mul] at this
+@@ -476,3 +476,3 @@ theorem exists_rho_eq_algebraMap (m : RatFunc E) (hm : algebraMap (RatFunc E) FE
+     rintro r₀ ⟨n, hn⟩ h0
+-    have := congrArg (fun f => Polynomial.coeff f n) h0
++    have := congrArg (fun f : K[X] => f.coeff n) h0
+     simp only [Polynomial.coeff_map, hn, map_one, Polynomial.coeff_zero] at this
+diff --git a/P2M/Sol/S_AlgebraicGeometry_IsFinite_ringKrullDim_stalk_quotient_eq_zero.lean b/P2M/Sol/S_AlgebraicGeometry_IsFinite_ringKrullDim_stalk_quotient_eq_zero.lean
+index 9be87a3..ab2eed8 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_IsFinite_ringKrullDim_stalk_quotient_eq_zero.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_IsFinite_ringKrullDim_stalk_quotient_eq_zero.lean
+@@ -32,3 +32,3 @@ theorem ringKrullDim_quotient_map_maximalIdeal_eq_zero
+     rw [Ideal.Quotient.nontrivial_iff]
+-    exact ((((local_hom_TFAE (algebraMap R S)).out 0 2 rfl rfl).mp inferInstance).trans_lt
++    exact ((((local_hom_TFAE (algebraMap R S)).out 1 3 rfl rfl).mp inferInstance).trans_lt
+       (inferInstance : (maximalIdeal S).IsMaximal).ne_top.lt_top).ne
+diff --git a/P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff.lean b/P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff.lean
+index a92141c..d0e783b 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff.lean
+@@ -60,4 +60,4 @@ private theorem _root_.AlgebraicGeometry.Scheme.TwoAffineOpenCover.eq_idx01 (s :
+   fin_cases j
+-  · exact ULift.ext _ _ h0
+-  · exact ULift.ext _ _ h1
++  · exact ULift.ext h0
++  · exact ULift.ext h1
+
+diff --git a/P2M/Sol/S_AlgebraicGeometry_ProjSpace_isPullback_map.lean b/P2M/Sol/S_AlgebraicGeometry_ProjSpace_isPullback_map.lean
+index 2a5873e..89c2806 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_ProjSpace_isPullback_map.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_ProjSpace_isPullback_map.lean
+@@ -127,3 +127,3 @@ theorem exponent_inj (N : ℕ) :
+   simp only [Finsupp.add_apply, Finsupp.single_apply, if_neg (Ne.symm k.2), add_zero,
+-    Finsupp.mapDomain_apply Subtype.val_injective] at this
++    Finsupp.mapDomain_apply_of_injective Subtype.val_injective] at this
+   exact this
+@@ -159,3 +159,3 @@ theorem aeval_ratio_injective :
+   have hterm : ∀ d ∈ p.support,
+-      Localization.mk (coeff d p • ∏ k ∈ d.support, (X k.1 : MvPolynomial _ S) ^ d k)
++      Localization.mk (p.coeff d • ∏ k ∈ d.support, (X k.1 : MvPolynomial _ S) ^ d k)
+           (⟨(X j)^(∑ k ∈ d.support, d k), _, rfl⟩
+@@ -163,3 +163,3 @@ theorem aeval_ratio_injective :
+         * ι ((X j)^N)
+-      = ι ((coeff d p • ∏ k ∈ d.support, (X k.1 : MvPolynomial _ S) ^ d k)
++      = ι ((p.coeff d • ∏ k ∈ d.support, (X k.1 : MvPolynomial _ S) ^ d k)
+           * (X j)^(N - ∑ k ∈ d.support, d k)) := by
+@@ -181,3 +181,3 @@ theorem aeval_ratio_injective :
+   have hform : ∀ d ∈ p.support,
+-      (coeff d p • ∏ k ∈ d.support, (X k.1 : MvPolynomial (Fin (n+1)) S) ^ d k)
++      (p.coeff d • ∏ k ∈ d.support, (X k.1 : MvPolynomial (Fin (n+1)) S) ^ d k)
+         * (X j)^(N - ∑ k ∈ d.support, d k)
+@@ -185,3 +185,3 @@ theorem aeval_ratio_injective :
+           (d.mapDomain Subtype.val + Finsupp.single j (N - ∑ k ∈ d.support, d k)))
+-          (coeff d p) := by
++          (p.coeff d) := by
+     intro d _
+@@ -199,11 +199,11 @@ theorem aeval_ratio_injective :
+   by_cases hd₀ : d₀ ∈ p.support
+-  · have hcoef := congrArg (coeff (d₀.mapDomain Subtype.val
++  · have hcoef := congrArg (fun Q : MvPolynomial (Fin (n+1)) S => Q.coeff (d₀.mapDomain Subtype.val
+       + Finsupp.single j (N - ∑ k ∈ d₀.support, d₀ k))) hp'
+     simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial,
+-      MvPolynomial.coeff_zero] at hcoef
++      MvPolynomial.coeff_zero, Pi.zero_apply] at hcoef
+     rw [Finset.sum_congr rfl (fun d _ => if_congr
+       ⟨fun h => exponent_inj n j N h, fun h => h ▸ rfl⟩ rfl rfl),
+-      Finset.sum_ite_eq' p.support d₀ (fun d => coeff d p), if_pos hd₀] at hcoef
+-    exact hcoef.trans (MvPolynomial.coeff_zero _).symm
+-  · exact (MvPolynomial.notMem_support_iff.mp hd₀).trans (MvPolynomial.coeff_zero _).symm
++      Finset.sum_ite_eq' p.support d₀ (fun d => p.coeff d), if_pos hd₀] at hcoef
++    simpa using hcoef
++  · simpa using (MvPolynomial.notMem_support_iff.mp hd₀)
+
+diff --git a/P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_of_squareZero_of_twoAffineOpenCover.lean b/P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_of_squareZero_of_twoAffineOpenCover.lean
+index f3a0ac9..b458953 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_of_squareZero_of_twoAffineOpenCover.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_of_squareZero_of_twoAffineOpenCover.lean
+@@ -76,3 +76,3 @@ theorem solution
+     ⟨RingHom.ext φ1.symm_apply_apply, RingHom.ext φ1.apply_symm_apply⟩
+-  haveI : Module.Projective (A0B ⧸ J0) P0 := Module.Projective.of_ringEquiv
++  haveI : Module.Projective (A0B ⧸ J0) P0 := Module.Projective.of_equiv
+     ({ __ := AddEquiv.refl P0
+@@ -81,3 +81,3 @@ theorem solution
+      P0 ≃ₛₗ[RingEquiv.toRingHom φ0.symm] P0)
+-  haveI : Module.Projective (A1B ⧸ J1) P1 := Module.Projective.of_ringEquiv
++  haveI : Module.Projective (A1B ⧸ J1) P1 := Module.Projective.of_equiv
+     ({ __ := AddEquiv.refl P1
+diff --git a/P2M/Sol/S_AlgebraicGeometry_RelPicard_exists_chart_subsingleton_H1_fibre.lean b/P2M/Sol/S_AlgebraicGeometry_RelPicard_exists_chart_subsingleton_H1_fibre.lean
+index a3c4c77..d1d2a8a 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_RelPicard_exists_chart_subsingleton_H1_fibre.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_RelPicard_exists_chart_subsingleton_H1_fibre.lean
+@@ -380,3 +380,3 @@ theorem geom
+     intro v
+-    rw [Finsupp.finset_sum_apply]
++    rw [Finsupp.finsetSum_apply]
+     refine Finset.sum_nonneg fun m _ => ?_
+diff --git a/P2M/Sol/S_AlgebraicGeometry_RelPicard_isSheaf_relSubPicPresheaf_algEquivZeroCut_zariski_of_bijective_sections.lean b/P2M/Sol/S_AlgebraicGeometry_RelPicard_isSheaf_relSubPicPresheaf_algEquivZeroCut_zariski_of_bijective_sections.lean
+index 1f97084..f4752d4 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_RelPicard_isSheaf_relSubPicPresheaf_algEquivZeroCut_zariski_of_bijective_sections.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_RelPicard_isSheaf_relSubPicPresheaf_algEquivZeroCut_zariski_of_bijective_sections.lean
+@@ -34,15 +34,18 @@ theorem solution
+     Scheme.overGrothendieckTopology_eq_toGrothendieck_overPretopology _ _
+-  rw [hJ, Presieve.isSheaf_pretopology]
+-  rintro Y _ ⟨𝒰, h𝒰, rfl⟩
+-  rw [Scheme.Cover.toPresieveOver, Presieve.isSheafFor_arrows_iff]
++  rw [hJ, Precoverage.toGrothendieck_toPretopology_eq_toGrothendieck,
++    Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange_of_small.{u}]
++  intro Y 𝒰
++  let t := Spec (CommRingCat.of R)
++  have hc : (𝒰.toPreZeroHypercover.map (Over.forget t)).presieve₀ ∈
++      Scheme.precoverage @IsOpenImmersion Y.left := by
++    rw [PreZeroHypercover.presieve₀_map]
++    exact 𝒰.mem₀
++  rw [Scheme.presieve₀_mem_precoverage_iff] at hc
++  rw [PreZeroHypercover.presieve₀, Presieve.isSheafFor_arrows_iff]
+   intro x hx
+
+-  let u : ∀ i : 𝒰.I₀, 𝒰.X i ⟶ Spec (CommRingCat.of R) := fun i =>
+-    ((𝒰.X i).asOver (Spec (CommRingCat.of R))).hom
+-  let f : ∀ i, SchemeHomOver (u i) Y.hom := fun i =>
+-    ⟨((𝒰.f i).asOver (Spec (CommRingCat.of R))).left, Over.w ((𝒰.f i).asOver (Spec (CommRingCat.of R)))⟩
+-  haveI hfo : ∀ i, IsOpenImmersion (f i).1 := fun i => 𝒰.map_prop i
+-  have hf : ∀ y : Y.left, ∃ i, y ∈ Set.range (f i).1.base := fun y => by
+-    obtain ⟨i, z, hz⟩ := 𝒰.exists_eq y
+-    exact ⟨i, z, hz⟩
++  let u : ∀ i : 𝒰.I₀, (𝒰.X i).left ⟶ Spec (CommRingCat.of R) := fun i => (𝒰.X i).hom
++  let f : ∀ i, SchemeHomOver (u i) Y.hom := fun i => ⟨(𝒰.f i).left, Over.w (𝒰.f i)⟩
++  haveI hfo : ∀ i, IsOpenImmersion (f i).1 := hc.2
++  have hf : ∀ y : Y.left, ∃ i, y ∈ Set.range (f i).1.base := hc.1
+
+@@ -59,5 +62,5 @@ theorem solution
+     intro i j Z z p₁ p₂ hp
+-    let P₁ : Over.mk z ⟶ (𝒰.X i).asOver (Spec (CommRingCat.of R)) := Over.homMk p₁.1 p₁.2
+-    let P₂ : Over.mk z ⟶ (𝒰.X j).asOver (Spec (CommRingCat.of R)) := Over.homMk p₂.1 p₂.2
+-    have hP : P₁ ≫ (𝒰.f i).asOver (Spec (CommRingCat.of R)) = P₂ ≫ (𝒰.f j).asOver (Spec (CommRingCat.of R)) := by
++    let P₁ : Over.mk z ⟶ 𝒰.X i := Over.homMk p₁.1 p₁.2
++    let P₂ : Over.mk z ⟶ 𝒰.X j := Over.homMk p₂.1 p₂.2
++    have hP : P₁ ≫ 𝒰.f i = P₂ ≫ 𝒰.f j := by
+       ext
+@@ -82,3 +85,3 @@ theorem solution
+       ((relSubPicPresheaf c ε (algEquivZeroCut c ε)).map
+-        ((𝒰.f i).asOver (Spec (CommRingCat.of R))).op y).1 = Quotient.mk _ (N'.pullbackAlong (f i)) := by
++        (𝒰.f i).op y).1 = Quotient.mk _ (N'.pullbackAlong (f i)) := by
+     intro i y N' hy
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_shortExact_thickening_unit.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_shortExact_thickening_unit.lean
+index b255f68..fc65d52 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_shortExact_thickening_unit.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_shortExact_thickening_unit.lean
+@@ -325,3 +325,3 @@ theorem main {𝓘 : X.IdealSheafData} (h𝓘 : 𝓘.IsInvertible) (G : X.Module
+       exact h
+-    let e₂ : cokernel (f ≫ g) ≅ _ := (cokernelIsoOfEq hσ.symm ≪≫ cokernelEpiComp σ.hom (fI (𝓘 ^ (j + 1)) G)) ≪≫
++    let e₂ : cokernel (f ≫ g) ≅ _ := (cokernelIsoOfEq hσ.symm ≪≫ cokernelEpiComp (fI (𝓘 ^ (j + 1)) G) σ.hom) ≪≫
+       (h₂.gIsCokernel.coconePointUniqueUpToIso (cokernelIsCokernel (fI (𝓘 ^ (j + 1)) G))).symm
+@@ -334,3 +334,3 @@ theorem main {𝓘 : X.IdealSheafData} (h𝓘 : 𝓘.IsInvertible) (G : X.Module
+         ((h₂.gIsCokernel.coconePointUniqueUpToIso (cokernelIsCokernel (fI (𝓘 ^ (j + 1)) G))).hom ≫
+-          ((cokernelEpiComp σ.hom (fI (𝓘 ^ (j + 1)) G)).inv ≫ (cokernelIsoOfEq hσ.symm).inv)) = _
++          ((cokernelEpiComp (fI (𝓘 ^ (j + 1)) G) σ.hom).inv ≫ (cokernelIsoOfEq hσ.symm).inv)) = _
+       have hA : (Scheme.Modules.pullbackPushforwardAdjunction ((𝓘 ^ (j + 1)).subschemeι)).unit.app G ≫
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover.lean
+index 9906c6d..4b12437 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover.lean
+@@ -438,3 +438,4 @@ lemma J_basicOpen_le'
+     rw [show (h' ^ e) * (ρ t₀ * h' ^ n) = (h' ^ e) * (y * h' ^ m) from hc]
+-    exact Ideal.mul_mem_left _ _ (Ideal.mul_mem_right _ _ hy)
++    rw [mul_comm y]
++    exact Ideal.mul_mem_left _ _ (Ideal.mul_mem_left _ _ hy)
+   choose! nf hnf using key
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_isInvertible_comap.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_isInvertible_comap.lean
+index 9336331..ff97e64 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_isInvertible_comap.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_isInvertible_comap.lean
+@@ -201,3 +201,3 @@ theorem Ideal.nonempty_tensorProduct_linearEquiv_map [Module.Flat A B] (J : Idea
+     · rintro - ⟨x, rfl⟩
+-      induction x with
++      induction x using TensorProduct.induction_on with
+       | zero => simp
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_mono_whiskerLeft_moduleIota.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_mono_whiskerLeft_moduleIota.lean
+index 82df8e8..3dd5add 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_mono_whiskerLeft_moduleIota.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_IdealSheafData_mono_whiskerLeft_moduleIota.lean
+@@ -91,3 +91,3 @@ lemma mono_sigmaUnit_whiskerLeft {ι : Type*} [Finite ι] {P Q : C} (h : P ⟶ Q
+   let Sm : (∐ fun b => (tensorRight P).obj (f b)) ⟶ (∐ fun b => (tensorRight Q).obj (f b)) :=
+-    Limits.Sigma.map (f := fun b => (tensorRight P).obj (f b)) (g := fun b => (tensorRight Q).obj (f b))
++    Limits.Sigma.map (g := fun b => (tensorRight P).obj (f b)) (f := fun b => (tensorRight Q).obj (f b))
+       (fun _ => 𝟙_ C ◁ h)
+@@ -99,4 +99,4 @@ lemma mono_sigmaUnit_whiskerLeft {ι : Type*} [Finite ι] {P Q : C} (h : P ⟶ Q
+         (𝟙_ C ◁ h) ≫ Sigma.ι (fun b => (tensorRight Q).obj (f b)) i :=
+-      Limits.Sigma.ι_map (f := fun b => (tensorRight P).obj (f b))
+-        (g := fun b => (tensorRight Q).obj (f b)) (fun _ => 𝟙_ C ◁ h) i
++      Limits.Sigma.ι_map (g := fun b => (tensorRight P).obj (f b))
++        (f := fun b => (tensorRight Q).obj (f b)) (fun _ => 𝟙_ C ◁ h) i
+     have e2 : Sigma.ι (fun b => (tensorRight Q).obj (f b)) i ≫ σQ = (tensorRight Q).map (Sigma.ι f i) :=
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections.lean
+index 227face..2142f41 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections.lean
+@@ -75,3 +75,3 @@ lemma map_smul_tmul {W W' : X.Opens} (i : W' ⟶ W) (g : Γ(X, W)) (s : Γ(L, W)
+         (M.presheaf.map i.op t : M.val.obj (op W'))) := by
+-  erw [PresheafOfModules.map_smul, PresheafOfModules.Monoidal.tensorObj_map_tmul]
++  erw [PresheafOfModules.map_smul, PresheafOfModulesOfCommRing.Monoidal.tensorObj_map_tmul]
+   rfl
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.lean
+index 7f0bc70..c53e617 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.lean
+@@ -13,2 +13,3 @@ set_option autoImplicit false
+ set_option backward.isDefEq.respectTransparency false
++set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
+
+@@ -27,5 +28,5 @@ p2m_open "Opposite PresheafOfModules.InternalHom TensorProduct"
+ variable {C : Type u} [Category.{u} C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
+-  (F : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat))
++  (F : PresheafOfModulesOfCommRing.{u} R)
+
+-private noncomputable abbrev _root_.PresheafOfModules.InvertibleDual.dual : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat) :=
++private noncomputable abbrev _root_.PresheafOfModules.InvertibleDual.dual : PresheafOfModulesOfCommRing.{u} R :=
+   ihomObj F (𝟙_ _)
+@@ -68,3 +69,3 @@ lemma coord_map {Y Z : Cᵒᵖ} (f : X₀ ⟶ Y) (g : Y ⟶ Z) (x : F.obj Y) :
+   conv_lhs => rw [← D.coord_smul_gen f x]
+-  rw [PresheafOfModules.map_smul, D.compat]
++  erw [PresheafOfModules.map_smul, D.compat]
+   exact D.coord_gen_smul (f ≫ g) _
+@@ -79,3 +80,3 @@ noncomputable def dualGen : (dual F).obj X₀ :=
+
+-lemma eq_smul_dualGen (φ : (dual F).obj X₀) : φ = φ.1 (𝟙 X₀) (D.gen (𝟙 X₀)) • D.dualGen := by
++lemma eq_smul_dualGen (φ : (dual F).obj X₀) : φ = (φ.1 (𝟙 X₀) (D.gen (𝟙 X₀)) : R.obj X₀) • D.dualGen := by
+   apply naturalFamilies_ext
+@@ -85,3 +86,3 @@ lemma eq_smul_dualGen (φ : (dual F).obj X₀) : φ = φ.1 (𝟙 X₀) (D.gen (
+   have h := InternalHom.naturality φ (𝟙 X₀) f (D.gen (𝟙 X₀))
+-  rw [D.compat, Category.id_comp] at h
++  erw [D.compat, Category.id_comp] at h
+   rw [← h, smul_eq_mul, smul_eq_mul, mul_comm]
+@@ -94,4 +95,3 @@ omit D in
+ lemma ev_app_tmul (x : F.obj X₀) (φ : (dual F).obj X₀) :
+-    DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ => (𝟙_ (PresheafOfModules.{u}
+-      (R ⋙ forget₂ CommRingCat RingCat))).obj X₀)
++    DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ => (𝟙_ (PresheafOfModulesOfCommRing.{u} R)).obj X₀)
+       ((ev F).app X₀).hom (x ⊗ₜ[R.obj X₀] φ) = φ.1 (𝟙 X₀) x :=
+@@ -100,7 +100,5 @@ lemma ev_app_tmul (x : F.obj X₀) (φ : (dual F).obj X₀) :
+ lemma ev_evInv (a : R.obj X₀) :
+-    DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ => (𝟙_ (PresheafOfModules.{u}
+-      (R ⋙ forget₂ CommRingCat RingCat))).obj X₀)
++    DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ => (𝟙_ (PresheafOfModulesOfCommRing.{u} R)).obj X₀)
+       ((ev F).app X₀).hom (D.evInv a) = a := by
+-  change DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ => (𝟙_ (PresheafOfModules.{u}
+-      (R ⋙ forget₂ CommRingCat RingCat))).obj X₀)
++  change DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ => (𝟙_ (PresheafOfModulesOfCommRing.{u} R)).obj X₀)
+       ((ev F).app X₀).hom (a • (D.gen (𝟙 X₀) ⊗ₜ[R.obj X₀] D.dualGen)) = a
+@@ -112,3 +110,3 @@ lemma evInv_ev (z : (F.obj X₀ ⊗[R.obj X₀] (dual F).obj X₀)) :
+     D.evInv (DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ =>
+-      (𝟙_ (PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat))).obj X₀)
++      (𝟙_ (PresheafOfModulesOfCommRing.{u} R)).obj X₀)
+         ((ev F).app X₀).hom z) = z := by
+@@ -148,4 +146,3 @@ theorem W_ev {J : GrothendieckTopology C} [J.WEqualsLocallyBijective AddCommGrpC
+     obtain ⟨D⟩ := hS' i hi
+-    obtain ⟨t, ht⟩ := D.ev_app_bijective.2 (((𝟙_ (PresheafOfModules.{u}
+-      (R ⋙ forget₂ CommRingCat RingCat))).presheaf.map i.op) s)
++    obtain ⟨t, ht⟩ := D.ev_app_bijective.2 (((𝟙_ (PresheafOfModulesOfCommRing.{u} R)).presheaf.map i.op) s)
+     exact ⟨t, ht⟩
+@@ -259,3 +256,3 @@ lemma bijective_smul_map_eqToHom {A B : X.Opens} (q : A = B) (t : L.val.obj (op
+     (h : Function.Bijective (fun b : Γ(X, A) => b • t)) :
+-    Function.Bijective (fun a : Γ(X, B) => a • L.val.map (eqToHom q.symm : B ⟶ A).op t) := by
++    Function.Bijective (fun a : Γ(X, B) => a • (L.val.map (eqToHom q.symm : B ⟶ A).op t : L.val.obj (op B))) := by
+   subst q
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn.lean
+index c917f2c..94cb76d 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn.lean
+@@ -117,3 +117,3 @@ lemma bijective_smul_map_eqToHom {A B : X.Opens} (q : A = B) (t : L.val.obj (op
+     (h : Function.Bijective (fun b : Γ(X, A) => b • t)) :
+-    Function.Bijective (fun a : Γ(X, B) => a • L.val.map (eqToHom q.symm : B ⟶ A).op t) := by
++    Function.Bijective (fun a : Γ(X, B) => a • (show L.val.obj (op B) from L.val.map (eqToHom q.symm : B ⟶ A).op t)) := by
+   subst q
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse.lean
+index 24ce4d0..f3e968e 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse.lean
+@@ -13,2 +13,3 @@ set_option autoImplicit false
+ set_option backward.isDefEq.respectTransparency false
++set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
+
+@@ -27,5 +28,5 @@ p2m_open "Opposite PresheafOfModules.InternalHom TensorProduct"
+ variable {C : Type u} [Category.{u} C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
+-  (F : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat))
++  (F : PresheafOfModulesOfCommRing.{u} R)
+
+-noncomputable abbrev dual : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat) :=
++noncomputable abbrev dual : PresheafOfModulesOfCommRing.{u} R :=
+   ihomObj F (𝟙_ _)
+@@ -66,3 +67,3 @@ lemma coord_map {Y Z : Cᵒᵖ} (f : X₀ ⟶ Y) (g : Y ⟶ Z) (x : F.obj Y) :
+   conv_lhs => rw [← D.coord_smul_gen f x]
+-  rw [PresheafOfModules.map_smul, D.compat]
++  erw [PresheafOfModules.map_smul, D.compat]
+   exact D.coord_gen_smul (f ≫ g) _
+@@ -77,3 +78,3 @@ noncomputable def dualGen : (dual F).obj X₀ :=
+
+-lemma eq_smul_dualGen (φ : (dual F).obj X₀) : φ = φ.1 (𝟙 X₀) (D.gen (𝟙 X₀)) • D.dualGen := by
++lemma eq_smul_dualGen (φ : (dual F).obj X₀) : φ = (φ.1 (𝟙 X₀) (D.gen (𝟙 X₀)) : R.obj X₀) • D.dualGen := by
+   apply naturalFamilies_ext
+@@ -83,3 +84,3 @@ lemma eq_smul_dualGen (φ : (dual F).obj X₀) : φ = φ.1 (𝟙 X₀) (D.gen (
+   have h := InternalHom.naturality φ (𝟙 X₀) f (D.gen (𝟙 X₀))
+-  rw [D.compat, Category.id_comp] at h
++  erw [D.compat, Category.id_comp] at h
+   rw [← h, smul_eq_mul, smul_eq_mul, mul_comm]
+@@ -92,4 +93,3 @@ omit D in
+ lemma ev_app_tmul (x : F.obj X₀) (φ : (dual F).obj X₀) :
+-    DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ => (𝟙_ (PresheafOfModules.{u}
+-      (R ⋙ forget₂ CommRingCat RingCat))).obj X₀)
++    DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ => (𝟙_ (PresheafOfModulesOfCommRing.{u} R)).obj X₀)
+       ((ev F).app X₀).hom (x ⊗ₜ[R.obj X₀] φ) = φ.1 (𝟙 X₀) x :=
+@@ -98,7 +98,5 @@ lemma ev_app_tmul (x : F.obj X₀) (φ : (dual F).obj X₀) :
+ lemma ev_evInv (a : R.obj X₀) :
+-    DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ => (𝟙_ (PresheafOfModules.{u}
+-      (R ⋙ forget₂ CommRingCat RingCat))).obj X₀)
++    DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ => (𝟙_ (PresheafOfModulesOfCommRing.{u} R)).obj X₀)
+       ((ev F).app X₀).hom (D.evInv a) = a := by
+-  change DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ => (𝟙_ (PresheafOfModules.{u}
+-      (R ⋙ forget₂ CommRingCat RingCat))).obj X₀)
++  change DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ => (𝟙_ (PresheafOfModulesOfCommRing.{u} R)).obj X₀)
+       ((ev F).app X₀).hom (a • (D.gen (𝟙 X₀) ⊗ₜ[R.obj X₀] D.dualGen)) = a
+@@ -110,3 +108,3 @@ lemma evInv_ev (z : (F.obj X₀ ⊗[R.obj X₀] (dual F).obj X₀)) :
+     D.evInv (DFunLike.coe (α := (F.obj X₀ ⊗ (dual F).obj X₀ :)) (β := fun _ =>
+-      (𝟙_ (PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat))).obj X₀)
++      (𝟙_ (PresheafOfModulesOfCommRing.{u} R)).obj X₀)
+         ((ev F).app X₀).hom z) = z := by
+@@ -146,4 +144,3 @@ theorem W_ev {J : GrothendieckTopology C} [J.WEqualsLocallyBijective AddCommGrpC
+     obtain ⟨D⟩ := hS' i hi
+-    obtain ⟨t, ht⟩ := D.ev_app_bijective.2 (((𝟙_ (PresheafOfModules.{u}
+-      (R ⋙ forget₂ CommRingCat RingCat))).presheaf.map i.op) s)
++    obtain ⟨t, ht⟩ := D.ev_app_bijective.2 (((𝟙_ (PresheafOfModulesOfCommRing.{u} R)).presheaf.map i.op) s)
+     exact ⟨t, ht⟩
+@@ -257,3 +254,3 @@ lemma bijective_smul_map_eqToHom {A B : X.Opens} (q : A = B) (t : L.val.obj (op
+     (h : Function.Bijective (fun b : Γ(X, A) => b • t)) :
+-    Function.Bijective (fun a : Γ(X, B) => a • L.val.map (eqToHom q.symm : B ⟶ A).op t) := by
++    Function.Bijective (fun a : Γ(X, B) => a • (L.val.map (eqToHom q.symm : B ⟶ A).op t : L.val.obj (op B))) := by
+   subst q
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_exists_basis.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_exists_basis.lean
+index c2fba7d..fa59e88 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_exists_basis.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_exists_basis.lean
+@@ -169,3 +169,3 @@ noncomputable def piPowBicone :
+     · rw [dif_neg h]
+-      have h' : j'.down ≠ j.down := fun e => h (ULift.ext _ _ e.symm)
++      have h' : j'.down ≠ j.down := fun e => h (ULift.ext e.symm)
+       change (Pi.single j.down a : Fin n → X.presheaf.obj V) j'.down = (0 : X.presheaf.obj V)
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isIso_pullback_map_projectionMorphism_iff.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isIso_pullback_map_projectionMorphism_iff.lean
+index 4d77640..64e14f3 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isIso_pullback_map_projectionMorphism_iff.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isIso_pullback_map_projectionMorphism_iff.lean
+@@ -120,3 +120,3 @@ lemma pb₀_δ_app_pb₀Section_tmul (P Q : Y.PresheafOfModules) (V : Y.Opens) (
+       (pb₀Section f P V x ⊗ₜ[Γ(X, f ⁻¹ᵁ V)] pb₀Section f Q V y :
+-        (((pullback₀ f).obj P).obj (op (f ⁻¹ᵁ V)) ⊗ ((pullback₀ f).obj Q).obj (op (f ⁻¹ᵁ V)) :)) := by
++        (((pullback₀ f).obj P).obj (op (f ⁻¹ᵁ V)) ⊗[Γ(X, f ⁻¹ᵁ V)] ((pullback₀ f).obj Q).obj (op (f ⁻¹ᵁ V)))) := by
+   rw [pb₀_δ_eq]
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_pushforward_of_isFinite_of_flat_of_locallyTrivialOver.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_pushforward_of_isFinite_of_flat_of_locallyTrivialOver.lean
+index 536d0d9..f3dd4e3 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_pushforward_of_isFinite_of_flat_of_locallyTrivialOver.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_pushforward_of_isFinite_of_flat_of_locallyTrivialOver.lean
+@@ -55,3 +55,3 @@ theorem smul_P₀ (a : A) (s : P₀ φ) :
+     (show Γ(Spec B, ⊤) from a • s) = (show Γ(Spec B, ⊤) from (Spec.map φ).appTop ((Scheme.ΓSpecIso A).inv a)) * (show Γ(Spec B, ⊤) from s) := by
+-  change (show Γ(Spec B, ⊤) from (Spec.map φ).app ⊤ ((Spec A).ringCatSheaf.val.map
++  change (show Γ(Spec B, ⊤) from (Spec.map φ).app ⊤ ((Spec A).ringCatSheaf.obj.map
+       ((Limits.initialOpOfTerminal Limits.isTerminalTop).to (op ⊤)) ((StructureSheaf.globalSectionsIso A).hom a))) *
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isZero_exteriorPower_of_isLocallyFreeOfRank.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isZero_exteriorPower_of_isLocallyFreeOfRank.lean
+index 717a88f..ef3230b 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isZero_exteriorPower_of_isLocallyFreeOfRank.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_isZero_exteriorPower_of_isLocallyFreeOfRank.lean
+@@ -277,3 +277,3 @@ noncomputable def piPowBicone :
+     · rw [dif_neg h]
+-      have h' : j'.down ≠ j.down := fun e => h (ULift.ext _ _ e.symm)
++      have h' : j'.down ≠ j.down := fun e => h (ULift.ext e.symm)
+       change (Pi.single j.down a : Fin n → X.presheaf.obj V) j'.down = (0 : X.presheaf.obj V)
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_leftUnitor_hom_app_tensorSections.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_leftUnitor_hom_app_tensorSections.lean
+index 22fa64b..a3be75f 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_leftUnitor_hom_app_tensorSections.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_leftUnitor_hom_app_tensorSections.lean
+@@ -58,3 +58,2 @@ lemma unitTensorIso_hom_comp_leftUnitor_hom :
+     MonoidalCategory.tensorIso_hom, Iso.symm_inv]
+-  rw [MonoidalCategory.tensorIso_hom, Iso.app_hom, asIso_hom, Iso.symm_hom]
+   rw [Functor.Monoidal.μIso_inv, Functor.Monoidal.εIso_inv, Functor.Monoidal.map_leftUnitor,
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_nonempty_exteriorPower_free_iso_unit.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_nonempty_exteriorPower_free_iso_unit.lean
+index d852f6d..9d2747e 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_nonempty_exteriorPower_free_iso_unit.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_nonempty_exteriorPower_free_iso_unit.lean
+@@ -272,3 +272,3 @@ noncomputable def piPowBicone :
+     · rw [dif_neg h]
+-      have h' : j'.down ≠ j.down := fun e => h (ULift.ext _ _ e.symm)
++      have h' : j'.down ≠ j.down := fun e => h (ULift.ext e.symm)
+       change (Pi.single j.down a : Fin n → X.presheaf.obj V) j'.down = (0 : X.presheaf.obj V)
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection.lean
+index 27698a7..73206a9 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection.lean
+@@ -112,3 +112,3 @@ lemma pb₀_δ_app_pb₀Section_tmul (P Q : Y.PresheafOfModules) (V : Y.Opens) (
+       (pb₀Section f P V x ⊗ₜ[Γ(X, f ⁻¹ᵁ V)] pb₀Section f Q V y :
+-        (((pullback₀ f).obj P).obj (op (f ⁻¹ᵁ V)) ⊗ ((pullback₀ f).obj Q).obj (op (f ⁻¹ᵁ V)) :)) := by
++        (((pullback₀ f).obj P).obj (op (f ⁻¹ᵁ V)) ⊗[Γ(X, f ⁻¹ᵁ V)] ((pullback₀ f).obj Q).obj (op (f ⁻¹ᵁ V)))) := by
+   rw [pb₀_δ_eq]
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection.lean
+index 75cc99e..5a79958 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection.lean
+@@ -112,3 +112,3 @@ lemma pb₀_δ_app_pb₀Section_tmul (P Q : Y.PresheafOfModules) (V : Y.Opens) (
+       (pb₀Section f P V x ⊗ₜ[Γ(X, f ⁻¹ᵁ V)] pb₀Section f Q V y :
+-        (((pullback₀ f).obj P).obj (op (f ⁻¹ᵁ V)) ⊗ ((pullback₀ f).obj Q).obj (op (f ⁻¹ᵁ V)) :)) := by
++        (((pullback₀ f).obj P).obj (op (f ⁻¹ᵁ V)) ⊗[Γ(X, f ⁻¹ᵁ V)] ((pullback₀ f).obj Q).obj (op (f ⁻¹ᵁ V)))) := by
+   rw [pb₀_δ_eq]
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections.lean
+index e2bc094..b5beb73 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections.lean
+@@ -58,3 +58,2 @@ lemma tensorUnitIso_hom_comp_rightUnitor_hom :
+     MonoidalCategory.tensorIso_hom, Iso.symm_inv]
+-  rw [MonoidalCategory.tensorIso_hom, Iso.app_hom, asIso_hom, Iso.symm_hom]
+   rw [Functor.Monoidal.μIso_inv, Functor.Monoidal.εIso_inv, Functor.Monoidal.map_rightUnitor,
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections.lean
+index 80517ae..cf656a5 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections.lean
+@@ -80,2 +80,3 @@ theorem sheafify_μ_app_tensorSections (P Q : X.PresheafOfModules) {U : X.Opens}
+
++  letI : CommRing ((X.sheaf.obj ⋙ forget₂ CommRingCat RingCat).obj (op U)) := inferInstanceAs (CommRing Γ(X, U))
+   have H := congr($(map_tensorHom_unit_comp P Q).val.app (op U)
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections.lean
+index fb10bf7..78d69aa 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections.lean
+@@ -49,3 +49,2 @@ lemma sheafifyTensorIso_hom_naturality (f : L ⟶ L') (g : M ⟶ M') :
+     MonoidalCategory.tensorIso_hom]
+-  simp only [MonoidalCategory.tensorIso_hom, Iso.app_hom, asIso_hom]
+   rw [Functor.Monoidal.μIso_inv, Functor.Monoidal.μIso_inv, ← Category.assoc,
+@@ -87,3 +86,3 @@ theorem tensorHom_app_tensorSections (φ : L ⟶ L') (ψ : M ⟶ M') {U : X.Open
+   congr 1
+-  all_goals (erw [PresheafOfModules.Monoidal.tensorHom_app])
++  all_goals (erw [PresheafOfModulesOfCommRing.Monoidal.tensorHom_app])
+   all_goals exact ModuleCat.MonoidalCategory.tensorHom_tmul _ _ _ _
+diff --git a/P2M/Sol/S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_subsingleton_H1_sectionsOf_of_subsingleton_H1.lean b/P2M/Sol/S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_subsingleton_H1_sectionsOf_of_subsingleton_H1.lean
+index 95e827b..4979754 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_subsingleton_H1_sectionsOf_of_subsingleton_H1.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_subsingleton_H1_sectionsOf_of_subsingleton_H1.lean
+@@ -378,3 +378,3 @@ theorem exists_sub_eq (s : Γ(N, P0 ⊓ P1)) :
+     have hinj : Function.Injective (fun k : Fin 3 => (τ.1 k).down) := fun a b hab =>
+-      τ.2.injective (ULift.ext _ _ hab)
++      τ.2.injective (ULift.ext hab)
+     have := Fintype.card_le_of_injective _ hinj
+diff --git a/P2M/Sol/S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_exists_baseChange.lean b/P2M/Sol/S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_exists_baseChange.lean
+index b0e9101..ee6f0d7 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_exists_baseChange.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_exists_baseChange.lean
+@@ -467,3 +467,3 @@ lemma isLocalHom_algebraMap_of_isIntegral {S : Type u} [CommRing S] [IsLocalRing
+   haveI := hm
+-  have hcomap : (m.comap (algebraMap R R')).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal m
++  have hcomap : (m.comap (algebraMap R R')).IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := R) m
+   have hmax : m.comap (algebraMap R R') = IsLocalRing.maximalIdeal R := IsLocalRing.eq_maximalIdeal hcomap
+diff --git a/P2M/Sol/S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk.lean b/P2M/Sol/S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk.lean
+index 314838c..557e7ef 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk.lean
+@@ -85,3 +85,3 @@ theorem eq_of_mem_minimalPrimes_of_le_of_isDomain_localizationAtPrime
+         (Ideal.map (algebraMap R (Localization.AtPrime p)) q) = q :=
+-      IsLocalization.comap_map_of_isPrime_disjoint p.primeCompl (Localization.AtPrime p)
++      IsLocalization.under_map_of_isPrime_disjoint p.primeCompl (Localization.AtPrime p)
+         hq hdisj
+diff --git a/P2M/Sol/S_AlgebraicGeometry_isIntegral_pullback_of_isIntegral_pullback_algebraicClosure.lean b/P2M/Sol/S_AlgebraicGeometry_isIntegral_pullback_of_isIntegral_pullback_algebraicClosure.lean
+index d2c3fac..583d91b 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_isIntegral_pullback_of_isIntegral_pullback_algebraicClosure.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_isIntegral_pullback_of_isIntegral_pullback_algebraicClosure.lean
+@@ -30,3 +30,3 @@ theorem solution
+     rw [hφ]
+-    exact ⟨fun y => ⟨⟨⊥, Ideal.bot_prime⟩, Subsingleton.elim (α := PrimeSpectrum K) _ _⟩⟩
++    exact ⟨fun y => ⟨⟨⊥, inferInstance⟩, Subsingleton.elim (α := PrimeSpectrum K) _ _⟩⟩
+   haveI : Flat φ := by rw [hφ]; infer_instance
+diff --git a/P2M/Sol/S_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one.lean b/P2M/Sol/S_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one.lean
+index 142d234..f6c759b 100644
+--- a/P2M/Sol/S_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one.lean
++++ b/P2M/Sol/S_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one.lean
+@@ -37,3 +37,3 @@ theorem valuationRing_localization_atPrime {R B : Type*} [CommRing R] [CommRing
+   exact ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
+-    (Localization.AtPrime q)).out 4 1).mp hprinc
++    (Localization.AtPrime q)).out 5 2).mp hprinc
+
+diff --git a/P2M/Sol/S_CoherentBaseChange_FibreH0Family_isClosed_setOf_le_h0.lean b/P2M/Sol/S_CoherentBaseChange_FibreH0Family_isClosed_setOf_le_h0.lean
+index 63fe7ba..7f28e46 100644
+--- a/P2M/Sol/S_CoherentBaseChange_FibreH0Family_isClosed_setOf_le_h0.lean
++++ b/P2M/Sol/S_CoherentBaseChange_FibreH0Family_isClosed_setOf_le_h0.lean
+@@ -37,3 +37,3 @@ theorem exists_det_submatrix_ne_zero_of_le_rank
+     have hc := finrank_span_eq_card hcli
+-    rw [hcspan, ← Matrix.rank_eq_finrank_span_cols] at hc
++    rw [hcspan, Matrix.finrank_span_range_col] at hc
+     omega
+@@ -52,3 +52,3 @@ theorem exists_det_submatrix_ne_zero_of_le_rank
+   have hNrk : N.rank = r + 1 := by
+-    rw [Matrix.rank_eq_finrank_span_cols, ← Matrix.range_mulVecLin,
++    rw [← Matrix.finrank_span_range_col, ← Matrix.range_mulVecLin,
+       LinearMap.finrank_range_of_inj hNinj, Module.finrank_fintype_fun_eq_card,
+@@ -56,3 +56,3 @@ theorem exists_det_submatrix_ne_zero_of_le_rank
+   have hrow_span : Module.finrank K (Submodule.span K (Set.range N.row)) = r + 1 := by
+-    rw [← Matrix.rank_eq_finrank_span_row, hNrk]
++    rw [Matrix.finrank_span_range_row, hNrk]
+   obtain ⟨ιr, ar, harinj, hrspan, hrli⟩ := exists_linearIndependent' K N.row
+diff --git a/P2M/Sol/S_CuspForm_IsEigenformWith_exists_ringHom_rationalHeckeAlgebraOne_mul_eq.lean b/P2M/Sol/S_CuspForm_IsEigenformWith_exists_ringHom_rationalHeckeAlgebraOne_mul_eq.lean
+index 49e4337..7c3f152 100644
+--- a/P2M/Sol/S_CuspForm_IsEigenformWith_exists_ringHom_rationalHeckeAlgebraOne_mul_eq.lean
++++ b/P2M/Sol/S_CuspForm_IsEigenformWith_exists_ringHom_rationalHeckeAlgebraOne_mul_eq.lean
+@@ -96,3 +96,3 @@ theorem aeval_eq_sum_coeff_smul {I F C : Type} [Field F] [CommRing C] [Algebra F
+     e f = ∑ m ∈ f.support,
+-      MvPolynomial.coeff m f • e (MvPolynomial.map (Int.castRingHom F) (MvPolynomial.monomial m 1)) := by
++      f.coeff m • e (MvPolynomial.map (Int.castRingHom F) (MvPolynomial.monomial m 1)) := by
+   conv_lhs => rw [f.as_sum, map_sum]
+@@ -115,2 +115,4 @@ scoped instance isMulCommutative_A : IsMulCommutative A :=
+     rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩
++    intro _
++    unfold Commute SemiconjBy
+     rw [← map_mul, ← map_mul, mul_comm])
+@@ -215,3 +217,3 @@ theorem engine {I : Type} (v : I → Nat.Primes ⊕ ℕ) (TS : Type) [CommRing T
+       (fun m : ↥f.support => (MvPolynomial.monomial (m : I →₀ ℕ) (1 : ℤ) : MvPolynomial I ℤ))
+-      (fun m => MvPolynomial.coeff (m : I →₀ ℕ) f)
++      (fun m => f.coeff (m : I →₀ ℕ))
+       (by
+@@ -225,3 +227,3 @@ theorem engine {I : Type} (v : I → Nat.Primes ⊕ ℕ) (TS : Type) [CommRing T
+         simp_rw [h1]
+-        rw [Finset.sum_coe_sort f.support (fun m => MvPolynomial.coeff m f •
++        rw [Finset.sum_coe_sort f.support (fun m => f.coeff m •
+           ((eV (MvPolynomial.map (Int.castRingHom ℚ_[p]) (MvPolynomial.monomial m 1)) : A) : EndV))]
+diff --git a/P2M/Sol/S_CuspForm_IsPrimitiveForm_exists_galoisRepAdic_ordinaryLine_frobenius_sub_unitRoot_smul_mem_of_not_dvd.lean b/P2M/Sol/S_CuspForm_IsPrimitiveForm_exists_galoisRepAdic_ordinaryLine_frobenius_sub_unitRoot_smul_mem_of_not_dvd.lean
+index b902fca..544edde 100644
+--- a/P2M/Sol/S_CuspForm_IsPrimitiveForm_exists_galoisRepAdic_ordinaryLine_frobenius_sub_unitRoot_smul_mem_of_not_dvd.lean
++++ b/P2M/Sol/S_CuspForm_IsPrimitiveForm_exists_galoisRepAdic_ordinaryLine_frobenius_sub_unitRoot_smul_mem_of_not_dvd.lean
+@@ -131,3 +131,4 @@ scoped instance isMulCommutative_A : IsMulCommutative (ModularCurve.rationalHeck
+   Algebra.isMulCommutative_adjoin ℚ_[p] (by
+-    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩
++    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩ _
++    unfold Commute SemiconjBy
+     rw [← map_mul, ← map_mul, mul_comm])
+diff --git a/P2M/Sol/S_CuspForm_exists_basis_gamma1_qCoeff_slash_mem_range_intCast.lean b/P2M/Sol/S_CuspForm_exists_basis_gamma1_qCoeff_slash_mem_range_intCast.lean
+index 8e9d284..c6c6018 100644
+--- a/P2M/Sol/S_CuspForm_exists_basis_gamma1_qCoeff_slash_mem_range_intCast.lean
++++ b/P2M/Sol/S_CuspForm_exists_basis_gamma1_qCoeff_slash_mem_range_intCast.lean
+@@ -30,3 +30,3 @@ theorem conj_mem_Gamma1 {γ x : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) (hx : x ∈
+   have hc : (⟨γ, hγ⟩ : Gamma0 N) * ⟨x, hx0⟩ * (⟨γ, hγ⟩ : Gamma0 N)⁻¹ ∈ Gamma1' N :=
+-    Subgroup.Normal.conj_mem inferInstance _ hx' _
++    Subgroup.Normal.conj_mem _ hx' _
+   rw [Gamma1_to_Gamma0_mem] at hc
+diff --git a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_eq_one_of_sqZero_of_nsmul_eq_one_of_isUnit.lean b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_eq_one_of_sqZero_of_nsmul_eq_one_of_isUnit.lean
+index 9185496..39d2e9e 100644
+--- a/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_eq_one_of_sqZero_of_nsmul_eq_one_of_isUnit.lean
++++ b/P2M/Sol/S_GoodReductionJacobian_RelativeGroupLaw_eq_one_of_sqZero_of_nsmul_eq_one_of_isUnit.lean
+@@ -256,3 +256,2 @@ theorem kw_rglcktfm_fourTerm_tensorPair (ε₀ : B →ₐ[R] R) {J : Ideal C} (h
+   induction z with
+-  | zero => simp
+   | add x y hx hy => simp only [map_add]; linear_combination hx + hy
+@@ -280,3 +279,2 @@ theorem kw_rglcktfm_tensorPair_lifts_trivLift (ε₀ : B →ₐ[R] R) {S' : Type
+   induction z with
+-  | zero => simp
+   | add x y hx hy => simp only [map_add, hx, hy]
+diff --git a/P2M/Sol/S_IsDiscreteValuationRing_of_isIntegrallyClosed_of_ringKrullDim_eq_one.lean b/P2M/Sol/S_IsDiscreteValuationRing_of_isIntegrallyClosed_of_ringKrullDim_eq_one.lean
+index b5e9e16..7d13484 100644
+--- a/P2M/Sol/S_IsDiscreteValuationRing_of_isIntegrallyClosed_of_ringKrullDim_eq_one.lean
++++ b/P2M/Sol/S_IsDiscreteValuationRing_of_isIntegrallyClosed_of_ringKrullDim_eq_one.lean
+@@ -30,3 +30,3 @@ theorem IsDiscreteValuationRing.of_isIntegrallyClosed_of_ringKrullDim_eq_one
+   have hdd : IsDedekindDomain R := IsDedekindDomain.mk
+-  exact ((IsDiscreteValuationRing.TFAE R hnf).out 0 2).mpr hdd
++  exact ((IsDiscreteValuationRing.TFAE R hnf).out 1 3).mpr hdd
+
+diff --git a/P2M/Sol/S_IsIntegrallyClosed_isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes.lean b/P2M/Sol/S_IsIntegrallyClosed_isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes.lean
+index 40e3266..cb2dab4 100644
+--- a/P2M/Sol/S_IsIntegrallyClosed_isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes.lean
++++ b/P2M/Sol/S_IsIntegrallyClosed_isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes.lean
+@@ -98,3 +98,3 @@ theorem isDiscreteValuationRing_of_maximalIdeal_eq_colon
+         exact hn
+-    exact ((IsDiscreteValuationRing.TFAE B hnf).out 0 4).mpr hprinc
++    exact ((IsDiscreteValuationRing.TFAE B hnf).out 1 5).mpr hprinc
+   ·
+diff --git a/P2M/Sol/S_IsLocalRing_exists_finite_etale_faithfullyFlat_isLocalRing_sub_mem_maximalIdeal_imp_eq.lean b/P2M/Sol/S_IsLocalRing_exists_finite_etale_faithfullyFlat_isLocalRing_sub_mem_maximalIdeal_imp_eq.lean
+index ebd3f46..edff725 100644
+--- a/P2M/Sol/S_IsLocalRing_exists_finite_etale_faithfullyFlat_isLocalRing_sub_mem_maximalIdeal_imp_eq.lean
++++ b/P2M/Sol/S_IsLocalRing_exists_finite_etale_faithfullyFlat_isLocalRing_sub_mem_maximalIdeal_imp_eq.lean
+@@ -50,3 +50,3 @@ theorem isLocalRing (hP : P.Monic) (hirr : Irreducible (P.map (residue R))) :
+   have hc : (M.comap (algebraMap R (AdjoinRoot P))) = maximalIdeal R :=
+-    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M)
++    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := R) M)
+   have hle : m0 P ≤ M := by
+@@ -140,3 +140,3 @@ theorem exists_irreducible_card_gt (n : ℕ) :
+   have hFsep : F.Separable := galois_poly_separable p N hpN
+-  have hFdeg : F.natDegree = N := FiniteField.X_pow_card_sub_X_natDegree_eq k (by omega)
++  have hFdeg : F.natDegree = N := FiniteField.X_pow_card_sub_X_natDegree_eq (by omega)
+   let K := F.SplittingField
+diff --git a/P2M/Sol/S_IsLocalRing_isRegular_of_systemOfParameters.lean b/P2M/Sol/S_IsLocalRing_isRegular_of_systemOfParameters.lean
+index bfe8fa3..a192415 100644
+--- a/P2M/Sol/S_IsLocalRing_isRegular_of_systemOfParameters.lean
++++ b/P2M/Sol/S_IsLocalRing_isRegular_of_systemOfParameters.lean
+@@ -65,4 +65,4 @@ lemma Module.depth_le_krullDim_support [Nontrivial M] [Module.Finite R M] :
+   induction n using Nat.strong_induction_on generalizing M with
+-  | h n IH =>
+-    rw [depth, sSup_le_iff]
++  | ind n IH =>
++    rw [Module.depth, sSup_le_iff]
+     rintro _ ⟨l, hl, hl', rfl⟩
+@@ -3071,3 +3071,3 @@ theorem ringKrullDim_quotient_eq_zero_of_radical_eq_maximalIdeal {I : Ideal R}
+   haveI : Ring.KrullDimLE 0 (R ⧸ I) :=
+-    (((Ring.krullDimLE_zero_and_isLocalRing_tfae (R ⧸ I)).out 1 0 rfl rfl).mp huniq).1
++    (((Ring.krullDimLE_zero_and_isLocalRing_tfae (R ⧸ I)).out 2 1 rfl rfl).mp huniq).1
+   exact ringKrullDimZero_iff_ringKrullDim_eq_zero.mp inferInstance
+diff --git a/P2M/Sol/S_IsRegularLocalRing_depth_self_eq_ringKrullDim.lean b/P2M/Sol/S_IsRegularLocalRing_depth_self_eq_ringKrullDim.lean
+index 9bb9d96..5cfc477 100644
+--- a/P2M/Sol/S_IsRegularLocalRing_depth_self_eq_ringKrullDim.lean
++++ b/P2M/Sol/S_IsRegularLocalRing_depth_self_eq_ringKrullDim.lean
+@@ -65,4 +65,4 @@ lemma Module.depth_le_krullDim_support [Nontrivial M] [Module.Finite R M] :
+   induction n using Nat.strong_induction_on generalizing M with
+-  | h n IH =>
+-    rw [depth, sSup_le_iff]
++  | ind n IH =>
++    rw [Module.depth, sSup_le_iff]
+     rintro _ ⟨l, hl, hl', rfl⟩
+diff --git a/P2M/Sol/S_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one.lean b/P2M/Sol/S_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one.lean
+index f39fc26..d654062 100644
+--- a/P2M/Sol/S_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one.lean
++++ b/P2M/Sol/S_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one.lean
+@@ -31,3 +31,3 @@ theorem solution
+   haveI hPIR : IsPrincipalIdealRing (Localization.AtPrime p) :=
+-    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (Localization.AtPrime p)).out 3 0).mp h3
++    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (Localization.AtPrime p)).out 4 1).mp h3
+
+diff --git a/P2M/Sol/S_ModularCurve_coeffMap_diffQExp_correspondence_diamondAutBar_eq_qExpansion_diamondLinOne.lean b/P2M/Sol/S_ModularCurve_coeffMap_diffQExp_correspondence_diamondAutBar_eq_qExpansion_diamondLinOne.lean
+index c8436b4..5243cd6 100644
+--- a/P2M/Sol/S_ModularCurve_coeffMap_diffQExp_correspondence_diamondAutBar_eq_qExpansion_diamondLinOne.lean
++++ b/P2M/Sol/S_ModularCurve_coeffMap_diffQExp_correspondence_diamondAutBar_eq_qExpansion_diamondLinOne.lean
+@@ -867,3 +867,3 @@ theorem main {d : ℕ}
+     rw [hRCn, IsGLPos.coe_smul, ModularForm.SL_smul_slash]
+-    congr 1
++    apply congrArg (fun z : ℍ → ℂ => (-(1 / 12 : ℂ)) • z)
+     rw [ModularForm.SL_slash]
+diff --git a/P2M/Sol/S_ModularCurve_eventually_norm_slash_le_of_isIntegral_adjoin_jqModC_inv_pow.lean b/P2M/Sol/S_ModularCurve_eventually_norm_slash_le_of_isIntegral_adjoin_jqModC_inv_pow.lean
+index 3b1fa5c..94599c5 100644
+--- a/P2M/Sol/S_ModularCurve_eventually_norm_slash_le_of_isIntegral_adjoin_jqModC_inv_pow.lean
++++ b/P2M/Sol/S_ModularCurve_eventually_norm_slash_le_of_isIntegral_adjoin_jqModC_inv_pow.lean
+@@ -643,3 +643,3 @@ theorem solution
+     rw [← hid, add_mul, Finset.sum_mul]
+-    congr 1
++    refine congrArg₂ (· + ·) ?_ ?_
+     · rw [huv, mul_pow]; ring
+diff --git a/P2M/Sol/S_ModularCurve_exists_algHom_chartAlgInf_ratLocalizedAt_apply_eq_coeff_zero.lean b/P2M/Sol/S_ModularCurve_exists_algHom_chartAlgInf_ratLocalizedAt_apply_eq_coeff_zero.lean
+index 4a2ab9f..9a869fa 100644
+--- a/P2M/Sol/S_ModularCurve_exists_algHom_chartAlgInf_ratLocalizedAt_apply_eq_coeff_zero.lean
++++ b/P2M/Sol/S_ModularCurve_exists_algHom_chartAlgInf_ratLocalizedAt_apply_eq_coeff_zero.lean
+@@ -92,6 +92,4 @@ theorem mem_ratLocalizedAt_iff (x : ℚ) :
+     rw [padicValInt.eq_zero_of_not_dvd hnum] at hval
+-    have h3 : 1 ≤ padicValNat ℓ x.den :=
+-      one_le_padicValNat_of_dvd x.den_ne_zero hd
+-    have h4 : ((padicValNat ℓ x.den : ℕ) : ℤ) ≤ 0 := by
+-      simpa using hval
++    have h3 : 1 ≤ multiplicity ℓ x.den :=
++      one_le_multiplicity_of_dvd x.den_ne_zero hd
+     omega
+diff --git a/P2M/Sol/S_ModularCurve_exists_genericFibreIso_twoChartIntegralModel_chartPin_and_galoisCompat.lean b/P2M/Sol/S_ModularCurve_exists_genericFibreIso_twoChartIntegralModel_chartPin_and_galoisCompat.lean
+index 1f1c764..c956482 100644
+--- a/P2M/Sol/S_ModularCurve_exists_genericFibreIso_twoChartIntegralModel_chartPin_and_galoisCompat.lean
++++ b/P2M/Sol/S_ModularCurve_exists_genericFibreIso_twoChartIntegralModel_chartPin_and_galoisCompat.lean
+@@ -931,3 +931,3 @@ private theorem ofHeightOneSpectrum_eq_smul (hs : arithmeticRingAut F₀ g s = s
+     (primeEquivChartPlaces L s).symm_apply_apply 𝔭
+-  have key := prime_smul F₀ g hs (mem_ofHeightOneSpectrum L s 𝔭)
++  have key := prime_smul F₀ g hs (v := Place.ofHeightOneSpectrum (K := L) 𝔭) (mem_ofHeightOneSpectrum L s 𝔭)
+   rw [h𝔭, ← h] at key
+diff --git a/P2M/Sol/S_ModularCurve_exists_map_eq_charpoly_heckeTLinOne_and_charpoly_tateHeckeRepOne_jOne_eq_map_sq.lean b/P2M/Sol/S_ModularCurve_exists_map_eq_charpoly_heckeTLinOne_and_charpoly_tateHeckeRepOne_jOne_eq_map_sq.lean
+index a5bad73..3a7e02a 100644
+--- a/P2M/Sol/S_ModularCurve_exists_map_eq_charpoly_heckeTLinOne_and_charpoly_tateHeckeRepOne_jOne_eq_map_sq.lean
++++ b/P2M/Sol/S_ModularCurve_exists_map_eq_charpoly_heckeTLinOne_and_charpoly_tateHeckeRepOne_jOne_eq_map_sq.lean
+@@ -585,3 +585,3 @@ theorem chi_tauT_perL (ψ : H1 M H ℤ_[p]) (χ : ↥(Lat M H) →ₗ[ℤ] ℤ_[
+   have hcomp : χ.toAddMonoidHom.comp (perHom M H) = ψ := by
+-    ext a
++    refine AddMonoidHom.ext fun a => ?_
+     exact hχ (Additive.toMul a)
+diff --git a/P2M/Sol/S_ModularCurve_exists_mem_regularDifferentials_qExpFunctionFieldC_qExpansionDiffAlong_eq_of_forall_qCoeff_eq_intCast.lean b/P2M/Sol/S_ModularCurve_exists_mem_regularDifferentials_qExpFunctionFieldC_qExpansionDiffAlong_eq_of_forall_qCoeff_eq_intCast.lean
+index 630632c..a759e0b 100644
+--- a/P2M/Sol/S_ModularCurve_exists_mem_regularDifferentials_qExpFunctionFieldC_qExpansionDiffAlong_eq_of_forall_qCoeff_eq_intCast.lean
++++ b/P2M/Sol/S_ModularCurve_exists_mem_regularDifferentials_qExpFunctionFieldC_qExpansionDiffAlong_eq_of_forall_qCoeff_eq_intCast.lean
+@@ -672,3 +672,3 @@ theorem finiteIndex : Γ.FiniteIndex := Subgroup.finiteIndex_of_le hΓ₁
+ abbrev qE (K : Type*) [Field K] (Γ : Subgroup SL(2, ℤ)) :=
+-  qExpansionDiffAlong (IntermediateField.val (qExpFunctionFieldC K Γ))
++  qExpansionDiffAlong (K := K) (L := K) (F := ↥(qExpFunctionFieldC K Γ)) (IntermediateField.val (qExpFunctionFieldC K Γ))
+
+diff --git a/P2M/Sol/S_ModularCurve_exists_valuationSubring_ringHom_laurentSeries_qExpFunctionFieldC_of_liesOverPrime.lean b/P2M/Sol/S_ModularCurve_exists_valuationSubring_ringHom_laurentSeries_qExpFunctionFieldC_of_liesOverPrime.lean
+index 1acb675..6637360 100644
+--- a/P2M/Sol/S_ModularCurve_exists_valuationSubring_ringHom_laurentSeries_qExpFunctionFieldC_of_liesOverPrime.lean
++++ b/P2M/Sol/S_ModularCurve_exists_valuationSubring_ringHom_laurentSeries_qExpFunctionFieldC_of_liesOverPrime.lean
+@@ -297,3 +297,3 @@ theorem aeval_mem_V_and_inv_mem_V (p : ℕ) [Fact p.Prime] (j : ↥(qExpFunction
+     intro h0
+-    have hc := congrArg (fun Q => Polynomial.coeff Q i) h0
++    have hc := congrArg (fun Q : Polynomial (ResidueField ↥A) => Q.coeff i) h0
+     simp only [Polynomial.coeff_map, Polynomial.coeff_zero, RingHom.coe_comp, Function.comp_apply] at hc
+diff --git a/P2M/Sol/S_ModularCurve_finrank_map_reductionKernelSpan_tateModule_jOne_le_one_of_isUnit.lean b/P2M/Sol/S_ModularCurve_finrank_map_reductionKernelSpan_tateModule_jOne_le_one_of_isUnit.lean
+index c8208b8..15344a9 100644
+--- a/P2M/Sol/S_ModularCurve_finrank_map_reductionKernelSpan_tateModule_jOne_le_one_of_isUnit.lean
++++ b/P2M/Sol/S_ModularCurve_finrank_map_reductionKernelSpan_tateModule_jOne_le_one_of_isUnit.lean
+@@ -226,4 +226,4 @@ theorem isMulCommutative_adjoin_psiK :
+   Algebra.isMulCommutative_adjoin K (by
+-    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩
+-    rw [← map_mul, ← map_mul, mul_comm])
++    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩ _
++    exact (Commute.all s t).map (psiK p K J))
+
+diff --git a/P2M/Sol/S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_of_mul_thetaL_eq_qExpansion_of_gamma_le.lean b/P2M/Sol/S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_of_mul_thetaL_eq_qExpansion_of_gamma_le.lean
+index 125d7de..c78173c 100644
+--- a/P2M/Sol/S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_of_mul_thetaL_eq_qExpansion_of_gamma_le.lean
++++ b/P2M/Sol/S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_inv_of_mul_thetaL_eq_qExpansion_of_gamma_le.lean
+@@ -686,3 +686,4 @@ def Gform (f : CuspForm (Γ : Subgroup (GL (Fin 2) ℝ)) 2) :
+     rw [hΔ, IsBoundedAtImInfty, Filter.BoundedAtFilter]
+-    refine (Asymptotics.div_isBoundedUnder_of_isBigO ?_).isBigO_one ℝ
++    refine (Asymptotics.div_isBoundedUnder_of_isBigO (l := atImInfty) (g := Δ)
++      (f := fun τ ↦ ((f : ℍ → ℂ) ∣[(2 : ℤ)] γ) τ ^ (2 * M) * E₄ τ ^ 3) ?_).isBigO_one ℝ
+
+@@ -753,4 +754,3 @@ theorem qL_Gform_mul (f : CuspForm (Γ : Subgroup (GL (Fin 2) ℝ)) 2) :
+     simp only [Pi.mul_apply, Pi.pow_apply]
+-    show f τ ^ (2 * M) * E₄ τ ^ 3 / Δ τ * Δ τ = _
+-    exact div_mul_cancel₀ _ (discriminant_ne_zero τ)
++    exact div_mul_cancel₀ (f τ ^ (2 * M) * E₄ τ ^ 3) (discriminant_ne_zero τ)
+   have hG : An ⇑(Gform M hΓ f) := An.of_mf (Gform M hΓ f) h1
+diff --git a/P2M/Sol/S_ModularCurve_linearIndependent_coeffMap_comp_of_linearIndependent.lean b/P2M/Sol/S_ModularCurve_linearIndependent_coeffMap_comp_of_linearIndependent.lean
+index fa77dea..6316909 100644
+--- a/P2M/Sol/S_ModularCurve_linearIndependent_coeffMap_comp_of_linearIndependent.lean
++++ b/P2M/Sol/S_ModularCurve_linearIndependent_coeffMap_comp_of_linearIndependent.lean
+@@ -33,3 +33,3 @@ theorem solution
+     have hj := congrArg (fun x : k => B.repr x j) hm
+-    simp only [map_sum, map_smul, Finsupp.coe_finset_sum, Finsupp.coe_smul, Finset.sum_apply, Pi.smul_apply,
++    simp only [map_sum, map_smul, Finsupp.coe_finsetSum, Finsupp.coe_smul, Finset.sum_apply, Pi.smul_apply,
+       smul_eq_mul, map_zero, Finsupp.coe_zero, Pi.zero_apply] at hj
+diff --git a/P2M/Sol/S_ModularCurve_linearIndependent_rationalHeckeRepOne_of_linearIndependent.lean b/P2M/Sol/S_ModularCurve_linearIndependent_rationalHeckeRepOne_of_linearIndependent.lean
+index 649d480..703928b 100644
+--- a/P2M/Sol/S_ModularCurve_linearIndependent_rationalHeckeRepOne_of_linearIndependent.lean
++++ b/P2M/Sol/S_ModularCurve_linearIndependent_rationalHeckeRepOne_of_linearIndependent.lean
+@@ -670,3 +670,3 @@ theorem genD_comm (i j : Nat.Primes ⊕ ℕ) : genD M i * genD M j = genD M j *
+ theorem isMulCommutative_adjoin_genD : IsMulCommutative (Algebra.adjoin ℤ (Set.range (genD M))) :=
+-  Algebra.isMulCommutative_adjoin ℤ (by rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩; exact genD_comm M i j)
++  Algebra.isMulCommutative_adjoin ℤ (by rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ _; exact genD_comm M i j)
+
+diff --git a/P2M/Sol/S_ModularCurve_mem_regularDifferentials_x1FunctionFieldBar_of_coeffMap_diffQExp_eq_qExpansion.lean b/P2M/Sol/S_ModularCurve_mem_regularDifferentials_x1FunctionFieldBar_of_coeffMap_diffQExp_eq_qExpansion.lean
+index 7e6f87a..5bd60d6 100644
+--- a/P2M/Sol/S_ModularCurve_mem_regularDifferentials_x1FunctionFieldBar_of_coeffMap_diffQExp_eq_qExpansion.lean
++++ b/P2M/Sol/S_ModularCurve_mem_regularDifferentials_x1FunctionFieldBar_of_coeffMap_diffQExp_eq_qExpansion.lean
+@@ -110,3 +110,5 @@ theorem solution
+   by_cases hy0 : y = 0
+-  · rw [hyω, hy0, zero_smul]; exact Submodule.zero_mem _
++  · rw [hyω, hy0]
++    erw [zero_smul (↥F) (KaehlerDifferential.D K F jb)]
++    exact Submodule.zero_mem _
+
+diff --git a/P2M/Sol/S_ModularCurve_natCard_torsion_jOneC_eq_natCard_regularDifferentials_x1FunctionFieldC_coeff_mul_eq_pow.lean b/P2M/Sol/S_ModularCurve_natCard_torsion_jOneC_eq_natCard_regularDifferentials_x1FunctionFieldC_coeff_mul_eq_pow.lean
+index 64c5bf6..e1fbc35 100644
+--- a/P2M/Sol/S_ModularCurve_natCard_torsion_jOneC_eq_natCard_regularDifferentials_x1FunctionFieldC_coeff_mul_eq_pow.lean
++++ b/P2M/Sol/S_ModularCurve_natCard_torsion_jOneC_eq_natCard_regularDifferentials_x1FunctionFieldC_coeff_mul_eq_pow.lean
+@@ -440,3 +440,3 @@ theorem natCard_torsion_pic0_eq_natCard_regularDifferentials_coeff_mul_eq_pow
+   have e₂ : ↥(Pic0.torsion K F p) ≃ ↥(Set.range δ) := Equiv.ofInjective δ hδinj
+-  have e₃ : ↥(Set.range δ) ≃ {ω : Ω[F⁄K] // C ω = ω ∧ IsRegularDiff K F ω} := Equiv.setCongr hrange
++  have e₃ : ↥(Set.range δ) ≃ {ω : Ω[F⁄K] // C ω = ω ∧ IsRegularDiff K F ω} := Set.equivOfEq hrange
+   have e₄ : {ω : Ω[F⁄K] // C ω = ω ∧ IsRegularDiff K F ω} ≃
+diff --git a/P2M/Sol/S_ModularCurve_ord_le_three_and_ord_sub_le_two_and_ord_sub_le_one_laurentBaseChange_qExpFunctionFieldC_algebraicClosure.lean b/P2M/Sol/S_ModularCurve_ord_le_three_and_ord_sub_le_two_and_ord_sub_le_one_laurentBaseChange_qExpFunctionFieldC_algebraicClosure.lean
+index 76a6fb0..8315e01 100644
+--- a/P2M/Sol/S_ModularCurve_ord_le_three_and_ord_sub_le_two_and_ord_sub_le_one_laurentBaseChange_qExpFunctionFieldC_algebraicClosure.lean
++++ b/P2M/Sol/S_ModularCurve_ord_le_three_and_ord_sub_le_two_and_ord_sub_le_one_laurentBaseChange_qExpFunctionFieldC_algebraicClosure.lean
+@@ -204,3 +204,2 @@ theorem solution
+     convert hp using 2
+-    rfl
+   let ιa : AlgebraicClosure ℚ →ₐ[ℚ] ℂ := IsAlgClosed.lift
+diff --git a/P2M/Sol/S_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant.lean b/P2M/Sol/S_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant.lean
+index b4d1575..009075a 100644
+--- a/P2M/Sol/S_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant.lean
++++ b/P2M/Sol/S_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant.lean
+@@ -6,2 +6,3 @@ namespace P2MW.S_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_dis
+ set_option Elab.async false
++set_option maxHeartbeats 18000000
+ open scoped MatrixGroups
+@@ -16,3 +17,3 @@ private theorem exists_coe_eq_smul_discriminant (Z : ModularForm 𝒮ℒ 12)
+   exact ⟨c, (show (c • ⇑CuspForm.discriminant : UpperHalfPlane → ℂ)
+-    = ⇑(ModularForm.toCuspForm Z h0) from congrArg DFunLike.coe hc).symm⟩
++    = ⇑(ModularForm.toCuspForm Z h0) from congrArg (fun x : CuspForm 𝒮ℒ 12 => (⇑x : UpperHalfPlane → ℂ)) hc).symm⟩
+
+diff --git a/P2M/Sol/S_Module_flat_of_comap_maximalIdeal_rTensor_injective.lean b/P2M/Sol/S_Module_flat_of_comap_maximalIdeal_rTensor_injective.lean
+index d6950a5..9633ce6 100644
+--- a/P2M/Sol/S_Module_flat_of_comap_maximalIdeal_rTensor_injective.lean
++++ b/P2M/Sol/S_Module_flat_of_comap_maximalIdeal_rTensor_injective.lean
+@@ -566,3 +566,3 @@ theorem flat_of_torVanish_pow [IsNoetherianRing R] [IsNoetherianRing S] [Module.
+   have hKrull := Ideal.iInf_pow_smul_eq_bot_of_le_jacobson (M := M ⊗[R] 𝔞)
+-    (I.map (algebraMap R S)) hIS
++    (I.map (algebraMap R S)) (by rwa [Ideal.jacobson_bot] at hIS)
+   have : x ∈ (⨅ i : ℕ, (I.map (algebraMap R S)) ^ i • ⊤ : Submodule S (M ⊗[R] 𝔞)) :=
+diff --git a/P2M/Sol/S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf.lean b/P2M/Sol/S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf.lean
+index d4a2044..3b5b6cb 100644
+--- a/P2M/Sol/S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf.lean
++++ b/P2M/Sol/S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf.lean
+@@ -55,3 +55,3 @@ lemma isIso_shf_map_unit_whiskerRight (d d' : PMod 𝒪) :
+     IsIso ((shf 𝒪 R α).map (((adj 𝒪 R α).unit.app d) ▷ d')) := by
+-  have h := (Monoidal.Reflective.isIso_tfae (adj 𝒪 R α)).out 0 2
++  have h := (Monoidal.Reflective.isIso_tfae (adj 𝒪 R α)).out 1 3
+   refine (h.mp ?_) d d'
+diff --git a/P2M/Sol/S_ProjSpaceCech_GradedModule_nonempty_HEquiv_FD.lean b/P2M/Sol/S_ProjSpaceCech_GradedModule_nonempty_HEquiv_FD.lean
+index 69abb65..70bf33b 100644
+--- a/P2M/Sol/S_ProjSpaceCech_GradedModule_nonempty_HEquiv_FD.lean
++++ b/P2M/Sol/S_ProjSpaceCech_GradedModule_nonempty_HEquiv_FD.lean
+@@ -130,3 +130,3 @@ p2m_open_scoped "ProjSpaceCech.GradedModule" in
+ theorem GradedModule.coeff_Xprod (e : Fin (n + 1) → ℕ) (s : Fin (n + 1) →₀ ℕ) :
+-    MvPolynomial.coeff s (GradedModule.Xprod (R := R) e)
++    (GradedModule.Xprod (R := R) e).coeff s
+       = if s = ∑ j, Finsupp.single j (e j) then 1 else 0 := by
+@@ -235,4 +235,5 @@ theorem GradedModule.twistToGradSec_injective (I : Finset (Fin (n + 1))) :
+     intro s
+-    have hc := congrArg (MvPolynomial.coeff s) hpz
+-    rw [MvPolynomial.coeff_zero, MvPolynomial.coeff_sum] at hc
++    have hc := congrArg (fun P : MvPolynomial (Fin (n + 1)) R => P.coeff s) hpz
++    rw [MvPolynomial.coeff_sum] at hc
++    simp only [MvPolynomial.coeff_zero, Pi.zero_apply] at hc
+     refine Eq.trans (Finset.sum_congr rfl fun e _ => ?_) hc
+diff --git a/P2M/Sol/S_ProjSpaceCech_Twist_finite_cohomology.lean b/P2M/Sol/S_ProjSpaceCech_Twist_finite_cohomology.lean
+index b613c7f..3e6615a 100644
+--- a/P2M/Sol/S_ProjSpaceCech_Twist_finite_cohomology.lean
++++ b/P2M/Sol/S_ProjSpaceCech_Twist_finite_cohomology.lean
+@@ -231,3 +231,3 @@ theorem Twist.coeff_d {i : ℕ} (f : Twist.cochain R n d i)
+               ⟨a, hok.1, hface⟩ := rfl
+-      rw [key, Finsupp.mapDomain_apply (Twist.Mon.incl_injective n d _)]
++      rw [key, Finsupp.mapDomain_apply_of_injective (Twist.Mon.incl_injective n d _)]
+     · rw [Twist.coeff_of_not _ _ _ _ _ hface, smul_zero,
+@@ -720,3 +720,3 @@ theorem Twist.coeff_constSec (g : Twist.Mon n d ∅ →₀ R)
+         = Twist.Mon.incl n d (Finset.empty_subset _) ⟨a, h2.1, h2.2.le⟩ := rfl
+-    rw [key, Finsupp.mapDomain_apply (Twist.Mon.incl_injective n d _)]
++    rw [key, Finsupp.mapDomain_apply_of_injective (Twist.Mon.incl_injective n d _)]
+   · rw [Finsupp.mapDomain_notin_range]
+@@ -947,3 +947,3 @@ theorem Twist.H_top_finite :
+       have hkey : b = (Subtype.val : S → _) ⟨b, hb⟩ := rfl
+-      rw [hkey, Finsupp.mapDomain_apply Subtype.val_injective, hg_def,
++      rw [hkey, Finsupp.mapDomain_apply_of_injective Subtype.val_injective, hg_def,
+         Finsupp.comapDomain_apply]
+diff --git a/P2M/Sol/S_ProjSpaceCech_Twist_subsingleton_cohomology_of_neg_le.lean b/P2M/Sol/S_ProjSpaceCech_Twist_subsingleton_cohomology_of_neg_le.lean
+index e102ac1..dc468f8 100644
+--- a/P2M/Sol/S_ProjSpaceCech_Twist_subsingleton_cohomology_of_neg_le.lean
++++ b/P2M/Sol/S_ProjSpaceCech_Twist_subsingleton_cohomology_of_neg_le.lean
+@@ -216,3 +216,3 @@ theorem Twist.coeff_d {i : ℕ} (f : Twist.cochain R n d i)
+               ⟨a, hok.1, hface⟩ := rfl
+-      rw [key, Finsupp.mapDomain_apply (Twist.Mon.incl_injective n d _)]
++      rw [key, Finsupp.mapDomain_apply_of_injective (Twist.Mon.incl_injective n d _)]
+     · rw [Twist.coeff_of_not _ _ _ _ _ hface, smul_zero,
+diff --git a/P2M/Sol/S_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le.lean b/P2M/Sol/S_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le.lean
+index 28d9ce2..7fddefc 100644
+--- a/P2M/Sol/S_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le.lean
++++ b/P2M/Sol/S_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le.lean
+@@ -214,3 +214,3 @@ theorem Twist.coeff_d {i : ℕ} (f : Twist.cochain R n d i)
+               ⟨a, hok.1, hface⟩ := rfl
+-      rw [key, Finsupp.mapDomain_apply (Twist.Mon.incl_injective n d _)]
++      rw [key, Finsupp.mapDomain_apply_of_injective (Twist.Mon.incl_injective n d _)]
+     · rw [Twist.coeff_of_not _ _ _ _ _ hface, smul_zero,
+diff --git a/P2M/Sol/S_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed.lean b/P2M/Sol/S_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed.lean
+index f89fcab..acd7eb4 100644
+--- a/P2M/Sol/S_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed.lean
++++ b/P2M/Sol/S_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed.lean
+@@ -11,2 +11,3 @@ theorem solution {A B K : Type*} [CommRing A] [CommRing B] [Algebra A B] [Algebr
+   have hPker : ∀ a : A, a ∈ Q.comap (algebraMap A B) → χ a = 0 := fun a ha => by
++    change a ∈ Q.under A at ha
+     rw [hQP] at ha
+diff --git a/P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean b/P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean
+index b7ea1fe..f5c9ac4 100644
+--- a/P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean
++++ b/P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean
+@@ -1741,3 +1741,3 @@ theorem L4c_setOf_isMaximal_finite [IsLocalRing C] [Algebra.IsIntegral C A] :
+     fun I _ => IsLocalRing.eq_maximalIdeal
+-      (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := C) I)
++      (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := C) I)
+   obtain ⟨𝔯, h𝔯p, h𝔯s, h𝔯t⟩ := L4b_exists_prime_of_comap_eq_of_isMaximal (t := t) hgen hequiv hinv r hr
+@@ -2067,4 +2067,4 @@ theorem L5_exists_basis_of_isLocalRing [Infinite (IsLocalRing.ResidueField C)]
+     haveI := hℳmax 𝔪 h𝔪
+-    rw [Ideal.map_le_iff_le_comap,
+-      IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := C) 𝔪)]
++    rw [Ideal.map_le_iff_le_comap]
++    exact (IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := C) 𝔪)).symm.le
+
+@@ -2424,3 +2424,3 @@ theorem local_package (P : Ideal C) [P.IsMaximal] :
+   rw [h2]
+-  exact Localization.AtPrime.comap_maximalIdeal (I := P)
++  exact Localization.AtPrime.under_maximalIdeal (I := P)
+
+diff --git a/P2M/Sol/S_Submodule_span_fixedPoints_eq_top_of_frobenius_semilinear_injective.lean b/P2M/Sol/S_Submodule_span_fixedPoints_eq_top_of_frobenius_semilinear_injective.lean
+index d0f1cfc..871b6f0 100644
+--- a/P2M/Sol/S_Submodule_span_fixedPoints_eq_top_of_frobenius_semilinear_injective.lean
++++ b/P2M/Sol/S_Submodule_span_fixedPoints_eq_top_of_frobenius_semilinear_injective.lean
+@@ -33,3 +33,3 @@ theorem natCard_le_pow_finrank_span (hq : 1 < q) (Y : Set V) (hYfin : Y.Finite)
+   set S : Set K := {c : K | c ^ q = c} with hSdef
+-  have hne : (X ^ q - X : K[X]) ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero K hq
++  have hne : (X ^ q - X : K[X]) ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero hq
+   have hSsub : S ⊆ ((X ^ q - X : K[X]).roots.toFinset : Set K) := by
+@@ -47,3 +47,3 @@ theorem natCard_le_pow_finrank_span (hq : 1 < q) (Y : Set V) (hYfin : Y.Finite)
+     have := card_roots' (X ^ q - X : K[X])
+-    rwa [FiniteField.X_pow_card_sub_X_natDegree_eq K hq] at this
++    rwa [FiniteField.X_pow_card_sub_X_natDegree_eq hq] at this
+
+diff --git a/P2M/Sol/S_TwoChartCech_Sections_finite_H0_of_chartFinite.lean b/P2M/Sol/S_TwoChartCech_Sections_finite_H0_of_chartFinite.lean
+index 766e8f1..0631bec 100644
+--- a/P2M/Sol/S_TwoChartCech_Sections_finite_H0_of_chartFinite.lean
++++ b/P2M/Sol/S_TwoChartCech_Sections_finite_H0_of_chartFinite.lean
+@@ -86,3 +86,3 @@ theorem toLaurent_apply_natCast (p : R[X]) (k : ℕ) :
+   rw [LaurentPolynomial.coeff_toLaurent, ← Polynomial.toFinsupp_apply]
+-  exact Finsupp.mapDomain_apply Nat.cast_injective _ _
++  exact Finsupp.mapDomain_apply_of_injective Nat.cast_injective _ _
+
+diff --git a/P2M/Sol/S_ringKrullDim_localization_eq_one_of_isPrincipalIdealRing_of_flat.lean b/P2M/Sol/S_ringKrullDim_localization_eq_one_of_isPrincipalIdealRing_of_flat.lean
+index 87832c3..d059fde 100644
+--- a/P2M/Sol/S_ringKrullDim_localization_eq_one_of_isPrincipalIdealRing_of_flat.lean
++++ b/P2M/Sol/S_ringKrullDim_localization_eq_one_of_isPrincipalIdealRing_of_flat.lean
+@@ -26,2 +26,3 @@ theorem ringKrullDim_localization_eq_one_of_isPrincipalIdealRing_of_flat
+       have := Ideal.IsIntegral.comap_lt_comap (R := D) hlt'
++      unfold Ideal.under at this
+       rw [hqbot] at this

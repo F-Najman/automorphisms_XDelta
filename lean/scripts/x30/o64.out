@@ -1,0 +1,6 @@
+id 23 ((C4 x C2) : C2) : C4 vectors 96 |Phi| 16 |Aut| 
+512 3 | |Aut|: false abinv [ 4, 4 ]
+id 34 ((C2 x C2 x C2) : C4) : C2 vectors 24 |Phi| 16 |Aut| 
+256 3 | |Aut|: false abinv [ 2, 4 ]
+id 35 (C2 x Q8) : C4 vectors 36 |Phi| 16 |Aut| 256 3 | |Aut|: false abinv 
+[ 2, 4 ]

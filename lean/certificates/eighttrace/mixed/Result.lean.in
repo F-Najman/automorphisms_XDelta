@@ -1,0 +1,58 @@
+import SectionEightMixedTrace
+${extra}import SectionEightMixed${tag}Expansion
+
+/-! # Hecke trace and modularity at level $N for subgroup $mask -/
+
+set_option autoImplicit false
+set_option quotPrecheck false
+set_option maxHeartbeats 12800000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency.types false
+
+namespace Paper60.OggPort.Scan.Mixed.Level$tag
+open IndependentWork.GenusEnumeration SectionSeven
+open AlgebraicCurve ModularCurve
+
+theorem valid : validB $N $mask = true := by decide +kernel
+
+theorem genus : Analytic.genus (gammaDelta $N (maskSub _ valid)) = $genus := by
+  rw [← Kernel.genusB_eq valid]
+  decide +kernel
+
+theorem invariant (i : Fin $d) : Eisen.Invariant (maskSub _ valid) e (w i) :=
+  Eisen.invariant_cycle (r := $r) valid e (w i) $g (shift $r 1) (shift $r $back)
+    generates cycle rotates (weights i)
+
+theorem cuspidal (i : Fin $d) : Eisen.quad e (w i) ∈ ModularForm.cuspFormSubmodule _ _ := by
+  let : Nontrivial (ZMod $N) := ⟨⟨0, 1, by decide⟩⟩
+  $cusp
+
+theorem $traceName : $statement := by
+  have h := Eisen.span_trace (b := $bound) (tr := $tr) valid (by decide) $inv (by decide)
+    (by decide +kernel) e w cuspidal invariant q expanded degrees degree_bound W A D
+    (by decide : ($pivot : ℤ) ≠ 0) pivots heckeChecked diamondChecked
+    (by rw [traceChecked]; norm_num)
+  exact $conclusion
+
+theorem small_cm :
+    2 * Module.finrank ℂ (cmSubspaceDelta $N (maskSub _ valid)) + 1 <
+      Analytic.genus (gammaDelta $N (maskSub _ valid)) :=
+  $cm
+
+theorem modular :
+    (∀ u : Analytic.Aut (gammaDelta $N (maskSub _ valid)), Analytic.IsModular u) ∧
+    ∀ (ι : AlgebraicClosure ℚ →ₐ[ℚ] ℂ)
+      (a : xHFunctionFieldBar $N (maskSub _ valid) ≃ₐ[AlgebraicClosure ℚ]
+        xHFunctionFieldBar $N (maskSub _ valid)), IsFourierModular $N (maskSub _ valid) ι a :=
+  modular_of_trace valid (by decide) (by rw [genus]; decide) small_cm
+    ($strict)
+
+#print axioms valid
+#print axioms genus
+#print axioms invariant
+#print axioms cuspidal
+#print axioms $traceName
+#print axioms small_cm
+#print axioms modular
+
+end Paper60.OggPort.Scan.Mixed.Level$tag

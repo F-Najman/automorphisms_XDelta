@@ -1,0 +1,13 @@
+/-- Multiplication modulo sign on the four classes 1, $a1, $a2, $a3. -/
+def perm (a : ZMod $N) (t : Fin $s) : Fin $s :=
+  let b := min a.val ($N - a.val)
+  let r := if b = $a1 then 1 else if b = $a2 then 2 else if b = $a3 then 3 else 0
+  ⟨(t.val ^^^ r) % $s, Nat.mod_lt _ (by decide)⟩
+
+theorem rotates : ∀ a : ZMod $N, ($mask : ℕ).testBit a.val = true → ∀ t,
+    perm a (perm a t) = t ∧
+    (e (perm a t) = dilate e a t ∨ e (perm a t) = dilate e (-a) t) := by decide +kernel
+
+theorem weights (i : Fin $d) : ∀ a : ZMod $N, ($mask : ℕ).testBit a.val = true →
+    ∀ t, w i (perm a t) = w i t := by
+  fin_cases i <;> decide +kernel

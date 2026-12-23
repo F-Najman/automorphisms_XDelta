@@ -1,5 +1,7 @@
-import Paper60.OpenAILevel16Work.Quintic
-import Paper60.OpenAILevel16Work.ModularCount
+import Paper60.X13ModelWork.CuspDivisor.Result
+import Paper60.IndependentWork.X16Hyperelliptic.Result
+import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Degree
+import TauCeti.Analysis.Complex.RiemannSurface.FunctionField.Divisor
 open CongruenceSubgroup Paper60 Paper60.Analytic TauCeti
 open TauCeti.RiemannSurface Subgroup.CompactifiedQuotient UpperHalfPlane
 open Paper60.IndependentWork.X13Hyperelliptic Paper60.IndependentWork.X16Hyperelliptic

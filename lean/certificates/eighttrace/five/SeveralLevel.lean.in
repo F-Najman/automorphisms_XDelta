@@ -1,0 +1,14 @@
+theorem periods$N (c : ZMod $N) (hc : c * c⁻¹ ≠ 1) :
+    ∃ (d : ℤ) (k : ZMod $N), c*k = 0 ∧
+      ∀ x : ZMod $N, (∑ y, beta (x+y*c)) = d * beta (x*k) :=
+  ⟨_, _, periods ⟨c.val / 5, by have := c.val_lt; omega⟩ c rfl hc⟩
+
+theorem fibers$N (j : ZMod $N)
+    (hj : j * j⁻¹ = 1 ∨ j.val.gcd $N = 2 ∨ $classes) :
+    ∀ k, Three.fiber j k = ∑ r : ZMod $N, if r*j = k then UnitRow.offset r - $N else 0 :=
+  fibers ⟨j.val / 5, by have := j.val_lt; omega⟩ j rfl hj
+
+#print axioms periods$N
+#print axioms fibers$N
+
+end Paper60.OggPort.Scan.Eisen

@@ -1,0 +1,497 @@
+"""X₀(44): three weight-two eta quotients, one newform, the canonical quadric and cubic.
+
+Run from lean/ with `python3 -I -B certificates/opusbases/x44/forms.py`. Writes
+Paper60/OpusBases/X44/Data.lean (Euler certificates for four eta quotients, the table of the
+weight-one Eisenstein series E below, the coordinate tables of the echelon basis f₀, …, f₃ of
+S₂(Γ₀(44)), the products f_a f_b, kernel checks of the products and of the quadric Q and the cubic
+C below the weight-six Sturm length 37) and Paper60/OpusBases/X44/RankData.lean (sample
+coefficients and integral inverses for the four forms, nine quadratic and fifteen cubic monomials).
+
+S₂(Γ₀(44)) = ⟨g, g(2τ), g(4τ)⟩ ⊕ ⟨44a⟩ with g = η₁²η₁₁² the newform of level 11. The weight-two
+cusp eta quotients on Γ₀(44) with trivial character are exactly four (a complete enumeration of
+the order vectors at the six cusps):
+  η₁²η₁₁² = f₀ − 2f₁ − f₂ + 2f₃,   η₂²η₂₂² = f₁ − 2f₃,   η₄²η₄₄² = f₃,
+  η₁⁻²η₂⁶η₄⁻²η₁₁⁻²η₂₂⁶η₄₄⁻² = f₀ + 2f₁ − f₂ − 2f₃,
+all in the oldspace ⟨f₁, f₃, f₀ − f₂⟩ = ⟨g, g(2τ), g(4τ)⟩. The oldspace is stable under every T_p
+(p ∤ 44) and under U₂ and U₁₁ (U₂ g = −2g − 2g(2τ), U₂ g(2τ) = g, U₂ g(4τ) = g(2τ), U₁₁ = 1 on it),
+so no Hecke translate of an eta quotient reaches the newform 44a = f₀ + f₂. Instead
+  44a = η(2τ)η(22τ) · E,   E = 2E₁^{1,χ}(2τ) = 1 + 2 Σ_{m ≥ 1} (Σ_{d | m} χ(d)) q^{2m},
+with χ = (·/11), the weight-one cusp form η₂η₂₂ (nebentypus (−44/·) = χ on Γ₀(44)) times the
+weight-one Eisenstein series of Tau Ceti (nebentypus χ). The base forms are
+  b₀ = η₁²η₁₁²,  b₁ = η₂²η₂₂²,  b₂ = η₄²η₄₄²,  b₃ = η₂η₂₂ · E,
+and YD_j f_j = Σ_i YC_ji b_i with the matrices asserted below.
+"""
+from fractions import Fraction
+from math import gcd, lcm
+from pathlib import Path
+import sys
+
+root = Path.cwd()
+sys.path.insert(0, str(root / "certificates/residual"))
+from generate import packed_jet, euler_step  # noqa: E402
+
+NS = "Paper60.OpusBases.X44"
+N = 44
+DIVS = [1, 2, 4, 11, 22, 44]
+INDEX = 72                      # [SL₂(ℤ) : Γ₀(44)] = 44 · (3/2) · (12/11)
+S = 6 * INDEX // 12 + 1         # Sturm length in weight 6 (37)
+S4 = 4 * INDEX // 12 + 1        # Sturm length in weight 4 (25)
+P = S                           # eta jets are certified for n ≤ P
+assert (S, S4) == (37, 25)
+
+# ---- eta quotients: three of weight two (cusp forms, trivial character) and η₂η₂₂ (weight one)
+ETA = [[2, 0, 0, 2, 0, 0],      # η(τ)²η(11τ)²
+       [0, 2, 0, 0, 2, 0],      # η(2τ)²η(22τ)²
+       [0, 0, 2, 0, 0, 2],      # η(4τ)²η(44τ)²
+       [0, 1, 0, 0, 1, 0]]      # η(2τ)η(22τ)
+WEIGHT = [2, 2, 2, 1]
+NE = len(ETA)
+
+
+def cusp_orders(e):
+    """Orders at the cusps 1/c, c ∣ 44, in the local parameter (Ligozat)."""
+    return [Fraction(N, 24) * sum(Fraction(gcd(c, d) ** 2 * a, gcd(c, N // c) * c * d)
+                                  for d, a in zip(DIVS, e)) for c in DIVS]
+
+
+for e, k in zip(ETA, WEIGHT):
+    assert sum(e) == 2 * k
+    assert sum(d * a for d, a in zip(DIVS, e)) % 24 == 0
+    assert sum((N // d) * a for d, a in zip(DIVS, e)) % 24 == 0
+    assert all(v > 0 for v in cusp_orders(e))
+assert cusp_orders(ETA[2]) == [1, 1, 4, 1, 1, 4]    # the denominator η₄²η₄₄²
+orders = [sum(d * a for d, a in zip(DIVS, e)) // 24 for e in ETA]
+assert orders == [1, 2, 4, 1]
+
+# Completeness of the list of weight-two cusp eta quotients (exponents at the divisors): the
+# order vector at the six cusps determines the exponents, and it is a composition of 12 into
+# six positive parts.
+
+
+def solve(M, v):
+    n = len(M)
+    A = [[Fraction(x) for x in row] + [Fraction(b)] for row, b in zip(M, v)]
+    for c in range(n):
+        p = next(r for r in range(c, n) if A[r][c] != 0)
+        A[c], A[p] = A[p], A[c]
+        A[c] = [x / A[c][c] for x in A[c]]
+        for r in range(n):
+            if r != c and A[r][c] != 0:
+                f = A[r][c]
+                A[r] = [x - f * y for x, y in zip(A[r], A[c])]
+    return [row[n] for row in A]
+
+
+ORD = [[Fraction(N, 24) * Fraction(gcd(c, d) ** 2, gcd(c, N // c) * c * d) for d in DIVS]
+       for c in DIVS]
+found = []
+for a in range(1, 8):
+    for b in range(1, 13 - a):
+        for c in range(1, 13 - a - b):
+            for d in range(1, 13 - a - b - c):
+                for e in range(1, 13 - a - b - c - d):
+                    f = 12 - a - b - c - d - e
+                    if f < 1:
+                        continue
+                    r = solve(ORD, [a, b, c, d, e, f])
+                    if all(x.denominator == 1 for x in r):
+                        r = [int(x) for x in r]
+                        # trivial character: ∏ δ^{r_δ} is a square
+                        if (r[1] + r[4]) % 2 == 0 and (r[3] + r[4] + r[5]) % 2 == 0:
+                            found.append(r)
+assert sorted(found) == sorted([ETA[0], ETA[1], ETA[2], [-2, 6, -2, -2, 6, -2]]), found
+
+# ---- eta jets (Euler certificates through q^P)
+jets = []
+data = f"""import Paper60.SectionSeven.ResidualPackedEta
+
+/-! Generated by certificates/opusbases/x44/forms.py. The eta quotients `η₁²η₁₁²`, `η₂²η₂₂²`,
+`η₄²η₄₄²` (weight two) and `η₂η₂₂` (weight one) on Γ₀(44) with their q-expansions through `q^{P}`
+(Euler certificates); the table of `E = 2E₁^(1,χ)(2τ)`, `χ = (·/11)`; the newform
+`44a = η₂η₂₂ · E`; the coordinate tables of the echelon basis `f₀, …, f₃` of `S₂(Γ₀(44))`
+(`f_j = q^(j+1) + O(q⁵)`) with `YD j · f_j = Σᵢ YC j i · bᵢ` for
+`b = (η₁²η₁₁², η₂²η₂₂², η₄²η₄₄², 44a)`; the ten products `f_a f_b`; and the relations
+`Q = X₁² − X₀X₂ − 2X₁X₃ + 3X₃²` and `C = X₁³ − X₀²X₃ − X₂²X₃ + 2X₃³` on the tables below the
+weight-six Sturm length {S}. -/
+
+namespace {NS}
+open Paper60.SectionSeven.Residual
+open PowerSeries
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+/-- Exponents of `η₁²η₁₁²`, `η₂²η₂₂²`, `η₄²η₄₄²`, `η₂η₂₂` at the divisors of 44. -/
+def etaExponent (i : Fin {NE}) (d : ℕ) : ℤ :=
+  match d with
+"""
+
+
+def vec(items):
+    return "![" + ", ".join(map(str, items)) + "]"
+
+
+def mat(Mx):
+    return "![" + ", ".join(vec(row) for row in Mx) + "]"
+
+
+for d, col in zip(DIVS, zip(*ETA)):
+    data += f"  | {d} => {vec(col)} i\n"
+data += f"""  | _ => 0
+
+def etaOrder : Fin {NE} → ℕ := {vec(orders)}
+
+theorem eta_order_infinity :
+    ∀ i : Fin {NE}, ∑ d ∈ ({N} : ℕ).divisors, (d : ℤ) * etaExponent i d = 24 * (etaOrder i : ℤ) := by
+  decide +kernel
+
+noncomputable def etaSeries (i : Fin {NE}) : PowerSeries ℤ :=
+  etaEulerSeries {N} (etaExponent i) (etaOrder i)
+
+private def ds : List ℕ := [{",".join(map(str, DIVS))}]
+"""
+final = []
+for i, e in enumerate(ETA):
+    row = [int(j == orders[i]) for j in range(P + 1)]
+    names = [f"(jetMonomial (etaOrder {i}))"]
+    chks = []
+    for j, (d, pos) in enumerate([(d, a > 0) for d, a in zip(DIVS, e) for _ in range(abs(a))]):
+        row = euler_step(row, d, pos)
+        names.append(f"eta{i}_{j}")
+        a, b = names[-2:] if pos else names[-2:][::-1]
+        data += f"""private def {names[-1]} : PackedJet := {packed_jet(row)}
+private theorem etaCheck{i}_{j} : ∀ n : Fin {P + 1}, sparseCoefficient {d} {a} n = {b} n := by
+  decide +kernel
+"""
+        chks.extend(["by decide", f"etaCheck{i}_{j}"])
+    data += f"""private theorem etaRow{i} (n : ℕ) (hn : n ≤ {P}) :
+    coeff n (etaSeries {i}) = {names[-1]} n :=
+  etaCoeff_of_stages (precision := {P}) (N := {N}) (by decide)
+    ds (etaExponent {i}) (etaOrder {i}) (by decide) (by decide)
+    [{", ".join(names[1:-1])}] {names[-1]} ⟨{", ".join(chks)}, trivial⟩ n hn
+
+"""
+    final.append(names[-1])
+    jets.append(row[:S])
+data += f"""def etaJet : Fin {NE} → ℕ → ℤ := {vec(final)}
+
+theorem etaJet_coeff (i : Fin {NE}) (n : ℕ) (hn : n ≤ {P}) : coeff n (etaSeries i) = etaJet i n := by
+  fin_cases i
+""" + "".join(f"  · exact etaRow{i} _ hn\n" for i in range(NE)) + "\n"
+
+# ---- E = 2 E₁^{1,χ}(2τ) and the newform
+
+
+def chi(d):
+    return [0, 1, -1, 1, 1, 1, -1, -1, -1, 1, -1][d % 11]
+
+
+assert all(chi(d) == (1 if any((x * x - d) % 11 == 0 for x in range(11)) else -1)
+           for d in range(1, 11))
+
+
+def eZ(n):
+    if n == 0:
+        return 1
+    if n % 2:
+        return 0
+    m = n // 2
+    return 2 * sum(chi(d) for d in range(1, m + 1) if m % d == 0)
+
+
+E = [eZ(n) for n in range(S)]
+
+
+def conv(x, z):
+    return [sum(x[k] * z[n - k] for k in range(n + 1)) for n in range(S)]
+
+
+nw = conv(jets[3], E)
+jb = [jets[0], jets[1], jets[2], nw]
+
+# ---- echelon basis f_j = q^{j+1} + O(q⁵)
+
+
+def inverse(M):
+    n = len(M)
+    Aug = [[Fraction(x) for x in row] + [Fraction(int(i == j)) for j in range(n)]
+           for i, row in enumerate(M)]
+    for c in range(n):
+        p = next((r for r in range(c, n) if Aug[r][c] != 0), None)
+        if p is None:
+            return None
+        Aug[c], Aug[p] = Aug[p], Aug[c]
+        piv = Aug[c][c]
+        Aug[c] = [x / piv for x in Aug[c]]
+        for r in range(n):
+            if r != c and Aug[r][c] != 0:
+                g = Aug[r][c]
+                Aug[r] = [x - g * yy for x, yy in zip(Aug[r], Aug[c])]
+    return [row[n:] for row in Aug]
+
+
+def det(M):
+    M = [[Fraction(x) for x in row] for row in M]
+    n, d = len(M), Fraction(1)
+    for c in range(n):
+        p = next((r for r in range(c, n) if M[r][c] != 0), None)
+        if p is None:
+            return 0
+        if p != c:
+            M[c], M[p] = M[p], M[c]
+            d = -d
+        d *= M[c][c]
+        for r in range(c + 1, n):
+            f = M[r][c] / M[c][c]
+            M[r] = [x - f * y for x, y in zip(M[r], M[c])]
+    return d
+
+
+Mb = [[jb[i][n] for n in range(1, 5)] for i in range(4)]     # Mb[i][n-1] = a_n(b_i)
+Minv = inverse(Mb)                                            # f_j = Σ_i Minv[j][i] b_i
+YD = [lcm(*[x.denominator for x in Minv[j]]) for j in range(4)]
+YC = [[int(Minv[j][i] * YD[j]) for i in range(4)] for j in range(4)]
+assert YC == [[1, 2, 2, 1], [0, 1, 2, 0], [-1, -2, -2, 1], [0, 0, 1, 0]], YC
+assert YD == [2, 1, 2, 1], YD
+y = []
+for j in range(4):
+    row = [sum(YC[j][i] * jb[i][n] for i in range(4)) for n in range(S)]
+    assert all(v % YD[j] == 0 for v in row)
+    y.append([v // YD[j] for v in row])
+# Sage: CuspForms(Gamma0(44), 2).basis(), first twelve coefficients.
+SAGE = [[0, 1, 0, 0, 0, -1, 0, 0, 0, -2, 0, 0],
+        [0, 0, 1, 0, 0, 0, -1, 0, -2, 0, 1, 0],
+        [0, 0, 0, 1, 0, -2, 0, 2, 0, 0, 0, -1],
+        [0, 0, 0, 0, 1, 0, 0, 0, -2, 0, 0, 0]]
+assert [r[:12] for r in y] == SAGE
+# The eta quotients and the newform in the echelon basis.
+assert jets[0] == [y[0][n] - 2 * y[1][n] - y[2][n] + 2 * y[3][n] for n in range(S)]
+assert jets[1] == [y[1][n] - 2 * y[3][n] for n in range(S)]
+assert jets[2] == y[3]
+assert nw == [y[0][n] + y[2][n] for n in range(S)]
+assert nw[:12] == [0, 1, 0, 1, 0, -3, 0, 2, 0, -2, 0, -1]     # 44a: q + q³ − 3q⁵ + 2q⁷ − …
+J4 = [0] * S                                                   # η₁⁻²η₂⁶η₄⁻²η₁₁⁻²η₂₂⁶η₄₄⁻²
+J4[1] = 1
+for d, a in zip(DIVS, [-2, 6, -2, -2, 6, -2]):
+    for _ in range(abs(a)):
+        J4 = euler_step(J4, d, a > 0)
+assert J4 == [y[0][n] + 2 * y[1][n] - y[2][n] - 2 * y[3][n] for n in range(S)]
+
+# Hecke operators preserve the oldspace (first 37 coefficients; the Sage computation is in the
+# docstring): U₂ acts on ⟨b₀, b₁, b₂⟩ by b₀ ↦ −2b₀ − 2b₁, b₁ ↦ b₀, b₂ ↦ b₁.
+U2 = [[jb[i][2 * n] for n in range(S // 2)] for i in range(3)]
+assert U2[0] == [-2 * jb[0][n] - 2 * jb[1][n] for n in range(S // 2)]
+assert U2[1] == jb[0][:S // 2] and U2[2] == jb[1][:S // 2]
+
+jq = {(a, b): conv(y[a], y[b]) for a in range(4) for b in range(a, 4)}
+
+
+def q2(a, b):
+    return jq[(min(a, b), max(a, b))]
+
+
+def cube(a, b, c):
+    return conv(q2(a, b), y[c])
+
+
+# Q = X1² − X0X2 − 2X1X3 + 3X3²
+QUAD = [(1, (1, 1)), (-1, (0, 2)), (-2, (1, 3)), (3, (3, 3))]
+# C = X1³ − X0²X3 − X2²X3 + 2X3³
+CUB = [(1, (1, 1, 1)), (-1, (0, 0, 3)), (-1, (2, 2, 3)), (2, (3, 3, 3))]
+assert all(sum(c * q2(*m)[n] for c, m in QUAD) == 0 for n in range(S))
+assert all(sum(c * cube(*m)[n] for c, m in CUB) == 0 for n in range(S))
+
+PAIRS = [(a, b) for a in range(4) for b in range(a, 4) if (a, b) != (0, 2)]
+DROP3 = [(0, 0, 2), (0, 0, 3), (0, 1, 2), (0, 2, 2), (0, 2, 3)]
+TRIPLES = [(a, b, c) for a in range(4) for b in range(a, 4) for c in range(b, 4)
+           if (a, b, c) not in DROP3]
+assert len(PAIRS) == 9 and len(TRIPLES) == 15
+
+# The five dropped cubic monomials carry an invertible minor (determinant ±1) of the relations
+# X_a·Q and C, so the fifteen kept monomials are independent modulo the degree-three part of the
+# canonical ideal.
+mons3 = [(a, b, c) for a in range(4) for b in range(a, 4) for c in range(b, 4)]
+rels = []
+for a in range(4):
+    v = {m: 0 for m in mons3}
+    for c, (i, j) in QUAD:
+        v[tuple(sorted((a, i, j)))] += c
+    rels.append(v)
+rels.append({m: 0 for m in mons3} | {m: c for c, m in CUB})
+assert abs(det([[r[m] for m in DROP3] for r in rels])) == 1
+
+# ---- Data.lean (continued)
+
+
+def arr(name, v):
+    return (f"def {name}Data : Array ℤ := #[{', '.join(map(str, v))}]\n"
+            f"def {name} (n : ℕ) : ℤ := {name}Data[n]?.getD 0\n\n")
+
+
+def term(c, s):
+    if c == 1:
+        return f" + {s}"
+    if c == -1:
+        return f" - {s}"
+    return f" + {c} * {s}" if c > 0 else f" - {-c} * {s}"
+
+
+def lin(terms):
+    s = "".join(terms)
+    return s[3:] if s.startswith(" + ") else "-" + s[3:]
+
+
+quad_lhs = lin(term(c, f"jq {a} {b} n") for c, (a, b) in QUAD)
+cub_lhs = lin(term(c, f"cubeJet {a} {b} {d} n") for c, (a, b, d) in CUB)
+
+data += f"""/-- Cauchy product of coefficient tables. -/
+def conv (a b : ℕ → ℤ) (n : ℕ) : ℤ :=
+  ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, a p.1 * b p.2
+
+/-- Coefficients of `E = 2E₁^(1,χ)(2τ)` below {S}. -/
+"""
+data += arr("jE", E)
+data += f"""/-- Coefficients of the newform `44a = η₂η₂₂ · E` below {S}. -/
+"""
+data += arr("jnw", nw)
+data += f"""theorem nw_check : ∀ n : Fin {S}, conv (etaJet 3) jE n = jnw n := by
+  decide +kernel
+
+/-- Coefficients of the base forms `η₁²η₁₁², η₂²η₂₂², η₄²η₄₄², 44a`. -/
+def jb : Fin 4 → ℕ → ℤ := ![etaJet 0, etaJet 1, etaJet 2, jnw]
+
+/-- `YD j · f_j = Σᵢ YC j i · bᵢ`. -/
+def YC : Fin 4 → Fin 4 → ℤ := {mat(YC)}
+
+def YD : Fin 4 → ℤ := {vec(YD)}
+
+"""
+for j in range(4):
+    data += arr(f"jy{j}", y[j])
+data += f"""def jy : Fin 4 → ℕ → ℤ := ![jy0, jy1, jy2, jy3]
+
+theorem y_check : ∀ (j : Fin 4) (n : Fin {S}), ∑ i, YC j i * jb i n = YD j * jy j n := by
+  decide +kernel
+
+/-- `f_j = q^(j+1) + O(q⁵)`. -/
+theorem echelon_check : ∀ (j : Fin 4) (n : Fin 5), jy j n = if (n : ℕ) = j + 1 then 1 else 0 := by
+  decide +kernel
+
+"""
+for (a, b), v in jq.items():
+    data += arr(f"jq{a}{b}", v)
+jqm = [[f"jq{min(a, b)}{max(a, b)}" for b in range(4)] for a in range(4)]
+data += f"""/-- The products `f_a f_b`, as a symmetric matrix of tables. -/
+def jq : Fin 4 → Fin 4 → ℕ → ℤ :=
+  {mat(jqm)}
+
+theorem jq_check : ∀ (a b : Fin 4) (n : Fin {S}), conv (jy a) (jy b) n = jq a b n := by
+  decide +kernel
+
+/-- Coefficient `n` of `f_a f_b f_c`. -/
+def cubeJet (a b c : Fin 4) (n : ℕ) : ℤ := conv (jq a b) (jy c) n
+
+theorem quad_check : ∀ n : Fin {S}, {quad_lhs} = 0 := by
+  decide +kernel
+
+theorem cubic_check : ∀ n : Fin {S}, {cub_lhs} = 0 := by
+  decide +kernel
+
+end {NS}
+"""
+(root / "Paper60/OpusBases/X44/Data.lean").write_text(data)
+
+# ---- rank certificates
+
+
+def certificate(rows, start):
+    """Earliest columns ≥ start making the k × k minor invertible, and a scaled inverse."""
+    k = len(rows)
+    cols, basis = [], []          # basis: reduced column vectors with pivot rows
+    for s in range(start, S):
+        v = [Fraction(row[s]) for row in rows]
+        for piv, w in basis:
+            if v[piv] != 0:
+                g = v[piv] / w[piv]
+                v = [x - g * yy for x, yy in zip(v, w)]
+        nz = next((i for i in range(k) if v[i] != 0), None)
+        if nz is not None:
+            basis.append((nz, v))
+            cols.append(s)
+        if len(cols) == k:
+            break
+    assert len(cols) == k, "no certificate"
+    Pm = [[row[s] for s in cols] for row in rows]
+    inv = inverse(Pm)
+    d = lcm(*[x.denominator for row in inv for x in row])
+    Inv = [[int(x * d) for x in row] for row in inv]
+    for i in range(k):
+        for j in range(k):
+            assert sum(Pm[i][t] * Inv[t][j] for t in range(k)) == (d if i == j else 0)
+    return cols, Pm, Inv, d
+
+
+secS, _, secInv, secD = certificate(y, 1)
+prodS, prodVal, prodInv, prodD = certificate([q2(a, b) for a, b in PAIRS], 2)
+cubS, cubVal, cubInv, cubD = certificate([cube(*t) for t in TRIPLES], 3)
+
+rank = f"""import Paper60.OpusBases.X44.Data
+
+/-! Generated by certificates/opusbases/x44/forms.py. Sample coefficients and integral inverses
+for the four forms `f_j`, the nine products `f_a f_b` in `pairs` (all monomials but `f₀f₂`) and
+the fifteen products `f_a f_b f_c` in `triples` (all cubic monomials but `f₀²f₂`, `f₀²f₃`,
+`f₀f₁f₂`, `f₀f₂²`, `f₀f₂f₃`, which carry a minor of determinant `−1` of the relations `X_a·Q` and
+`C`). The kernel checks the sample values and the three inverses. -/
+namespace {NS}
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+/-- The nine quadratic monomials kept (all but `X₀X₂`). -/
+def pairs : Fin 9 → Fin 4 × Fin 4 :=
+  ![{", ".join(f"({a}, {b})" for (a, b) in PAIRS)}]
+
+/-- The fifteen cubic monomials kept. -/
+def triples : Fin 15 → Fin 4 × Fin 4 × Fin 4 :=
+  ![{", ".join(f"({a}, {b}, {c})" for (a, b, c) in TRIPLES)}]
+
+def secSample : Fin 4 → ℕ := {vec(secS)}
+def secInv : Fin 4 → Fin 4 → ℤ := {mat(secInv)}
+
+theorem secCheck : ∀ i j, ∑ k, jy i (secSample k) * secInv k j =
+    if i = j then {secD} else 0 := by
+  decide +kernel
+
+def prodSample : Fin 9 → ℕ := {vec(prodS)}
+def prodVal : Fin 9 → Fin 9 → ℤ := {mat(prodVal)}
+def prodInv : Fin 9 → Fin 9 → ℤ := {mat(prodInv)}
+
+theorem prodVal_check : ∀ i k, jq (pairs i).1 (pairs i).2 (prodSample k) = prodVal i k := by
+  decide +kernel
+
+theorem prodCheck : ∀ i j, ∑ k, prodVal i k * prodInv k j = if i = j then {prodD} else 0 := by
+  decide +kernel
+
+def cubSample : Fin 15 → ℕ := {vec(cubS)}
+def cubVal : Fin 15 → Fin 15 → ℤ :=
+  {mat(cubVal)}
+def cubInv : Fin 15 → Fin 15 → ℤ :=
+  {mat(cubInv)}
+
+theorem cubVal_check : ∀ i k,
+    cubeJet (triples i).1 (triples i).2.1 (triples i).2.2 (cubSample k) = cubVal i k := by
+  decide +kernel
+
+theorem cubCheck : ∀ i j, ∑ k, cubVal i k * cubInv k j = if i = j then {cubD} else 0 := by
+  decide +kernel
+
+theorem secSample_lt : ∀ k, secSample k < {S} := by decide
+theorem prodSample_lt : ∀ k, prodSample k < {S} := by decide
+theorem cubSample_lt : ∀ k, cubSample k < {S} := by decide
+
+end {NS}
+"""
+(root / "Paper60/OpusBases/X44/RankData.lean").write_text(rank)
+print("ok YC", YC, "YD", YD)
+print("sec", secS, secD, "prod", prodS, prodD, "cub", cubS, cubD)
+print("max |cubInv|", max(abs(x) for row in cubInv for x in row))

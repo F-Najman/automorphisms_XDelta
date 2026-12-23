@@ -1,7 +1,8 @@
-import Paper60.X13ModelWork.ModularAutomorphisms.Result
 import Paper60.IndependentWork.X16Hyperelliptic.Result
-open CongruenceSubgroup Paper60 Paper60.Analytic NormalizerLean TauCeti
-open scoped MatrixGroups Polynomial
+import Mathlib.FieldTheory.RatFunc.Degree
+import Mathlib.Tactic.ComputeDegree
+
+open scoped Polynomial
 noncomputable section
 namespace Paper60.OpenAILevel16Work.Quintic
 theorem result : ((Polynomial.X * (Polynomial.X ^ 2 + 1) * (Polynomial.X ^ 2 + 2 * Polynomial.X - 1) : Polynomial ℂ).Separable) ∧ ¬ IsSquare (Paper60.IndependentWork.X16Hyperelliptic.f16 (RatFunc.X : RatFunc ℂ)) := by
@@ -15,7 +16,8 @@ theorem result : ((Polynomial.X * (Polynomial.X ^ 2 + 1) * (Polynomial.X ^ 2 + 2
     have hD : P.derivative = 5 * Polynomial.X ^ 4 + 8 * Polynomial.X ^ 3 + 4 * Polynomial.X - 1 := by
       rw [hP]
       simp [Polynomial.derivative_add, Polynomial.derivative_sub, Polynomial.derivative_mul, h2]
-      simp only [map_ofNat, map_natCast] <;> ring
+      simp only [map_ofNat]
+      ring
     have hs : P.Separable := by
       change IsCoprime P P.derivative
       refine ⟨Polynomial.C ((1 : ℂ) / 32) * (-245 * Polynomial.X ^ 3 - 417 * Polynomial.X ^ 2 - 55 * Polynomial.X - 235), Polynomial.C ((1 : ℂ) / 32) * (49 * Polynomial.X ^ 4 + 103 * Polynomial.X ^ 3 + 13 * Polynomial.X ^ 2 + 107 * Polynomial.X - 32), ?_⟩

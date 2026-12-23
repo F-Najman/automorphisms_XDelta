@@ -1,0 +1,251 @@
+import CMGeometric
+
+/-! Statements of the public theorems and their transitive axiom dependencies. -/
+
+#print Paper60.CMComparison.PicModel
+#print Paper60.CMComparison.PicModel.fourier
+#print Paper60.CMComparison.CMOperator
+#print Paper60.CMComparison.JacobianPoints.Algebraic
+#print Paper60.CMComparison.JacobianPoints.HasGenerators
+#print Paper60.CMComparison.generator
+#print Paper60.CMComparison.Respects
+#print Paper60.CMComparison.CMOperator.otherPolynomial
+#print Paper60.CMComparison.ClassicalValues
+#print Paper60.CMComparison.Factor
+#print Paper60.CMComparison.Factor.NoMaps
+#print Paper60.CMComparison.Factor.addition
+#print Paper60.CMComparison.oldformsOf
+#print Paper60.CMComparison.nonCMSubspace
+#print Paper60.CMComparison.OpenAction
+#print Paper60.CMComparison.RealizesCM
+
+#check Paper60.CMComparison.PicModel.comm
+#print axioms Paper60.CMComparison.PicModel.comm
+
+#check Paper60.CMComparison.PicModel.exists_on
+#print axioms Paper60.CMComparison.PicModel.exists_on
+
+#check Paper60.CMComparison.PicModel.push_hom
+#print axioms Paper60.CMComparison.PicModel.push_hom
+
+#check Paper60.CMComparison.Cover.FunctionField.along
+#print axioms Paper60.CMComparison.Cover.FunctionField.along
+
+#check Paper60.CMComparison.Cover.FunctionField.curve
+#print axioms Paper60.CMComparison.Cover.FunctionField.curve
+
+#check Paper60.CMComparison.Cover.FunctionField.model
+#print axioms Paper60.CMComparison.Cover.FunctionField.model
+
+#check Paper60.CMComparison.Cover.integral
+#print axioms Paper60.CMComparison.Cover.integral
+
+#check Paper60.CMComparison.Cover.fieldRange
+#print axioms Paper60.CMComparison.Cover.fieldRange
+
+#check Paper60.CMComparison.Cover.push_surjective
+#print axioms Paper60.CMComparison.Cover.push_surjective
+
+#check Paper60.CMComparison.Cover.split
+#print axioms Paper60.CMComparison.Cover.split
+
+#check Paper60.CMComparison.Cover.pull_id
+#print axioms Paper60.CMComparison.Cover.pull_id
+
+#check Paper60.CMComparison.Cover.pull_push
+#print axioms Paper60.CMComparison.Cover.pull_push
+
+#check Paper60.CMComparison.Respects.of_inverse
+#print axioms Paper60.CMComparison.Respects.of_inverse
+
+#check Paper60.CMComparison.JacobianPoints.graph_image
+#print axioms Paper60.CMComparison.JacobianPoints.graph_image
+
+#check Paper60.CMComparison.JacobianPoints.algebraic_of_graph
+#print axioms Paper60.CMComparison.JacobianPoints.algebraic_of_graph
+
+#check Paper60.CMComparison.exists_rep_D
+#print axioms Paper60.CMComparison.exists_rep_D
+
+#check Paper60.CMComparison.marked_points
+#print axioms Paper60.CMComparison.marked_points
+
+#check Paper60.CMComparison.projection_compat
+#print axioms Paper60.CMComparison.projection_compat
+
+#check Paper60.CMComparison.PicModel.sum_push_hom
+#print axioms Paper60.CMComparison.PicModel.sum_push_hom
+
+#check Paper60.CMComparison.Cover.essAlong
+#print axioms Paper60.CMComparison.Cover.essAlong
+
+#check Paper60.CMComparison.PicModel.algebraic_correspondence
+#print axioms Paper60.CMComparison.PicModel.algebraic_correspondence
+
+#check Paper60.CMComparison.PicModel.heckeAlong
+#print axioms Paper60.CMComparison.PicModel.heckeAlong
+
+#check Paper60.CMComparison.PicModel.hecke
+#print axioms Paper60.CMComparison.PicModel.hecke
+
+#check Paper60.CMComparison.PicModel.automorphism
+#print axioms Paper60.CMComparison.PicModel.automorphism
+
+#check Paper60.CMComparison.PicModel.all_generators
+#print axioms Paper60.CMComparison.PicModel.all_generators
+
+#check Paper60.CMComparison.PicModel.hasCM
+#print axioms Paper60.CMComparison.PicModel.hasCM
+
+#check Paper60.CMComparison.Generic.place
+#print axioms Paper60.CMComparison.Generic.place
+
+#check Paper60.CMComparison.Generic.transfer
+#print axioms Paper60.CMComparison.Generic.transfer
+
+#check Paper60.CMComparison.represented_generic
+#print axioms Paper60.CMComparison.represented_generic
+
+#check Paper60.CMComparison.exists_fourier_model
+#print axioms Paper60.CMComparison.exists_fourier_model
+
+#check Paper60.CMComparison.isogeny_of_points
+#print axioms Paper60.CMComparison.isogeny_of_points
+
+#check Paper60.CMComparison.Factor.addition_hom
+#print axioms Paper60.CMComparison.Factor.addition_hom
+
+#check Paper60.CMComparison.Factor.addition_points
+#print axioms Paper60.CMComparison.Factor.addition_points
+
+#check Paper60.CMComparison.Factor.addition_isogeny
+#print axioms Paper60.CMComparison.Factor.addition_isogeny
+
+#check Paper60.CMComparison.all_oldforms
+#print axioms Paper60.CMComparison.all_oldforms
+
+#check Paper60.CMComparison.Evaluates.negate
+#print axioms Paper60.CMComparison.Evaluates.negate
+
+#check Paper60.CMComparison.CMOperator.other_evaluation
+#print axioms Paper60.CMComparison.CMOperator.other_evaluation
+
+#check Paper60.CMComparison.CMOperator.other_on_oldform
+#print axioms Paper60.CMComparison.CMOperator.other_on_oldform
+
+#check Paper60.CMComparison.CMOperator.other_classical_image
+#print axioms Paper60.CMComparison.CMOperator.other_classical_image
+
+#check Paper60.CMComparison.CMOperator.other_identity
+#print axioms Paper60.CMComparison.CMOperator.other_identity
+
+#check Paper60.CMComparison.CMOperator.other_rank
+#print axioms Paper60.CMComparison.CMOperator.other_rank
+
+#check Paper60.CMComparison.Factor.other_dimension
+#print axioms Paper60.CMComparison.Factor.other_dimension
+
+#check Paper60.CMComparison.PicModel.geometric_cm
+#print axioms Paper60.CMComparison.PicModel.geometric_cm
+
+#check Paper60.CMComparison.geometric_cm_comparison
+#print axioms Paper60.CMComparison.geometric_cm_comparison
+
+#check AlgebraicCurve.finrankAlong_id
+#print axioms AlgebraicCurve.finrankAlong_id
+
+#check AlgebraicCurve.Divisor.pullbackAlong_pushforwardAlong_eq_sum_of_decomposition
+#print axioms AlgebraicCurve.Divisor.pullbackAlong_pushforwardAlong_eq_sum_of_decomposition
+
+#check AlgebraicCurve.Divisor.pushforwardAlong_single_one_of_isAlgClosed
+#print axioms AlgebraicCurve.Divisor.pushforwardAlong_single_one_of_isAlgClosed
+
+#check AlgebraicCurve.Place.exists_restrictAlong_eq_of_finiteDimensional_fieldRange
+#print axioms AlgebraicCurve.Place.exists_restrictAlong_eq_of_finiteDimensional_fieldRange
+
+#check AlgebraicCurve.Divisor.pullbackAlong_algEquiv_eq_ofAlgAut_smul
+#print axioms AlgebraicCurve.Divisor.pullbackAlong_algEquiv_eq_ofAlgAut_smul
+
+#check AlgebraicCurve.finiteAlong_of_isIntegral
+#print axioms AlgebraicCurve.finiteAlong_of_isIntegral
+
+#check GoodReductionJacobian.AbelianSchemePropertyBundle.of_isPullback
+#print axioms GoodReductionJacobian.AbelianSchemePropertyBundle.of_isPullback
+
+#check GoodReductionJacobian.abelianSchemePropertyBundle_prodStr
+#print axioms GoodReductionJacobian.abelianSchemePropertyBundle_prodStr
+
+#check GoodReductionJacobian.AbelianSchemePropertyBundle.prodStr_commRing
+#print axioms GoodReductionJacobian.AbelianSchemePropertyBundle.prodStr_commRing
+
+#check AlgebraicCurve.nonempty_place_of_transcendental_of_finiteDimensional
+#print axioms AlgebraicCurve.nonempty_place_of_transcendental_of_finiteDimensional
+
+#check GoodReductionJacobian.RelativeGroupLaw.exists_relativeGroupLaw_schemeKer_forall_mem_torsionSubset_iff
+#print axioms GoodReductionJacobian.RelativeGroupLaw.exists_relativeGroupLaw_schemeKer_forall_mem_torsionSubset_iff
+
+#check HenselianLocalRing.exists_algHom_lift_of_etale
+#print axioms HenselianLocalRing.exists_algHom_lift_of_etale
+
+#check HenselianLocalRing.existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
+#print axioms HenselianLocalRing.existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
+
+#check HenselianLocalRing.exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite
+#print axioms HenselianLocalRing.exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite
+
+#check AlgebraicGeometry.exists_isFinite_isOpenImmersion_disjoint_cover_of_locallyQuasiFinite_of_henselianLocalRing
+#print axioms AlgebraicGeometry.exists_isFinite_isOpenImmersion_disjoint_cover_of_locallyQuasiFinite_of_henselianLocalRing
+
+#check AlgebraicGeometry.exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing
+#print axioms AlgebraicGeometry.exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing
+
+#check AlgebraicGeometry.existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range
+#print axioms AlgebraicGeometry.existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range
+
+#check GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom
+#print axioms GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom
+
+#check GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing
+#print axioms GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing
+
+#check GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_iso_of_isClosedImmersion_of_isFinite_of_subgroup
+#print axioms GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_iso_of_isClosedImmersion_of_isFinite_of_subgroup
+
+#check HopfAlgebra.mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero
+#print axioms HopfAlgebra.mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero
+
+#check HopfAlgebra.exists_fin_lift_basis_ker_counitAlgHom_sq_of_finiteType
+#print axioms HopfAlgebra.exists_fin_lift_basis_ker_counitAlgHom_sq_of_finiteType
+
+#check HopfAlgebra.isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero
+#print axioms HopfAlgebra.isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero
+
+#check HopfAlgebra.exists_algEquiv_comap_ker_counitAlgHom_eq_ker_algHom
+#print axioms HopfAlgebra.exists_algEquiv_comap_ker_counitAlgHom_eq_ker_algHom
+
+#check HopfAlgebra.isDomain_localization_atPrime_ker_algHom_of_finiteType_of_charZero
+#print axioms HopfAlgebra.isDomain_localization_atPrime_ker_algHom_of_finiteType_of_charZero
+
+#check HopfAlgebra.isReduced_of_finiteType_of_isAlgClosed_of_charZero
+#print axioms HopfAlgebra.isReduced_of_finiteType_of_isAlgClosed_of_charZero
+
+#check HopfAlgebra.isReduced_of_finiteType_of_charZero
+#print axioms HopfAlgebra.isReduced_of_finiteType_of_charZero
+
+#check GoodReductionJacobian.RelativeGroupLaw.isIso_of_isProper_of_bijective_schemeHomOverComp_of_charZero
+#print axioms GoodReductionJacobian.RelativeGroupLaw.isIso_of_isProper_of_bijective_schemeHomOverComp_of_charZero
+
+#check AlgebraicGeometry.isFinite_comp_of_isClosedImmersion_of_finite_setOf_exists_comp_eq
+#print axioms AlgebraicGeometry.isFinite_comp_of_isClosedImmersion_of_finite_setOf_exists_comp_eq
+
+#check AlgebraicGeometry.surjective_of_closedPoints_subset_range
+#print axioms AlgebraicGeometry.surjective_of_closedPoints_subset_range
+
+#check AlgebraicGeometry.surjective_of_forall_exists_comp_eq_of_isAlgClosed
+#print axioms AlgebraicGeometry.surjective_of_forall_exists_comp_eq_of_isAlgClosed
+
+#check GoodReductionJacobian.RelativeGroupLaw.locallyQuasiFinite_of_finite_setOf_schemeHomOverComp_eq_one
+#print axioms GoodReductionJacobian.RelativeGroupLaw.locallyQuasiFinite_of_finite_setOf_schemeHomOverComp_eq_one
+
+#check GoodReductionJacobian.RelativeGroupLaw.isFinite_and_flat_of_surjective_of_isFinite_pullback_snd
+#print axioms GoodReductionJacobian.RelativeGroupLaw.isFinite_and_flat_of_surjective_of_isFinite_pullback_snd

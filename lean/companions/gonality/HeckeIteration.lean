@@ -1,6 +1,7 @@
 import TauCeti.AlgebraicGeometry.WeilDivisor.Basic
 
-/-! Twisted iteration and the finite-orbit cusp argument in Lemmas 5.1 and 5.3. -/
+/-! Twisted iteration and the finite-orbit cusp argument in Lemma 5.1 (`lem:iterate`, revision
+`395e542`) and Lemma 5.3 (`lem:cusps`). -/
 
 namespace Paper60.GonalityBridge
 
@@ -59,8 +60,8 @@ theorem conjugate_correspondence_identity (T : WeilDivisor X →+ WeilDivisor X)
       simp [conjugateIterate]
     rw [hc, hσ, ih, hσ, pushforward_conjugate_succ]
 
-/-- Lemma 5.1 as an equality on arbitrary divisors, proved from the equivariance and
-correspondence identity on point divisors. -/
+/-- Lemma 5.1 of revision `395e542` (`lem:iterate`) as an equality on arbitrary divisors, proved
+from the equivariance and correspondence identity on point divisors. -/
 theorem iterate_correspondence_identity (T : WeilDivisor X →+ WeilDivisor X)
     (σ u : Equiv.Perm X)
     (hσ : ∀ P, T (WeilDivisor.ofPoint (σ P)) = WeilDivisor.pushforward σ (T (WeilDivisor.ofPoint P)))

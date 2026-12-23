@@ -1,0 +1,61 @@
+import SectionEight${family}$tag
+import SectionEight${seriesModule}
+
+/-! # Packed coefficient and operator checks at level $N, subgroup $mask -/
+
+set_option autoImplicit false
+set_option maxHeartbeats 0
+set_option maxRecDepth 20000
+
+namespace Paper60.OggPort.Scan.$family.Level$tag
+open Mixed${extraOpen} Packed
+
+private def radius : ℤ := 2^80
+
+private theorem digits : ∀ (i : ZMod $N) (n : Fin $count), |fourier i n| ≤ 65536 :=
+  ${digitProof}
+
+theorem expanded (i : Fin $d) : ∀ n : Fin $count, jet e (w i) n = q i n := by
+  apply verify (R := radius) (W := 2^30) (Q := 2^50) e (w i) (q i)
+    ${countSeries} (by decide) (by decide) (by decide) digits
+    _ _ (by decide) ${countProof}
+  all_goals revert i; decide +kernel
+
+private def auxTable : Fin $d → List ℤ :=
+  $aux
+
+private def aux (i : Fin $d) (n : ℕ) : ℤ := (auxTable i).getD n 0
+
+private theorem inverseSeries (i : Fin $d) :
+    ∀ n : Fin $short, jet (dilate e $inv) (w i) n = aux i n := by
+  apply verify (k := $short) (R := radius) (B := 65536) (W := 2^30) (Q := 2^50)
+    (dilate e $inv) (w i) (aux i)
+    ${shortSeries} (by decide) (by decide) (by decide)
+    (fun j n => digits j ⟨n, by omega⟩) _ _ (by decide) ${shortProof}
+  all_goals revert i; decide +kernel
+
+private theorem act : ∀ i (n : Fin $limit),
+    q i ($prime * n.val) + (if $prime ∣ n.val then $prime * aux i (n.val / $prime) else 0) =
+      ∑ j, A j i * q j n := by decide +kernel
+
+theorem heckeChecked (i : Fin $d) (n : Fin $limit) :
+    q i ($prime * n.val) + (if $prime ∣ n.val then $prime * jet (dilate e $inv) (w i) (n.val / $prime) else 0) =
+      ∑ j, A j i * q j n := by
+  have h : jet (dilate e $inv) (w i) (n.val / $prime) = aux i (n.val / $prime) :=
+    inverseSeries i ⟨n.val / $prime, by omega⟩
+  rw [h, act]
+
+theorem diamondChecked (i : Fin $d) :
+    ∀ n : Fin $limit, jet (dilate e $prime) (w i) n = ∑ j, D j i * q j n := by
+  apply verify (k := $limit) (R := radius) (B := 65536) (W := 2^30) (Q := 2^50)
+    (dilate e $prime) (w i)
+    (fun n => ∑ j, D j i * q j n) ${limitSeries}
+    (by decide) (by decide) (by decide)
+    (fun j n => digits j ⟨n, by omega⟩) _ _ (by decide) ${limitProof}
+  all_goals revert i; decide +kernel
+
+#print axioms expanded
+#print axioms heckeChecked
+#print axioms diamondChecked
+
+end Paper60.OggPort.Scan.$family.Level$tag

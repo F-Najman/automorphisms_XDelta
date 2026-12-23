@@ -1,0 +1,13 @@
+target classes [ 2, 4, 6, 9 ] #Aut(G)=64 orbit of target 1
+order 64 id 8 ((C4 x C2) : C4) : C2 sig 
+[ 2, 4, 8 ]: #triples(up to conj of x) 16 #subs~G 0 #compatible 0
+order 64 id 32 ((C2 x C2 x C2) : C4) : C2 sig 
+[ 2, 4, 8 ]: #triples(up to conj of x) 32 #subs~G 0 #compatible 0
+order 96 id 195 (C2 x S4) : C2 sig [ 2, 4, 6 ]: #triples(up to conj of x) 
+8 #subs~G 0 #compatible 0
+order 96 id 3 ((C4 x C2) : C4) : C3 sig 
+[ 3, 3, 4 ]: #triples(up to conj of x) 24 #subs~G 0 #compatible 0
+order 160 id 234 ((C2 x C2 x C2 x C2) : C5) : C2 sig 
+[ 2, 4, 5 ]: #triples(up to conj of x) 48 #subs~G 0 #compatible 0
+order 192 id 181 (((C4 x C2) : C4) : C3) : C2 sig 
+[ 2, 3, 8 ]: #triples(up to conj of x) 16 #subs~G 0 #compatible 0

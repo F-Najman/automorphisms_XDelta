@@ -60,6 +60,19 @@ def main():
     newform_patch = Path(__file__).with_name("flt-newform-lean-4.37.patch")
     intermediate_hecke_patch = Path(__file__).with_name("flt-intermediate-hecke-lean-4.37.patch")
 
+    arithmetic_oldforms_patch = Path(__file__).with_name("flt-arithmetic-oldforms-lean-4.37.patch")
+
+    inertia_patch = Path(__file__).with_name("flt-inertia-lean-4.37.patch")
+
+    ordinary_patch = Path(__file__).with_name("flt-ordinary-lean-4.37.patch")
+    ribet_patch = Path(__file__).with_name("flt-ribet-lean-4.37.patch")
+
+    specialization_patch = Path(__file__).with_name("flt-specialization-lean-4.37.patch")
+    nebentypus_patch = Path(__file__).with_name("flt-nebentypus-lean-4.37.patch")
+    special_tate_patch = Path(__file__).with_name("flt-special-tate-lean-4.37.patch")
+
+    x84_patch = Path(__file__).with_name("flt-x84-lean-4.37.patch")
+
     def applied(patch):
         return subprocess.run(
             ["git", "-C", str(flt), "apply", "--reverse", "--check", str(patch)],
@@ -75,6 +88,22 @@ def main():
         subprocess.run(["git", "-C", str(flt), "apply", str(newform_patch)], check=True)
     if not applied(intermediate_hecke_patch):
         subprocess.run(["git", "-C", str(flt), "apply", str(intermediate_hecke_patch)], check=True)
+    if not applied(arithmetic_oldforms_patch):
+        subprocess.run(["git", "-C", str(flt), "apply", str(arithmetic_oldforms_patch)], check=True)
+    if not applied(inertia_patch):
+        subprocess.run(["git", "-C", str(flt), "apply", str(inertia_patch)], check=True)
+    if not applied(ordinary_patch):
+        subprocess.run(["git", "-C", str(flt), "apply", str(ordinary_patch)], check=True)
+    if not applied(ribet_patch):
+        subprocess.run(["git", "-C", str(flt), "apply", str(ribet_patch)], check=True)
+    if not applied(specialization_patch):
+        subprocess.run(["git", "-C", str(flt), "apply", str(specialization_patch)], check=True)
+    if not applied(special_tate_patch):
+        subprocess.run(["git", "-C", str(flt), "apply", str(special_tate_patch)], check=True)
+    if not applied(nebentypus_patch):
+        subprocess.run(["git", "-C", str(flt), "apply", str(nebentypus_patch)], check=True)
+    if not applied(x84_patch):
+        subprocess.run(["git", "-C", str(flt), "apply", str(x84_patch)], check=True)
 
 
 if __name__ == "__main__":

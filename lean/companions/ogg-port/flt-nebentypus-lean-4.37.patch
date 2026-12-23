@@ -1,0 +1,10 @@
+diff --git a/P2M/Sol/S_CuspForm_IsEigenformWith_exists_galoisRepAdic_charpoly_frobenius_eq_tateModule_jOne_quotient.lean b/P2M/Sol/S_CuspForm_IsEigenformWith_exists_galoisRepAdic_charpoly_frobenius_eq_tateModule_jOne_quotient.lean
+--- a/P2M/Sol/S_CuspForm_IsEigenformWith_exists_galoisRepAdic_charpoly_frobenius_eq_tateModule_jOne_quotient.lean
++++ b/P2M/Sol/S_CuspForm_IsEigenformWith_exists_galoisRepAdic_charpoly_frobenius_eq_tateModule_jOne_quotient.lean
+@@ -113,4 +113,5 @@
+ scoped instance isMulCommutative_A : IsMulCommutative (ModularCurve.rationalHeckeAlgebraOne p J) :=
+   Algebra.isMulCommutative_adjoin ℚ_[p] (by
+-    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩
++    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩ _
++    show _ * _ = _ * _
+     rw [← map_mul, ← map_mul, mul_comm])

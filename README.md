@@ -22,7 +22,14 @@ The results of Section 10 on the normalizer of Γ_Δ(N) are also formalized in L
 
 ## Lean formalization
 
-The [Paper 60 Lean development](lean/README.md) contains the checked source, audit, and FLT replay for the formalization in progress. The [theorem status page](lean/STATUS.md) records proved results, their scope, and open inputs.
+`lean/` contains a Lean 4 formalization of the paper (Lean 4.37.0-rc1, Mathlib). Theorem 1.1 and Corollaries
+1.2, 1.3, 3.4, 10.4 and 10.6 are proved on the compact analytic curves, on the arithmetic Fourier function fields
+over the algebraic closure of ℚ and on the marked moduli curves over ℚ, with only the axioms `propext`,
+`Classical.choice` and `Quot.sound`. The tag `lean-2026-12-23` marks the release whose replay from fresh clones
+passed on 23 December 2026 ([record](lean/notes/2026-12-22-moduli-integration.md#cold-release-replay-of-f993d2f)).
+Start with the [Lean README](lean/README.md) and the [theorem status page](lean/STATUS.md), which records the
+scope of each result and the inputs that are still open. Statement numbers in `lean/` refer to the version of the
+paper of 20 December 2026.
 
 ## Requirements
 
@@ -154,3 +161,9 @@ this repository with SageMath 10.7.
 | `code/check_large.py`, `code/check_small.py`, `code/check_all.sh` | the checks of the logs against the paper |
 | `code/run_*.sh`, `code/versions.sh`, `code/make_manifest.sh` | the drivers, the versions of the programs, the manifest |
 | `logs/` | the outputs, named as in the table above |
+| `lean/` | the Lean formalization, see above |
+| `LICENSE` | the Apache License 2.0 |
+
+## Licence
+
+This repository is licensed under the Apache License 2.0, see [LICENSE](LICENSE).

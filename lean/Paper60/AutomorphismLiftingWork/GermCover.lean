@@ -21,7 +21,8 @@ projection.  Elliptic points are allowed: `π` need not be a covering map.
   a global holomorphic lift (`exists_lift_of_local`).
 
 This is the monodromy argument which replaces ordinary covering theory in the presence of elliptic
-points, in the last lifting argument of §5 (Theorem 5.7, `thm:criterion`). -/
+points, in the last lifting argument of §5 (Lemma 5.1, `lem:orbifold`, used for Theorem 5.6,
+`thm:criterion`). -/
 
 noncomputable section
 

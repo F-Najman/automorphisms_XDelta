@@ -1,0 +1,19 @@
+# N=43 perm=012 chart=3 ring QQ[p0,p1]
+# F = x^4 + 2*x^2*y^2 - 3*y^4 + 8*x^2*y*z + 8*y^3*z + 16*x^2*z^2 + 16*y^2*z^2 + 48*y*z^3 + 64*z^4
+# l = (0, 0, 1), P = (p0, p1, 1)
+# IDENTITY: target = sum_i cofactor_i * gen_i   (verified exactly over QQ)
+# target: 1
+# size (cofactor terms, max cofactor degree, max coefficient bits) = (2, 0, 8), total degree 3
+gen0: 4*p0
+cofactor0: 0
+gen1: 4*p1 + 8
+cofactor1: 3/32
+gen2: 4*p0
+cofactor2: 0
+gen3: -12*p1 + 8
+cofactor3: 1/32
+gen4: 4*p0^2*p1 - 12*p1^3 + 8*p0^2 + 24*p1^2 + 32*p1 + 48
+cofactor4: 0
+gen5: -4*p0^3 - 4*p0*p1^2 - 16*p0*p1 - 32*p0
+cofactor5: 0
+
