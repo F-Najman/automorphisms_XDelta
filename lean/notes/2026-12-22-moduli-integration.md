@@ -1,7 +1,8 @@
 # The marked moduli companion: integration and warm joint replay
 
 22 December 2026 · branch `claude/paper60-integrate-w3`, from `ca86d89` · Claude Code (Claude Opus 5.5).
-Nothing is pushed.
+The [cold release replay](#cold-release-replay-of-f993d2f) of `f993d2f` passed on 23 December; the release
+is on `main` with the tag `lean-2026-12-23`.
 
 This merges the marked moduli work of Codex and Claude into one joint-stage companion,
 [`companions/moduli`](../companions/moduli/README.md), with one copy of each shared module, and
@@ -224,11 +225,37 @@ Proposition 9.1.
 Not included: the items of Codex's overview listed below, and any later supplementary work
 (Formalizaztion 2), which goes into a later revision.
 
+## Cold release replay of `f993d2f`
+
+22–23 December 2026 · Claude Code (Claude Opus 5.5). `/data/fnajman/paper60-release-w3/driver.sh f993d2f`
+cloned this branch at `f993d2f`, FLT at `6e837e75` (GitHub) and Paper 63 at `d545bab` afresh under
+`/data/fnajman/paper60-release-w3` and rebuilt everything there in Lean 4.37.0-rc1. Only the Mathlib cache was
+downloaded. The driver ran as the systemd user service `paper60-release-w3` with `MemoryMax=220G`, under
+`flock .lake/claude-build.lock`. Logs and step times are in `/data/fnajman/paper60-release-w3/logs/`.
+
+| Step | Time | Result |
+|---|---|---|
+| Clones, manifest check, Mathlib cache | 17:47–17:50 (2 min) | 4,986 files match `MANIFEST.sha256` |
+| `verify` (main library and audit) | 17:50–23:09 (5 h 19 min) | 2,367 Paper 60 axiom reports |
+| `replay` (FLT comparison, `replay.sh`) | 23:09–02:59 (3 h 50 min) | 7,149 FLT modules; 1,830 reports across 549 companion modules |
+| `p63-build` (Paper 63) | 02:59–04:35 (1 h 36 min) | rc 0 |
+| `verify-full` (gonality audit) | 04:35–04:37 (1 min) | 186 reports, 135 of them in `Audit` |
+| `joint` (`replay-joint.sh`, through `Paper60Corollaries` and `Paper60Moduli`) | 04:37–09:16 (4 h 39 min) | Lake targets up to date; FLT slice: 7,335 modules staged, 911 with renames or patches, 1,501 built, 5,834 up to date; 1,177 companion modules built (04:56–09:14), 0 failed; 6,493 reports |
+| `leanchecker -v` | 09:16–09:48 (33 min) | the eight certificate modules of the earlier release replay, then all 368 modules of `companions/moduli` (four at a time): no failures. The longest took 685 s (`L82Forms144Euler`). |
+
+Every step returned 0. The whole replay took 16 h 0 min. The joint totals equal those of the last warm
+replay of this commit (`run-w3.sh 5`: 1,177 companion modules, 6,493 reports). They include all 63 reports
+of `Paper60Moduli`, 1,256 from the six family audits, 11 from `CorollaryAudit` and those of the fourteen
+moduli audit files. Every report uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+The release is published on `main` of F-Najman/automorphisms_XDelta with the tag `lean-2026-12-23`. Its Lean
+sources are those of `f993d2f`; only this record, the status pages, the top-level README, `LICENSE`
+(Apache 2.0) and the manifest differ.
+
 ## Remaining
 
-* The cold release replay of the frozen commit.
 * Later supplementary mathematics (the session Formalizaztion 2, from 17:35: Table 2 and Lemma 10.3,
   the §§7–8 scan statistics, Remarks 8.1, 8.3 and 9.3; status in `~/paper60-work/remaining-math/STATUS.md`),
-  in a later revision.
+  in the next revision, `claude/paper60-integrate-w4`, with its own cold replay.
 * The coverage items listed in Codex's overview (§§7–8 scan statistics, Remark 8.1 models,
   Remark 8.3 centralizers, Remark 9.3 at 3 and 7, Lemma 10.3 for general h, Table 2).
