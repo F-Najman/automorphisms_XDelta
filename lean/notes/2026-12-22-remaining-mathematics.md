@@ -101,10 +101,12 @@ changed in two lines: an attribution sentence before Lemma 3.1, and the proof of
 uses that the CM locus is countable rather than finite. No statement, label or line number moved, so the
 references hold at `fd7834f`.
 
+On 23 December the manuscript took the two edits proposed by Codex's audit (`Manuscript.patch` there), as `8e9c5d6`:
+Proposition 6.9 (l. 489) is stated as an implication for the levels outside its list, since the converse fails at
+486 (`Audit/Uniform.lean` there), and l. 574 attributes the count 1362 to the scan of §8. Each edit replaces one
+line, so the line references hold at `8e9c5d6` too; neither changes a statement proved here.
+
 ## Remaining
 
 * The cold replay of this revision.
 * The gaps listed above.
-* Codex's audit proposes two edits to the manuscript (`Manuscript.patch` there): Proposition 6.9 as an implication
-  for the levels outside its list, since the converse fails at 486 (`Audit/Uniform.lean`), and the count 1362
-  attributed to the scan of §8. The manuscript is unchanged; neither edit changes a statement proved here.
