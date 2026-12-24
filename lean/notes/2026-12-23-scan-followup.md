@@ -56,7 +56,32 @@ The line numbers refer to `fd7834f`; they hold at `8e9c5d6`.
 * The 394 sources contain no `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`,
   `ofReduceBool`, `mkConst` or `_private`.
 
+## Cold release replay of `f289768`
+
+23–24 December 2026 · Claude Code (Claude Opus 5.5). `/data/fnajman/paper60-release-w5/driver.sh f289768`
+cloned this branch at `f289768`, FLT at `6e837e75` (GitHub) and Paper 63 at `d545bab` afresh under
+`/data/fnajman/paper60-release-w5` and rebuilt everything there in Lean 4.37.0-rc1. Only the Mathlib cache was
+downloaded. The driver ran as the systemd user service `paper60-release-w5` with `MemoryMax=220G`, under
+`flock .lake/claude-build.lock`. Logs and step times are in `/data/fnajman/paper60-release-w5/logs/`. This replay
+also covers w4: the replay of `f02b8e8` was stopped on 23 December after its `verify` step had passed.
+
+| Step | Time | Result |
+|---|---|---|
+| Clones, manifest check, Mathlib cache | 15:39–15:42 (3 min) | 5,436 files match `MANIFEST.sha256` |
+| `verify` (main library and audit) | 15:42–21:01 (5 h 19 min) | 2,367 Paper 60 axiom reports |
+| `replay` (FLT comparison, `replay.sh`) | 21:01–00:59 (3 h 58 min) | 7,149 FLT modules; 1,830 reports across 549 companion modules |
+| `p63-build` (Paper 63) | 00:59–02:35 (1 h 36 min) | rc 0 |
+| `verify-full` (gonality audit) | 02:35–02:36 (1 min) | 186 reports, 135 of them in `Audit` |
+| `joint` (`replay-joint.sh`, through `Paper60Corollaries` and `Paper60Moduli`) | 02:36–09:55 (7 h 19 min) | FLT slice: 7,335 modules staged, 911 with renames or patches, 1,501 built, 5,834 up to date; 1,620 companion modules built (03:02–09:53), 0 failed; 7,330 reports, 110 of them in `RMEndpoints` and 251 in `SFEndpoints` |
+| `leanchecker -v` | 09:55–11:58 (2 h 3 min) | the eight certificate modules of the earlier release replays, then all 811 modules of `companions/moduli` (four at a time): no failures. The longest took 1,560 s (`SFScanS2X0L108Data`). |
+
+Every step returned 0. The whole replay took 20 h 19 min. The joint totals equal those of the last warm replay
+of this commit (`run-w5.sh 11`: 7,330 reports). Every report uses only `propext`, `Classical.choice` and
+`Quot.sound`.
+
+The release is published on `main` of F-Najman/automorphisms_XDelta with the tag `lean-2026-12-24`. Its Lean
+sources are those of `f289768`; only this record, the status pages, the READMEs and the manifest differ.
+
 ## Remaining
 
-* The cold replay of this revision.
 * The gaps listed above.

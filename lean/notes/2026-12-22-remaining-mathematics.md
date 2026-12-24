@@ -97,6 +97,9 @@ of `f993d2f`.
   0 failed). `RMEndpoints` verified 110 reports; all 6,803 reports use only `propext`, `Classical.choice` and
   `Quot.sound`. `leanchecker -v` passed on the six rebuilt modules (`logs/leanchecker-4608/`). The new
   `RMSec7PD4608` contains none of the tokens above and no `mkConst` or internal names.
+* The cold replay of `f02b8e8` was stopped on 23 December, after its `verify` step had passed. The
+  [cold release replay of `f289768`](2026-12-23-scan-followup.md#cold-release-replay-of-f289768) (24 December)
+  covers this revision.
 
 ## Manuscript revision
 
@@ -112,6 +115,4 @@ line, so the line references hold at `8e9c5d6` too; neither changes a statement 
 
 ## Remaining
 
-* The cold replay of this revision. The replay of `f02b8e8` was stopped on 23 December; the cold replay of the next
-  revision ([note](2026-12-23-scan-followup.md)) covers this one.
 * The gaps listed above, of which items 2 and 3 are proved, and item 1 for 79 of the 87 curves, in the [next revision](2026-12-23-scan-followup.md).
