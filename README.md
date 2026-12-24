@@ -2,7 +2,7 @@
 
 Code and logs for the computations in
 
-> F. Najman, *Automorphisms of the modular curves X_Δ(N)* (in preparation).
+> F. Najman, *Automorphisms of the modular curves X_Δ(N)*, preprint, [hexagonmath.org/2611.00443](https://hexagonmath.org/2611.00443v1).
 
 For a subgroup Δ of (Z/NZ)^× containing −1, let X_Δ(N) be the modular curve of Γ_Δ(N), where
 Γ_1(N) ⊆ Γ_Δ(N) ⊆ Γ_0(N). The paper proves that every automorphism of a curve X_Δ(N) of genus at least 2 is
