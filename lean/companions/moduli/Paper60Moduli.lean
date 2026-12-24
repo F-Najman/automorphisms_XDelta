@@ -9,6 +9,8 @@ import MarkedAgreement
 import Paper60Maps
 import L82Summary
 import L82LastOrders
+import RMAll
+import SFAll
 
 /-!
 # Paper 60 · the marked moduli companion
@@ -28,6 +30,10 @@ directory. See `README.md` for the groups of files and their authors.
 * The compact forgetful morphism, Lemmas 5.2 and 8.2 and Propositions 6.10 and 9.1 (Codex).
 * Applications of Lemma 8.2 to the curves marked a) and b) in Table 1 (Claude Opus workers);
   `audit/L82Endpoints.lean` lists their reports. `L82LastOrders` (Codex) completes N = 75 and 192.
+* Table 2, Lemma 10.3, the counts and scan statistics of §§7–8 and §10, and Remarks 8.1, 8.3 and 9.3
+  (Claude Opus workers, `RMAll`); `audit/RMEndpoints.lean` lists their reports.
+* The bounded failure of the §§7–8 scan on 79 of the 87 printed curves, the CM bounds 236, 392 and 428 of §7
+  and the trace example at N = 25 (Claude Opus workers, `SFAll`); `audit/SFEndpoints.lean` lists their reports.
 -/
 
 #print axioms Paper60.Descent.coarse_fibre_equiv_isoClasses_all

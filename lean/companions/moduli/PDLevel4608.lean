@@ -127,6 +127,14 @@ private theorem hw21 : d.Batch (w21.map Prod.fst) := batch d w21 (by decide +ker
 private theorem hw22 : d.Batch (w22.map Prod.fst) := batch d w22 (by decide +kernel)
 
 private theorem checked : d.Batch d.rows := (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d (combine d hw0 hw1) hw2) hw3) hw4) hw5) hw6) hw7) hw8) hw9) hw10) hw11) hw12) hw13) hw14) hw15) hw16) hw17) hw18) hw19) hw20) hw21) hw22)
+
+/-- The certified list of signed subgroups at level 4608, including their test data. -/
+def censusRows : List Row := d.rows
+
+/-- Expose completeness and the totient used to evaluate the test on these rows. -/
+theorem census_verified : Verified 4608 censusRows ∧ Nat.totient 4608 = 1536 :=
+  ⟨(verified d headOk checked).1, (verified d headOk checked).2.symm⟩
+
 theorem result : Report 4608 [2, 2] :=
   certify d [2, 2] headOk checked (by decide +kernel)
 theorem size : proper 4608 = 45 := certify_size d _ headOk checked (by decide +kernel)
